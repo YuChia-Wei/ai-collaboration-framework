@@ -510,7 +510,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-development-orchestrator/skill-package.yaml
   kind: skill
-  version: 0.5.0
+  version: 0.5.1
 - id: spec-author
   source: src/skills/spec-author
   metadata: skill-package.yaml
