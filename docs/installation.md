@@ -588,7 +588,7 @@ v0.20.1 修正舊 adapter template 的相容性驗證，保留原始 digest 比�
 ### 升級後整合公開需求規則
 
 公開需求／workflow 邊界由 requirement-author 0.2.6、user-story-author 0.2.4、
-ai-context-init 0.2.6 與 software-development-orchestrator 0.5.0 的來源指引提供。
+ai-context-init 0.2.6 與 software-development-orchestrator 0.5.1 的來源指引提供。
 版本號描述來源能力，不表示已有對應公開 Release；實際使用須核對所選成品的
 catalog、engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入。
 
@@ -835,7 +835,7 @@ inspect／plan／apply 流程審閱並移除其 managed core 與 runtime entries
 專案既有 work-item records、客製設定和未知檔案不得因此刪除；套件移除不等於資料遷移。
 保留原 lock、舊 engine 和 recovery 資料，依實際 plan 處理 managed drift。
 
-`software-development-orchestrator@0.5.0` 提供空白／實驗性 issue-control／project
+`software-development-orchestrator@0.5.1` 提供空白／實驗性 issue-control／project
 自有 route 三種[設定](skills/software-development-orchestrator.md)。新的 issue-control
 skill 尚未提供，不會預設安裝；選取不可用 route 會明確停止。需要既有本機 backlog
 工具的專案應在升級前安排其資料及操作承接，不能假設新 skill 已可替代。
