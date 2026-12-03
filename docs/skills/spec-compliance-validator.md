@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.1.0`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.1.1`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -14,7 +14,7 @@
 
 ## 何時用／界線
 
-不自動修復、建測試、安裝/restore、build、provider 操作或全域 gate。criteria 規劃、結構、語意與 runtime 結論必須分開；僅在明確選 `problem-frame.cbf@1.0.0` 時，結構層需要實際 `problem-frame-author` reader result。
+不自動修復、建測試、安裝/restore、build、provider 操作或全域 gate。criteria 規劃、結構、語意與 runtime 結論必須分開；僅在明確選 `problem-frame.cbf@1.0.0` 時，結構層需要實際 `problem-frame-author` reader result 或真實 supplied owner result；兩者均缺席時結構層為 `unavailable`，不得虛構成功。一般規格可單獨使用，無須安裝實驗作者或轉成 CBF。
 
 ## 範例請求
 

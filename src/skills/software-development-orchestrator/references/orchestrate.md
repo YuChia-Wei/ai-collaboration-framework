@@ -69,7 +69,6 @@ operation contract. The defaults below apply when installed.
 | --- | --- | --- |
 | What value, behavior or business policy should the product deliver? | A clarified requirement, PRD or Feature with observable acceptance and any decision still owed by the stakeholder. | `requirement-author` |
 | How should this user outcome be split, expressed or reviewed as a Story? | A Story plan, draft, normalized Story or review of the whole Story or selected acceptance criteria. | `user-story-author` |
-| Which commanded behavior and sources define the problem? | A problem frame grounded in the identified sources. | `problem-frame-author` |
 | Who owns a business rule, state change or consistency requirement? | Clarified domain language, a model or a review of its responsibilities and invariants. | `domain-model-designer` |
 | Which structure or mechanism can meet the accepted behavior and quality constraints? | A design or review of dependencies, ports and integration mechanisms. Refer any required business-rule change to its owner. | `software-architect` |
 | How should accepted decisions be expressed as a precise system contract? | A production, entity or adapter specification using the existing sources and IDs. | `spec-author` |
@@ -81,6 +80,16 @@ operation contract. The defaults below apply when installed.
 | What defects are present in this code, diff or concrete implementation guidance? | Review findings against intended behavior and target rules. | `code-reviewer` |
 | How will every selected criterion be checked, or does a fixed subject satisfy it? | A coverage plan, specification review or evidence-based assessment when requested or required. | `spec-compliance-validator` |
 | What happened when a selected check ran? | Actual results from the target's commands and prerequisites. | Direct test execution under target policy |
+
+The experimental `problem-frame-author` requires explicit installation selection.
+When it is installed and an existing project decision or current task selects a
+problem frame/CBF purpose, use it directly without requiring the caller to name
+the skill or repeat approval. Preserve existing snapshot write authority.
+Do not install it as an ordinary default stage. Ordinary
+requirements, specifications and compliance work remain independently usable.
+If selected CBF structural evidence is required, use a genuine supplied owner
+result or the explicitly selected author; without either, report that structural
+coverage unavailable and continue only unaffected work.
 
 Reassess scope before the first edit that would exceed a local operation.
 Several direct callers can stay local. A single file can require a slice if it

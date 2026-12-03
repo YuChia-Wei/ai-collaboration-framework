@@ -118,8 +118,10 @@ D2 在 S1.2 檢查 R 時會看到 6 而不是 4；就算下次出貨只看 A=Q�
 
 需要完整判準與證據規劃時用 `spec-compliance-validator plan-validation`；固定規格的語意
 一致性審查用 `review-semantics`；真實目標結果與完整判準的符合性評估用 `assess-runtime`。
-三者的規劃、語意、執行結論獨立。另選 CBF 時，結構有效性由 `problem-frame-author`
-對固定 bytes/version 的真實 owner 結果提供；一般例子不必轉成 CBF。#460 的方法知識與
+三者的規劃、語意、執行結論獨立。另選 CBF 時，結構有效性由實驗性技能
+`problem-frame-author` 對固定 bytes/version 的真實 owner 結果提供；一般 presets
+不安裝作者，也可使用真實 supplied owner result。兩者均缺席時結構層為
+`unavailable`；一般例子不必轉成 CBF。#460 的方法知識與
 #591 的原生測試設施／層級分工不在本教材擴充範圍。
 
 ## 六、誰讀寫同一條規則

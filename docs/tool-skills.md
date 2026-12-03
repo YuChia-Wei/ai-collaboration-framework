@@ -3,6 +3,9 @@
 [回手冊首頁](README.md) · [Skill 目錄](skills/README.md)
 
 
+`problem-frame-author` 在目前來源是實驗性明確選配，一般 presets 不安裝；
+操作前核對實際 selection 與 runtime entry。已發行成品以其 catalog 為準。
+
 以下四個 skill 不是只靠自然語言說明；它們有套件自有 Python 公開工具：`adr-author`、`lesson-author`、`pr-author`、`problem-frame-author`。每次執行都要傳入**絕對** `project_root` 與指向已選安裝副本的**絕對** `package_root`；不能由目前工作目錄、上層目錄或環境變數推測。`project_config`、`local_config`、`overrides`、`write_roots` 都是可選且必須明確傳入的 request 欄位。沒有指定設定檔時才使用 package default；明確指定但不存在的設定檔是不可用，而不是空設定。
 
 project config 的頂層是 `config_version: 2`，以 `skills.<skill-id>` 放設定，以 `constraints.<skill-id>` 放 project-only 約束；local config 只有 `config_version` 和 `skills`。例如 ADR 的設定 namespace 是 `skills.adr-author`，寫入範圍是 `constraints.adr-author.write_roots`。設定選項本身不構成實際寫入授權；request 的 `write_roots` 只能縮小、不能擴大 project 允許範圍。若在 Git 專案選用 local config，它必須已忽略且未追蹤；工具只用唯讀 Git 證明此事，絕不修改 ignore 或 Git 狀態。

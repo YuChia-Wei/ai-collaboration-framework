@@ -118,6 +118,44 @@ class SourceDeclarationTests(unittest.TestCase):
                 if data["configuration"] is None:
                     self.assertEqual(data["artifact_roles"], [])
 
+    def test_experimental_problem_frame_is_opt_in_and_validator_is_independent(self):
+        manifest, packages, contents = source_inventory()
+        author = packages[("skill", "problem-frame-author")]
+        self.assertEqual(author.metadata["resources"]["schemas"][0]["version"], "1.0.0")
+        blobs = {name: Blob(name, "0" * 40, "100644", contents[("skill", author.id, name)])
+                 for name in author.members}
+        description = check_references(author, blobs)["description"]
+        self.assertIn("experimental", description.lower())
+        for row in manifest["profiles"]:
+            preset = yaml_object((ROOT / row["path"]).read_bytes(), row["path"])
+            with self.subTest(preset=row["id"]):
+                self.assertNotIn(author.id, preset["skills"])
+        # Exercise the real selection resolver with source-backed components.
+        # No package assembly, installed target or actor execution is claimed.
+        pin = {"identity": "catalog:1:0.1.0:" + "1" * 40 + ":" + "2" * 64,
+               "catalog_sha256": "3" * 64, "files_sha256": "4" * 64}
+        parent = catalog.Catalog(None, {"components": sorted(
+            (descriptor(kind, p) for (kind, _), p in packages.items()), key=dependency_key),
+            "adapters": [], "presets": []}, {"files": []}, pin, {}, {}, packages)
+        for skills in ([author.id], ["spec-compliance-validator"],
+                       [author.id, "spec-compliance-validator"]):
+            desired = {"selection_version": 2, "catalog": pin, "skills": skills,
+                       "knowledge": [], "adapters": [], "bindings": [], "skill_naming": "original"}
+            result = catalog.resolve_selection(parent, desired)
+            self.assertEqual([r["id"] for r in result["components"]], skills)
+            self.assertEqual(result["unavailable"], [])
+        # The experimental label reaches both supported runtime menus.
+        from distribution import claude, codex
+        destinations = {name: ".ai/core/skills/" + author.id + "/" + name for name in author.members}
+        for aid, module in (("codex", codex), ("claude", claude)):
+            path, raw = module.project_entry_v2(
+                template_bytes=(ROOT / f"src/adapters/{aid}/skill-entry-v2.md.template").read_bytes(),
+                package_id=author.id, package_version=author.version, description=description,
+                destinations=destinations, configuration=author.metadata["configuration"])
+            self.assertTrue(path.endswith("/problem-frame-author/SKILL.md"))
+            self.assertIn(description.encode(), raw)
+            self.assertIn(f"problem-frame-author@{author.version}".encode(), raw)
+
 class ArchitectureSplitSelectionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
