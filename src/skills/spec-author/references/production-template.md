@@ -49,6 +49,21 @@ cancellation and quality constraints; include scope and source for each.>
 | --- | --- | --- | --- | --- |
 | <ID> | <source> | <condition> | <outcome> | <proposed verification, not a pass> |
 
+## Cross-operation examples, when needed
+
+- Scenario ID/status, business identity and source rules/revisions:
+- Rule/scenario maintainer and target-authorized editors:
+- Observation point: <completed transaction or sourced intermediate point>
+
+| Step ID / rule IDs | Before state and retained records | Operation / inputs | Expected after state, effects and retained records | Next allowed/refused action |
+| --- | --- | --- | --- | --- |
+| <stable local or existing ID> | <values> | <action/quantity> | <recomputable values; rejection preserves specified values> | <guard and source> |
+
+<Separate exploration, confirmed expectations and actual observations. Link test
+design/result IDs or state not executed. A display label alone may not determine
+remaining quantity. Identify affected steps/designs when a rule changes; inline
+examples are sufficient unless the target selects another reading location.>
+
 ## Assumptions, conflicts and open decisions
 
 <Claim, basis, impact and known decision owner/evidence needed.>

@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.4.16`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.4.17`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -15,6 +15,14 @@
 ## 何時用／界線
 
 正式測試規格與一般測試設計由本 skill 統一負責，包含 fixture、oracle、層級與 automation handoff。需求、Story、模型與 spec 的行為例子仍由各作者負責，不因使用 GWT 就轉交。本 skill 不實作或執行測試，也不因產生 `.feature` 而選擇 runner。
+
+## 歷程與既有測試規格
+
+需要驗證累積效果時，比較直接注入終點與實際執行前置交易。以規則獨立重算
+每步預期，說明真實受測邊界、觀察與未覆蓋互動；不要求所有案例走 UI。
+正式 Test Spec 仍是選用；遷移保留 IDs、資料、環境、風險、失敗及 deferred cases，
+重複規則可引用既有權威來源。實作後才連到真實 test ID、呼叫、斷言與執行狀態。
+參閱[同一訂單的設計比較與舊規格遷移](../product-behavior-examples.md)。
 
 ## 範例請求
 

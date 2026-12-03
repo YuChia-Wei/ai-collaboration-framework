@@ -144,6 +144,53 @@ leaves required claims blocked/not executable; isolated checks can establish
 only their own claims, not replace required integration. Use the smallest credible
 fixture, and never mock the subject being verified.
 
+## State fixtures and operation histories
+
+Prioritize histories sharing mutable data, whose order changes outcomes, or with
+specified partial-failure effects. Identify the precise claim before choosing:
+
+| Design | Subject/action and independent expectations | Claim and blind spot |
+| --- | --- | --- |
+| Direct state fixture | Construct the specified state; exercise the next real operation; calculate expectations from accepted rules | Isolates the guard/transition from that state; does not verify how earlier operations produced it |
+| Executed history | Keep one identity; execute the relevant preceding operations and next action; assert intermediate and final values/effects against independent expectations | Covers accumulated transitions at that boundary; controlled ports still do not prove real adapters or UI |
+
+For example, a final-state fixture can hide cancellation failing to release a
+reservation: it injects the expected remaining quantity instead of exercising
+the cancellation. Execute the relevant sequence and inspect the intermediate
+reservation when that is the claim. A single valid state can still suffice to
+test a guard refusing a quantity above the available amount. Use an object or
+component boundary for local transition claims; include application, persistence
+or publication only when those real interactions are the claim. Do not require
+every sequence to run through UI or external services.
+
+For each design record target, operations, source-derived expected values,
+observations/assertions and excluded claims. Do not copy expected values from
+the subject, shared production calculation or captured current output. Separate
+setup from actual actions: a helper that injects a final state does not execute
+the history. Map rule/scenario/step IDs to actual test IDs, calls and assertions
+when implemented, including rejection and preserved earlier records.
+
+When asynchronous processing is relevant, distinguish request acceptance,
+waiting and confirmed completion. Source the observations and permitted next
+actions at each point; acceptance alone proves no completed quantity change.
+Record the completion signal, bounded wait/timeout and unknown outcome without
+inventing target policy or replacing a required real interaction with a mock.
+
+Reuse the existing general or GWT handoff; no new pipeline or record family is
+needed. Preserve real failures, environment, risks, deferred cases and original
+IDs during formal-spec migration. Replace duplicated rules with source references
+only after identifying authoritative equivalent content; keep valuable fixture,
+oracle, observation and failure design. A migration must not silently replace
+the source business model with a different example model. For a closed schema, put traceability
+in an authorized companion rather than adding fields.
+
+Design and semantic review establish planned coverage/consistency, not execution.
+Use `spec-compliance-validator plan-validation` for complete criterion/evidence
+planning, `review-semantics` for fixed-source semantic assessment, and
+`assess-runtime` for authentic target evidence when requested. If CBF is selected,
+its structural result comes from `problem-frame-author`'s actual owner operation;
+ordinary behavior examples need no CBF conversion. Missing evidence stays missing.
+
 ## Express the design in the selected form
 
 Use an explicit target template or adopted format when provided. Otherwise,

@@ -22,6 +22,13 @@ Reuse accepted designs without requiring the designer to repeat completed work.
 Missing design decisions may remain explicit in a provisional draft when the
 caller requests it; do not present inferred ownership or mechanisms as accepted.
 
+General rules (including invariants and rejections) and confirmed cross-operation
+examples remain system-contract content. Keep exploratory examples provisional;
+identify the target's rule owner and authorized editors. Inline scenarios are
+allowed; no additional skill, scenario file or notation is required. Follow the
+[scenario method](references/authoring.md#rules-and-cross-operation-examples)
+when a reader must reconstruct a product history.
+
 Formal-test specifications and all test-design outputs belong to `test-designer`.
 System specifications still retain observable acceptance and references to
 existing test designs where relevant; verifiability is part of their contract.

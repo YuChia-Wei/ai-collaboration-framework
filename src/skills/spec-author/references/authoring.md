@@ -120,6 +120,42 @@ IDs, source links, invariants, exceptions, approval states and existing open
 questions. Distinguish editorial changes from semantic changes; do not resolve
 contradictions, move records or broaden coverage as an incidental rewrite.
 
+## Rules and cross-operation examples
+
+State general rules independently of the examples that illustrate them: quantities,
+state meanings, pre/postconditions, invariants and refusal effects. A contract
+includes failure behavior. SBE examples explore or illustrate that contract;
+Gherkin is an optional expression, not approval or execution evidence.
+
+For a confirmed history, retain the same business identity across operations.
+Preserve existing scenario/decision/step IDs; use explicitly local IDs only where
+needed and permitted by the target format. Link decisions to rule IDs and source
+revision/status. Show before state, operation and inputs, completion point,
+after state/effects, retained earlier records and the next permitted operation.
+Include a rejected branch and unchanged effects when sourced and relevant;
+leave unspecified side effects unresolved. Where a display label hides different
+guard values, expose the quantities/conditions deciding the next action.
+Recompute expected values from the stated rules, never from implementation output.
+For asynchronous behavior, only claim the observation point supported by the
+target's contract; request acceptance is not necessarily completed behavior.
+
+Keep exploratory, confirmed, observed and conflicted content distinguishable.
+An example exposing unknown policy returns a precise question to its rule owner;
+an accepted scenario can be reused directly without re-authoring or a new
+approval stage. Identify who may edit the rule, scenario, test design and result
+under target authorization; authorship itself confers no approval. A proposed
+rule change lists affected scenario/step IDs, expectations, designs and evidence
+links before the authorized owner changes the contract. Preserve earlier results
+with their original revisions rather than relabelling them as current proof.
+
+Default to inline examples or references in the selected specification. A separate
+reading entry or scenario document is optional when it reduces cross-functional
+navigation; it references authoritative rules instead of creating a second rule
+owner. Name its maintainer and update links if authorized relocation is needed.
+A closed target schema uses permitted companion notes, not invented fields.
+Test-designer adds only missing verification decisions (boundary, data, oracle,
+observations and coverage); implementation and actual results retain their owners.
+
 ## Inspect and deliver
 
 Read the result against the selected sources and target template. Check

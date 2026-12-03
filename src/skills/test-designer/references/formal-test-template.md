@@ -51,6 +51,17 @@ sourced relation, domain/preconditions and counterexample interpretation.>
 | --- | --- | --- | --- | --- |
 | <stable ID> | <source/revision/status> | <bounded claim> | <independent source> | <actual unresolved input> |
 
+## Histories and traceability, when relevant
+
+| Rule / scenario / step IDs | Setup or actual operation | Independent expected values and source | Observation / assertion | Coverage limit |
+| --- | --- | --- | --- | --- |
+| <preserve IDs> | <injected state or real sequence on same identity> | <before/after, quantities, effects, refusal preservation> | <designed check; actual code mapping when available> | <transitions skipped, substituted dependencies, unknowns> |
+
+<Compare terminal fixture and real sequence when history is the claim. Identify
+acceptance, bounded waiting and confirmed completion for asynchronous behavior.
+Keep existing test data, environment, risks, failure assertions and deferred cases
+when replacing duplicate product rules with authoritative links.>
+
 ## Coverage, feasibility and exclusions
 
 | Criterion or verification goal | Design IDs | Planned coverage | Facility/authority gap and next owner |

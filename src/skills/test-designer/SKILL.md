@@ -40,6 +40,13 @@ Missing optional knowledge leaves named specialist coverage unavailable; common
 work grounded in caller sources can continue with that limitation disclosed.
 Knowledge selection does not adopt project rules or approve expected behavior.
 
+For history-dependent claims, compare direct state setup with executing the
+preceding operations; use the smallest boundary that actually exercises the
+risk. Preserve confirmed rule/scenario/step IDs and expectations, adding only
+missing verification choices. Follow the [history guidance](references/design.md#state-fixtures-and-operation-histories).
+An optional formal Test Spec can retain valuable design while referring to
+product rules; migration must preserve identities, failures and execution limits.
+
 Design and review produce no implementation, parsing or executed-test evidence.
 Do not change production code, implement tests, install packages or run tests here.
 Existing authority for a later implementation can travel with a complete design;
