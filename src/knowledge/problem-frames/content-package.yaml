@@ -1,0 +1,108 @@
+content_package_version: 1
+id: problem-frames
+version: 0.1.0
+entrypoint: README.md
+members:
+- path: README.md
+  kind: index
+- path: content-package.yaml
+  kind: metadata
+- path: examples/dispatch-confirmation.md
+  kind: example
+- path: guidance.md
+  kind: skill-guidance
+- path: method.md
+  kind: knowledge
+resources:
+- id: member:README.md
+  path: README.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - requirements
+  - specification
+  operations:
+  - draft
+  - explore
+  - normalize
+  technology_profile: null
+- id: member:examples/dispatch-confirmation.md
+  path: examples/dispatch-confirmation.md
+  kind: example
+  rule_ids: []
+  capabilities:
+  - requirements
+  - specification
+  operations:
+  - draft
+  - explore
+  - normalize
+  technology_profile: null
+- id: member:guidance.md
+  path: guidance.md
+  kind: skill-guidance
+  rule_ids: []
+  capabilities:
+  - requirements
+  - specification
+  operations:
+  - draft
+  - explore
+  - normalize
+  technology_profile: null
+- id: member:method.md
+  path: method.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - requirements
+  - specification
+  operations:
+  - draft
+  - explore
+  - normalize
+  technology_profile: null
+dependencies:
+  required: []
+  optional: []
+references:
+- from: README.md
+  resource_id: member:examples/dispatch-confirmation.md
+  target:
+    package: problem-frames
+    path: examples/dispatch-confirmation.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:guidance.md
+  target:
+    package: problem-frames
+    path: guidance.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:method.md
+  target:
+    package: problem-frames
+    path: method.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:examples/dispatch-confirmation.md
+  target:
+    package: problem-frames
+    path: examples/dispatch-confirmation.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:method.md
+  target:
+    package: problem-frames
+    path: method.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable

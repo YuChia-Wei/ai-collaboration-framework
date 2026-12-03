@@ -4,7 +4,7 @@
 
 ## 先說結論
 
-目前來源 catalog 的 [skills](skills/README.md) 都可以在不安裝這兩個知識套件的選擇中使用，前提是各自
+目前來源 catalog 的 [skills](skills/README.md) 都可以在不安裝這三個知識套件的選擇中使用，前提是各自
 作業需要的專案規則、輸入、工具、設定與授權齊備。**不安裝知識不會讓
 skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果任務明確要求
 該覆蓋，就要補齊依賴或把該部分列為 unavailable／blocked，不能說完整完成。
@@ -17,13 +17,14 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 基本協作入門資源由 `ai-context-init` 提供；只選此 skill 也能建立入口、
 缺少的協作基線與第一個任務指引。這不會自動採用工程知識中的專業規範。
 
-## 兩個套件分別提供什麼
+## 三個套件分別提供什麼
 
 下表是目前來源版本；下載成品與已安裝專案仍以各自 catalog／lock 為準。
 來源版本更新不代表已發布或自動升級。
 
 | 套件 | 內容與適用範圍 | 相依與限制 |
 | --- | --- | --- |
+| `problem-frames@0.1.0` | Problem Frames 方法、世界／機器／現象與證據界線、原創跨系統非同步案例 | 無相依，可單獨選取；不是 CBF 工具或專案規範 |
 | `engineering-common@0.4.3` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
 | `dotnet@0.3.6` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 56 個檔案 | 必要相依為 `engineering-common@0.4.3`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
 
@@ -272,3 +273,48 @@ skill／sub-agent 分類與外部 AI 回饋方法。入口是
 本來源專案沒有自我安裝知識包，來源可讀、成品可用與專案採用是三件事。
 新增的共通方法不會自動改變各 skill 的 consumption 宣告或目標專案的規則採用；
 仍以所選版本的 metadata、installation lock 與專案 bindings 為準。
+
+## 明選 Problem Frames 方法
+
+在所選成品的 selection 中設 `"knowledge": ["problem-frames"]` 即可單獨
+取得方法，不需 skills；所有 presets、單選 `engineering-common` 或單選
+`problem-frame-author` 都不會自動帶入。與其他包共用時依 ID 排序保留既有選擇。
+依安裝流程 derive／plan／apply／inspect；版本與 digest 以該成品 catalog／lock
+為準。這次來源提供 `0.1.0`，不代表既有下載成品已有此包。
+
+安裝後從 `.ai/core/knowledge/problem-frames/README.md` 按需閱讀；先經
+`read_installed_resources` 驗證 lock、成員及 hash，再核對實際讀取位元組。
+入口與每個 resource 都由 content metadata 列明，不借來源 checkout 補缺。
+[方法與原始來源](../src/knowledge/problem-frames/method.md)及
+[原創非同步案例](../src/knowledge/problem-frames/examples/dispatch-confirmation.md)
+區別送出、等待、外部確認／拒絕，並示範外部保證改變時如何回到需求決定。
+
+`requirement-author@0.2.7` 的 explore/draft/normalize 與 `spec-author@0.3.5`
+的 draft/normalize 允許選讀此包。選包後的 `guidance.md` 會配置到各 skill 的
+`references/knowledge/problem-frames/guidance.md`；驗證 index 後，可不新增
+binding 地讀短導引及其指向的空 rule_ids 非規範 method/example。沿用既有
+目標選擇與本次目的即可，不必每次重問採用或要求使用者點名 skill。
+若已儲存 binding，仍遵守其中的 operation/path/mode 等限制。
+
+也可使用現有 binding 明列需求草稿的參考範圍（放入 selection 的 bindings）：
+
+```json
+{
+  "id": "problem-frames-requirements",
+  "package": "problem-frames",
+  "resources": ["member:examples/dispatch-confirmation.md", "member:method.md"],
+  "use_as": "knowledge",
+  "selector": {
+    "capabilities": ["requirements"], "operations": ["draft"],
+    "path_prefixes": ["."], "technology_profile": null,
+    "file_types": ["markdown"], "execution_modes": ["local"]
+  },
+  "authorities": [], "required_rule_ids": [], "required_for_coverage": false
+}
+```
+
+規格草稿可改 capability 為 `specification`，使用獨立 binding ID。這些都是
+方法參考，沒有規範採用宣稱。未選包時仍可做一般需求／規格工作；明確要求
+Problem Frames 方法覆蓋卻缺包時，列 unavailable。只選方法不提供正式 CBF
+schema/checker；需要正式結構結果時另核對選配 author 與原有 snapshot 授權。
+驗證規劃、語意審查與真實執行符合性仍各按 criteria/evidence 進行。

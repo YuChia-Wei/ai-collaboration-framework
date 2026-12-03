@@ -1,6 +1,6 @@
 metadata_version: 4
 id: spec-author
-version: 0.3.4
+version: 0.3.5
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:
@@ -60,5 +60,17 @@ knowledge_consumption:
   - member:ddd/domain-discovery.md
   - member:ddd/tactical-design.md
   - member:references/AUTHORING-BOUNDARY-CONTRACT.md
+  requirement: optional
+  on_missing: unavailable
+- id: problem-frames-method
+  package: problem-frames
+  version: 0.1.0
+  operations:
+  - draft
+  - normalize
+  resources:
+  - member:examples/dispatch-confirmation.md
+  - member:guidance.md
+  - member:method.md
   requirement: optional
   on_missing: unavailable

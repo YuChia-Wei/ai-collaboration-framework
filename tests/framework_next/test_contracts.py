@@ -187,6 +187,43 @@ class ArchitectureSplitSelectionTests(unittest.TestCase):
                     "technology_profile": None, "file_types": ["markdown"], "execution_modes": ["local"]},
                 "authorities": [], "required_rule_ids": [], "required_for_coverage": False}
 
+    def test_problem_frames_is_independent_and_never_implicitly_selected(self):
+        package = self.parent_catalog.packages[("knowledge", "problem-frames")]
+        self.assertEqual(package.version, "0.1.0")
+        self.assertEqual(package.metadata["dependencies"], {"required": [], "optional": []})
+        manifest, _, _ = source_inventory()
+        for row in manifest["profiles"]:
+            preset = yaml_object((ROOT / row["path"]).read_bytes(), row["path"])
+            self.assertNotIn("problem-frames", preset["knowledge"])
+        for skills, knowledge in (((), ()), ((), ("engineering-common",)),
+                                  (("problem-frame-author",), ())):
+            result = catalog.resolve_selection(self.parent_catalog, self.desired(skills, knowledge=knowledge))
+            self.assertNotIn(("knowledge", "problem-frames"),
+                             {(r["kind"], r["id"]) for r in result["components"]})
+        result = catalog.resolve_selection(self.parent_catalog, self.desired((), knowledge=("problem-frames",)))
+        self.assertEqual([(r["kind"], r["id"]) for r in result["components"]], [("knowledge", "problem-frames")])
+        self.assertEqual(result["unavailable"], [])
+
+    def test_problem_frames_authoring_bindings_and_missing_coverage(self):
+        resources = ("member:examples/dispatch-confirmation.md", "member:method.md")
+        for skill, capability, operations in (
+            ("requirement-author", "requirements", ("explore", "draft", "normalize")),
+            ("spec-author", "specification", ("draft", "normalize"))):
+            absent = catalog.resolve_selection(self.parent_catalog, self.desired((skill,)))
+            self.assertTrue(any(r.get("consumption") == "problem-frames-method"
+                                and r["status"] == "unavailable" for r in absent["unavailable"]))
+            for operation in operations:
+                with self.subTest(skill=skill, operation=operation):
+                    binding = self.binding(capability, operation, resources)
+                    binding["package"] = "problem-frames"
+                    result = catalog.resolve_selection(self.parent_catalog, self.desired(
+                        (skill,), knowledge=("problem-frames",), bindings=(binding,)))
+                    self.assertEqual(result["binding_observations"][0]["status"], "available")
+            binding["resources"] = ["member:missing.md"]
+            with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+                catalog.resolve_selection(self.parent_catalog, self.desired(
+                    (skill,), knowledge=("problem-frames",), bindings=(binding,)))
+
     def test_architecture_split_selection_and_retirement(self):
         choices = (("domain-model-designer",), ("software-architect",),
                    ("domain-model-designer", "software-architect"))

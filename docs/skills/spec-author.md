@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本：`0.3.4`。實際操作與版本以已安裝 metadata 為準。
+來源套件版本：`0.3.5`。實際操作與版本以已安裝 metadata 為準。
 
 ## 用途與操作
 
@@ -69,3 +69,6 @@ canonical package ID 仍為 `spec-author`。本套件提供指令方法，沒有
 - [Organization guide](../../src/skills/spec-author/references/spec-organization-guide.md)
 
 連結供來源庫核對；實際操作讀取已安裝資源。正式測試模板的搬移由其工作負責者處理。
+
+可明選 `problem-frames@0.1.0` 作為非規範方法參考；不會自動安裝，缺少時
+普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見[選配與讀取](../knowledge-packages.md#明選-problem-frames-方法)。

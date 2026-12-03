@@ -221,6 +221,22 @@ components:
     destination: .ai/core/knowledge/engineering-common/references/TECHNOLOGY-SELECTION-POLICY.md
   - source: references/TEST-DESIGN-HANDOFF-CONTRACT.md
     destination: .ai/core/knowledge/engineering-common/references/TEST-DESIGN-HANDOFF-CONTRACT.md
+- kind: knowledge
+  id: problem-frames
+  version: 0.1.0
+  source: src/knowledge/problem-frames
+  metadata: content-package.yaml
+  members:
+  - source: README.md
+    destination: .ai/core/knowledge/problem-frames/README.md
+  - source: content-package.yaml
+    destination: .ai/core/knowledge/problem-frames/content-package.yaml
+  - source: examples/dispatch-confirmation.md
+    destination: .ai/core/knowledge/problem-frames/examples/dispatch-confirmation.md
+  - source: guidance.md
+    destination: .ai/core/knowledge/problem-frames/guidance.md
+  - source: method.md
+    destination: .ai/core/knowledge/problem-frames/method.md
 - id: adr-author
   source: src/skills/adr-author
   metadata: skill-package.yaml
@@ -454,7 +470,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/requirement-author/skill-package.yaml
   kind: skill
-  version: 0.2.6
+  version: 0.2.7
 - id: slice-implementer
   source: src/skills/slice-implementer
   metadata: skill-package.yaml
@@ -534,7 +550,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/spec-author/skill-package.yaml
   kind: skill
-  version: 0.3.4
+  version: 0.3.5
 - id: spec-compliance-validator
   source: src/skills/spec-compliance-validator
   metadata: skill-package.yaml
