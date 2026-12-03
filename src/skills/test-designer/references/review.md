@@ -110,6 +110,13 @@ exists, runs or covers the intended behavior. Missing specialist guidance or
 conflicting target authority limits the affected judgment, not unrelated review.
 Valid alternative expressions or levels may establish the same selected claim.
 
+For history-dependent claims, inspect whether setup injects the desired final
+state or actually executes the necessary operations on one identity. Check
+intermediate assertions, preserved earlier records, rejected side effects and
+source-derived quantities. A correct final-state fixture cannot establish earlier
+transitions. Check asynchronous acceptance/wait/completion separately when relevant.
+Retain gaps and old results with their actual revisions after a rule change.
+
 ## Report findings and limits
 
 For each finding return artifact location, criterion/source, evidence, triggering
