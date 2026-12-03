@@ -1,6 +1,6 @@
 metadata_version: 4
 id: requirement-author
-version: 0.2.6
+version: 0.2.7
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:
@@ -80,5 +80,18 @@ knowledge_consumption:
   - member:bdd/discovery.md
   - member:ddd/domain-discovery.md
   - member:discovery/collaborative-discovery.md
+  requirement: optional
+  on_missing: unavailable
+- id: problem-frames-method
+  package: problem-frames
+  version: 0.1.0
+  operations:
+  - draft
+  - explore
+  - normalize
+  resources:
+  - member:examples/dispatch-confirmation.md
+  - member:guidance.md
+  - member:method.md
   requirement: optional
   on_missing: unavailable

@@ -24,7 +24,7 @@
 ```text
 請依本手冊安裝我指定且已公開的 framework 版本。
 目標專案是 <絕對路徑>；skills 選 <ID 清單>；adapters 選 <codex/claude>；
-knowledge 選 <空清單、engineering-common 或兩包>，名稱用 original。
+knowledge 選 <空清單或明選 engineering-common、dotnet、problem-frames>，名稱用 original。
 先驗證所選版本的實際位元組，產生 plan 並列出增刪與衝突。
 沿用已給的安裝授權；需要尚未決定的清理或規則採用時，提出精確變更。
 安裝完成不代表已授權執行初始化、開發、提交或發布。
@@ -189,7 +189,7 @@ Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路
 
 ## 3. 檢視 catalog 與選擇規格
 
-目前沒有一個「列出 catalog」的互動式 CLI。請讀取 `catalog/metadata/catalog.json` 檢視 components 與 presets，並讀取 `catalog/metadata/build.json` 取得 catalog identity 與兩個 digest。本來源 catalog 的 skills 見[skill 目錄](skills/README.md)（包括明確標示的實驗性能力，選取前請先核對），另有兩個知識包、六個 sub-agent 角色及 Codex/Claude adapters；既有下載成品以其 catalog 為準。知識與角色都是明確選配，不能由 preset 名稱推定。
+目前沒有一個「列出 catalog」的互動式 CLI。請讀取 `catalog/metadata/catalog.json` 檢視 components 與 presets，並讀取 `catalog/metadata/build.json` 取得 catalog identity 與兩個 digest。本來源 catalog 的 skills 見[skill 目錄](skills/README.md)（包括明確標示的實驗性能力，選取前請先核對），另有三個知識包、六個 sub-agent 角色及 Codex/Claude adapters；既有下載成品以其 catalog 為準。知識與角色都是明確選配，不能由 preset 名稱推定。
 
 ```powershell
 $Catalog = Get-Content -Raw "$PackageRoot\catalog\metadata\catalog.json" | ConvertFrom-Json
@@ -295,6 +295,7 @@ knowledge 或 adapter，改用完整 JSON selection，勿以 preset 名稱猜測
 | 知識包 | 版本 | 相依性 |
 | --- | --- | --- |
 | `engineering-common` | `0.4.3` | 無 |
+| `problem-frames` | `0.1.0` | 無；明選方法包，沒有 CBF 工具 |
 | `dotnet` | `0.3.6` | 必須同時選 `engineering-common@0.4.3` |
 
 舊 `dotnet-backend` selection 不會自動 alias 到 `dotnet`。升級前請依
@@ -867,3 +868,7 @@ skill 尚未提供，不會預設安裝；選取不可用 route 會明確停止�
 以正常 derive／inspect／plan／apply 流程檢查選擇與移除。安裝不等於啟用；實驗性
 CLI 每次須明確 `--activate`。升級不根據既有 binding 自動新增套件，也不改寫
 production DB 或設定。參閱[模組圖與相容性](workflow-module-map.md)。
+
+Problem Frames 方法可明選 `"knowledge": ["problem-frames"]`，不需選 skills。
+一般預設、common-only 及 CBF-author-only 不會帶入；讀取路徑、binding 範例
+與普通／正式 CBF 工作的界線見[方法選配](knowledge-packages.md#明選-problem-frames-方法)。

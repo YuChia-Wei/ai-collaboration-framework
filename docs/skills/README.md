@@ -23,10 +23,10 @@
 | [local-change-implementer](local-change-implementer.md) | 0.2.20 | 一個局部技術操作與直接影響範圍 | 保持接受的公開契約；協調性行為變更由 slice 承接 | 指令；可選知識 |
 | [pr-author](pr-author.md) | 0.1.2 | 準備 PR record，或執行另行授權的 GitHub draft 操作 | 不取代 defect review，也不包含 push、merge 或 Issue／Project 更新 | Python record／provider 工具 |
 | [problem-frame-author](problem-frame-author.md) | 0.1.1 | **Experimental，明確選配；一般 presets 不安裝**。撰寫／審查 problem frame；選定 CBF 時保存版本化 snapshot | 特定問題框架，不是所有需求的必經格式；結構有效不等於行為接受 | 指令＋選用 Python CBF 工具 |
-| [requirement-author](requirement-author.md) | 0.2.6 | 探索、撰寫或正規化需求與可觀察驗收條件 | 釐清需要與規則；不把推測模型／機制當作接受的需求 | 指令；可選知識 |
+| [requirement-author](requirement-author.md) | 0.2.7 | 探索、撰寫或正規化需求與可觀察驗收條件 | 釐清需要與規則；不把推測模型／機制當作接受的需求 | 指令；可選知識 |
 | [slice-implementer](slice-implementer.md) | 0.2.20 | 實作一個 command／query／reactor／generic slice | 擁有切片內部修改與直接驗證，不需逐方法交接 | 指令；可選知識 |
 | [software-development-orchestrator](software-development-orchestrator.md) | 0.5.2 | 協調跨階段開發，或從 checkpoint 繼續 | 選必要工作並重用已接受輸入；記錄儲存與專業判斷各有 owner | 指令 |
-| [spec-author](spec-author.md) | 0.3.4 | 依需求與設計撰寫 production／entity／adapter 規格 | 表達已接受契約；不填補未定設計，正式測試規格由 test-designer 擁有 | 指令；可選知識 |
+| [spec-author](spec-author.md) | 0.3.5 | 依需求與設計撰寫 production／entity／adapter 規格 | 表達已接受契約；不填補未定設計，正式測試規格由 test-designer 擁有 | 指令；可選知識 |
 | [spec-compliance-validator](spec-compliance-validator.md) | 0.1.1 | 規劃證據、審查規格語意、評估真實執行證據 | 限指定判準與範圍，不代替實際測試執行或全系統認證 | 指令 |
 | [user-story-author](user-story-author.md) | 0.2.4 | 獨立 Story 切分、撰寫、正規化與整份／指定 AC 審查 | 擁有 Story／AC；一般需求與測試設計保留原 owner | 指令；可選 |
 | [workflow-records](workflow-records.md) | 0.2.0 | Git／SQLite 與 local-group 紀錄、同步意圖、唯一來源、匯出與恢復 | 不決定開發階段；本機接受、同步與恢復分別驗證，無自動遠端 dispatch | Python record 工具；可選 |

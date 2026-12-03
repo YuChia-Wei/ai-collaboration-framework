@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.2.6`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.2.7`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -56,3 +56,6 @@ PRD／Feature／一般需求可繼續使用本技能；獨立 Story 的 plan／d
 權限或審核行為仍可作為需求。依內容用途判斷，不使用關鍵字黑名單。
 workflow 不可用時如實回報，不能改存 Issue 或宣稱已轉移紀錄。這是來源
 指令契約；不代表現有安裝已升級、模型行為已驗收或已發布套件。
+
+可明選 `problem-frames@0.1.0` 作為非規範方法參考；不會自動安裝，缺少時
+普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見[選配與讀取](../knowledge-packages.md#明選-problem-frames-方法)。

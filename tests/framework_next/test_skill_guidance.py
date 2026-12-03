@@ -173,6 +173,26 @@ class SkillGuidanceTests(unittest.TestCase):
             self.assertNotIn(target, neutral)
             self.assertEqual(specialized[target], fragment)
 
+    def test_real_problem_frames_guidance_requires_selection_and_verified_bytes(self):
+        from test_contracts import source_inventory
+        _, _, contents = source_inventory()
+        owners = ('requirement-author', 'spec-author')
+        selected = {('skill', name) for name in owners} | {('knowledge', 'problem-frames')}
+        parent = replace_payload(tiny_catalog(), {key: raw for key, raw in contents.items()
+                                                 if key[:2] in selected})
+        absent = project(parent, skills=owners)[2]
+        selection, inventory, output = project(parent, ('problem-frames',), owners)
+        catalog.verify_subset_contents(parent.document, parent.inventory, selection, inventory, output)
+        for owner in owners:
+            target = f'.ai/core/skills/{owner}/references/knowledge/problem-frames/guidance.md'
+            self.assertNotIn(target, absent)
+            self.assertEqual(output[target], contents[('knowledge', 'problem-frames', 'guidance.md')])
+            self.assertEqual(output[f'.agents/skills/{owner}/SKILL.md'], absent[f'.agents/skills/{owner}/SKILL.md'])
+            changed = dict(output)
+            changed[target] += b'Changed guidance.\n'
+            with self.assertRaises(ValueError):
+                catalog.verify_subset_contents(parent.document, parent.inventory, selection, inventory, changed)
+
     def test_reference_inventory_rejects_relocation_unselected_sources_and_missing_consumer(self):
         parent = guidance_catalog()
         selected, rows, output = project(parent, ('common',))
