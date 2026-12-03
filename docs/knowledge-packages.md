@@ -25,7 +25,7 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 | 套件 | 內容與適用範圍 | 相依與限制 |
 | --- | --- | --- |
 | `engineering-common@0.4.3` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
-| `dotnet@0.3.5` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 56 個檔案 | 必要相依為 `engineering-common@0.4.3`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
+| `dotnet@0.3.6` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 56 個檔案 | 必要相依為 `engineering-common@0.4.3`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
 
 `.NET` 套件包含 EF Core、Dapper、PostgreSQL、Wolverine、RabbitMQ、Kafka、
 Outbox、Event Sourcing 等參考，不會因此替專案選定所有技術。
@@ -38,8 +38,15 @@ Event Sourcing 等條件規則仍需條件成立；BDDfy／mocking 選擇仍由�
 query reader／read-model projector 的責任與恢復條件。若舊目標專案已接受不同
 失敗政策或依賴 Clear，採用前須列出受影響重建、dispatcher／repository 呼叫及
 遷移方式，由目標所有者處理衝突；安裝或 pin 更新不會替它作決定。
-套件的合約案例摘要引用 ArchPrecept `0.0.3-preview` 的固定 CT-005 合約，並說明
-無套件 ES snippet 的失敗處理責任。實際外部整合由 #179 獨立選版。
+`dotnet@0.3.6` 新增 ArchPrecept `0.1.0` 的選配相容指引，CT-005 生成入口改用五個
+Contracts 的精確套件參考，支援 SDK 8／net8.0 與 SDK 10／net10.0 consumer。
+原 `0.0.3-preview` 來源、雜湊及結果保留為歷史證據；既有生成檔案仍由目標團隊維護，
+升級時移除 `PublishedContractsDir` 與 ES 上的 `ClearDomainEvents` 呼叫，改驗證
+事件來源／可編輯 buffer 的能力分離。[可執行範例與遷移](../src/knowledge/dotnet/testing/domain-contract-examples.md)
+列出匿名 restore → build → 五項核心測試，以及 package-free 對照。
+Analyzer-only／自有契約與完全不用套件仍成立；此來源變更不代表發布或安裝完成。
+Provider 的範本、片段與不可用能力見[選配映射](../src/knowledge/dotnet/tooling/generation/README.md#optional-archprecept-provider-planning)，
+未實作 #566 通用 provider 平台。這也是本次來源變更的遷移與發行影響紀錄，沒有分配 Framework release 版號。
 
 `dotnet` 提供[低依賴開發指引](../src/knowledge/dotnet/tooling/development-tools.md)。
 以目標 SDK、Git 與既有 AI CLI 開始，依介面或規格實作，再按實際變更驗證與審閱。
@@ -113,7 +120,7 @@ knowledge 選擇與 binding 的 `package` 欄位，保留 `technology_profile: d
 allowlist 不能單獨授權採用規則，套件存在也不代表資源適用於所有操作。
 
 以下是 metadata 明確宣告的 optional consumption；版本分別是
-`engineering-common@0.4.3` 與 `dotnet@0.3.5`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
+`engineering-common@0.4.3` 與 `dotnet@0.3.6`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
 這不是實際已採用的 target binding 數，也不是執行過的檢查數。
 
 | Skill／操作 | 缺少 `engineering-common` | 缺少 `dotnet` | 仍可做的工作 |

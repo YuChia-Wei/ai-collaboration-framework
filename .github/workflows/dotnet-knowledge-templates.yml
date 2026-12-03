@@ -7,6 +7,7 @@ on:
       - 'src/knowledge/dotnet/testing/domain-contract-examples.md'
       - 'src/tools/dotnet/generation/dotnet-new/package-free/**'
       - 'src/tools/dotnet/generation/dotnet-new/published-ct005/**'
+      - 'tests/dotnet-generation/templates/**'
       - 'tests/dotnet-test-support/Assert-ExecutedTests.ps1'
       - '.github/workflows/dotnet-knowledge-templates.yml'
 permissions: {}
@@ -50,3 +51,67 @@ jobs:
           dotnet test "$output/Sample.DomainContracts.csproj" -c Release --results-directory $results --logger 'trx;LogFileName=domain.trx'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "$env:GITHUB_WORKSPACE/tests/dotnet-test-support/Assert-ExecutedTests.ps1" -Report "$results/domain.trx" -Expected 6
+  stable-contracts:
+    name: Verify stable Contracts (${{ matrix.framework }})
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        include:
+          - sdk: '8.0.428'
+            framework: net8.0
+          - sdk: '10.0.404'
+            framework: net10.0
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact event head
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: .NET SDK
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: ${{ matrix.sdk }}
+      - name: Generate, restore, build and test stable consumer anonymously
+        shell: pwsh
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'stable-contracts'
+          New-Item -ItemType Directory -Path $work | Out-Null
+          @{ sdk = @{ version = '${{ matrix.sdk }}'; rollForward = 'disable' } } |
+            ConvertTo-Json | Set-Content (Join-Path $work 'global.json')
+          '<configuration><packageSources><clear/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources></configuration>' |
+            Set-Content (Join-Path $work 'NuGet.Config')
+          $env:NUGET_PACKAGES = Join-Path $work 'packages'
+          $env:NUGET_HTTP_CACHE_PATH = Join-Path $work 'http-cache'
+          $env:DOTNET_CLI_HOME = Join-Path $work 'cli'
+          Set-Location $work
+          $hive = Join-Path $work 'hive'
+          $output = Join-Path $work 'consumer'
+          dotnet new install "$env:GITHUB_WORKSPACE/src/tools/dotnet/generation/dotnet-new" --debug:custom-hive $hive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet new aicf-ct005-contract-tests --name Stable.Contracts --Framework '${{ matrix.framework }}' --output $output --debug:custom-hive $hive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $project = Join-Path $output 'Stable.Contracts.csproj'
+          dotnet restore $project --configfile "$work/NuGet.Config" --no-cache
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $assets = Get-Content "$output/obj/project.assets.json" -Raw | ConvertFrom-Json -AsHashtable
+          $contracts = @($assets.libraries.Keys | Where-Object { $_ -like 'ArchPrecept.*' })
+          if ($contracts.Count -ne 5 -or @($contracts | Where-Object { $_ -notlike 'ArchPrecept.Contracts.*/0.1.0' }).Count) {
+            throw 'Expected exactly five stable Contracts and no ArchPrecept Analyzer or runtime implementation.'
+          }
+          foreach ($target in $assets.targets.Values) {
+            foreach ($name in $contracts) {
+              foreach ($dependency in $target[$name].dependencies.Keys) {
+                if ($dependency -notlike 'ArchPrecept.Contracts.*') { throw "Unexpected Contracts dependency: $dependency" }
+              }
+            }
+          }
+          dotnet build $project -c Release --no-restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $results = Join-Path $work 'results'
+          dotnet test $project -c Release --no-build --no-restore --results-directory $results --logger 'trx;LogFileName=stable.trx'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$env:GITHUB_WORKSPACE/tests/dotnet-test-support/Assert-ExecutedTests.ps1" -Report "$results/stable.trx" -Expected 5

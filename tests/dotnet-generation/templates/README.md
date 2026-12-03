@@ -21,7 +21,7 @@ The daily tools solution also runs the six package-free example tests directly
 from their source project. The knowledge template workflow generates that
 example and runs the same cases from the generated project. The
 [optional CT-005 example](../../../src/knowledge/dotnet/testing/domain-contract-examples.md)
-requires verified external DLLs and a .NET 8 runtime.
+restores five exact ArchPrecept Contracts 0.1.0 packages and supports .NET 8/10.
 
 The artifact project tests registration and named generation from the actual
 nupkg and its extracted content. Use the
