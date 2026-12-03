@@ -186,7 +186,7 @@ public sealed class TemplateTests(TemplateSourceFixture source) : IClassFixture<
         }
     }
 
-    /// <summary>Generates both renamed contract projects and verifies the explicit CT-005 DLL inputs.</summary>
+    /// <summary>Generates both contract shapes and verifies the stable exact package selection.</summary>
     [TemplateSdkFact]
     [Trait("Boundary", "Sdk")]
     public void GeneratesBothContractProjectShapes()
@@ -199,7 +199,7 @@ public sealed class TemplateTests(TemplateSourceFixture source) : IClassFixture<
             .Then(ThenTargetNet10WithoutExternalReferences, "target .NET 10 without external references")
             .Given(GivenADestinationForTheCt005Project, "a destination for the CT-005 project")
             .When(WhenGeneratingTheCt005Project, "generating the CT-005 project")
-            .Then(ThenTargetNet8AndRequireBothPublishedDlls, "target .NET 8 and require both published DLLs")
+            .Then(ThenTargetNet8AndPinTheFiveStableContracts, "target .NET 8 and pin the five stable Contracts")
             .BDDfy();
 
         void GivenADestinationForThePackageFreeProject() => packageFree = Path.Combine(Fixture.Root, "package-free");
@@ -221,18 +221,21 @@ public sealed class TemplateTests(TemplateSourceFixture source) : IClassFixture<
         Task WhenGeneratingTheCt005Project() =>
             Registration.Generate("aicf-ct005-contract-tests", "Sample.Ct005Contracts", ct005);
 
-        void ThenTargetNet8AndRequireBothPublishedDlls()
+        void ThenTargetNet8AndPinTheFiveStableContracts()
         {
             var ct005Project = ReadGeneratedProject(ct005, "Sample.Ct005Contracts.csproj");
             Assert.Equal("net8.0", ct005Project.Descendants("TargetFramework").Single().Value);
+            var packages = ct005Project.Descendants("PackageReference")
+                .Where(p => ((string)p.Attribute("Include")!).StartsWith("ArchPrecept.", StringComparison.Ordinal))
+                .ToDictionary(p => (string)p.Attribute("Include")!, p => (string)p.Attribute("Version")!);
             Assert.Equal(new[]
-                {
-                    "$(PublishedContractsDir)/domain/lib/net8.0/ArchPrecept.Contracts.Domain.dll",
-                    "$(PublishedContractsDir)/eventsourcing/lib/net8.0/ArchPrecept.Contracts.Domain.EventSourcing.dll"
-                },
-                ct005Project.Descendants("HintPath").Select(path => path.Value).Order(StringComparer.Ordinal));
-            Assert.Contains(ct005Project.Descendants("Error"),
-                error => (string?)error.Attribute("Condition") == "'$(PublishedContractsDir)' == ''");
+            {
+                "ArchPrecept.Contracts.Application", "ArchPrecept.Contracts.Application.Messaging",
+                "ArchPrecept.Contracts.Domain", "ArchPrecept.Contracts.Domain.EventSourcing", "ArchPrecept.Contracts.Messaging"
+            }, packages.Keys.Order(StringComparer.Ordinal));
+            Assert.All(packages.Values, version => Assert.Equal("[0.1.0]", version));
+            Assert.Empty(ct005Project.Descendants("Reference"));
+            Assert.Empty(ct005Project.Descendants("Error"));
             Assert.True(File.Exists(Path.Combine(ct005, "PublishedContractTests.cs")));
         }
     }

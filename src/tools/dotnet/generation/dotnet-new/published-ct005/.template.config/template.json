@@ -6,6 +6,16 @@
   "shortName": "aicf-ct005-contract-tests",
   "sourceName": "AicfCt005Contracts",
   "preferNameDirectory": true,
+  "symbols": {
+    "Framework": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "net8.0",
+      "choices": [ { "choice": "net8.0" }, { "choice": "net10.0" } ],
+      "replaces": "net8.0",
+      "description": "Target framework for the ArchPrecept 0.1.0 consumer."
+    }
+  },
   "tags": {
     "language": "C#",
     "type": "project"

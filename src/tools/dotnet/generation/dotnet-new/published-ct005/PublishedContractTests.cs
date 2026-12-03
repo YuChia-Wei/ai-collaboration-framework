@@ -5,19 +5,54 @@ namespace PublishedDomainContract.IntegrationTests;
 
 public sealed class PublishedContractTests
 {
+    /// <summary>Separates editable non-ES buffers from the read-only ES event source.</summary>
+    [Fact]
+    public void NonEsBufferCanClearWithoutGrantingThatCapabilityToEs()
+    {
+        var aggregate = new BufferedCounter();
+        var fact = new Fact(4);
+        Published.IDomainEventBuffer buffer = aggregate;
+        buffer.AddDomainEvent(fact);
+        Assert.Same(fact, Assert.Single(buffer.DomainEvents));
+        buffer.ClearDomainEvents();
+        Assert.Empty(buffer.DomainEvents);
+        Assert.False(typeof(Published.IDomainEventBuffer).IsAssignableFrom(typeof(Counter)));
+    }
+
+    /// <summary>Exercises the Application dispatcher and the publisher's compatibility overload.</summary>
+    [Fact]
+    public async Task PortsKeepTheirOwnCompletionAndMetadataResponsibilities()
+    {
+        var dispatcher = new RecordingDispatcher();
+        var fact = new Fact(3);
+        using var cancellation = new CancellationTokenSource();
+        await dispatcher.DispatchAsync([fact], cancellation.Token);
+        Assert.Same(fact, Assert.Single(dispatcher.Events));
+        Assert.Equal(cancellation.Token, dispatcher.Token);
+
+        var adapter = new RecordingPublisher();
+        ArchPrecept.Contracts.Application.Messaging.IIntegrationEventPublisher publisher = adapter;
+        var message = new Notice(DateTime.UnixEpoch);
+        var delivery = new ArchPrecept.Contracts.Application.Messaging.IntegrationMessageDelivery(
+            Guid.Parse("ed56ac2f-3473-4ca5-98f2-2eb0dbcae026"), "counter");
+        await publisher.PublishAsync(message, delivery);
+        Assert.Same(message, Assert.Single(adapter.Messages));
+        // The interface default forwards to the old overload. It does not consume delivery metadata.
+    }
+
     /// <summary>Restores committed state with no pending events and rejects a second history load.</summary>
     [Fact]
     public void LoadingHistoryRestoresStateWithoutPendingEventsAndCannotRepeat()
     {
         Published.IDomainEvent[] history = null!;
         var counter = new Counter();
-        Exception? clearing = null, reloading = null;
+        Exception? reloading = null;
 
         this.Given(GivenTwoCommittedFacts, "two committed facts")
             .When(WhenLoadingHistory, "loading history")
             .Then(ThenRestoreCommittedStateWithoutPendingEvents, "restore committed state without pending events")
-            .When(WhenClearingEventsOrReloading, "attempting to clear events or reload history")
-            .Then(ThenRejectBothLifecycleOperations, "reject both lifecycle operations")
+            .When(WhenReloading, "attempting to reload history")
+            .Then(ThenRejectReloadAndExposeOnlyTheEventSourceCapability, "reject reload and expose only the event source capability")
             .BDDfy();
 
         void GivenTwoCommittedFacts() => history = [new Fact(2), new Fact(3)];
@@ -30,16 +65,17 @@ public sealed class PublishedContractTests
             Assert.Empty(counter.DomainEvents);
         }
 
-        void WhenClearingEventsOrReloading()
+        void WhenReloading()
         {
-            clearing = Record.Exception(counter.ClearDomainEvents);
             reloading = Record.Exception(() => counter.Load([]));
         }
 
-        void ThenRejectBothLifecycleOperations()
+        void ThenRejectReloadAndExposeOnlyTheEventSourceCapability()
         {
-            Assert.IsType<NotSupportedException>(clearing);
             Assert.IsType<InvalidOperationException>(reloading);
+            Assert.IsAssignableFrom<Published.IDomainEventSource>(counter);
+            Assert.False(typeof(Published.IDomainEventBuffer).IsAssignableFrom(typeof(Counter)));
+            Assert.Null(typeof(Counter).GetMethod("ClearDomainEvents"));
         }
     }
 
@@ -152,6 +188,32 @@ public sealed class PublishedContractTests
     {
         public Guid EventId { get; } = Guid.NewGuid();
         public DateTime OccurredOn => DateTime.UnixEpoch;
+    }
+
+    private sealed class BufferedCounter() : Published.AggregateRoot<string>("buffered");
+
+    private sealed class RecordingDispatcher : ArchPrecept.Contracts.Application.IDomainEventDispatcher
+    {
+        public Published.IDomainEvent[] Events { get; private set; } = [];
+        public CancellationToken Token { get; private set; }
+        public Task DispatchAsync(IEnumerable<Published.IDomainEvent> events, CancellationToken ct = default)
+        {
+            Events = events.ToArray();
+            Token = ct;
+            return Task.CompletedTask;
+        }
+    }
+
+    private sealed record Notice(DateTime OccurredOn) : ArchPrecept.Contracts.Messaging.IIntegrationEvent;
+
+    private sealed class RecordingPublisher : ArchPrecept.Contracts.Application.Messaging.IIntegrationEventPublisher
+    {
+        public List<ArchPrecept.Contracts.Messaging.IIntegrationEvent> Messages { get; } = [];
+        public Task PublishAsync(ArchPrecept.Contracts.Messaging.IIntegrationEvent integrationEvent)
+        {
+            Messages.Add(integrationEvent);
+            return Task.CompletedTask;
+        }
     }
 
     private sealed class Counter() : PublishedEs.EsAggregateRoot<string>("counter")
