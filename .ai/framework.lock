@@ -9925,12 +9925,36 @@
   "mode_policy": "windows-inventory-only",
   "project_inputs": [
     {
+      "path": ".agents/skills/README.md",
+      "sha256": "63783ecbf75acfe0cb38fc783e26c93dd353265591e5f0443cddce41eebff348"
+    },
+    {
       "path": ".ai/project/framework.json",
       "sha256": "44af8f67c6f31cc2722752132ab0dd0b9c29f250b528e4e4a74e1ce7c0422de4"
     },
     {
       "path": ".ai/project/installation.json",
       "sha256": "e32667e75e36089159983e74af7e1ee912fbeba236ab75f6adb7d84ebb369b6a"
+    },
+    {
+      "path": ".claude/skills/README.md",
+      "sha256": "9c53096696a5ad52b3425b901ce55f15cabd50f8fff3122668c2b614b57f6acf"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "368c20d5584b7468868a88f9a4c2eccd68bf2af9f5e3942d77d9f20eaf57309e"
+    },
+    {
+      "path": "AGENTS.zh-TW.md",
+      "sha256": "8112d16bf14a636cad1c8a3b8dcfcffd047421249ab1f91234a3853e7a3d3a35"
+    },
+    {
+      "path": "README.en.md",
+      "sha256": "330144397c74d509e8fda6772f5792dde67fd186abcbb01d339e72daf82df47f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "27c52a83d7d4d6925f8151fb727a6a61c31bf519c100fac99298cd26b119b4aa"
     }
   ],
   "selection": {
