@@ -189,7 +189,7 @@ Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路
 
 ## 3. 檢視 catalog 與選擇規格
 
-目前沒有一個「列出 catalog」的互動式 CLI。請讀取 `catalog/metadata/catalog.json` 檢視 components 與 presets，並讀取 `catalog/metadata/build.json` 取得 catalog identity 與兩個 digest。本來源 catalog 的 skills 見[skill 目錄](skills/README.md)，另有兩個知識包、六個 sub-agent 角色及 Codex/Claude adapters；既有下載成品以其 catalog 為準。知識與角色都是明確選配，不能由 preset 名稱推定。
+目前沒有一個「列出 catalog」的互動式 CLI。請讀取 `catalog/metadata/catalog.json` 檢視 components 與 presets，並讀取 `catalog/metadata/build.json` 取得 catalog identity 與兩個 digest。本來源 catalog 的 skills 見[skill 目錄](skills/README.md)（包括明確標示的實驗性能力，選取前請先核對），另有兩個知識包、六個 sub-agent 角色及 Codex/Claude adapters；既有下載成品以其 catalog 為準。知識與角色都是明確選配，不能由 preset 名稱推定。
 
 ```powershell
 $Catalog = Get-Content -Raw "$PackageRoot\catalog\metadata\catalog.json" | ConvertFrom-Json
@@ -249,6 +249,25 @@ metadata，應以 selection 與實際 runtime entry 名稱核對，不能只看 
 `["claude", "codex"]`；這裡是 JSON 欄位內容，不是 YAML selection 範例。
 只裝一個 skill 並不需要先裝 orchestrator 或其他 skills。
 
+目前來源的 `problem-frame-author` 是 **Experimental，明確選配**；下列所有
+presets 都不預選它，`complete` 也不代表全選實驗性技能。已發行／RC 成品
+保留各自的 catalog 行為，不由此來源文件改寫。需要作者時，使用上面的完整
+JSON selection，將 `problem-frame-author` 加入已排序的 `skills`，再以
+`derive-subset.py --selection` 產生 candidate；只選作者時用
+`skills = @('problem-frame-author')`，其餘必要 pin／欄位保持實際 catalog 值。
+明確選配是安裝選擇；已安裝時，現有專案決策或本次 CBF／problem-frame 目的
+即可沿用，不需每次重新要求使用者說出 skill 名稱或確認選用。snapshot 寫入
+仍須遵守原操作的目標寫入授權。
+
+一般規格與 `spec-compliance-validator` 可單獨使用。只有明確選 CBF 結構結果
+才需要實際 owner 操作或真實 supplied result；缺少兩者時回報結構層
+`unavailable`，不自動安裝作者、不以文字閱讀充作結構成功。
+
+既有目標若已明選作者，可在升級的新 catalog pin 下保留 selection 中的
+`problem-frame-author`。preset 的變更不會自行重寫目標 selection；若改用新
+preset 重建 selection，必須明確加回作者才能保留。先檢查維護 plan 與 diff，
+再按本指南既有維護流程套用；此來源變更不自動移除套件或刪除 CBF 紀錄。
+
 以下十一個 preset 的預設 knowledge 選擇皆為空。點選名稱可查看來源宣告中的 `version` 與完整選擇；安裝既有 Release 時，以該版 catalog 為準。
 
 | Preset | 能力範圍 | Adapter |
@@ -258,10 +277,10 @@ metadata，應以 selection 與實際 runtime entry 名稱核對，不能只看 
 | [`work-management`](../src/profiles/work-management.yaml) | pr-author、orchestrator（2） | Codex |
 | [`context-maintenance`](../src/profiles/context-maintenance.yaml) | auditor、governance（2） | Codex |
 | [`project-initialization`](../src/profiles/project-initialization.yaml) | ai-context-init（1） | Claude、Codex |
-| [`engineering`](../src/profiles/engineering.yaml) | 需求、領域模型、軟體架構、規格、測試設計、診斷、實作與驗證（11） | Codex |
-| [`source-repository`](../src/profiles/source-repository.yaml) | 工程與記錄／編排 skills（15） | Codex |
-| [`collaboration`](../src/profiles/collaboration.yaml) | 工程與記錄／編排 skills，無 context 三項（15） | Codex |
-| [`complete`](../src/profiles/complete.yaml) | collaboration 加 auditor、governance；不含 init、user-story-author、workflow-records（17） | Codex |
+| [`engineering`](../src/profiles/engineering.yaml) | 需求、領域模型、軟體架構、規格、測試設計、診斷、實作與驗證（10） | Codex |
+| [`source-repository`](../src/profiles/source-repository.yaml) | 工程與記錄／編排 skills（14） | Codex |
+| [`collaboration`](../src/profiles/collaboration.yaml) | 工程與記錄／編排 skills，無 context 三項（14） | Codex |
+| [`complete`](../src/profiles/complete.yaml) | collaboration 加 auditor、governance；不含 init、user-story-author、workflow-records、實驗性 problem-frame-author（16） | Codex |
 | [`sub-agents`](../src/profiles/sub-agents.yaml) | 六個角色，不含 skills | Codex |
 | [`sub-agents-claude`](../src/profiles/sub-agents-claude.yaml) | 六個角色，不含 skills | Claude |
 

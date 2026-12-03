@@ -2,7 +2,11 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本：`0.5.1`。操作名稱以實際安裝的 metadata 為準。
+來源套件版本：`0.5.2`。操作名稱以實際安裝的 metadata 為準。
+
+實驗性 `problem-frame-author` 需明確選配安裝；已安裝時，既有專案決策或本次
+problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱或選用確認。
+它不再是一般預設階段。一般需求、規格與符合性驗證可各自使用。
 
 ## 用途與操作
 
