@@ -635,6 +635,19 @@ catalog、engine、pin 與已安裝版本。未選配的 skill 不會因升級�
 初始化不擁有既有根文件；若明確選用 installer 的 project-edit 配對操作，
 仍須提供精確 before／after bytes 並遵守上節寫入邊界，不可整份重設。
 
+### 升級後檢查專案自有的規格與測試規範
+
+套件升級不會改寫專案自有指南或已採用的規則。既有規範可能仍要求跨 context
+一律寫正式 Test Spec、固定 requirement → production spec → test spec 文件順序，
+或每份設計至少一個成功及失敗案例。專案負責人應檢查目前權威來源，明確決定
+保留或調整；新套件的較彈性指引不會自動取代這些專案規則。
+
+負責人明確採納調整後，才由已授權的 `ai-context-governance` 或專案維護流程
+在規則 owner 位置調和舊文與入口，保留其他客製內容；未採納前保留差異及待決事項。
+這與更新 managed skill 分開，也不授權自動修改下游文件。大量既有 Test Spec 可
+先原地引用建立流程索引，優先跨功能、共用數量及順序敏感流程，按需維護時逐段遷移，
+保留案例 ID、版本與證據。參閱[產品行為說明書指南](product-behavior-manual.md)。
+
 ### 既有 managed 安裝的調整
 
 1. 保留舊 selection、下載的 catalog／engine、目前 lock 和 recovery records。

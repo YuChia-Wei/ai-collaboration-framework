@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.2.8`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.2.9`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -15,6 +15,11 @@
 ## 何時用／界線
 
 需求可包含 GWT 驗收例子；領域模型的 aggregate／不變條件設計由 domain-model-designer 負責，軟體機制由 software-architect 負責。不自動加規格、測試設計或 problem-frame 階段；文件作者不能宣稱 stakeholder 已核准、已實作或已跑驗收。
+
+探索需求的例子留在需求內容；要持續維護跨操作歷程時，spec-author 可直接編寫
+行為情境，AC 可引用既有情境 ID。程式與執行紀錄是現況證據，不能直接當需求或
+已接受意圖。沿用來源、IDs 與交付範圍；明確 skill 與所求產物衝突時先釐清，
+不默默換 route，也不替完整需求任務自動加規格階段。
 
 ## 範例請求
 
