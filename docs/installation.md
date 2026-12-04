@@ -885,3 +885,16 @@ production DB 或設定。參閱[模組圖與相容性](workflow-module-map.md)�
 Problem Frames 方法可明選 `"knowledge": ["problem-frames"]`，不需選 skills。
 一般預設、common-only 及 CBF-author-only 不會帶入；讀取路徑、binding 範例
 與普通／正式 CBF 工作的界線見[方法選配](knowledge-packages.md#明選-problem-frames-方法)。
+
+### Skill 入口的版本指引
+
+來源 Codex／Claude adapter `0.2.0` 依 skill 的實際 metadata 產生入口：版本 1／2
+沿用工具介面，版本 3 起依 `execution` 選擇指令或工具；版本 4／5 僅在宣告
+`knowledge_consumption` 時顯示知識選配指引，版本 5 僅在工具宣告 `support_files`
+時顯示執行資源完整性要求。各版本的 runtime requirement 仍按 `for_operations`
+生效。這是入口呈現更新，既有 metadata 的操作語意維持原樣。
+
+Engine protocol 仍為 `2.0.0`，實際工具來源由 `source_commit` 與逐檔雜湊固定；
+adapter 版本、模板識別與 skill metadata 版本各有其契約。受支援的歷史模板依原始
+雜湊重建原始產物，舊 Codex 入口路由也繼續保留。新來源不會改寫既有安裝；
+使用時依所選發布成品核對版本、pin 與 lock。

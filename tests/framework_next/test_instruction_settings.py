@@ -115,7 +115,8 @@ class InstructionSettingsTests(unittest.TestCase):
         for aid, module in (("codex", codex), ("claude", claude)):
             with self.subTest(adapter=aid):
                 _, raw = module.project_entry_v2((ROOT / "src/adapters" / aid / "skill-entry-v2.md.template").read_bytes(),
-                    OWNER, "0.5.0", "Coordinate stages", destinations, configuration=self.document["configuration"])
+                    OWNER, "0.5.0", "Coordinate stages", destinations, configuration=self.document["configuration"],
+                    metadata_version=package.metadata["metadata_version"])
                 text = raw.decode("utf-8")
                 self.assertIn("optional project-owned instruction settings", text)
                 self.assertIn("an empty issue route is fully unspecified", text)
@@ -123,7 +124,8 @@ class InstructionSettingsTests(unittest.TestCase):
                 self.assertNotIn("store.root", text)
                 with self.assertRaises(DistributionError):
                     module.project_entry_v2((ROOT / "src/adapters" / aid / "skill-entry-v2.md.template").read_bytes(),
-                        OWNER, "0.5.0", "Coordinate stages", destinations, configuration={"kind": "unknown"})
+                        OWNER, "0.5.0", "Coordinate stages", destinations, configuration={"kind": "unknown"},
+                        metadata_version=package.metadata["metadata_version"])
 
 
 if __name__ == "__main__":

@@ -47,10 +47,11 @@ results on the old baseline. Resolve source conflicts with the target owner.>
 | --- | --- | --- | --- | --- | --- | --- |
 | <ID / excluded trigger> | <step, business/backend, front end or process> | <actual scope or unknown> | <bounded claim or unresolved> | <existing acceptance axis> | <existing evidence axis and coverage, not policy alone> | <bypass, drift, missing sync or changed guard> |
 
-<Accepted business/backend guarantees need supporting coverage of the actual
-entry/path/revision to exclude a trigger. Policy alone, front-end-only controls
-or inference alone do not establish runtime impossibility. An accepted scope
-exclusion is only a scope exclusion; retain alternate-path questions/defects.>
+<Bounded static exclusion needs an owner-accepted guarantee and fixed-revision
+path:line evidence for every covered entry: guards dominate effects and their
+conditions exclude the trigger. Label the conclusion static; observed execution
+is separate. Policy alone, frontend-only controls, an unaccepted inference or
+uncovered entry leaves risk. Scope exclusion stays distinct from impossibility.>
 
 ## <Scenario ID>: <representative normal or rejection history>
 

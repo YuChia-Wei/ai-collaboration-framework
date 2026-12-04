@@ -10,16 +10,20 @@ from string import Template
 from urllib.parse import unquote, urlsplit
 
 from .data import identifier, path, require, string, version
+from .codex import _metadata_guidance
 
 
-_V2_TEMPLATE_SHA256 = frozenset(("11eeedac1452cc78e9ab7726791c5032b2379815ea15e8fb0f8fb11d921d032e", "4a0ef01a22ecb4511e003da9998274d8c1a4ec482b6acf03c8f4c508a9efd966"))
+_CURRENT_TEMPLATE_SHA256 = "aa66af90683cc6432639fd9f0e4429d7de1a8a487a2d5547eae9c89871d4701a"
+_V2_TEMPLATE_SHA256 = frozenset((_CURRENT_TEMPLATE_SHA256, "11eeedac1452cc78e9ab7726791c5032b2379815ea15e8fb0f8fb11d921d032e", "4a0ef01a22ecb4511e003da9998274d8c1a4ec482b6acf03c8f4c508a9efd966"))
 
 
 def project_entry_v2(template_bytes: bytes, package_id: str, package_version: str,
                      description: str, destinations: dict[str, str],
                      *, configuration: dict | None, skill_naming: str = "original",
-                     configuration_path: str = ".ai/custom/framework.json") -> tuple[str, bytes]:
-    """Render only the selected skill's rc.2 Claude projection."""
+                     configuration_path: str = ".ai/custom/framework.json",
+                     metadata_version: int | None = None, knowledge_consumption: bool = False,
+                     tool_support: bool = False) -> tuple[str, bytes]:
+    """Render a selected skill, preserving authenticated historical templates."""
     require(type(template_bytes) is bytes
             and sha256(template_bytes).hexdigest() in _V2_TEMPLATE_SHA256,
             "Claude v2 renderer requires its exact v2 template")
@@ -92,8 +96,11 @@ def project_entry_v2(template_bytes: bytes, package_id: str, package_version: st
             if member not in {"SKILL.md", "skill-package.yaml"}
         ),
     }
+    if sha256(template_bytes).hexdigest() == _CURRENT_TEMPLATE_SHA256:
+        values["metadata_guidance"] = _metadata_guidance(
+            metadata_version, knowledge_consumption, tool_support)
     require(template.is_valid() and set(template.get_identifiers()) == values.keys(),
-            "Claude v2 template must contain exactly the seven supported placeholders")
+            "Claude v2 template placeholders differ from its authenticated contract")
     rendered = template.substitute(values)
     require("src/" not in rendered and ".ai/assets/" not in rendered and ".dev/" not in rendered,
             "Claude v2 projection contains a forbidden source-checkout reference")

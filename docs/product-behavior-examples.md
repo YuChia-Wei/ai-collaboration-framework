@@ -232,8 +232,8 @@ oracle，實作者直接消費完整設計；不需重新請需求、模型或 s
 ## 九、適用版本與套件選用
 
 歷程指引最早見於 `spec-author@0.3.4`、終點／序列與證據映射見於
-`test-designer@0.4.17`。目前來源的 `spec-author@0.3.8` 可直接編寫行為情境，
-並交付獨立大綱；`test-designer@0.4.19` 沿用其測試設計能力並對齊知識版本。
+`test-designer@0.4.17`。目前來源的 `spec-author@0.3.9` 可直接編寫行為情境，
+並交付獨立大綱；`test-designer@0.4.20` 沿用其測試設計能力並對齊知識版本。
 操作 IDs、目標 schema 與知識 allowlist 保持相容：
 [spec-author metadata](../src/skills/spec-author/skill-package.yaml) 選用 engineering-common@0.4.4；
 [test-designer metadata](../src/skills/test-designer/skill-package.yaml) 選用 engineering-common@0.4.4、

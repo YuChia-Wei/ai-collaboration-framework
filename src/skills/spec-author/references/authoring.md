@@ -205,9 +205,8 @@ business flow and link its System Specification contracts and Behavior Scenarios
 Short scenarios can be inline; standalone histories use the portable outline and
 reference authoritative contracts instead of creating a second general-rule owner.
 A scenario-only request can return that complete document without another file.
-Use the outline's optional flow index to connect contract, scenario, test-design
-and evidence references, maintainer and questions, leaving missing entries
-explicit. This works with spec-author alone; link existing artifacts without
+Use the outline's optional flow index, keeping missing entries explicit.
+This works with spec-author alone; link existing artifacts without
 rewriting them. For large legacy Test Spec collections, index them in place first.
 Migrate on touch within authorized scope, prioritizing cross-operation flows,
 shared quantities and order-sensitive behavior. Preserve case IDs, versions and
@@ -219,31 +218,31 @@ observations and coverage); implementation and actual results retain their owner
 
 ## Cross-step guarantees and replicated facts
 
-Use the optional guarantee fields when an upstream condition limits downstream
-behavior. Bind guarantee ID, condition, location/level, covered entry/path/revision,
-assumption, owner acceptance, evidence coverage and invalidation conditions. Keep
-the existing acceptance/evidence axes independent. Business policy without proof
-of enforcement on that path, front-end-only controls or static inference alone
-cannot establish runtime impossibility. Accepted route exclusions describe scope,
-not all possible execution. Preserve real alternate-path defects and uncertainty.
+Use the [scenario outline](behavior-scenarios-template.md) for optional guarantee,
+replica, step-map and disposition fields. The judgments below also apply with a
+target-selected format.
 
-When one fact appears in several records, list each value at each relevant step,
-including zero, placeholders and missing data. Source which record is authoritative
-for that operation, who writes/synchronizes each copy, the completion point, and
-what the next reader assumes. Authority may change by step; never infer agreement
-from a shared display label. Keep current/inferred records separate from expected
-values. For verification, cite a supplied `test-designer design` writer/reader
-pairing artifact/method and its case/step IDs; the design method owns case
-prioritization and independent oracles. This is a semantic handoff/reference, not
-an instruction to load another package resource or a dependency for authoring.
+An accepted guarantee supports bounded static exclusion when fixed-revision
+`path:line` evidence covers every claimed entry, its guard dominates the effect,
+and the condition excludes that trigger. Label static reasoning separately from
+runtime observations. Policy alone, front-end-only controls, an unaccepted
+inference or an untraced bypass leaves reachability unresolved. Explicit route
+exclusions describe business scope, not universal impossibility; preserve
+supported alternate-path defects.
 
-The optional step map links common IDs to trigger, entry, processing unit, state,
-async and external boundaries. Follow the target's selected truth; the table
-governs only its own derived diagram by default. Pin every participating service
-or batch repository separately and recheck impacted steps/guarantees on drift.
-Optional dispositions and recheck points preserve unresolved, correcting, bounded
-protection, justified non-defect and evidenced fixed-at-version conclusions.
-Never relabel old evidence as a new revision's result.
+Authority over a replicated fact may change by step. Temporary zero/disabled
+values and absent data can have different meanings; source those meanings and
+synchronization responsibilities rather than infer agreement from a shared
+label. Keep current/inferred values separate from independent expectations.
+For verification, cite a supplied `test-designer design` writer/reader pairing
+artifact and case/step IDs. That semantic handoff preserves standalone authoring;
+it requires no other package resource.
+
+Follow target-selected representation authority; a table governs only its own
+derived diagram by default. On repo revision drift, recheck affected steps and
+guarantees. Bounded protection needs its coverage, non-defect needs justification,
+and fixed-at-version needs evidence; preserve previous results at their original
+revisions.
 
 ## Inspect and deliver
 

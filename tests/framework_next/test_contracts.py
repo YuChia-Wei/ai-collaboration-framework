@@ -151,7 +151,9 @@ class SourceDeclarationTests(unittest.TestCase):
             path, raw = module.project_entry_v2(
                 template_bytes=(ROOT / f"src/adapters/{aid}/skill-entry-v2.md.template").read_bytes(),
                 package_id=author.id, package_version=author.version, description=description,
-                destinations=destinations, configuration=author.metadata["configuration"])
+                destinations=destinations, configuration=author.metadata["configuration"],
+                metadata_version=author.metadata["metadata_version"],
+                knowledge_consumption=bool(author.metadata.get("knowledge_consumption")))
             self.assertTrue(path.endswith("/problem-frame-author/SKILL.md"))
             self.assertIn(description.encode(), raw)
             self.assertIn(f"problem-frame-author@{author.version}".encode(), raw)
