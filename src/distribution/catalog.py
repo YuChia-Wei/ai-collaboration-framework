@@ -292,8 +292,46 @@ For metadata versions 1–3, follow the declared operation and runtime contracts
 An instruction operation means read its declared instructions; a tool operation
 uses its declared tool. This entry does not supply methods or provider calls.
 """
-_HISTORICAL_TEMPLATES = {aid: _V019_SKILL_TEMPLATE.replace("$adapter_name", label).encode("utf-8")
-                         for aid, label in (("codex", "Codex"), ("claude", "Claude"))}
+_V023_SKILL_TEMPLATE = """---
+name: $runtime_name
+description: $description
+---
+
+# $runtime_name
+
+$adapter_name runtime entry for `$package_identity`. This generated projection does not
+prove installation, operation execution, validation or runtime discovery.
+Regenerate it from the selected package and verified $adapter_name adapter.
+
+Read [the installed skill]($installed_entrypoint) for its declared operations.
+Resolve [the installed metadata]($installed_metadata) with the installed skill
+directory as the explicit `package_root`.
+
+$configuration_guidance
+
+Selected installed skill members:
+
+$resources
+
+For metadata versions 4 and 5, `knowledge_consumption` declares exact knowledge package
+versions, operations and resource IDs. Follow the installed skill's selected
+binding to access knowledge. An optional missing package or resource makes the
+named coverage unavailable; do not assume it was installed or promise that
+coverage. Required dependencies must be present before the operation is used.
+
+Metadata 5 also declares executable module closure in tool `support_files`.
+Keep every declared member with its tool entrypoint; never load missing modules
+from the framework source checkout or ambient paths.
+
+For metadata versions 1–3, follow the declared operation and runtime contracts.
+An instruction operation means read its declared instructions; a tool operation
+uses its declared tool. This entry does not supply methods or provider calls.
+"""
+_HISTORICAL_TEMPLATES = {}
+for _template in (_V019_SKILL_TEMPLATE, _V023_SKILL_TEMPLATE):
+    for _adapter, _label in (("codex", "Codex"), ("claude", "Claude")):
+        _raw_template = _template.replace("$adapter_name", _label).encode("utf-8")
+        _HISTORICAL_TEMPLATES[(_adapter, digest(_raw_template))] = _raw_template
 
 
 def template_bytes(adapter,expected,provided=None):
@@ -307,7 +345,7 @@ def template_bytes(adapter,expected,provided=None):
             root=state._root(str(Path(__file__).absolute().parents[2]))
             raw=read_raw(state._Reader(),root,name,state.LIMITS['file_bytes'])
     if provided is None and digest(raw) != expected:
-        historical = _HISTORICAL_TEMPLATES.get(adapter)
+        historical = _HISTORICAL_TEMPLATES.get((adapter, expected))
         if historical is not None and digest(historical) == expected:
             raw = historical
     require(digest(raw)==expected,'unsupported-adapter: template differs from verified implementation')
@@ -390,7 +428,10 @@ def project_members(doc,files,selection,contents,templates=None):
             aid=adapter['id']; src=indexed[('adapter',aid,adapter['template'])]['source']
             raw_template=template_bytes(aid,src['sha256'],None if templates is None else templates[aid])
             renderer=codex_entry if aid=='codex' else claude_entry
-            dest,raw=renderer(raw_template,pid,c['version'],front['description'],destinations,configuration=package.metadata['configuration'],skill_naming=naming,configuration_path=configuration_path)
+            dest,raw=renderer(raw_template,pid,c['version'],front['description'],destinations,configuration=package.metadata['configuration'],skill_naming=naming,configuration_path=configuration_path,
+                              metadata_version=package.metadata['metadata_version'],
+                              knowledge_consumption=bool(package.metadata.get('knowledge_consumption')),
+                              tool_support=any(tool.get('support_files') for tool in package.metadata['resources']['tools']))
             rows.append({'path':'runtime/'+dest,'destination':dest,'owner':f'adapter/{aid}/skill/{pid}','kind':'runtime','mode':'100644',
                          'size':len(raw),'sha256':digest(raw),'source':None,
                          'binding':{'adapter':aid,'skill':pid,'entry_name':runtime_skill_name(pid,naming),'core_entrypoint':destinations['SKILL.md'],'template_sha256':src['sha256']}})

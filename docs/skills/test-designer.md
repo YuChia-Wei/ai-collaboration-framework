@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.4.19`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.4.20`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -80,6 +80,9 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 - `member:testing/test-standards.md`
 
 依目標已採用的技術與本次操作選讀；允許讀取不代表採用規則，連結不擴大 allowlist。
+
+相容與遷移：目前 canonical package ID 是 `test-designer`；退役 ID 不提供 alias
+或隱含 fallback。既有安裝依所選 catalog 與 lock 選取此能力，歷史記錄保留原始 ID。
 
 ## 權威參考
 

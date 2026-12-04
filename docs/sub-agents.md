@@ -108,7 +108,7 @@ parent 的 integration 決策。Fixed-head auditor 由 parent 明確提供固定
 比較基準、範圍、判準、實際權限與停止條件；不依賴來源庫的 classifier、
 packet tier、lease 或 preflight 腳本。若 target 另有必要檢查，仍須確認
 工具可用且執行方式已授權；無法執行時回報 blocked。套件不提供 source repository 的 `.dev/`
-治理檔案。六個角色套件為 `0.2.2`，不改角色的檔案與工具責任邊界。
+治理檔案。六個角色套件為 `0.2.3`，不改角色的檔案與工具責任邊界。
 檔案發布、安裝驗證、runtime discovery 與角色實際執行是
 不同證據。
 
@@ -135,3 +135,8 @@ v2/v3 查詢只回傳 observations，不寫入 install-time model_resolution，�
 自動替代 task policy。正常安裝不依賴模型帳號；委派前須另核對可用性。
 舊角色的 `model_policy` v1/v2 保持可讀，現行角色採 v3。角色 metadata 與專案政策
 各自版本化。成本同意與實際呼叫須有各自的證據。
+
+Claude 角色入口保留角色 manifest 與必要參考，其他參考依任務選讀。
+模型與 effort 依專案選用政策及已驗證的 runtime 能力傳入；能力不足或強制覆寫設定
+互相衝突時，交回父代理處理。相容性檢查由既有 task resolver 維護，入口不重述 CLI
+最低版本。本次文字調整保留原有模型、provider、effort 預設與成本授權。

@@ -332,7 +332,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.20
+  version: 0.2.21
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -552,7 +552,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/spec-author/skill-package.yaml
   kind: skill
-  version: 0.3.8
+  version: 0.3.9
 - id: spec-compliance-validator
   source: src/skills/spec-compliance-validator
   metadata: skill-package.yaml
@@ -586,7 +586,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.19
+  version: 0.4.20
 - kind: skill
   id: user-story-author
   version: 0.2.5
@@ -715,7 +715,7 @@ components:
     destination: .ai/core/skills/workflow-records/tools/workflow_records/sqlite_store.py
 - kind: sub-agent
   id: context-translator
-  version: 0.2.2
+  version: 0.2.3
   source: src/sub-agents/context-translator
   metadata: sub-agent-package.yaml
   members:
@@ -731,7 +731,7 @@ components:
     destination: .ai/core/sub-agents/context-translator/sub-agent.yaml
 - kind: sub-agent
   id: evidence-report-synthesizer
-  version: 0.2.2
+  version: 0.2.3
   source: src/sub-agents/evidence-report-synthesizer
   metadata: sub-agent-package.yaml
   members:
@@ -747,7 +747,7 @@ components:
     destination: .ai/core/sub-agents/evidence-report-synthesizer/sub-agent.yaml
 - kind: sub-agent
   id: fixed-head-independent-auditor
-  version: 0.2.2
+  version: 0.2.3
   source: src/sub-agents/fixed-head-independent-auditor
   metadata: sub-agent-package.yaml
   members:
@@ -763,7 +763,7 @@ components:
     destination: .ai/core/sub-agents/fixed-head-independent-auditor/sub-agent.yaml
 - kind: sub-agent
   id: mechanical-evidence-worker
-  version: 0.2.2
+  version: 0.2.3
   source: src/sub-agents/mechanical-evidence-worker
   metadata: sub-agent-package.yaml
   members:
@@ -779,7 +779,7 @@ components:
     destination: .ai/core/sub-agents/mechanical-evidence-worker/sub-agent.yaml
 - kind: sub-agent
   id: reconciliation-worker
-  version: 0.2.2
+  version: 0.2.3
   source: src/sub-agents/reconciliation-worker
   metadata: sub-agent-package.yaml
   members:
@@ -795,7 +795,7 @@ components:
     destination: .ai/core/sub-agents/reconciliation-worker/sub-agent.yaml
 - kind: sub-agent
   id: semantic-governance-analyst
-  version: 0.2.2
+  version: 0.2.3
   source: src/sub-agents/semantic-governance-analyst
   metadata: sub-agent-package.yaml
   members:
@@ -811,13 +811,13 @@ components:
     destination: .ai/core/sub-agents/semantic-governance-analyst/sub-agent.yaml
 adapters:
 - id: claude
-  version: 0.1.0
+  version: 0.2.0
   source: src/adapters/claude
   template: skill-entry-v2.md.template
   members:
   - skill-entry-v2.md.template
 - id: codex
-  version: 0.1.0
+  version: 0.2.0
   source: src/adapters/codex
   template: skill-entry-v2.md.template
   members:

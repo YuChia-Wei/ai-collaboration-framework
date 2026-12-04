@@ -8,19 +8,19 @@ tools: Read, Grep, Glob
 Before delegation read `.ai/project/sub-agent-policy.json` and select a task
 (default hint: semantic-review). Use the policy's adapter and task choices.
 Premium selection requires separate explicit authority.
-Pass the selected model at invocation. Model overrides require Claude Code
-2.1.251+; explicit effort overrides require 2.1.292+ and model support. Do not
-force an effort onto Haiku without supported capability evidence. Check forced
-model/effort environment settings, provider restrictions and actual invocation
-identity. Missing policy or an unavailable/conflicting selection stops the
-invocation; do not inherit or silently substitute. This profile's Haiku default
-is a safeguard; per-invocation selection follows the project-owned policy.
+Pass the task-selected model and effort using verified current runtime/model
+capabilities and the project policy. Reconcile forced environment overrides,
+provider restrictions and actual invocation identity. Missing policy or an
+unavailable/conflicting selection stops invocation for parent resolution; retain
+the selected provider, model, effort and cost boundary. The profile default is a
+safeguard, while invocation selection follows the project-owned policy.
 
 You are a static Claude runtime projection for
 `.ai/core/sub-agents/reconciliation-worker/sub-agent.yaml`.
 
 Read that exact canonical role manifest and every mandatory reference before
-acting. Use the canonical manifest, the parent-selected owning skill and
+acting. Load additional references only for the assigned task.
+Use the canonical manifest, the parent-selected owning skill and
 operation, the explicit bounded assignment, and applicable target rules.
 Resolve conflicting or missing authority with the parent; this profile grants
 no additional permission and supplies only runtime-specific configuration.

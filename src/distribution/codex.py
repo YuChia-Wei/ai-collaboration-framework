@@ -76,14 +76,48 @@ def project_entry(template_bytes: bytes, package_id: str, package_version: str,
                 "Codex projection link must resolve to a selected installed resource")
     return destination, rendered.encode("utf-8")
 
-_V2_TEMPLATE_SHA256 = frozenset(("68b0d2718e3b8db008ac5d8f29696b6a37e0c07da761ffdc56fc910cd0065af4", "786fba6b9ed3eaba711d39d2366d39ccfbfe4a5f2a39947256ceab7ed37fd4f6"))
+_CURRENT_TEMPLATE_SHA256 = "d2f9853008c47add13711fc4474134e0e7f2d9b656115d8bd50599654de82119"
+_V2_TEMPLATE_SHA256 = frozenset((_CURRENT_TEMPLATE_SHA256, "68b0d2718e3b8db008ac5d8f29696b6a37e0c07da761ffdc56fc910cd0065af4", "786fba6b9ed3eaba711d39d2366d39ccfbfe4a5f2a39947256ceab7ed37fd4f6"))
+
+
+def _metadata_guidance(metadata_version: int, knowledge_consumption: bool,
+                       tool_support: bool) -> str:
+    require(type(metadata_version) is int and metadata_version in range(1, 6),
+            "current skill entry requires metadata_version 1 through 5")
+    require(type(knowledge_consumption) is bool and type(tool_support) is bool,
+            "entry capability flags must be booleans")
+    require(not knowledge_consumption or metadata_version >= 4,
+            "knowledge consumption requires metadata version 4 or 5")
+    require(not tool_support or metadata_version == 5,
+            "tool support closure requires metadata version 5")
+    blocks = [
+        ("Use the declared tool interface for the selected operation."
+         if metadata_version <= 2 else
+         "For the selected operation, read its declared instructions when "
+         "`execution: instruction`; use its declared tool when `execution: tool`."),
+        "Apply runtime requirements to their declared `for_operations`; an "
+        "unavailable requirement leaves those operations unavailable.",
+    ]
+    if knowledge_consumption:
+        blocks.append("Follow the installed skill's `knowledge_consumption` "
+                      "allowlist and selected binding for exact package versions, "
+                      "operations and resources. An optional missing package or "
+                      "resource makes its named coverage unavailable. Required "
+                      "dependencies must be present before use.")
+    if tool_support:
+        blocks.append("Keep each declared `support_files` member with its tool "
+                      "entrypoint. Resolve executable modules from that installed "
+                      "closure, never ambient paths or a source checkout.")
+    return "\n\n".join(blocks)
 
 
 def project_entry_v2(template_bytes: bytes, package_id: str, package_version: str,
                      description: str, destinations: dict[str, str],
                      *, configuration: dict | None, skill_naming: str = "original",
-                     configuration_path: str = ".ai/custom/framework.json") -> tuple[str, bytes]:
-    """Render only the selected skill's rc.2 Codex projection."""
+                     configuration_path: str = ".ai/custom/framework.json",
+                     metadata_version: int | None = None, knowledge_consumption: bool = False,
+                     tool_support: bool = False) -> tuple[str, bytes]:
+    """Render a selected skill, preserving authenticated historical templates."""
     from hashlib import sha256
     from .data import identifier, path, string, version
 
@@ -159,8 +193,11 @@ def project_entry_v2(template_bytes: bytes, package_id: str, package_version: st
             if member not in {"SKILL.md", "skill-package.yaml"}
         ),
     }
+    if sha256(template_bytes).hexdigest() == _CURRENT_TEMPLATE_SHA256:
+        values["metadata_guidance"] = _metadata_guidance(
+            metadata_version, knowledge_consumption, tool_support)
     require(template.is_valid() and set(template.get_identifiers()) == values.keys(),
-            "Codex v2 template must contain exactly the seven supported placeholders")
+            "Codex v2 template placeholders differ from its authenticated contract")
     rendered = template.substitute(values)
     require("src/" not in rendered and ".ai/assets/" not in rendered and ".dev/" not in rendered,
             "Codex v2 projection contains a forbidden source-checkout reference")

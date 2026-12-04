@@ -1,6 +1,6 @@
 metadata_version: 4
 id: test-designer
-version: 0.4.19
+version: 0.4.20
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:

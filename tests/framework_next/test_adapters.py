@@ -54,9 +54,60 @@ class AdapterProjectionTests(unittest.TestCase):
             "description": "A quoted: \"example\"",
             "destinations": MEMBERS,
             "configuration": None,
+            "metadata_version": 4,
+            "knowledge_consumption": True,
         }
         values.update(overrides)
         return module.project_entry_v2(**values)
+
+    def test_current_entries_select_metadata_contract_and_declared_capabilities(self):
+        for module, template in ((codex, CODEX_V2), (claude, CLAUDE_V2)):
+            for metadata_version in range(1, 6):
+                with self.subTest(adapter=module.__name__, metadata_version=metadata_version):
+                    _, raw = self.render(module, template, metadata_version=metadata_version,
+                                         knowledge_consumption=False)
+                    self.assertNotIn(b"knowledge_consumption", raw)
+                    self.assertNotIn(b"support_files", raw)
+                    self.assertNotIn(b"generated projection", raw)
+                    self.assertNotIn(b"metadata versions", raw)
+                    self.assertEqual(b"execution: instruction" in raw, metadata_version >= 3)
+                    self.assertIn(b"for_operations", raw)
+                    if metadata_version >= 4:
+                        _, selected = self.render(module, template, metadata_version=metadata_version)
+                        self.assertIn(b"knowledge_consumption", selected)
+                    if metadata_version == 5:
+                        _, tool = self.render(module, template, metadata_version=5, tool_support=True)
+                        self.assertIn(b"support_files", tool)
+                        self.assertIn(b"installed closure", tool)
+
+    def test_current_entry_requires_versioned_capability_contract(self):
+        for module, template in ((codex, CODEX_V2), (claude, CLAUDE_V2)):
+            for bad in (None, True, "4", 0, 6):
+                with self.subTest(adapter=module.__name__, metadata_version=bad):
+                    with self.assertRaises(DistributionError):
+                        self.render(module, template, metadata_version=bad)
+            for version, knowledge, support in ((3, True, False), (4, False, True), (2, False, True)):
+                with self.assertRaises(DistributionError):
+                    self.render(module, template, metadata_version=version,
+                                knowledge_consumption=knowledge, tool_support=support)
+
+    def test_pre_typed_templates_keep_exact_historical_contract(self):
+        from hashlib import sha256
+        for aid, module, expected in (
+            ('codex', codex, '786fba6b9ed3eaba711d39d2366d39ccfbfe4a5f2a39947256ceab7ed37fd4f6'),
+            ('claude', claude, '4a0ef01a22ecb4511e003da9998274d8c1a4ec482b6acf03c8f4c508a9efd966'),
+        ):
+            with self.subTest(adapter=aid):
+                historical = catalog.template_bytes(aid, expected)
+                self.assertEqual(sha256(historical).hexdigest(), expected)
+                _, raw = self.render(module, CODEX_V2, template_bytes=historical, metadata_version=None)
+                _, with_new_inputs = self.render(module, CODEX_V2, template_bytes=historical,
+                                                metadata_version=5, tool_support=True)
+                self.assertEqual(raw, with_new_inputs)
+                self.assertIn(b'For metadata versions 4 and 5,', raw)
+                self.assertIn(b'Metadata 5 also declares', raw)
+                with self.assertRaises(DistributionError):
+                    catalog.template_bytes(aid, expected, historical + b'\n')
 
     def test_selected_members_and_runtime_roots(self):
         for module, template, expected in (
