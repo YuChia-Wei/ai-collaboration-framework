@@ -1,6 +1,6 @@
 metadata_version: 4
 id: spec-author
-version: 0.3.7
+version: 0.3.8
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:

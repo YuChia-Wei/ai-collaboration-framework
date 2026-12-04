@@ -28,6 +28,30 @@ sections; this outline requires no knowledge package, schema, runtime or tool.
 existing artifacts in place; no duplicate prose, knowledge package or other skill
 is required to build it. Missing values are valid and visible.>
 
+## Step map and version baseline, when useful
+
+| Step ID | Trigger / entry | Processing unit | Before / after state references | Async boundary / completion | External calls |
+| --- | --- | --- | --- | --- | --- |
+| <shared ID> | <actor, event or batch / route> | <known component or unknown> | <scenario step / record IDs> | <sourced signal or unknown> | <boundary and contract or none known> |
+
+- Repo/service/batch baselines: <each repository and fixed revision/artifact, affected step IDs; unknown stays unknown>
+- Representation authority: <target-selected truth; by default this table governs its own derived diagrams, not independent target sources>
+
+<Reuse IDs in diagrams, notes, designs and findings. On revision drift, identify
+impacted steps/guarantees and mark their conclusions pending recheck; keep old
+results on the old baseline. Resolve source conflicts with the target owner.>
+
+## Cross-step guarantees, when useful
+
+| Guarantee ID / condition | Guarantee location / level | Covered entries, paths and revisions | Downstream assumption | Owner acceptance / decision source | Evidence basis / enforcement coverage | Invalidation / recheck condition |
+| --- | --- | --- | --- | --- | --- | --- |
+| <ID / excluded trigger> | <step, business/backend, front end or process> | <actual scope or unknown> | <bounded claim or unresolved> | <existing acceptance axis> | <existing evidence axis and coverage, not policy alone> | <bypass, drift, missing sync or changed guard> |
+
+<Accepted business/backend guarantees need supporting coverage of the actual
+entry/path/revision to exclude a trigger. Policy alone, front-end-only controls
+or inference alone do not establish runtime impossibility. An accepted scope
+exclusion is only a scope exclusion; retain alternate-path questions/defects.>
+
 ## <Scenario ID>: <representative normal or rejection history>
 
 - Basis and purpose: <sourced expectation and/or recovered current behavior; no inference of a universal rule>
@@ -42,6 +66,16 @@ is required to build it. Missing values are valid and visible.>
 values/documents and prohibited new effects only where specified. Unknown audit,
 retry, ordering, timeout or side effects remain unknown; do not invent them.
 A display label does not replace the quantities or guards deciding the next action.>
+
+## Multiple records of the same fact, when relevant
+
+| Step ID / fact | Record ID / value and meaning | Authority at this point / source | Writer / synchronization owner and completion | Next reader / assumption | Unknowns |
+| --- | --- | --- | --- | --- | --- |
+| <ID / amount or enabled status> | <one row per replica, including placeholder/zero/missing> | <which record governs this operation, or unresolved> | <responsibility, sync point or missing update> | <reader step / condition> | <gap, not inferred consistency> |
+
+<Use the expected and current-behavior records independently. Link a supplied
+writer/reader test design by artifact, method and case/step IDs when available;
+this optional reference does not require another skill/package to author history.>
 
 ## Observed or statically inferred history, when recovering current behavior
 
@@ -59,12 +93,15 @@ are lifecycle points and do not imply approval of this specification.>
 
 ## Discovery and unresolved decisions
 
-| Case / claim ID | Source and status | Missing policy or conflicting claim | Impact | Designated decision owner / evidence needed |
-| --- | --- | --- | --- | --- |
-| <ID> | <basis> | <question> | <affected steps> | <owner or unresolved> |
+| Case / claim ID | Source and status | Missing policy or conflicting claim | Impact | Designated decision owner / evidence needed | Disposition, optional | Recheck point, optional |
+| --- | --- | --- | --- | --- | --- | --- |
+| <ID> | <basis> | <question> | <affected steps> | <owner or unresolved> | <pending / correcting / protected elsewhere / non-defect with justification / fixed at version with evidence> | <entry, guarantee or repo revision change; case/step IDs and needed evidence> |
 
 <An accepted example may establish this case if target authority permits.
-It does not establish all cases; preserve conflicts pending the designated owner.>
+It does not establish all cases; preserve conflicts pending the designated owner.
+Protected elsewhere is bounded protection, not always safe; record its guarantee
+and uncovered paths. Fixed at version requires actual evidence. New revisions
+receive their own recheck results; old conclusions retain their original version.>
 
 ## Verification links and change impact
 

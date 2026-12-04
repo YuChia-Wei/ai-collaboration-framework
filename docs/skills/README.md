@@ -14,8 +14,8 @@
 | [ai-context-auditor](ai-context-auditor.md) | 0.1.0 | 只讀稽核或比較 AI context | 回傳 findings；不修正受評對象 | 指令 |
 | [ai-context-governance](ai-context-governance.md) | 0.1.3 | 提案或維護已有的專案 context | 維護 project-owned 規則；不手改 managed core | 指令 |
 | [ai-context-init](ai-context-init.md) | 0.2.6 | 建立最小協作起點，或更新事實／指令／導覽 | 不安裝 framework、不決定產品策略或執行第一次開發工作 | 指令 |
-| [test-designer](test-designer.md) | 0.4.18 | 設計或審查一般測試與正式測試規格 | 擁有驗證設計、層級、資料與獨立預期來源；產品行為情境由 spec-author 編寫，不實作或執行測試 | 指令；可選知識 |
-| [code-reviewer](code-reviewer.md) | 0.2.19 | 審查程式或實作指引中的缺陷 | 維持唯讀；故障因果調查、架構／情境文件審查各有 owner | 指令；可選知識 |
+| [test-designer](test-designer.md) | 0.4.19 | 設計或審查一般測試與正式測試規格 | 擁有驗證設計、層級、資料與獨立預期來源；產品行為情境由 spec-author 編寫，不實作或執行測試 | 指令；可選知識 |
+| [code-reviewer](code-reviewer.md) | 0.2.20 | 審查程式或實作指引中的缺陷 | 維持唯讀；故障因果調查、架構／情境文件審查各有 owner | 指令；可選知識 |
 | [domain-model-designer](domain-model-designer.md) | 0.1.14 | 探索、設計或審查領域語言與模型 | 擁有不變條件與業務一致性需求；不選軟體機制 | 指令；可選知識 |
 | [software-architect](software-architect.md) | 0.1.14 | 設計或審查軟體結構、依賴與整合機制 | 遵循已接受模型；不自行改業務政策或執行部署 | 指令；可選知識 |
 | [diagnostic-analyst](diagnostic-analyst.md) | 0.1.0 | 解釋已觀察到的故障或效能症狀 | 診斷與修復建議不額外授權修復 | 指令 |
@@ -26,7 +26,7 @@
 | [requirement-author](requirement-author.md) | 0.2.9 | 探索、撰寫或正規化需求與可觀察驗收條件 | 釐清需要與規則；不把推測模型／機制當作接受的需求 | 指令；可選知識 |
 | [slice-implementer](slice-implementer.md) | 0.2.21 | 實作一個 command／query／reactor／generic slice | 擁有切片內部修改與直接驗證，不需逐方法交接 | 指令；可選知識 |
 | [software-development-orchestrator](software-development-orchestrator.md) | 0.5.3 | 協調跨階段開發，或從 checkpoint 繼續 | 選必要工作並重用已接受輸入；記錄儲存與專業判斷各有 owner | 指令 |
-| [spec-author](spec-author.md) | 0.3.7 | 直接編寫系統規格或行為情境，串接產品行為閱讀入口 | 保存一般契約與有來源的個案；工程驗證設計由 test-designer 擁有 | 指令；可選知識 |
+| [spec-author](spec-author.md) | 0.3.8 | 直接編寫系統規格或行為情境，串接產品行為閱讀入口 | 保存一般契約與有來源的個案；工程驗證設計由 test-designer 擁有 | 指令；可選知識 |
 | [spec-compliance-validator](spec-compliance-validator.md) | 0.1.1 | 規劃證據、審查規格語意、評估真實執行證據 | 限指定判準與範圍，不代替實際測試執行或全系統認證 | 指令 |
 | [user-story-author](user-story-author.md) | 0.2.5 | 獨立 Story 切分、撰寫、正規化與整份／指定 AC 審查 | 擁有 Story／AC；一般需求與測試設計保留原 owner | 指令；可選 |
 | [workflow-records](workflow-records.md) | 0.2.0 | Git／SQLite 與 local-group 紀錄、同步意圖、唯一來源、匯出與恢復 | 不決定開發階段；本機接受、同步與恢復分別驗證，無自動遠端 dispatch | Python record 工具；可選 |

@@ -46,6 +46,19 @@ is the default human reading view linking both responsibilities. Inline content 
 improves shared navigation but needs link and revision maintenance. Preserve rule
 and scenario IDs in either arrangement; references do not confer write authority.
 
+## Cross-repository baselines and representations
+
+A flow spanning service and batch repositories records each repository's fixed
+revision/artifact and associated step IDs, rather than a single implied baseline.
+Unknown versions stay unknown. When one baseline changes, identify affected
+steps, shared records and guarantees and mark their dependent conclusions pending
+recheck at the new version; retain earlier results against the original version.
+
+Use shared step IDs across tables, diagrams, designs and findings. Follow explicit
+target-owned authority. By default a step table governs the diagram derived from
+it; this convention does not override independently authoritative target sources.
+An unresolved conflict returns to the designated target owner.
+
 ## Selected relocation
 
 Relocate only when requested. Inspect current identities, accepted ownership,

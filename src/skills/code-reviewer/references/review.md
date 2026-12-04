@@ -119,6 +119,27 @@ Evaluate material maintainability risks through concrete consequences such as a
 broken ownership boundary or inconsistent duplicated behavior. A different valid
 design, unfamiliar library or style preference is not itself a defect.
 
+## Check upstream guarantees before judging reachability
+
+A supplied cross-step guarantee can rule out a trigger only when its accepted
+business/backend contract and supporting enforcement evidence cover the actual
+entry, path, conditions and reviewed revisions. Cite its guarantee ID, owner
+acceptance, evidence and invalidation conditions. A policy without enforcement
+coverage, front-end-only control, inferred-from-code claim alone, unknown version
+or uncovered batch/alternate entry is not proof of runtime exclusion. Trace the
+alternate path and retain a supported defect or unresolved question there.
+
+If an accepted business scope expressly excludes a route, report a scope
+exclusion, not universal runtime impossibility. Where a supported guarantee
+actually excludes the trigger in scope, revise that finding accordingly; retain
+a remaining defense gap only when it has a meaningful supported consequence.
+Do not assign automatic severity labels or suppress real failures on other paths.
+A disposition of protected elsewhere describes bounded protection, not always
+safe. Non-defect needs a contract/path justification; fixed-at-version needs
+actual correction/verification evidence. Record the case/step, guarantee ID,
+revision and recheck condition; new revisions keep their own conclusions while
+prior results remain attached to their original subject.
+
 ## Evaluate tests and other evidence
 
 Compare tests with observable behavior and contracts: relevant assertions, failure

@@ -154,6 +154,30 @@ specified partial-failure effects. Identify the precise claim before choosing:
 | Direct state fixture | Construct the specified state; exercise the next real operation; calculate expectations from accepted rules | Isolates the guard/transition from that state; does not verify how earlier operations produced it |
 | Executed history | Keep one identity; execute the relevant preceding operations and next action; assert intermediate and final values/effects against independent expectations | Covers accumulated transitions at that boundary; controlled ports still do not prove real adapters or UI |
 
+### Writer/reader pairing across records
+
+Inventory each relevant writer step and the fields/values it leaves in each
+record, including temporary zero/disabled values, stale old items and absent
+data. Pair it with reader steps and their assumed meaning, authoritative source
+and required synchronization point. Prioritize pairs where a writer value can
+violate the next reader's sourced assumption, rather than enumerate all operation
+permutations. Keep shared record, guarantee, scenario and step IDs.
+
+For each selected pair, source independent expected values from accepted
+contracts/cases; current code/output is not the oracle. Exercise the writer then
+reader when their interaction is the claim, observing intermediate replicas and
+outbound requests. Direct final-state fixtures only prove the reader at that
+state. Cover old/new item identities and each authoritative record needed by the
+claim; do not infer correctness from a common status label. Missing synchronization
+policy or oracle remains unresolved. A supplied upstream guarantee excludes a
+trigger only within its supported entry/path/revision coverage; alternate batch
+entries and front-end-only restrictions need their own treatment.
+
+Return the pairing design as a caller-selected artifact with method and case/step
+IDs so spec-author can reference it without requiring this package for history
+authoring. Recheck impacted pairs at changed repository revisions, preserving
+original results and distinguishing designed checks from actual execution.
+
 For example, a final-state fixture can hide cancellation failing to release a
 reservation: it injects the expected remaining quantity instead of exercising
 the cancellation. Execute the relevant sequence and inspect the intermediate

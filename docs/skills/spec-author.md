@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本：`0.3.7`。實際操作與版本以已安裝 metadata 為準。
+來源套件版本：`0.3.8`。實際操作與版本以已安裝 metadata 為準。
 
 ## 用途與操作
 
@@ -48,6 +48,9 @@ accepted 表示 owner 已接受該主張；observed 是有版本／操作／環�
 規則與情境衝突時保留兩方主張、IDs、確認狀態與指定決策 owner。
 參閱[通用編寫指南](../product-behavior-manual.md)與
 [訂單產品行為說明書與最小遷移](../product-behavior-examples.md)。
+
+大綱可選填跨步保證、多份紀錄、Step map與問題處置／重查點；保留既有接受狀態及
+證據依據兩軸，版本變動只重查受影響步驟。參閱[虛構訂閱示例](../product-behavior-subscription-example.md)。
 
 ## 範例請求
 

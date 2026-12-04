@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.4.18`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.4.19`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -25,6 +25,10 @@
 正式 Test Spec 仍是選用；遷移保留 IDs、資料、環境、風險、失敗及 deferred cases，
 重複規則可引用既有權威來源。實作後才連到真實 test ID、呼叫、斷言與執行狀態。
 參閱[同一訂單的設計比較與舊規格遷移](../product-behavior-examples.md)。
+
+多份紀錄的歷程可用writer/reader pairing：盤點每步留下的值（含暫存／缺值）及
+後步讀取假設，優先驗違反假設的配對，沿用step／record IDs；預期取自獨立契約。
+參閱[虛構訂閱示例](../product-behavior-subscription-example.md)，設計不代表已執行。
 
 ## 範例請求
 
