@@ -55,25 +55,28 @@ default_subagent_reasoning_effort = "medium"
 若完整歷史 fork 不接受模型覆寫，使用 fresh bounded context，交代必要來源、
 授權與輸出；不能藉由省略 override 回到 Astra。
 
-Claude Code 2.1.251+ 的順序是 invocation model > frontmatter model >
-`CLAUDE_CODE_SUBAGENT_MODEL` > main model。角色預設 `model: haiku`，需要時呼叫
-明確選 Sonnet。2.1.292+ 才能在呼叫時覆寫 effort，還須模型支援；Haiku 不強套
-Sonnet 的 effort。專案環境預設可明確合併為：
+Claude 的模型與 effort 依專案政策選擇，再用已驗證 engine 的
+[task resolver（`resolve`／`route-resolve`）](#管理介面) 檢查相容性；下節提供實際指令。
+版本與能力條件以該 resolver 及呼叫者提供的 `observations` 為準。
+政策若為 `effort: null`，呼叫時省略 effort 覆寫，並核對 runtime 的有效設定。
+
+環境預設可選擇性合併，例如：
 
 ```json
 {"env":{"CLAUDE_CODE_SUBAGENT_MODEL":"haiku"}}
 ```
 
-`CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` 會破壞上述任務選型，
-`CLAUDE_CODE_EFFORT_LEVEL` 也可能覆寫 effort。不要強制全域 model/effort；
-檢查 managed、local、user、shell 與 provider 限制。內建 Explore/Plan 不受單一
-env default 全面保證，須明確選型或使用已檢視的自有角色。alias 隨 provider 演進，
-可改用確切 ID；不得把名稱、版本或靜態設定當成帳號可用性／實際扣款證據。
+這是預設值，不能取代任務選型。核對角色 frontmatter、managed／local／user／shell
+與 provider 設定，尤其 `CLAUDE_CODE_SUBAGENT_MODEL_FORCE`、
+`CLAUDE_CODE_EFFORT_LEVEL`。能力不足或強制覆寫與選型衝突時停止處理，不默默換型。
+沒有 observations 時，可用性維持 unknown；caller-observed 仍須與實際呼叫分開記錄。
+內建 Explore／Plan 與自有角色各自核對有效設定；alias 可依 provider 改用確切 ID。
 
-來源：[Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)、
+Provider 設定參考：[Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents)、
 [Claude subagents](https://code.claude.com/docs/en/sub-agents)、
 [Claude models](https://code.claude.com/docs/en/model-config)、
-[Claude settings](https://code.claude.com/docs/en/settings)。查核日期：2026-10-22。
+[Claude settings](https://code.claude.com/docs/en/settings)。原參考查核日期：2026-10-22；
+本次未重新查核外部頁面。
 
 ## 管理介面
 
