@@ -71,7 +71,7 @@ operation contract. The defaults below apply when installed.
 | How should this user outcome be split, expressed or reviewed as a Story? | A Story plan, draft, normalized Story or review of the whole Story or selected acceptance criteria. | `user-story-author` |
 | Who owns a business rule, state change or consistency requirement? | Clarified domain language, a model or a review of its responsibilities and invariants. | `domain-model-designer` |
 | Which structure or mechanism can meet the accepted behavior and quality constraints? | A design or review of dependencies, ports and integration mechanisms. Refer any required business-rule change to its owner. | `software-architect` |
-| How should accepted decisions be expressed as a precise system contract? | A production, entity or adapter specification using the existing sources and IDs. | `spec-author` |
+| How should general contracts or representative product histories be expressed? | A scoped System Specification or directly authored Behavior Scenarios, embedded or standalone, using existing sources, IDs and confirmation states. The product behavior manual links both for human reading. | `spec-author` |
 | Is a proposed mechanism feasible? | Evidence from an authorized lookup or bounded experiment with success and refutation signals and a stopping condition. | Direct investigation under project policy |
 | Where and how can the behavior be verified? | A test design, formal test specification or design review identifying the boundary, data and independent source of expected results. | `test-designer` |
 | Why does observed behavior differ from the expected result? | Causal evidence, remaining uncertainty and a repair proposal. | `diagnostic-analyst` |

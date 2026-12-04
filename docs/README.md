@@ -36,8 +36,8 @@ operation reference 與 `skill-package.yaml`。本來源庫的 `.dev/` 政策、
 GitHub Issue 流程及執行紀錄，不會因為使用此 framework 就變成使用者專案的規則。
 
 想讓產品、開發與測試一起讀懂跨功能行為，可從
-[訂單產品行為說明書](product-behavior-examples.md)開始；內含可重算的歷程、
-規則維護分工、終點與序列驗證的差異，以及既有 Test Spec 的最小遷移。
+[編寫產品行為說明書](product-behavior-manual.md)開始：按業務流程連回一般系統契約
+與具體行為情境，可內嵌或獨立維護；再讀[訂單與舊 Test Spec 示例](product-behavior-examples.md)。
 
 ## 先決定要安裝什麼
 

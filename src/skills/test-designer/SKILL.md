@@ -17,7 +17,12 @@ property-based design, GWT scenarios, requested Gherkin, or a formal test
 specification. These are expressions of test-design responsibility, not separate
 owners chosen by a filename. Use [the formal-test outline](references/formal-test-template.md)
 only when a formal test specification is requested and no target template is supplied.
-Production, entity and adapter specifications retain their selected authoring owner.
+System Specifications and product-facing Behavior Scenarios belong to
+`spec-author`, including standalone histories. Select by the requested goal:
+behavior authoring versus engineering verification, not GWT wording or examples
+alone. Preserve explicit skill selection and resolve a conflicting request
+before switching owners. A formal Test Spec needs a concrete project/handoff
+reason; a rejection-only scope has no mandatory happy-path quota.
 
 Use design also to normalize an existing test design or formal test specification
 within the requested scope. Preserve accepted meaning, source/design IDs and

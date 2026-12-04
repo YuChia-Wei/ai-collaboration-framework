@@ -1,11 +1,11 @@
 # 產品行為說明書：同一張訂單的歷程
 
-[回使用手冊](README.md) · [spec-author](skills/spec-author.md) · [test-designer](skills/test-designer.md)
+[回使用手冊](README.md) · [通用編寫指南](product-behavior-manual.md) · [spec-author](skills/spec-author.md) · [test-designer](skills/test-designer.md)
 
 這份範例讓產品、開發與測試共同回答：「現在還能出幾件，依據什麼？」
 訂單部分是合成教材，沒有對應的商務產品實作或執行結果。
 以下 R、S、D 是本文件的局部 ID，不冒充真實產品需求或測試 ID。
-目標專案可把情境直接放進既有規格；「產品行為說明書」只是本例的閱讀入口名稱。
+目標專案可把情境直接放進既有規格；產品行為說明書是預設的人類閱讀視角，名稱及檔案粒度由目標決定。
 
 ## 一、先辨認內容的權威
 
@@ -13,11 +13,13 @@
 | --- | --- | --- |
 | 一般規則與契約 | 產品、開發、測試；目標已接受需求、領域決策與系統規格；包含不變量及拒絕結果 | 目標指定的規則 owner 接受語意變更，獲授權的作者修改原權威來源 |
 | 探索例子 | 共同釐清政策；SBE 可用敘述、表格或 GWT；仍是提問／假設 | 獲授權作者可整理問題，不能把例子中的猜測升為已接受規則 |
-| 已確認跨功能情境 | 共同閱讀一筆物件的演變；由已接受規則推導並保留來源／狀態 | 目標指定情境維護者更新例子及引用；變更預期須先處理其規則來源 |
+| 已確認跨功能情境 | 共同閱讀一筆物件的演變；由已接受規則或目標權威允許的已接受個案支持，保留來源／狀態 | 目標指定情境維護者更新例子及引用；變更預期須處理其權威來源；個案不自動推論為通則 |
 | 測試設計 | 開發、測試；依已確認規則與風險選邊界、資料、獨立預期值與觀察 | 獲授權 test-designer 維護驗證設計；不能替產品更改正確答案 |
 | 實際結果 | 實作者、測試與驗收者；固定程式、環境、命令與原始結果 | 執行者記錄觀察，保留失敗、未執行、假設；驗收者依目標政策判定接受 |
 
 契約說明所有適用條件下應成立的行為；例子只展示選定條件，不能窮盡或取代規則。
+目標權威允許時，已接受例子可以先確立該個案；若與一般規則衝突，保留雙方主張
+及確認狀態，交由指定決策 owner 裁定，文字形式不自動決定優先權。
 Gherkin 是選用的表達方式，`.feature`、GWT 文字及綠色報表都不自動證明真實操作已被檢查。
 「目前程式這樣做」是觀察；若與已接受規則衝突，應保留衝突，不能改預期來消除失敗。
 
@@ -229,12 +231,13 @@ oracle，實作者直接消費完整設計；不需重新請需求、模型或 s
 
 ## 九、適用版本與套件選用
 
-`spec-author@0.3.4` 的來源包含歷程與權責指引、可選 production/entity 情境欄位；
-`test-designer@0.4.17` 的來源包含終點／序列比較、review 與正式 Test Spec 的證據映射欄位。
+歷程指引最早見於 `spec-author@0.3.4`、終點／序列與證據映射見於
+`test-designer@0.4.17`。目前來源的 `spec-author@0.3.6` 可直接編寫行為情境，
+並交付獨立大綱；`test-designer@0.4.18` 沿用其測試設計能力並對齊知識版本。
 操作 IDs、目標 schema 與知識 allowlist 保持相容：
-[spec-author metadata](../src/skills/spec-author/skill-package.yaml) 選用 engineering-common@0.4.3；
-[test-designer metadata](../src/skills/test-designer/skill-package.yaml) 選用 engineering-common@0.4.3、
-dotnet@0.3.6。這是 optional allowlist，不是必讀或規則採用。
+[spec-author metadata](../src/skills/spec-author/skill-package.yaml) 選用 engineering-common@0.4.4；
+[test-designer metadata](../src/skills/test-designer/skill-package.yaml) 選用 engineering-common@0.4.4、
+dotnet@0.3.7。這是 optional allowlist，不是必讀或規則採用。
 
 現有 GWT／一般交接與 validator 已能承接這類場景，不必增加技能、固定檔名、Gherkin 或
 管線。目標可在其既有契約下手動採用例子的表達方式，或選用實際 catalog 提供的相容套件；

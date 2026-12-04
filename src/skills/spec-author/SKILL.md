@@ -1,15 +1,20 @@
 ---
 name: spec-author
-description: Draft or normalize production, entity or adapter system specifications from requirements and accepted design outputs. Preserve source identities, decisions, invariants and unresolved choices without inventing design decisions.
+description: Draft or normalize System Specifications and Behavior Scenarios from sourced requirements, accepted design and concrete examples. Preserve general contracts, representative histories, identities and unresolved decisions without inventing authority.
 ---
 
 # Spec Author
 
-Use this package to express a selected system specification from requirements
-and accepted designer outputs. Public operations remain `draft` and `normalize`;
+Use `draft` or `normalize` for either authoring goal: **System Specification**
+(scoped general contracts, data semantics, invariants and rejection effects) or
+**Behavior Scenarios** (sourced representative normal/rejected histories, including
+event-driven behavior). A scenario can be the complete requested output; it does
+not require drafting a production specification first. Public operations remain `draft` and `normalize`;
 read [the authoring method](references/authoring.md).
 When no target template is supplied, select only the relevant prose default:
 
+- [Behavior Scenarios](references/behavior-scenarios-template.md), standalone or embedded
+- General System Specification: compose only the needed contract sections below for the selected scope
 - [Production/use-case specification](references/production-template.md)
 - [Entity/value-object specification](references/entity-template.md)
 - [Adapter/interface specification](references/adapter-template.md)
@@ -22,8 +27,12 @@ Reuse accepted designs without requiring the designer to repeat completed work.
 Missing design decisions may remain explicit in a provisional draft when the
 caller requests it; do not present inferred ownership or mechanisms as accepted.
 
-General rules (including invariants and rejections) and confirmed cross-operation
-examples remain system-contract content. Keep exploratory examples provisional;
+The default human reading view is a **product behavior manual** that follows
+business flows and links both knowledge responsibilities. It can be the same
+document with short embedded scenarios or an entry linking separate histories;
+no duplicate files, fixed filename or separate authoring operation is required.
+
+General contracts and concrete scenarios have distinct responsibilities. Keep exploratory examples provisional;
 identify the target's rule owner and authorized editors. Inline scenarios are
 allowed; no additional skill, scenario file or notation is required. Follow the
 [scenario method](references/authoring.md#rules-and-cross-operation-examples)

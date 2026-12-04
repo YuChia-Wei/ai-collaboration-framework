@@ -3,8 +3,11 @@
 Read this only when the requested output is a formal test specification and the
 target has not supplied a preferred template. It is ordinary prose guidance,
 not a schema, runner or prerequisite for implementing complete supplied designs.
-Test-designer owns the test reasoning and artifact; production, entity and
-adapter specifications retain their own sources and authoring responsibility.
+Test-designer owns engineering verification reasoning and this artifact.
+Product-facing System Specifications and Behavior Scenarios, including standalone
+histories, belong to `spec-author`. Reuse their sources and IDs; select formal
+documentation for a concrete project/handoff need. Cases follow requested scope,
+without mandatory normal/rejection quotas.
 
 Preserve the target's format, accepted design IDs and every important expected
 outcome. GWT, decision tables, state transitions and property descriptions are
