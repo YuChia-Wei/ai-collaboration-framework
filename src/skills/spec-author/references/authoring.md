@@ -217,6 +217,34 @@ A closed target schema uses permitted companion notes, not invented fields.
 Test-designer adds only missing verification decisions (boundary, data, oracle,
 observations and coverage); implementation and actual results retain their owners.
 
+## Cross-step guarantees and replicated facts
+
+Use the optional guarantee fields when an upstream condition limits downstream
+behavior. Bind guarantee ID, condition, location/level, covered entry/path/revision,
+assumption, owner acceptance, evidence coverage and invalidation conditions. Keep
+the existing acceptance/evidence axes independent. Business policy without proof
+of enforcement on that path, front-end-only controls or static inference alone
+cannot establish runtime impossibility. Accepted route exclusions describe scope,
+not all possible execution. Preserve real alternate-path defects and uncertainty.
+
+When one fact appears in several records, list each value at each relevant step,
+including zero, placeholders and missing data. Source which record is authoritative
+for that operation, who writes/synchronizes each copy, the completion point, and
+what the next reader assumes. Authority may change by step; never infer agreement
+from a shared display label. Keep current/inferred records separate from expected
+values. For verification, cite a supplied `test-designer design` writer/reader
+pairing artifact/method and its case/step IDs; the design method owns case
+prioritization and independent oracles. This is a semantic handoff/reference, not
+an instruction to load another package resource or a dependency for authoring.
+
+The optional step map links common IDs to trigger, entry, processing unit, state,
+async and external boundaries. Follow the target's selected truth; the table
+governs only its own derived diagram by default. Pin every participating service
+or batch repository separately and recheck impacted steps/guarantees on drift.
+Optional dispositions and recheck points preserve unresolved, correcting, bounded
+protection, justified non-defect and evidenced fixed-at-version conclusions.
+Never relabel old evidence as a new revision's result.
+
 ## Inspect and deliver
 
 Read the result against the selected sources and target template. Check
