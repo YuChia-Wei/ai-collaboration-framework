@@ -1730,6 +1730,14 @@ references:
   requirement: required
   on_missing: unavailable
 - from: README.md
+  resource_id: member:README.md
+  target:
+    package: dotnet
+    path: README.md
+    anchor: package-migration
+  requirement: required
+  on_missing: unavailable
+- from: README.md
   resource_id: member:application-types/web-api/controller-standards.md
   target:
     package: dotnet
