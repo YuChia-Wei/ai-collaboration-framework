@@ -39,8 +39,10 @@ A cross-context subject need not be forced beneath one aggregate.
 Keep a short confirmed history inside its selected specification by default.
 A separate product reading entry can connect several authoritative contracts
 when readers otherwise cannot follow the same object across operations. Its
-name, location, granularity and maintainer are target decisions, not a fourth
-specification type. Inline content costs less synchronization; a separate entry
+name, location, granularity and maintainer are target decisions. Behavior
+Scenarios is a first-class authoring goal in either location; it need not be
+attached to a new production/entity/adapter document. The product behavior manual
+is the default human reading view linking both responsibilities. Inline content costs less synchronization; a separate entry
 improves shared navigation but needs link and revision maintenance. Preserve rule
 and scenario IDs in either arrangement; references do not confer write authority.
 

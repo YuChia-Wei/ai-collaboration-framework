@@ -2,12 +2,15 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本：`0.3.5`。實際操作與版本以已安裝 metadata 為準。
+來源套件版本：`0.3.6`。實際操作與版本以已安裝 metadata 為準。
 
 ## 用途與操作
 
-以 `draft` 或 `normalize` 撰寫 production/use-case、entity/value-object、
-adapter/interface 系統規格，依據需求與已接受的 designer 產出表達系統契約。
+以 `draft` 或 `normalize` 直接選擇兩個編寫目標：System Specification（系統規格）
+保存有界範圍的一般契約、資料語意、不變量與拒絕效果；Behavior Scenarios（行為情境）
+保存有來源的正常／拒絕歷程，包含事件驅動流程。系統規格可選 production/use-case、
+entity/value-object、adapter/interface 的適用章節，情境也可以是完整的獨立交付。
+預設以產品行為說明書作人類閱讀入口，按業務流程連回兩者；短情境可內嵌，無須重複檔案。
 已有完整設計時直接引用，不要求重新執行 designer。
 
 ## 輸入與輸出
@@ -38,7 +41,10 @@ adapter/interface 系統規格，依據需求與已接受的 designer 產出表�
 前後值、既有紀錄、下一步條件與規則 ID。草案例子與已確認行為須有不同狀態；
 例子揭露未知政策時交給規則 owner 決定，已確認情境可直接重用。
 目標專案指定可改規則、情境、設計及結果的人；作者操作不授予核准權。
-參閱[訂單產品行為說明書與最小遷移](../product-behavior-examples.md)。
+具體例子也可揭露需求；目標權威允許時，已接受例子確立該個案，不推論所有情形。
+規則與情境衝突時保留兩方主張、IDs、確認狀態與指定決策 owner。
+參閱[通用編寫指南](../product-behavior-manual.md)與
+[訂單產品行為說明書與最小遷移](../product-behavior-examples.md)。
 
 ## 範例請求
 
@@ -46,9 +52,13 @@ adapter/interface 系統規格，依據需求與已接受的 designer 產出表�
 production specification，保留其 ownership、invariants、輸入、輸出與可觀察
 失敗結果；引用已有測試設計 T1，未決退款政策保持未決，不重新設計 D1。
 
+另一個可直接使用的請求：使用 `spec-author draft` 整理已接受的取消受理／完成事件
+歷程，保留同一訂單及取消 ID、每步保留量、原單據、下一步守衛及來源狀態；
+未定的重複事件政策列給決策 owner，直接交付行為情境，不先另寫 production spec。
+
 ## 知識與開始使用
 
-本 skill 使用 metadata 4，optional engineering-common@0.4.3 可供 draft/normalize
+本 skill 使用 metadata 4，optional engineering-common@0.4.4 可供 draft/normalize
 選讀 BDD formulation、DDD discovery/tactical 與 authoring boundary。這些方法只幫助
 表達已接受模型，不授權新 aggregate、交易或業務決策。缺少時揭露 unavailable，
 依 [knowledge protocol](../../src/skills/spec-author/references/knowledge.md) 驗證安裝資源。
@@ -62,6 +72,7 @@ canonical package ID 仍為 `spec-author`。本套件提供指令方法，沒有
 - [Skill 入口](../../src/skills/spec-author/SKILL.md)
 - [版本、操作及依賴 metadata](../../src/skills/spec-author/skill-package.yaml)
 - [Authoring method](../../src/skills/spec-author/references/authoring.md)
+- [Behavior Scenarios outline](../../src/skills/spec-author/references/behavior-scenarios-template.md)
 - [Production template](../../src/skills/spec-author/references/production-template.md)
 - [Entity template](../../src/skills/spec-author/references/entity-template.md)
 - [Adapter template](../../src/skills/spec-author/references/adapter-template.md)
