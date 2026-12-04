@@ -470,7 +470,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/requirement-author/skill-package.yaml
   kind: skill
-  version: 0.2.8
+  version: 0.2.9
 - id: slice-implementer
   source: src/skills/slice-implementer
   metadata: skill-package.yaml
@@ -552,7 +552,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/spec-author/skill-package.yaml
   kind: skill
-  version: 0.3.6
+  version: 0.3.7
 - id: spec-compliance-validator
   source: src/skills/spec-compliance-validator
   metadata: skill-package.yaml

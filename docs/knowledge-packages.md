@@ -289,7 +289,7 @@ skill／sub-agent 分類與外部 AI 回饋方法。入口是
 [原創非同步案例](../src/knowledge/problem-frames/examples/dispatch-confirmation.md)
 區別送出、等待、外部確認／拒絕，並示範外部保證改變時如何回到需求決定。
 
-`requirement-author@0.2.8` 的 explore/draft/normalize 與 `spec-author@0.3.6`
+`requirement-author@0.2.9` 的 explore/draft/normalize 與 `spec-author@0.3.7`
 的 draft/normalize 允許選讀此包。選包後的 `guidance.md` 會配置到各 skill 的
 `references/knowledge/problem-frames/guidance.md`；驗證 index 後，可不新增
 binding 地讀短導引及其指向的空 rule_ids 非規範 method/example。沿用既有

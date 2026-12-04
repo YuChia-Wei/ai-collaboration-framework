@@ -57,8 +57,10 @@ For material claims, carry reference and available revision/version/section,
 source requirement/rule/scenario IDs, and approval or observation status. Keep
 user-supplied facts, extracted observations, assumptions/proposals and unresolved
 choices distinct. A user statement is not automatically an approved contract.
-Code-only recovery is an observed/inferred draft when requested; do not invent
-missing normative sources or imply implementation behavior establishes intent.
+Recovery from a fixed code revision is a static inference, not an executed
+observation. Runtime observations bind the actual revision/artifact, environment,
+operation or command and log/result location. Do not invent missing normative
+sources or imply either form of implementation evidence establishes intent.
 Record conflicting sources with their affected claims and the owner/evidence
 needed. Preserve existing IDs; mark any new local draft labels as such.
 
@@ -79,6 +81,25 @@ bundles no .NET, persistence, messaging, API-versioning or test-framework
 specialist contract; disclose missing requested coverage rather than treating
 it as reviewed or creating a new architecture choice.
 
+
+## Keep acceptance and observation independent
+
+`accepted` means the designated target owner has accepted that behavioral claim
+for its stated scope; retain the decision reference. `observed` means a runtime
+result was actually seen with traceable execution evidence. Static code reading
+is `inferred-from-code`, with revision and inspected symbol/path, never a claim
+that the path ran. Exploratory/proposed and conflicted claims retain their status.
+These are separate axes: an accepted expectation may coexist with a matching or
+conflicting observation. Event terms such as request accepted or confirmed
+completion describe lifecycle points, not owner approval of the specification.
+
+For recovery, use the outline's observation record even without a normative
+contract: retain before/after values, documents and apparent next-action guards
+with the evidence method and limitations. Leave expected values and legal-next-
+action claims unresolved unless independently sourced. When a contract exists,
+keep its expected row and the observed/inferred row separately linked by step ID;
+do not overwrite either to make them agree. A missing observation is not a failed
+expectation, and a code inference is not runtime confirmation.
 
 ## Use accepted design without inventing it
 
@@ -148,7 +169,7 @@ Gherkin is an optional expression, not approval or execution evidence.
 Do not impose DbC notation or a global format; express the accepted contract
 in the target's language and selected schema.
 
-For a confirmed history, retain the same business identity across operations.
+For any authored history, retain the same business identity across operations.
 Preserve existing scenario/decision/step IDs; use explicitly local IDs only where
 needed and permitted by the target format. Link decisions to rule IDs and source
 revision/status. Show before state, operation and inputs, completion point,
@@ -169,7 +190,8 @@ a universal rule, neighboring outcomes or architecture from it. If examples and
 rules conflict, retain both claims, affected IDs and confirmation states for the
 target-designated decision owner; neither form automatically overrules the other.
 
-Keep exploratory, confirmed, observed and conflicted content distinguishable.
+Keep owner acceptance, exploratory proposals, code inferences, runtime
+observations and conflicts distinguishable using the independent records above.
 An example exposing unknown policy returns a precise question to its rule owner;
 an accepted scenario can be reused directly without re-authoring or a new
 approval stage. Identify who may edit the rule, scenario, test design and result
@@ -183,6 +205,13 @@ business flow and link its System Specification contracts and Behavior Scenarios
 Short scenarios can be inline; standalone histories use the portable outline and
 reference authoritative contracts instead of creating a second general-rule owner.
 A scenario-only request can return that complete document without another file.
+Use the outline's optional flow index to connect contract, scenario, test-design
+and evidence references, maintainer and questions, leaving missing entries
+explicit. This works with spec-author alone; link existing artifacts without
+rewriting them. For large legacy Test Spec collections, index them in place first.
+Migrate on touch within authorized scope, prioritizing cross-operation flows,
+shared quantities and order-sensitive behavior. Preserve case IDs, versions and
+evidence links; a useful reading entry does not require a bulk migration.
 Name its maintainer and update links if authorized relocation is needed.
 A closed target schema uses permitted companion notes, not invented fields.
 Test-designer adds only missing verification decisions (boundary, data, oracle,

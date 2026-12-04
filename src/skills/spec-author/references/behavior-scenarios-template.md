@@ -11,19 +11,30 @@ sections; this outline requires no knowledge package, schema, runtime or tool.
 ## Scope, sources and authority
 
 - Subject, exclusions, audience and maintainer:
-- Scenario ID/version and status: <exploratory / accepted / observed / conflicted>
+- Scenario ID/version and acceptance status: <exploratory / proposed / accepted with decision reference / unresolved or conflicted>
+- Evidence basis: <not inspected / inferred-from-code / observed at runtime; fixed revision and method>
 - Source requirements/contracts/accepted examples: <IDs, revisions, sections, status>
 - Rule and scenario decision owners; authorized editors:
 - Object identities and data meanings: <quantities/units, documents, state meanings>
 - General System Specification / human reading entry: <existing links or explicit gaps>
 
+## Flow index, when useful
+
+| Business flow | Contract references | Scenario IDs / links | Test-design IDs / links | Evidence status / references | Maintainer | Open questions / decision owner |
+| --- | --- | --- | --- | --- | --- | --- |
+| <flow> | <existing docs or missing> | <existing IDs or missing> | <existing design or not designed> | <not run / code inference / runtime result, revision> | <owner or unknown> | <question or none known> |
+
+<This optional reading index can be the whole requested manual entry. Link
+existing artifacts in place; no duplicate prose, knowledge package or other skill
+is required to build it. Missing values are valid and visible.>
+
 ## <Scenario ID>: <representative normal or rejection history>
 
-- Basis and purpose: <sourced expected case; no inference of a universal rule>
+- Basis and purpose: <sourced expectation and/or recovered current behavior; no inference of a universal rule>
 - Starting state and retained documents:
 - Completion/observation points: <acceptance, waiting, confirmed completion as sourced>
 
-| Step ID / source IDs | Same object / before values and documents | Action, command or event / inputs | Expected after values, effects and preserved documents | Next legal/rejected action and guard | Confirmation status |
+| Step ID / source IDs | Same object / before values and documents | Action, command or event / inputs | Expected after values, effects and preserved documents | Next legal/rejected action and guard | Owner acceptance status |
 | --- | --- | --- | --- | --- | --- |
 | <ID> | <identity and quantities> | <trigger and amount> | <independently derived; distinguish pending from completed> | <condition/source> | <status> |
 
@@ -31,6 +42,20 @@ sections; this outline requires no knowledge package, schema, runtime or tool.
 values/documents and prohibited new effects only where specified. Unknown audit,
 retry, ordering, timeout or side effects remain unknown; do not invent them.
 A display label does not replace the quantities or guards deciding the next action.>
+
+## Observed or statically inferred history, when recovering current behavior
+
+| Step ID | Evidence basis / method | Fixed source revision / location | Before values and documents | Action / event | Observed or inferred after values, effects, documents and next-action guards | Limits / related expected step |
+| --- | --- | --- | --- | --- | --- | --- |
+| <ID> | <inferred-from-code: inspected symbols; or observed: command/operation, environment, log> | <commit/artifact and exact source/evidence link> | <evidence-supported state> | <trigger> | <current behavior only, not approved intent> | <unobserved paths, uncertainty, conflict or missing expectation> |
+
+<`accepted` is owner acceptance of a claim with a decision source. `observed` is
+a result actually seen at runtime; fixed-code reading is `inferred-from-code`.
+Record them independently, even when they coexist or conflict. Without independent
+behavior authority, leave the expected table and legal-next-action claims
+unresolved; do not copy implementation output into them. Missing runtime evidence
+means not observed, not failure. Request acceptance / confirmed completion above
+are lifecycle points and do not imply approval of this specification.>
 
 ## Discovery and unresolved decisions
 
