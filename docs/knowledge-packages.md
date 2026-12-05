@@ -121,22 +121,22 @@ knowledge 選擇與 binding 的 `package` 欄位，保留 `technology_profile: d
 allowlist 不能單獨授權採用規則，套件存在也不代表資源適用於所有操作。
 
 以下是 metadata 明確宣告的 optional consumption；版本分別是
-`engineering-common@0.4.4` 與 `dotnet@0.3.7`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
+`engineering-common@0.4.4`、`dotnet@0.3.7` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
 這不是實際已採用的 target binding 數，也不是執行過的檢查數。
 
-| Skill／操作 | 缺少 `engineering-common` | 缺少 `dotnet` | 仍可做的工作 |
-| --- | --- | --- | --- |
-| [requirement-author](skills/requirement-author.md) `explore`／`draft`／`normalize` | 所選探索、BDD 與 DDD 方法覆蓋不可用 | 無直接 .NET binding | 依 caller 來源探索與整理需求；保留已決事項 |
-| [test-designer](skills/test-designer.md) `design`／`review` | 共通工程 catalog、BDD 方法、Gherkin 表述與 GWT 交接準則不可用 | .NET catalog 與測試規範覆蓋不可用 | 依提供的需求與專案慣例設計、審查情境 |
-| [code-reviewer](skills/code-reviewer.md) `review` | 共通工程 catalog 覆蓋不可用 | .NET catalog、DbC、aggregate／repository／test／use-case 規範覆蓋不可用 | 對照預期行為與目標規則找程式缺陷 |
-| [domain-model-designer](skills/domain-model-designer.md) explore/design/review | DDD、語言、Context Map、BDD 方法覆蓋不可用 | design/review 的 aggregate／DbC 覆蓋不可用 | 依 caller sources 探索／設計／審查領域模型 |
-| [software-architect](skills/software-architect.md) design/review | 技術選擇與邊界／review 方法覆蓋不可用 | building blocks、DbC、messaging、usecase、project structure 覆蓋不可用 | 依接受模型與限制設計軟體機制 |
-| [user-story-author](skills/user-story-author.md) plan/draft/normalize/review | 所選 discovery/formulation 覆蓋不可用 | 無直接 .NET binding | Story 與 AC authoring/review |
-| [spec-author](skills/spec-author.md) draft/normalize | BDD formulation、DDD discovery/tactical 與 authoring boundary 不可用 | 無直接 .NET binding | 依 accepted design 表達系統契約與例子 |
-| [local-change-implementer](skills/local-change-implementer.md) `implement` | 共通工程 catalog 覆蓋不可用 | .NET catalog、aggregate／repository／test／use-case 規範覆蓋不可用 | 依接受的行為與技術，完成局部修改及直接檢查 |
-| [slice-implementer](skills/slice-implementer.md) `implement` | 共通工程 catalog、一般與 GWT 測試交接準則不可用 | .NET catalog、DbC、aggregate／repository／test／交易訊息／use-case 規範覆蓋不可用 | 依已接受架構與情境，實作一個行為 slice |
+| Skill／操作 | 缺少 `engineering-common` | 缺少 `dotnet` | 缺少 `problem-frames` | 仍可做的工作 |
+| --- | --- | --- | --- | --- |
+| [requirement-author](skills/requirement-author.md) `explore`／`draft`／`normalize` | 所選探索、BDD 與 DDD 方法覆蓋不可用 | 無直接 .NET binding | `explore`／`draft`／`normalize` 的明選 Problem Frames 方法不可用 | 依 caller 來源探索與整理需求；保留已決事項 |
+| [test-designer](skills/test-designer.md) `design`／`review` | 共通工程 catalog、BDD 方法與邊界、Gherkin 表述及 GWT 交接準則不可用 | .NET catalog、測試規範、正式 Test Spec 與 Gherkin 儲存指引不可用 | 無直接 consumption | 依提供的需求與專案慣例設計、審查驗證案例 |
+| [code-reviewer](skills/code-reviewer.md) `review` | 共通工程 catalog 覆蓋不可用 | .NET catalog、DbC、aggregate／repository／test／use-case 規範覆蓋不可用 | 無直接 consumption | 對照預期行為與目標規則找程式缺陷 |
+| [domain-model-designer](skills/domain-model-designer.md) explore/design/review | DDD、語言、Context Map、BDD 方法覆蓋不可用 | design/review 的 aggregate／DbC 覆蓋不可用 | 無直接 consumption | 依 caller sources 探索／設計／審查領域模型 |
+| [software-architect](skills/software-architect.md) design/review | 技術選擇與邊界／review 方法覆蓋不可用 | building blocks、DbC、messaging、usecase、project structure 覆蓋不可用 | 無直接 consumption | 依接受模型與限制設計軟體機制 |
+| [user-story-author](skills/user-story-author.md) plan/draft/normalize/review | 所選 discovery/formulation 覆蓋不可用 | 無直接 .NET binding | 無直接 consumption | Story 與 AC authoring/review |
+| [spec-author](skills/spec-author.md) draft/normalize | BDD formulation、DDD discovery/tactical 與 authoring boundary 不可用 | 無直接 .NET binding | `draft`／`normalize` 的明選 Problem Frames 方法不可用 | 依 accepted design 表達系統契約與例子 |
+| [local-change-implementer](skills/local-change-implementer.md) `implement` | 共通工程 catalog 覆蓋不可用 | .NET catalog、aggregate／repository／test／use-case 規範覆蓋不可用 | 無直接 consumption | 依接受的行為與技術，完成局部修改及直接檢查 |
+| [slice-implementer](skills/slice-implementer.md) `implement` | 共通工程 catalog、一般與 GWT 測試交接準則不可用 | .NET catalog、DbC、aggregate／repository／test／交易訊息／use-case 規範覆蓋不可用 | 無直接 consumption | 依已接受架構與情境，實作一個行為 slice |
 
-未列於上表的 skills 沒有直接宣告這兩包的 knowledge consumption；這不表示任務無需
+未列於上表的 skills 沒有直接宣告上述三包的 knowledge consumption；這不表示任務無需
 目標專案的領域、規則、事實或其他所選能力。
 
 例如 `spec-compliance-validator` 仍須有明確 criteria 和 authentic evidence；
@@ -247,6 +247,7 @@ binding 限制後走免新增 binding 的導覽路徑。提及規範資源不等
 ## 選配建議
 
 - 一般文件、需求、ADR／Lesson、backlog、context 維護：先只選 skills。
+- 想使用 Problem Frames 非規範方法：明選 `problem-frames`；實驗性 CBF 作者是另一項安裝選擇。
 - 想使用共通工程方法：加 `engineering-common`，按任務選讀，按專案決策採用規範。
 - .NET 後端希望取得 framework 配套架構／實作／審查效果：兩包一起選，
   再配置適用 bindings；不要只以套件已安裝作為驗收。
@@ -259,6 +260,8 @@ binding 限制後走免新增 binding 的導覽路徑。提及規範資源不等
   [metadata](../src/knowledge/engineering-common/content-package.yaml)
 - [.NET 知識說明](../src/knowledge/dotnet/README.md)及
   [metadata](../src/knowledge/dotnet/content-package.yaml)
+- [Problem Frames 方法說明](../src/knowledge/problem-frames/README.md)及
+  [metadata](../src/knowledge/problem-frames/content-package.yaml)
 - 各 skill 手冊連到實際 `skill-package.yaml`；安裝後應核對安裝副本，
   不以 source HEAD 取代已安裝版本。
 
@@ -289,7 +292,7 @@ skill／sub-agent 分類與外部 AI 回饋方法。入口是
 [原創非同步案例](../src/knowledge/problem-frames/examples/dispatch-confirmation.md)
 區別送出、等待、外部確認／拒絕，並示範外部保證改變時如何回到需求決定。
 
-`requirement-author@0.2.9` 的 explore/draft/normalize 與 `spec-author@0.3.9`
+`requirement-author@0.2.9` 的 explore/draft/normalize 與 `spec-author@0.3.10`
 的 draft/normalize 允許選讀此包。選包後的 `guidance.md` 會配置到各 skill 的
 `references/knowledge/problem-frames/guidance.md`；驗證 index 後，可不新增
 binding 地讀短導引及其指向的空 rule_ids 非規範 method/example。沿用既有

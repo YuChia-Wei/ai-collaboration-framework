@@ -82,19 +82,41 @@ When a requirement directly provides or explicitly requests a `.feature` file, o
 ```markdown
 # <Use Case> Test Spec
 
-## Scope
+## Goal, scope and sources
 
-## Related Production Spec
+<Verification goal, included/excluded behavior, requirement/contract IDs,
+source revisions and acceptance status; unresolved authority remains explicit.>
 
-## Scenario List
+## Design reasoning and test level
+
+<Risks, selected boundary and primary level, method and real/controlled
+interactions. Explain what the selected checks can establish.>
+
+## Cases, data and independent expectations
+
+| Case / scenario / step ID | Source rule and independent expected value | Setup / data | Action | Expected observable outcome |
+| --- | --- | --- | --- | --- |
+| <preserved ID> | <sourced value, not production output> | <state / fixture needs> | <operation or justified sequence> | <outcome> |
 
 ## Given-When-Then
 
-## Assertions
+<Retain the adopted GWT form, all supplied outcomes and source/case IDs. A
+rejection-only scope does not require inventing a happy path.>
 
-## Test Level
+## Planned observations
+
+<Map each expected outcome to the designed observation/assertion and independent
+oracle. Distinguish direct state setup from actually exercising preceding steps.>
+
+## Implementation and execution status
+
+<Not implemented / not run unless actual evidence is supplied. Keep real test
+IDs, action/assertion locations, revision, command, environment and original
+results separate from planned coverage; retain failed, blocked and skipped states.>
 
 ## Notes / Deferred Cases
+
+<Coverage gaps, exclusions, facility limitations, unresolved questions and owners.>
 ```
 
 ## 5. Scenario-Writing Rules
@@ -146,7 +168,7 @@ When a use case involves cross-bounded-context or MQ behavior, also record:
 ## 8. Relationship to Skills and Workflows
 
 - The target-selected test-spec root is the documentation owner for test intent; `.dev/specs/tests/` is an example.
-- `test-designer` can convert requirements or specs into scenarios in this area.
+- `test-designer` designs verification cases/scenarios here from requirements or specs; product Behavior Scenarios retain spec-author ownership.
 - `test-designer` should also return a recommended storage category such as `use-cases/`, `integration/`, or `cross-domain/`, subject to the target's selected layout.
 - Subsequent test generation or implementation creates a `.feature` file only when an enablement condition applies, and places it under `tests/Features/` rather than `.dev/specs/tests/`.
 - `.dev/specs/tests/` should preserve assertion notes, coverage gaps, traceability information, and non-Gherkin supplementary details.

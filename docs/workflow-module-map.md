@@ -87,7 +87,7 @@ retirement 與唯一 successor claim；原 store 遺失後的可寫恢復仍是�
 
 ## 選配、專案採用與驗收
 
-`complete` 是具體的 17-skill preset，並非 catalog 全選；現有 presets 均不選入
+`complete` 是來源的 16-skill preset（與本庫自用安裝選擇分開），並非 catalog 全選；現有 presets 均不選入
 workflow-records 或 Board 實驗性套件。選 Board bridges 必須同時選其 required
 核心 dependency。Installer plan 顯示移除舊 Board members 與 local-backlog；
 不從 binding 推定安裝，也不刪除 project records。

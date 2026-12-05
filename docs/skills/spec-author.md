@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本：`0.3.9`。實際操作與版本以已安裝 metadata 為準。
+來源套件版本：`0.3.10`。實際操作與版本以已安裝 metadata 為準。
 
 ## 用途與操作
 
@@ -64,6 +64,9 @@ production specification，保留其 ownership、invariants、輸入、輸出與
 
 ## 知識與開始使用
 
+可明選 `problem-frames@0.1.0` 作為非規範方法參考；不會自動安裝，缺少時
+普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見[選配與讀取](../knowledge-packages.md#明選-problem-frames-方法)。
+
 本 skill 使用 metadata 4，optional engineering-common@0.4.4 可供 draft/normalize
 選讀 BDD formulation、DDD discovery/tactical 與 authoring boundary。這些方法只幫助
 表達已接受模型，不授權新 aggregate、交易或業務決策。缺少時揭露 unavailable，
@@ -73,11 +76,35 @@ production specification，保留其 ownership、invariants、輸入、輸出與
 canonical package ID 仍為 `spec-author`。本套件提供指令方法，沒有同名 CLI。
 需要工具時沿用目標專案已授權的能力。
 
+## 宣告的知識資源
+
+以下為 optional allowlist，依本操作的 installed-resource protocol 選讀，並保留既有
+binding 的 selector 限制。明選 Problem Frames 導引可依該 protocol 使用免新增 binding
+的導覽路徑；連結仍不擴大 allowlist。
+
+### common-specification
+
+`engineering-common@0.4.4`；操作：`draft`、`normalize`。
+
+- `member:bdd/formulation.md`
+- `member:ddd/domain-discovery.md`
+- `member:ddd/tactical-design.md`
+- `member:references/AUTHORING-BOUNDARY-CONTRACT.md`
+
+### problem-frames-method
+
+`problem-frames@0.1.0`；操作：`draft`、`normalize`。
+
+- `member:examples/dispatch-confirmation.md`
+- `member:guidance.md`
+- `member:method.md`
+
 ## 權威參考
 
 - [Skill 入口](../../src/skills/spec-author/SKILL.md)
 - [版本、操作及依賴 metadata](../../src/skills/spec-author/skill-package.yaml)
 - [Authoring method](../../src/skills/spec-author/references/authoring.md)
+- [Installed knowledge protocol](../../src/skills/spec-author/references/knowledge.md)
 - [Behavior Scenarios outline](../../src/skills/spec-author/references/behavior-scenarios-template.md)
 - [Production template](../../src/skills/spec-author/references/production-template.md)
 - [Entity template](../../src/skills/spec-author/references/entity-template.md)
@@ -86,6 +113,3 @@ canonical package ID 仍為 `spec-author`。本套件提供指令方法，沒有
 - [Organization guide](../../src/skills/spec-author/references/spec-organization-guide.md)
 
 連結供來源庫核對；實際操作讀取已安裝資源。正式測試模板的搬移由其工作負責者處理。
-
-可明選 `problem-frames@0.1.0` 作為非規範方法參考；不會自動安裝，缺少時
-普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見[選配與讀取](../knowledge-packages.md#明選-problem-frames-方法)。

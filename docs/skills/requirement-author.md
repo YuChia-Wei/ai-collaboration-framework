@@ -27,6 +27,9 @@
 
 ## 知識
 
+可明選 `problem-frames@0.1.0` 作為非規範方法參考；不會自動安裝，缺少時
+普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見[選配與讀取](../knowledge-packages.md#明選-problem-frames-方法)。
+
 metadata 4 宣告 optional `engineering-common@0.4.4`。`explore` 可選 collaborative-discovery、BDD discovery、DDD domain-discovery；`draft`／`normalize` 可選 BDD discovery/formulation 與 DDD domain-discovery。只讀任務需要的資源，依 references/knowledge.md 驗證 lock、hash、allowlist 與 authority。缺少時揭露 unavailable，不偷讀 source，也不強制先 explore。
 
 ## 開始使用
@@ -39,10 +42,42 @@ metadata 4 宣告 optional `engineering-common@0.4.4`。`explore` 可選 collabo
 此套件提供指令方法，不提供同名 CLI。Agent 依已安裝的 operation
 reference 執行；若本次任務需要編輯或測試，使用專案已有且被授權的工具。
 
+## 宣告的知識資源
+
+以下為 optional allowlist，依本操作的 installed-resource protocol 選讀，並保留既有
+binding 的 selector 限制。明選 Problem Frames 導引可依該 protocol 使用免新增 binding
+的導覽路徑；連結仍不擴大 allowlist。
+
+### common-requirement-authoring
+
+`engineering-common@0.4.4`；操作：`draft`、`normalize`。
+
+- `member:bdd/discovery.md`
+- `member:bdd/formulation.md`
+- `member:ddd/domain-discovery.md`
+
+### common-requirement-exploration
+
+`engineering-common@0.4.4`；操作：`explore`。
+
+- `member:bdd/discovery.md`
+- `member:ddd/domain-discovery.md`
+- `member:discovery/collaborative-discovery.md`
+
+### problem-frames-method
+
+`problem-frames@0.1.0`；操作：`draft`、`explore`、`normalize`。
+
+- `member:examples/dispatch-confirmation.md`
+- `member:guidance.md`
+- `member:method.md`
+
 ## 權威參考
 
 - [Skill 入口](../../src/skills/requirement-author/SKILL.md)
 - [版本、操作、依賴與 runtime metadata](../../src/skills/requirement-author/skill-package.yaml)
+- [Explore method](../../src/skills/requirement-author/references/explore.md)
+- [Installed knowledge protocol](../../src/skills/requirement-author/references/knowledge.md)
 - [references/authoring.md](../../src/skills/requirement-author/references/authoring.md)
 - [references/requirement-template.md](../../src/skills/requirement-author/references/requirement-template.md)
 - [references/requirement-guide.md](../../src/skills/requirement-author/references/requirement-guide.md)
@@ -61,6 +96,3 @@ PRD／Feature／一般需求可繼續使用本技能；獨立 Story 的 plan／d
 權限或審核行為仍可作為需求。依內容用途判斷，不使用關鍵字黑名單。
 workflow 不可用時如實回報，不能改存 Issue 或宣稱已轉移紀錄。這是來源
 指令契約；不代表現有安裝已升級、模型行為已驗收或已發布套件。
-
-可明選 `problem-frames@0.1.0` 作為非規範方法參考；不會自動安裝，缺少時
-普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見[選配與讀取](../knowledge-packages.md#明選-problem-frames-方法)。
