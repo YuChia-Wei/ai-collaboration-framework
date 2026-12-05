@@ -1,6 +1,6 @@
 metadata_version: 4
 id: test-designer
-version: 0.4.20
+version: 0.4.21
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:
@@ -55,6 +55,7 @@ knowledge_consumption:
   resources:
   - engineering-rule-catalog
   - member:bdd/README.md
+  - member:bdd/architecture-boundaries.md
   - member:bdd/automation.md
   - member:bdd/discovery.md
   - member:bdd/examples/library-renewal.md
@@ -73,7 +74,9 @@ knowledge_consumption:
   resources:
   - engineering-rule-catalog
   - member:references/policy-rationale.md
+  - member:testing/gherkin-feature-storage.md
   - member:testing/test-scenario-review.md
+  - member:testing/test-spec-guide.md
   - member:testing/test-standards.md
   requirement: optional
   on_missing: unavailable

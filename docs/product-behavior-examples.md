@@ -123,8 +123,8 @@ D2 在 S1.2 檢查 R 時會看到 6 而不是 4；就算下次出貨只看 A=Q�
 三者的規劃、語意、執行結論獨立。另選 CBF 時，結構有效性由實驗性技能
 `problem-frame-author` 對固定 bytes/version 的真實 owner 結果提供；一般 presets
 不安裝作者，也可使用真實 supplied owner result。兩者均缺席時結構層為
-`unavailable`；一般例子不必轉成 CBF。#460 的方法知識與
-#591 的原生測試設施／層級分工不在本教材擴充範圍。
+`unavailable`；一般例子不必轉成 CBF。已交付的 [Problem Frames 方法知識](knowledge-packages.md#明選-problem-frames-方法)
+可獨立明選，與實驗性作者分開；#591 的原生測試設施／層級分工不在本教材擴充範圍。
 
 ## 六、誰讀寫同一條規則
 
@@ -232,12 +232,14 @@ oracle，實作者直接消費完整設計；不需重新請需求、模型或 s
 ## 九、適用版本與套件選用
 
 歷程指引最早見於 `spec-author@0.3.4`、終點／序列與證據映射見於
-`test-designer@0.4.17`。目前來源的 `spec-author@0.3.9` 可直接編寫行為情境，
-並交付獨立大綱；`test-designer@0.4.20` 沿用其測試設計能力並對齊知識版本。
-操作 IDs、目標 schema 與知識 allowlist 保持相容：
-[spec-author metadata](../src/skills/spec-author/skill-package.yaml) 選用 engineering-common@0.4.4；
+`test-designer@0.4.17`。目前來源的 `spec-author@0.3.10` 可直接編寫行為情境，
+並交付獨立大綱。操作 IDs 與目標 schema 維持原樣；`test-designer@0.4.21` 擴充
+optional allowlist，供 design/review 選讀正式 Test Spec、Gherkin 儲存及共通 BDD 邊界指引。
+[spec-author metadata](../src/skills/spec-author/skill-package.yaml) 可選 engineering-common@0.4.4
+與獨立的 problem-frames@0.1.0 方法包；
 [test-designer metadata](../src/skills/test-designer/skill-package.yaml) 選用 engineering-common@0.4.4、
-dotnet@0.3.7。這是 optional allowlist，不是必讀或規則採用。
+dotnet@0.3.7。實際讀取仍受套件、operation、binding 與 profile 限定，連結不是讀取授權，
+allowlist 也不是必讀清單或規則採用。
 
 現有 GWT／一般交接與 validator 已能承接這類場景，不必增加技能、固定檔名、Gherkin 或
 管線。目標可在其既有契約下手動採用例子的表達方式，或選用實際 catalog 提供的相容套件；

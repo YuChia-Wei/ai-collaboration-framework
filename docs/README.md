@@ -44,9 +44,12 @@ GitHub Issue 流程及執行紀錄，不會因為使用此 framework 就變成�
 | 使用情境 | 選擇方式 |
 | --- | --- |
 | 只要一項能力 | 明確列出該 skill；必要相依項由 selection contract 檢查 |
+| 系統規格、產品情境與驗證設計 | `spec-author` 編寫一般契約與具體歷程；`test-designer` 補驗證設計，正式 Test Spec 按需選用 |
 | 一般需求、設計、實作、審查 | 選需要的 skills；可不安裝工程或 .NET 知識 |
 | 要共通工程方法、命名／測試／審查等參考 | 另外選 `engineering-common` |
 | 要配套 .NET 後端架構、實作、範例與規範 | 選 `dotnet`，並滿足它對 `engineering-common` 的必要相依 |
+| 要用 Problem Frames 方法釐清世界／機器邊界 | 明選獨立知識包 `problem-frames`，不需要 CBF 工具 |
+| 要編寫或審查 problem frame，或保存支援格式的 CBF snapshot | 明選實驗性 `problem-frame-author`；一般 presets 不包含它，方法知識另選 |
 | 新團隊或既有專案需要協作起點 | 另選 `ai-context-init` 或 `project-initialization` preset，再執行初始化操作；不需要知識包 |
 | 需要可重用委派角色 | 明確選 sub-agents；角色不會自動執行或改選較昂貴模型 |
 | 只使用 Codex 或 Claude | 只選對應 adapter；兩者也可同時選 |

@@ -43,11 +43,11 @@ Keep uncertain architecture explicit.>
 <Supported transaction/atomicity, replay/idempotency, concurrency, ordering,
 cancellation and quality constraints; include scope and source for each.>
 
-## Acceptance and verification expectations
+## Observable acceptance and existing references
 
-| Criterion/scenario ID | Source requirement/rule | Input/condition | Expected observable outcome | Evidence needed |
+| Criterion/scenario ID | Source requirement/rule | Input/condition | Expected observable outcome | Existing design/evidence reference, optional |
 | --- | --- | --- | --- | --- |
-| <ID> | <source> | <condition> | <outcome> | <proposed verification, not a pass> |
+| <ID> | <source> | <condition> | <outcome> | <existing ID/link and actual status, or none> |
 
 ## Cross-operation examples, when needed
 

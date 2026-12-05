@@ -312,6 +312,61 @@ class ArchitectureSplitSelectionTests(unittest.TestCase):
                 self.assertEqual(result["binding_observations"], [{"binding": binding,
                                  "status": "available", "semantic_applicability": "target-owned"}])
 
+    def test_test_designer_guides_require_selected_package_operation_and_profile(self):
+        guides = ("member:testing/gherkin-feature-storage.md",
+                  "member:testing/test-spec-guide.md")
+        consumer = self.parent_catalog.packages[("skill", "test-designer")]
+        absent = catalog.resolve_selection(self.parent_catalog, self.desired(("test-designer",)))
+        self.assertTrue(any(row.get("consumption") == "dotnet-test-design"
+                            and row["status"] == "unavailable" for row in absent["unavailable"]))
+        knowledge = ("dotnet", "engineering-common")
+        unbound = catalog.resolve_selection(self.parent_catalog,
+                                            self.desired(("test-designer",), knowledge=knowledge))
+        self.assertEqual(unbound["binding_observations"], [])
+        for operation in ("design", "review"):
+            allowed = {resource for row in consumer.metadata["knowledge_consumption"]
+                       if row["package"] == "dotnet" and operation in row["operations"]
+                       for resource in row["resources"]}
+            self.assertTrue(set(guides) <= allowed)
+            for resource in guides:
+                with self.subTest(operation=operation, resource=resource):
+                    binding = self.binding("test-design", operation, (resource,))
+                    binding["package"] = "dotnet"
+                    binding["selector"]["technology_profile"] = "dotnet-backend"
+                    selected = catalog.resolve_selection(self.parent_catalog, self.desired(
+                        ("test-designer",), knowledge=knowledge, bindings=(binding,)))
+                    self.assertEqual(selected["binding_observations"][0]["status"], "available")
+                    self.assertEqual(selected["binding_observations"][0]["semantic_applicability"],
+                                     "target-owned")
+                    binding["selector"]["technology_profile"] = None
+                    with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+                        catalog.resolve_selection(self.parent_catalog, self.desired(
+                            ("test-designer",), knowledge=knowledge, bindings=(binding,)))
+        binding = self.binding("test-design", "plan", guides)
+        binding["package"] = "dotnet"
+        binding["selector"]["technology_profile"] = "dotnet-backend"
+        with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+            catalog.resolve_selection(self.parent_catalog, self.desired(
+                ("test-designer",), knowledge=knowledge, bindings=(binding,)))
+
+    def test_test_designer_common_architecture_guide_is_independently_selected(self):
+        consumer = self.parent_catalog.packages[("skill", "test-designer")]
+        resource = "member:bdd/architecture-boundaries.md"
+        for operation in ("design", "review"):
+            allowed = {resource_id for row in consumer.metadata["knowledge_consumption"]
+                       if row["package"] == "engineering-common" and operation in row["operations"]
+                       for resource_id in row["resources"]}
+            self.assertIn(resource, allowed)
+            binding = self.binding("test-design", operation, (resource,))
+            selected = catalog.resolve_selection(self.parent_catalog, self.desired(
+                ("test-designer",), knowledge=("engineering-common",), bindings=(binding,)))
+            self.assertNotIn(("knowledge", "dotnet"),
+                             {(row["kind"], row["id"]) for row in selected["components"]})
+            self.assertEqual(selected["binding_observations"][0]["status"], "available")
+            with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+                catalog.resolve_selection(self.parent_catalog, self.desired(
+                    ("test-designer",), bindings=(binding,)))
+
     def test_story_plan_cannot_bind_formulation(self):
         story = self.parent_catalog.packages[("skill", "user-story-author")]
         plan_resources = {resource for row in story.metadata.get("knowledge_consumption", [])

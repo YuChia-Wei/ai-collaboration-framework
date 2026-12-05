@@ -280,7 +280,7 @@ preset 重建 selection，必須明確加回作者才能保留。先檢查維護
 | [`engineering`](../src/profiles/engineering.yaml) | 需求、領域模型、軟體架構、規格、測試設計、診斷、實作與驗證（10） | Codex |
 | [`source-repository`](../src/profiles/source-repository.yaml) | 工程與記錄／編排 skills（14） | Codex |
 | [`collaboration`](../src/profiles/collaboration.yaml) | 工程與記錄／編排 skills，無 context 三項（14） | Codex |
-| [`complete`](../src/profiles/complete.yaml) | collaboration 加 auditor、governance；不含 init、user-story-author、workflow-records、實驗性 problem-frame-author（16） | Codex |
+| [`complete`](../src/profiles/complete.yaml) | collaboration 加 auditor、governance；不含 init、user-story-author、workflow-records、workflow-board-experimental、實驗性 problem-frame-author（16） | Codex |
 | [`sub-agents`](../src/profiles/sub-agents.yaml) | 六個角色，不含 skills | Codex |
 | [`sub-agents-claude`](../src/profiles/sub-agents-claude.yaml) | 六個角色，不含 skills | Claude |
 
@@ -330,19 +330,19 @@ consumer `package`、`consumption`、缺少的 resource IDs `missing` 與 `statu
 
 下列 skill 的 package metadata 宣告 optional `knowledge_consumption`。若未安裝對應包，該表列出的作業無法使用該包的規則、標準或範例，應在 skill 操作結果中保留為 unavailable，而不要假設有完整技術指引。
 
-| Skill | `engineering-common` 缺少時 | `dotnet` 缺少時 |
-| --- | --- | --- |
-| `requirement-author` | `explore`／`draft`／`normalize` 選定方法的 coverage 不可用 | 沒有直接宣告 .NET binding |
-| `test-designer` | `design`、`review` 的 common test design 資源不可用 | `design`、`review` 的 .NET test standards 不可用 |
-| `code-reviewer` | `review` 的 engineering rule catalog 不可用 | `review` 的 .NET design-by-contract、aggregate、repository、test、use-case standards 不可用 |
-| `domain-model-designer` | explore/design/review 的選定模型與 BDD 方法不可用 | design/review 的 aggregate／DbC 覆蓋不可用；explore 不選 .NET |
-| `software-architect` | design/review 的選定架構方法不可用 | design/review 的 building blocks／DbC／messaging／usecase／structure 不可用 |
-| `user-story-author` | plan/draft/normalize/review 的選定 discovery/formulation 不可用 | 無直接 .NET binding |
-| `spec-author` | draft/normalize 的選定 BDD/DDD 方法與 authoring boundary 不可用 | 無直接 .NET binding |
-| `local-change-implementer` | `implement` 的 common rule catalog 不可用 | `implement` 的 .NET aggregate、repository、test、use-case standards 不可用 |
-| `slice-implementer` | `implement` 的 common engineering/GWT handoff 資源不可用 | `implement` 的 .NET design、aggregate、repository、test、messaging、use-case standards 不可用 |
+| Skill | `engineering-common` 缺少時 | `dotnet` 缺少時 | 缺少 `problem-frames` |
+| --- | --- | --- | --- |
+| `requirement-author` | `explore`／`draft`／`normalize` 選定方法的 coverage 不可用 | 沒有直接宣告 .NET binding | `explore`／`draft`／`normalize` 的明選 Problem Frames 方法不可用 |
+| `test-designer` | `design`、`review` 的共通測試設計與 BDD 邊界指引不可用 | `design`、`review` 的 .NET 測試規範、正式 Test Spec 與 Gherkin 儲存指引不可用 | 無直接 consumption |
+| `code-reviewer` | `review` 的 engineering rule catalog 不可用 | `review` 的 .NET design-by-contract、aggregate、repository、test、use-case standards 不可用 | 無直接 consumption |
+| `domain-model-designer` | explore/design/review 的選定模型與 BDD 方法不可用 | design/review 的 aggregate／DbC 覆蓋不可用；explore 不選 .NET | 無直接 consumption |
+| `software-architect` | design/review 的選定架構方法不可用 | design/review 的 building blocks／DbC／messaging／usecase／structure 不可用 | 無直接 consumption |
+| `user-story-author` | plan/draft/normalize/review 的選定 discovery/formulation 不可用 | 無直接 .NET binding | 無直接 consumption |
+| `spec-author` | draft/normalize 的選定 BDD/DDD 方法與 authoring boundary 不可用 | 無直接 .NET binding | `draft`／`normalize` 的明選 Problem Frames 方法不可用 |
+| `local-change-implementer` | `implement` 的 common rule catalog 不可用 | `implement` 的 .NET aggregate、repository、test、use-case standards 不可用 | 無直接 consumption |
+| `slice-implementer` | `implement` 的 common engineering/GWT handoff 資源不可用 | `implement` 的 .NET design、aggregate、repository、test、messaging、use-case standards 不可用 | 無直接 consumption |
 
-未列於上表的 skills 沒有直接宣告這兩包的 knowledge consumption；這不表示任務無需
+未列於上表的 skills 沒有直接宣告上述三包的 knowledge consumption；這不表示任務無需
 目標專案的領域、規則、事實或其他所選能力。
 
 ## 5. 僅組裝候選子集
@@ -868,14 +868,14 @@ inspect／plan／apply 流程審閱並移除其 managed core 與 runtime entries
 專案既有 work-item records、客製設定和未知檔案不得因此刪除；套件移除不等於資料遷移。
 保留原 lock、舊 engine 和 recovery 資料，依實際 plan 處理 managed drift。
 
-`software-development-orchestrator@0.5.1` 提供空白／實驗性 issue-control／project
+目前來源的 `software-development-orchestrator@0.5.3` 提供空白／實驗性 issue-control／project
 自有 route 三種[設定](skills/software-development-orchestrator.md)。新的 issue-control
 skill 尚未提供，不會預設安裝；選取不可用 route 會明確停止。需要既有本機 backlog
 工具的專案應在升級前安排其資料及操作承接，不能假設新 skill 已可替代。
 
 ### 實驗性 Workflow Board 選配
 
-`complete` 是列出的 17-skill preset，不是 catalog 全選。
+`complete` 是來源列出的 16-skill preset，不是 catalog 全選。
 離線工作可單獨明確選取 `workflow-records@0.2.0`；需要 Board bridges 時再明確
 選取 `workflow-board-experimental@0.1.0`（required dependency 為前者），
 以正常 derive／inspect／plan／apply 流程檢查選擇與移除。安裝不等於啟用；實驗性
