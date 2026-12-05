@@ -5,9 +5,9 @@
   ],
   "bindings": [],
   "catalog": {
-    "identity": "catalog:1:0.23.1:5616b9236ab15cf41d16e16eca79f9171e039f3d:fc8e6aa4ef496a06587ba748f3da1b309c30c3f33889aaff31bff66f1ff2380d",
-    "catalog_sha256": "bcc2456a4f0655c915b1c09b71730cc8c921bf5181ff3516f715e1e4c7c6cfbd",
-    "files_sha256": "061d8f74998e91800b9a159e1827e94a3943fef058031b99f34eb7bc51b41402"
+    "identity": "catalog:1:0.24.0:67ea9c2a1057a9b4a8826a2fdcfe9bbcbb45b4fe:c22b32acbc3c06496bcd4be20975d927c045c0ea28002996bec96489944768ba",
+    "catalog_sha256": "3b3b789bc1d46c22aa545cf9506848eadfe5655e4047c0448e719f33d552bbee",
+    "files_sha256": "1332bdbf9b3f9133d6951998adbc8769c981025a626823dc4c6b989fd6853b59"
   },
   "knowledge": [],
   "selection_version": 2,
@@ -22,7 +22,6 @@
     "lesson-author",
     "local-change-implementer",
     "pr-author",
-    "problem-frame-author",
     "requirement-author",
     "slice-implementer",
     "software-architect",

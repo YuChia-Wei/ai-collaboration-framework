@@ -14,7 +14,6 @@ Regenerate through the pinned catalog subset and installation owner.
 - [`lesson-author`](lesson-author/SKILL.md)
 - [`local-change-implementer`](local-change-implementer/SKILL.md)
 - [`pr-author`](pr-author/SKILL.md)
-- [`problem-frame-author`](problem-frame-author/SKILL.md)
 - [`requirement-author`](requirement-author/SKILL.md)
 - [`slice-implementer`](slice-implementer/SKILL.md)
 - [`software-development-orchestrator`](software-development-orchestrator/SKILL.md)
