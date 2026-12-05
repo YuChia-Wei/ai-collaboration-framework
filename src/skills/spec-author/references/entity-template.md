@@ -49,10 +49,11 @@ cross-operation guidance. Keep observations and execution evidence separate.>
 <Only supported immutability, concurrency, persistence or serialization
 constraints. Leave unspecified choices open.>
 
-## Verification expectations
+## Observable acceptance and existing references
 
 <Invariant and transition criteria, edge cases, expected observations and
-source links; distinguish plans from execution.>
+source links; distinguish plans from execution. Link existing test-design/evidence
+IDs and actual status when available.>
 
 ## Assumptions, conflicts and open decisions
 
