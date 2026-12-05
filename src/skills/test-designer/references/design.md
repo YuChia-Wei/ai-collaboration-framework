@@ -61,13 +61,25 @@ authorizes a destination; no new record family or implicit config write.
 
 ## Select only relevant optional knowledge
 
-Within the verified task-selected allowlist, use `member:bdd/README.md` when
-help selecting BDD guidance is needed. Select `member:bdd/discovery.md` for
-rules, examples, counterexamples and unknowns; `member:bdd/formulation.md` for
-precise examples and their oracles; `member:bdd/automation.md` for connecting
-design to implementation and actual execution evidence. Use
-`member:bdd/gherkin.md` only for requested Gherkin expression or syntax judgment.
-`member:bdd/examples/library-renewal.md` is optional illustration, never target policy.
+Use `knowledge_consumption` in [the package metadata](../skill-package.yaml)
+as the exact resource inventory; the topics below are navigation, not a load list.
+Within the verified task-selected allowlist, select only what the task needs:
+
+- BDD sources and expression: use the common BDD index for topic selection,
+  discovery for rules, counterexamples and unknowns, formulation for precise
+  examples and oracles, automation for design-to-execution mapping, and Gherkin
+  for requested syntax/expression judgment. The library renewal example is
+  optional illustration, never target policy.
+- Domain and architecture boundaries: use common
+  `member:bdd/architecture-boundaries.md` when choosing what domain, application
+  or selected delivery-mechanism examples prove.
+- Formal Test Spec: use .NET `member:testing/test-spec-guide.md` for a
+  target-selected formal artifact, its product-knowledge boundaries or migration.
+- Gherkin files: use .NET `member:testing/gherkin-feature-storage.md` when
+  target `.feature` enablement or storage is in scope.
+
+Select each .NET guide independently only when its own saved binding and
+selectors match; neither guide requires the other or the common boundary guide.
 Do not load every BDD topic because a task mentions tests, or require BDD first.
 A technical test request with complete sources can proceed directly without
 reading the BDD index or any BDD resource.
