@@ -49,6 +49,37 @@ Catalog／Engine 2 發布與安裝路線，本次近邊界驗收不將它們納�
 53／80 字元根上限；[安裝手冊](installation.md#2-目錄與工作目錄規則)中的
 v0.19.0 例子是歷史選取計量，不能套用到新版或另一份 selection。
 
+## 短根目錄的起始建議
+
+初次配置可先把工具相關的 archive 解壓、catalog／subset output、engine、
+candidate、scratch、staging、recovery 根控制在 **40 個 UTF-16 單元以內**，
+project 根先以 **100 單元以內**估算；包含 drive／分隔符，非 BMP 字元計兩單元。
+這是保留餘裕的起點，並非保證成功或新增固定上限。實際選取只要有一個布局超限，
+就必須把對應根縮短；既有 operation 則保留原路徑按 recovery 契約處理。
+
+例如 40 單元的 subset output 根只剩 `240 - 40 - 1 = 199` 單元給相對布局。
+`subset-<32 hex>/payload/` 本身佔 48 單元，因此選取的 destination 最多剩
+151 單元；不是所有套件選擇都符合。staging 的 `i-<32 hex>/` 佔 35 單元，
+同樣 40 單元根只剩 164 單元給 destination。100 單元 project 根則只有
+139 單元給 destination／control／同層暫存的最長布局。recovery 的 107
+單元相對布局在 40 單元根合計 148，仍須計算該次其他路徑。
+
+例如 v0.24.0 明選 `problem-frame-author` 與 Codex 的實際 subset，最長
+candidate 相對 member 為 78 單元
+（`payload/.ai/core/skills/problem-frame-author/schemas/cbf-record-v1.schema.json`），
+最長 project destination 為 70 單元。40 單元 subset output 根加上 40 單元
+生成目錄前綴及該 member，合計 `40 + 1 + 40 + 78 = 159`；100 單元
+project 根加該 destination 為 171。這只是該選擇的 member 計量，仍要計入
+project edits、舊 inventory、控制檔、同層暫存與其他根，不能推論完整 catalog
+也適用相同長度。
+
+取得實際候選後，量測 `metadata/files.json` 的 `files[].destination` 與
+`files[].path`，再加入本頁列出的 operation 前綴、project edits 和控制檔；
+用 `R <= 240 - 1 - max(L)` 分別回算各根。derive 的 output 根還要計入
+生成的 subset 目錄，不能直接把 candidate 根的長度當成 output 根長度。
+最後以新 plan 的 `path_budget` 和實際 apply 預檢為準；本頁歷史 239／240
+試驗的布局值只用來說明計算，不代表 v0.24.0 所有選取已重跑驗收。
+
 ## 讀取診斷與下一步
 
 `path-budget` 保留 `unsupported` 拒絕語意。maintenance API 維持原有

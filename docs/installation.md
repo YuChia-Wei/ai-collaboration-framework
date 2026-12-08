@@ -665,12 +665,129 @@ catalog、engine、pin 與已安裝版本。未選配的 skill 不會因升級�
    $PlanRequest.expected_lock_sha256 = $ExpectedLockHash
    ```
 
-4. 若有要明確保護的專案檔案，在 `protected_inputs` 傳入按 path 排序的
-   `{path, sha256}`；`path` 為專案相對路徑，hash 必須由該檔案讀取。
-   `sha256: null` 意味該路徑必須不存在，並不是忽略雜湊。
-   不要把 managed payload 列為 project-owned protected input。
-5. 用新的 request 重做 plan，審閱 `delta`／衝突／preserved_unknown；確認
-   真實 maintenance scope 已停用後，再用新的 `plan_sha256` apply，最後 inspect。
+4. 從**舊 lock 的全部 `project_inputs`** 開始審閱下一次的保護集合，逐一決定
+   保留或撤銷。保留且不修改的檔案，以目前 raw bytes 的 `{path, sha256}` 放入
+   按 path 排序的 `protected_inputs`；`sha256: null` 只表示必須不存在。
+   要修改的允許檔案改用精確 `project_edits`，同一路徑不要同時列入兩者。
+   binding authority 也會進入下一份 pin 集合；不要把 managed payload 列為
+   project-owned protected input。省略舊 pin 不會刪檔，但會撤銷該檔後續的 drift
+   保護；`managed-bytes-consistent` 本身不能證明專案 pins 已保留。
+5. 更新 saved selection 時，以下節方式同步更新 catalog 的三個欄位及明選 IDs。
+   只把舊 saved selection 列為 protected input，不會讓它符合新的 candidate：
+   不一致仍以 `saved-selection-binding` 拒絕，應提交已審閱的 project edit。
+6. 用新的 request 重做 plan，審閱 `delta`／衝突／`preserved_unknown`、
+   `plan.project_inputs` 與頂層 `diagnostics`。支援本提醒的 engine 會以
+   `project-input-omitted` 逐一列出不再進入下一份 lock 的舊 path；部分或全部
+   撤銷都會列出。它是成功 `planned` 回應中的非阻擋提醒，不代替 owner 的決定，
+   也不改寫精確 plan hash；舊 archive 不會因本文件更新而新增提醒。
+7. 確認真實 maintenance scope 已停用後，以新的 `plan_sha256` apply，再 inspect。
+   另外讀回 `.ai/framework.lock` 的 `selection.desired` 與 `project_inputs`，
+   逐一核對預期 path 集合、每個 hash 與磁碟 raw bytes；如發生 layout migration，
+   依 plan 中的 relocation 核對 `.ai/custom/` → `.ai/project/`，不能把搬移誤判成撤銷。
+
+#### 精確更新 saved selection 的 catalog pins
+
+新版本的 `catalog.identity`、`catalog.catalog_sha256`、`catalog.files_sha256`
+都須取自同一份已驗證 archive。保留原選擇中的其他欄位，明確處理本頁下方的
+退役 IDs、bindings 與新選擇；升級不會替使用者自動加裝替代 skill。
+以下 Python 範例只替換這三個 JSON 字串值，保留其他 bytes，包括 CRLF、空白、
+UTF-8 編碼；它不經文字檔換行轉換或 JSON 重新序列化。
+配對 engine 的 JSON reader 只接受 UTF-8、無 BOM；範例對 BOM／其他編碼、
+重複欄位或非預期原始 hash 停止處理，不會悄悄轉碼。
+
+將以下程式存到操作者指定的工作目錄。參數依序為 saved selection、新 catalog
+目錄、已讀回的原始 SHA-256、既存 staging root。它不修改目標檔案；輸出物件
+供 `project_edits` 使用，並印出 before／after hashes：
+
+```python
+import hashlib, json, re, sys
+from pathlib import Path
+selection, catalog_root, expected, staging = sys.argv[1:]
+source = Path(selection)
+raw = source.read_bytes()
+digest = lambda b: hashlib.sha256(b).hexdigest()
+if digest(raw) != expected:
+    raise ValueError("saved selection raw hash changed")
+if raw.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff")) or b"\x00" in raw:
+    raise ValueError("saved selection must already be UTF-8 without BOM")
+text = raw.decode("utf-8")
+if text.encode("utf-8") != raw:
+    raise ValueError("encoding roundtrip changed bytes")
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+before = json.loads(text, object_pairs_hook=unique)
+root = Path(catalog_root)
+pins = {
+    "identity": json.loads((root / "metadata/build.json").read_bytes())["identity"],
+    "catalog_sha256": digest((root / "metadata/catalog.json").read_bytes()),
+    "files_sha256": digest((root / "metadata/catalog-files.json").read_bytes()),
+}
+blocks = list(re.finditer(r'"catalog"\s*:\s*\{[^{}]*\}', text))
+if len(blocks) != 1 or set(before["catalog"]) != set(pins):
+    raise ValueError("expected one closed catalog object")
+block = blocks[0]
+body = block.group()
+for key, value in pins.items():
+    pattern = r'("' + key + r'"\s*:\s*)"[^"\\]*"'
+    body, count = re.subn(pattern, lambda m: m[1] + json.dumps(value), body)
+    if count != 1:
+        raise ValueError("expected exactly one catalog field: " + key)
+new_text = text[:block.start()] + body + text[block.end():]
+after = new_text.encode("utf-8")
+parsed = json.loads(new_text, object_pairs_hook=unique)
+if parsed != {**before, "catalog": pins}:
+    raise ValueError("unexpected selection change")
+# Outside the catalog object, the exact bytes must be identical.
+if (new_text[:block.start()] != text[:block.start()] or
+        new_text[block.start() + len(body):] != text[block.end():]):
+    raise ValueError("unexpected byte substitution")
+after_hash = digest(after)
+objects = Path(staging) / "objects"
+objects.mkdir(exist_ok=True)
+object_path = objects / after_hash
+if object_path.exists():
+    if object_path.read_bytes() != after:
+        raise ValueError("existing content object differs")
+else:
+    with object_path.open("xb") as stream:
+        stream.write(after)
+if digest(object_path.read_bytes()) != after_hash or source.read_bytes() != raw:
+    raise ValueError("content or original selection changed")
+print(json.dumps({"before_sha256": expected, "after_sha256": after_hash,
+                  "after_content_ref": "objects/" + after_hash}))
+```
+
+在已確認的 resolved layout，例如 `.ai/project/installation.json`，把輸出的三個
+欄位加上 `path` 放入 `project_edits`。先從該 staging object 衍生 candidate
+（使用 `--selection <staging>/objects/<after_sha256>`），再以相同 staging root
+plan／apply；engine 會檢查 saved selection 的 after-state 與 candidate 是否相同。
+若還需變更退役 IDs，先在工作副本完成明確、保留格式的字串替換與差異審閱，再以
+最終 bytes 重算 after hash／object；不要在產生 plan 後修改 object。
+保留其他舊 pins 的操作範例如下（`$OldLock` 是 apply **前**的 raw lock 解析結果）：
+
+```powershell
+$OldLock = Get-Content -LiteralPath (Join-Path $ProjectRoot '.ai/framework.lock') -Raw | ConvertFrom-Json -Depth 100
+$EditedPaths = @($PlanRequest.project_edits | ForEach-Object path)
+$PlanRequest.protected_inputs = @($OldLock.project_inputs |
+  Where-Object { $_.path -cnotin $EditedPaths } |
+  ForEach-Object {
+    $Actual = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $ProjectRoot $_.path)).Hash.ToLowerInvariant()
+    if ($Actual -ne $_.sha256) { throw "Project input drift: $($_.path)" }
+    @{ path = $_.path; sha256 = $Actual }
+  })
+```
+
+舊 lock 的 `project_inputs` 已採 engine 要求的 canonical path 順序；篩選時保留
+該陣列順序，不使用 PowerShell 依文化／大小寫規則的 `Sort-Object` 重排。`-cnotin`
+按精確大小寫比對編輯路徑；新增 entries 時也須依 engine 的 ordinal 順序調和。
+這是保留全部未編輯舊 pins 的起點；明確撤銷、變更 authority 或新增 protected
+inputs 時，先調和 expected 集合再 plan。完成後從 lock 和檔案讀回，不以回傳
+exit code 或 managed 檔案數代替 pin／selection 核對。
 
 上面的教學程式刻意在既有安裝時停止；不要只移除其保護判斷就拿去重裝。
 Legacy v0.18／早期 RC 的移轉、跨電腦復原、全專案清除都不是這個更新範例
@@ -760,7 +877,8 @@ Git clone 的跨平台攜帶、runtime 自動 discovery 和各工具型 skill �
 
 | 情況 | 處理方式 |
 | --- | --- |
-| `invalid-json` | selection/request 使用 UTF-8 JSON；不傳 YAML、重複 key 或未知欄位 |
+| `invalid-json` | selection/request 使用無 BOM 的 UTF-8 JSON；不傳 YAML、重複 key 或未知欄位 |
+| `project-input-omitted` | 成功 plan 的非阻擋提醒：審閱該 path 的舊 pin 是否刻意撤銷；要保留則補入 protected input 或允許的 project edit 後重新 plan |
 | `dependency-closure` | 依下載 catalog 補齊必要依賴；`.NET` 要明列 common |
 | `path-budget` | 依診斷指定的根角色與實測量調整，重新 plan；recover 保留原身分與路徑，依[預算指引](path-budgets.md)處理，不放寬限制 |
 | `path-limit` | 修正選取的相對 member／layout；縮短根無法解決相對長度或深度限制 |
@@ -851,12 +969,13 @@ installer allowlist。兩者不構成跨文件原子交易，也不證明 runtim
 
 Prefixed entry 為 `aicf-test-designer`，canonical package ID 仍為 `test-designer`，prefix 不建立另一個 ID。這是來源能力的升級說明，不代表已執行安裝或遷移。
 
-保留的 legacy target-authority 標記屬其選定歷史 target，不是新 catalog 的 alias 或現行 runtime route；本次未遷移 legacy authority。
+保留的 legacy target-authority 標記屬其選定歷史 target，不是新 catalog 的 alias 或現行 runtime route；本次未遷移 legacy authority。既有 spec／Test Spec／測試證據保留原 ID、版本與來源，歷史引用不須為了退役 ID 全面改寫；只調和目前有效的選擇、入口和規範 owner。
 
 ## 領域／軟體架構 skill 退役與升級
 
 本版 catalog 不再提供 ddd-ca-hex-architect，且沒有 alias；明選 domain-model-designer、
 software-architect 或兩者，再依本頁既有 inspect/plan/apply 流程與授權升級。
+domain-model-designer 負責領域探索／建模，software-architect 負責軟體架構；原來需要兩者的選擇應明列兩者，不能把其中一個當成舊 skill 的 alias。保留專案規格與歷史決策紀錄，不以套件退役刪除它們。
 詳細 selection、bindings、managed drift 與既有 installed snapshot 的區別見
 [遷移指南](skills/domain-architecture-migration.md)。來源修改不自動改寫本專案的安裝。
 
