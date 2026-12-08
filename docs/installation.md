@@ -774,7 +774,7 @@ plan／apply；engine 會檢查 saved selection 的 after-state 與 candidate �
 $OldLock = Get-Content -LiteralPath (Join-Path $ProjectRoot '.ai/framework.lock') -Raw | ConvertFrom-Json -Depth 100
 $EditedPaths = @($PlanRequest.project_edits | ForEach-Object path)
 $PlanRequest.protected_inputs = @($OldLock.project_inputs |
-  Where-Object { $_.path -notin $EditedPaths } | Sort-Object path |
+  Where-Object { $_.path -cnotin $EditedPaths } |
   ForEach-Object {
     $Actual = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $ProjectRoot $_.path)).Hash.ToLowerInvariant()
     if ($Actual -ne $_.sha256) { throw "Project input drift: $($_.path)" }
@@ -782,6 +782,9 @@ $PlanRequest.protected_inputs = @($OldLock.project_inputs |
   })
 ```
 
+舊 lock 的 `project_inputs` 已採 engine 要求的 canonical path 順序；篩選時保留
+該陣列順序，不使用 PowerShell 依文化／大小寫規則的 `Sort-Object` 重排。`-cnotin`
+按精確大小寫比對編輯路徑；新增 entries 時也須依 engine 的 ordinal 順序調和。
 這是保留全部未編輯舊 pins 的起點；明確撤銷、變更 authority 或新增 protected
 inputs 時，先調和 expected 集合再 plan。完成後從 lock 和檔案讀回，不以回傳
 exit code 或 managed 檔案數代替 pin／selection 核對。
