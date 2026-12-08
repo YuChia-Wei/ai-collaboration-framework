@@ -3,7 +3,7 @@
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md) ·
 [舊 architect 遷移](domain-architecture-migration.md)
 
-來源套件版本：`0.1.14`。實際可用性以已安裝 metadata 與 runtime entry 為準。
+來源套件版本：`0.1.15`。實際可用性以已安裝 metadata 與 runtime entry 為準。
 這是指令型 skill，沒有同名 CLI、record store 或強制技術依賴。
 
 ## 用途、輸入與輸出
@@ -27,6 +27,11 @@ Bounded context 不等於微服務、部署單位或資料庫。
 需求／模型／規格都能使用 GWT 例子。測試層級、資料、fixtures、隔離、oracle 與
 覆蓋由 test-designer 設計；本 skill 不實作程式、不核准業務政策或選部署方案。
 Review 綁定固定 artifact，作者自檢與具有證據的獨立審核分開。
+
+Design/review 會區分 Root 的一致性協調、子 Entity／Value Object 的本地規則、
+使用外部已提供值的領域計算、跨聚合 Policy、請求格式驗證與純顯示 Query。
+有限狀態生命週期需指出各來源狀態的接受／拒絕／指定 no-op 結果，並保留拒絕時
+不得改變的狀態與事件；這些模型輸入可交給測試設計，不代表已執行驗證。
 
 ## 範例請求
 

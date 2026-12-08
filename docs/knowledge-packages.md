@@ -61,9 +61,16 @@ IDE 與 generation bundle 依操作需要選用。兩個實作 skills 的通用�
 
 自 `0.3.0` 起，package 身分為 `dotnet`。遷移時需明確選取 `dotnet`。
 `knowledge` 選擇、binding 的 `package` 及 `member:<path>` resource IDs 必須明確遷移。
-`engineering-rule-catalog` resource ID、11 個 rule IDs、catalog 的
+`engineering-rule-catalog` resource ID、既有 11 個 rule IDs、catalog 的
 `engineering-rule-catalog-dotnet-backend` 身分與既有 `dotnet-backend` 規則 profile
 保持不變。不可把 binding selector 的 `technology_profile` 一併改為 `dotnet`。
+
+來源另增加 `AGGREGATE-MUTATION-001`、`AGGREGATE-PURITY-001` 與
+`AGGREGATE-CLOCK-001`，分別說明 Root 修改入口、Entity 不做 I/O／注入服務與
+由應用層取得時間再傳值。指令自我驗證及拒絕保持狀態／事件的契約沿用
+`CONTRACT-SEMANTICS-001`；完整快照／專用還原入口沿用 `MAP-EVENTS-001`，
+ES replay 仍由 `AGGREGATE-ES-001` 管理。這些是來源規範與範例更新，
+不是已發布、目標已採用或 analyzer 已實作的證據。
 
 先保存現有 lock、managed bytes、專案自有內容與舊成品，再以選定新成品的
 catalog identity 準備 selection 副本。將 package 改為 `dotnet`，保留其他選擇、
