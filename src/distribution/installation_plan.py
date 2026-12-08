@@ -334,9 +334,23 @@ def _prepare(request: dict, reader: state._Reader, *, own_guard: bool = False) -
     result = {"api_version": 2, "operation": "plan", "outcome": "planned", "plan": document,
               "plan_sha256": sha256(raw).hexdigest()}
     from .installation_io import platform_diagnostics
-    if notes := platform_diagnostics():
+    # Compare resolved before-migration paths: an automatic layout relocation
+    # carries these pins forward and is not a caller omission. Keep advisory
+    # output outside the exact plan/journal format and its accepted hash.
+    notes = _project_input_notes(old, project_inputs) + platform_diagnostics()
+    if notes:
         result["diagnostics"] = notes
     return result, candidate, observation, roots, backend
+
+
+def _project_input_notes(old: state.InstalledLock | None, project_inputs: list[dict]) -> list[dict]:
+    """Report withdrawn pins without changing caller-selected maintenance admission."""
+    retained = {row["path"] for row in project_inputs}
+    previous = {row["path"] for row in old.document.get("project_inputs", [])} if old else set()
+    return [{"code": "project-input-omitted", "path": name,
+             "reason": "A previously pinned project input is absent from the next lock; its file is not deleted by omitting the pin.",
+             "next_action": "Review this withdrawal. To retain drift protection, include the path in protected_inputs or a supported project edit, then plan again."}
+            for name in sorted(previous - retained)]
 
 
 def plan(request: dict | bytes) -> dict:
