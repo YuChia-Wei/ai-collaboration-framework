@@ -15,8 +15,8 @@
 | [ai-context-governance](ai-context-governance.md) | 0.1.3 | 提案或維護已有的專案 context | 維護 project-owned 規則；不手改 managed core | 指令 |
 | [ai-context-init](ai-context-init.md) | 0.2.6 | 建立最小協作起點，或更新事實／指令／導覽 | 不安裝 framework、不決定產品策略或執行第一次開發工作 | 指令 |
 | [test-designer](test-designer.md) | 0.4.22 | 設計或審查一般測試與正式測試規格 | 擁有驗證設計、層級、資料與獨立預期來源；產品行為情境由 spec-author 編寫，不實作或執行測試 | 指令；可選知識 |
-| [code-reviewer](code-reviewer.md) | 0.2.21 | 審查程式或實作指引中的缺陷 | 維持唯讀；故障因果調查、架構／情境文件審查各有 owner | 指令；可選知識 |
-| [domain-model-designer](domain-model-designer.md) | 0.1.14 | 探索、設計或審查領域語言與模型 | 擁有不變條件與業務一致性需求；不選軟體機制 | 指令；可選知識 |
+| [code-reviewer](code-reviewer.md) | 0.2.22 | 審查程式或實作指引中的缺陷 | 維持唯讀；故障因果調查、架構／情境文件審查各有 owner | 指令；可選知識 |
+| [domain-model-designer](domain-model-designer.md) | 0.1.15 | 探索、設計或審查領域語言與模型 | 擁有不變條件與業務一致性需求；不選軟體機制 | 指令；可選知識 |
 | [software-architect](software-architect.md) | 0.1.14 | 設計或審查軟體結構、依賴與整合機制 | 遵循已接受模型；不自行改業務政策或執行部署 | 指令；可選知識 |
 | [diagnostic-analyst](diagnostic-analyst.md) | 0.1.0 | 解釋已觀察到的故障或效能症狀 | 診斷與修復建議不額外授權修復 | 指令 |
 | [lesson-author](lesson-author.md) | 0.2.0 | 保存有證據的經驗與接受決定 | 經驗接受不自動變成專案規則 | Python record 工具 |

@@ -332,7 +332,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.21
+  version: 0.2.22
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -362,7 +362,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
-  version: 0.1.14
+  version: 0.1.15
 - id: lesson-author
   source: src/skills/lesson-author
   metadata: skill-package.yaml
