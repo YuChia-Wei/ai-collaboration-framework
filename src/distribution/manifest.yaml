@@ -25,7 +25,7 @@ profiles:
 components:
 - kind: knowledge
   id: dotnet
-  version: 0.3.7
+  version: 0.3.8
   source: src/knowledge/dotnet
   metadata: content-package.yaml
   members:
@@ -121,6 +121,12 @@ components:
     destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/README.md
   - source: tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml
     destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml
+  - source: tooling/on-demand-mechanical-validation/examples/aggregate-clock/ClockExample.csproj.template
+    destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/examples/aggregate-clock/ClockExample.csproj.template
+  - source: tooling/on-demand-mechanical-validation/examples/aggregate-clock/OrderClockAnalyzer.cs.template
+    destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/examples/aggregate-clock/OrderClockAnalyzer.cs.template
+  - source: tooling/on-demand-mechanical-validation/examples/aggregate-clock/OrderClockTests.cs.template
+    destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/examples/aggregate-clock/OrderClockTests.cs.template
   - source: tooling/on-demand-mechanical-validation/provider-contract.schema.yaml
     destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/provider-contract.schema.yaml
   - source: tooling/on-demand-mechanical-validation/provider-contract.yaml
@@ -332,7 +338,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.22
+  version: 0.2.23
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -362,7 +368,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
-  version: 0.1.15
+  version: 0.1.16
 - id: lesson-author
   source: src/skills/lesson-author
   metadata: skill-package.yaml
@@ -398,7 +404,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/local-change-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.21
+  version: 0.2.22
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -494,7 +500,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/slice-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.21
+  version: 0.2.22
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -510,7 +516,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-architect/skill-package.yaml
   kind: skill
-  version: 0.1.14
+  version: 0.1.15
 - id: software-development-orchestrator
   source: src/skills/software-development-orchestrator
   metadata: skill-package.yaml
@@ -588,7 +594,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.22
+  version: 0.4.23
 - kind: skill
   id: user-story-author
   version: 0.2.5
