@@ -987,7 +987,7 @@ inspect／plan／apply 流程審閱並移除其 managed core 與 runtime entries
 專案既有 work-item records、客製設定和未知檔案不得因此刪除；套件移除不等於資料遷移。
 保留原 lock、舊 engine 和 recovery 資料，依實際 plan 處理 managed drift。
 
-目前來源的 `software-development-orchestrator@0.5.3` 提供空白／實驗性 issue-control／project
+目前來源的 `software-development-orchestrator@0.5.4` 提供空白／實驗性 issue-control／project
 自有 route 三種[設定](skills/software-development-orchestrator.md)。新的 issue-control
 skill 尚未提供，不會預設安裝；選取不可用 route 會明確停止。需要既有本機 backlog
 工具的專案應在升級前安排其資料及操作承接，不能假設新 skill 已可替代。

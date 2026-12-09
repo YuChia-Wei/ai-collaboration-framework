@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本：`0.5.3`。操作名稱以實際安裝的 metadata 為準。
+來源套件版本：`0.5.4`。操作名稱以實際安裝的 metadata 為準。
 
 實驗性 `problem-frame-author` 需明確選配安裝；已安裝時，既有專案決策或本次
 problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱或選用確認。
@@ -13,6 +13,8 @@ problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱�
 `orchestrate` 將授權開發成果拆成必要階段並協調；`resume` 先將 checkpoint 與當前 project truth 調和後續作業。
 
 例如，重新命名私有方法並更新直接呼叫端，即使涉及數個檔案，也可交給 `local-change-implementer`。若查明該名稱同時出現在公開事件中，先釐清事件相容性、受影響的消費端及驗證範圍。已有決策與授權涵蓋整項變更時，改由 `slice-implementer` 承接；相容性要求仍未定時，先交回負責人確認。其他情境見[專家選擇表](../../src/skills/software-development-orchestrator/references/orchestrate.md#choose-the-next-work-from-the-unresolved-question)。
+
+選好 skill 後，主代理可以在原對話直接套用。例如同一項行為變更涉及實作、呼叫端與測試，可由一人完整處理。若使用者已指定 worker，整個切片由該 worker 承接；若專案同時要求獨立審查，另由審查者對照固定版本與驗收條件。兩條能隔離驗證的升級路徑也適合分工。實際委派時再讀取[模型選擇與交接指引](../../src/skills/software-development-orchestrator/references/delegation.md)。
 
 ## 輸入與輸出
 
