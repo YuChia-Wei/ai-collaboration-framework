@@ -233,7 +233,7 @@ public sealed class TemplateTests(TemplateSourceFixture source) : IClassFixture<
                 "ArchPrecept.Contracts.Application", "ArchPrecept.Contracts.Application.Messaging",
                 "ArchPrecept.Contracts.Domain", "ArchPrecept.Contracts.Domain.EventSourcing", "ArchPrecept.Contracts.Messaging"
             }, packages.Keys.Order(StringComparer.Ordinal));
-            Assert.All(packages.Values, version => Assert.Equal("[0.1.0]", version));
+            Assert.All(packages.Values, version => Assert.Equal("[0.2.0]", version));
             Assert.Empty(ct005Project.Descendants("Reference"));
             Assert.Empty(ct005Project.Descendants("Error"));
             Assert.True(File.Exists(Path.Combine(ct005, "PublishedContractTests.cs")));

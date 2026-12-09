@@ -30,7 +30,7 @@ dotnet test src/tools/dotnet/AICF.Dotnet.Tools.slnx -c Release
 The API starter projects and the package-free domain contract example can
 build directly in the solution. Generated Web API projects have their own
 solution. The [optional CT-005 example](../../knowledge/dotnet/testing/domain-contract-examples.md)
-is visible as template content and restores exact ArchPrecept Contracts 0.1.0
+is visible as template content and restores exact ArchPrecept Contracts 0.2.0
 packages with .NET 8 (default) or .NET 10.
 
 Use the repository's [.NET formatting standard](../../../.dev/standards/DOTNET-FORMATTING.md)

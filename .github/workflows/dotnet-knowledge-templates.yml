@@ -99,7 +99,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $assets = Get-Content "$output/obj/project.assets.json" -Raw | ConvertFrom-Json -AsHashtable
           $contracts = @($assets.libraries.Keys | Where-Object { $_ -like 'ArchPrecept.*' })
-          if ($contracts.Count -ne 5 -or @($contracts | Where-Object { $_ -notlike 'ArchPrecept.Contracts.*/0.1.0' }).Count) {
+          if ($contracts.Count -ne 5 -or @($contracts | Where-Object { $_ -notlike 'ArchPrecept.Contracts.*/0.2.0' }).Count) {
             throw 'Expected exactly five stable Contracts and no ArchPrecept Analyzer or runtime implementation.'
           }
           foreach ($target in $assets.targets.Values) {
