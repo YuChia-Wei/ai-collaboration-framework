@@ -110,7 +110,7 @@ optional_provider:
       upstream_rule: AP-ENTITY-002
       default_severity: warning
       canonical_rule_ids: [AGGREGATE-MUTATION-001]
-      detects: "A public instance field or readable property exposes an array or a recognized mutable collection type."
+      detects: "A public instance field or an instance property with a public getter exposes an array or a recognized mutable collection type."
       limit: "Read-only interface types can still expose mutable objects through aliases or casts."
     - diagnostic_id: APDDD1027
       upstream_rule: AP-ENTITY-003
@@ -147,7 +147,7 @@ optional_provider:
       default_severity: warning
       canonical_rule_ids: [AGGREGATE-PURITY-001]
       detects: "Recognized I/O dependencies (including HttpClient and mapped ports), async methods and standard Task or ValueTask return types."
-      limit: "An async signature alone can trigger this rule. Indirect effects, custom I/O and business-level purity need review."
+      limit: "An async signature alone can trigger this rule. A dependency recognized only as a db-context belongs to APDDD1003 (legacy or core profile, or explicit activation). Indirect effects and custom I/O need review."
   behavior_checks:
     CONTRACT-SEMANTICS-001: "Use a rejected command to verify preconditions, unchanged state and unchanged pending events."
     MAP-EVENTS-001: "Restore a complete nested snapshot and reject incomplete or incompatible state. APDDD1028 checks initializer placement only."

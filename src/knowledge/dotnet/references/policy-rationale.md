@@ -277,6 +277,21 @@ net8.0 and net10.0. For an existing generated example, update the five pins
 together and run its tests under the selected SDK. The analyzer is a separate
 private build dependency, and the package-free example retains its own model.
 
+The five packages below resolved from NuGet.org for both generated consumers.
+Each 0.2.0 package declares Apache-2.0 and the source commit
+`268e67269a482a2e4f46e33f81a8c52b867d19cc` in its NuGet metadata.
+
+| Package | API exercised by CT-005 |
+| --- | --- |
+| `ArchPrecept.Contracts.Domain` | `AggregateRoot<TId>`, domain events and the editable event buffer |
+| `ArchPrecept.Contracts.Domain.EventSourcing` | `EsAggregateRoot<TId>` replay, pending events and confirmation |
+| `ArchPrecept.Contracts.Application` | `IDomainEventDispatcher` |
+| `ArchPrecept.Contracts.Messaging` | `IIntegrationEvent` |
+| `ArchPrecept.Contracts.Application.Messaging` | `IIntegrationEventPublisher` and its delivery metadata overload |
+
+The tests use in-memory implementations of the ports. Database transaction
+handling and broker delivery need acceptance against the target's adapters.
+
 For an analyzer consumer, pin `ArchPrecept.Analyzers.Core` to `[0.2.0]` with
 `PrivateAssets="all"`. Supply the target's ArchPrecept XML as MSBuild
 `AdditionalFiles`. Select the `ddd` profile or enable the desired rules and
