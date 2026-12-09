@@ -296,7 +296,7 @@ knowledge 或 adapter，改用完整 JSON selection，勿以 preset 名稱猜測
 | --- | --- | --- |
 | `engineering-common` | `0.4.4` | 無 |
 | `problem-frames` | `0.1.0` | 無；明選方法包，沒有 CBF 工具 |
-| `dotnet` | `0.3.7` | 必須同時選 `engineering-common@0.4.4` |
+| `dotnet` | `0.3.8` | 必須同時選 `engineering-common@0.4.4` |
 
 舊 `dotnet-backend` selection 不會自動 alias 到 `dotnet`。升級前請依
 [知識套件遷移說明](knowledge-packages.md#從-dotnet-backend-遷移到-dotnet)

@@ -2,8 +2,8 @@
 
 ## Supplied Time and Rule Ownership
 
-An entity can reason about time without obtaining now. Supplying one operation
-timestamp makes cutoff behavior repeatable and prevents separate reads crossing
+An entity can reason about time without obtaining now. Supplying one timestamp
+for a business fact makes cutoff behavior repeatable and prevents separate reads crossing
 midnight. A past effective business date for a rerun is distinct from the event's
 occurrence timestamp; timezone selection belongs to the application boundary.
 Pure technical audit stamping can belong to infrastructure when it has no domain
