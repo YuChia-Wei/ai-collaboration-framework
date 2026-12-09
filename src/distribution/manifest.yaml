@@ -517,6 +517,8 @@ components:
   members:
   - source: SKILL.md
     destination: .ai/core/skills/software-development-orchestrator/SKILL.md
+  - source: references/delegation.md
+    destination: .ai/core/skills/software-development-orchestrator/references/delegation.md
   - source: references/issue-control.md
     destination: .ai/core/skills/software-development-orchestrator/references/issue-control.md
   - source: references/orchestrate.md
@@ -526,7 +528,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-development-orchestrator/skill-package.yaml
   kind: skill
-  version: 0.5.3
+  version: 0.5.4
 - id: spec-author
   source: src/skills/spec-author
   metadata: skill-package.yaml
