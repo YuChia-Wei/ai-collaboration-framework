@@ -11,8 +11,8 @@
 | Skill | 版本 | 主要責任／何時使用 | 職責邊界 | 操作形式 |
 | --- | --- | --- | --- | --- |
 | [adr-author](adr-author.md) | 0.1.0 | 記錄架構替代方案與 owner 決策 | 記錄決策，不取代架構設計或證明已實作 | Python record 工具 |
-| [ai-context-auditor](ai-context-auditor.md) | 0.1.0 | 只讀稽核或比較 AI context | 回傳 findings；不修正受評對象 | 指令 |
-| [ai-context-governance](ai-context-governance.md) | 0.1.3 | 提案或維護已有的專案 context | 維護 project-owned 規則；不手改 managed core | 指令 |
+| [ai-context-auditor](ai-context-auditor.md) | 0.1.1 | 只讀稽核或比較 AI context | 回傳 findings；不修正受評對象 | 指令 |
+| [ai-context-governance](ai-context-governance.md) | 0.1.4 | 提案或維護已有的專案 context | 維護 project-owned 規則；不手改 managed core | 指令 |
 | [ai-context-init](ai-context-init.md) | 0.2.6 | 建立最小協作起點，或更新事實／指令／導覽 | 不安裝 framework、不決定產品策略或執行第一次開發工作 | 指令 |
 | [test-designer](test-designer.md) | 0.4.24 | 設計或審查一般測試與正式測試規格 | 擁有驗證設計、層級、資料與獨立預期來源；產品行為情境由 spec-author 編寫，不實作或執行測試 | 指令；可選知識 |
 | [code-reviewer](code-reviewer.md) | 0.2.24 | 審查程式或實作指引中的缺陷 | 維持唯讀；故障因果調查、架構／情境文件審查各有 owner | 指令；可選知識 |

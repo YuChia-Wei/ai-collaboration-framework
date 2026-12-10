@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.1.0`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.1.1`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -17,6 +17,8 @@
 只讀；不可修正、初始化或維護 context，也不替代產品程式審查。沒有發現只代表所選範圍，不能當全域健康證明。
 
 ## 範例請求
+
+換模型後，請評估哪些常駐指令可以精簡，指出受影響的決定與仍待驗證之處。
 
 使用 `ai-context-auditor audit`，只檢查根目錄 AGENTS 與 `.dev/standards` 對權限和 precedence 是否矛盾；列出可驗證 finding，勿修改檔案。
 
