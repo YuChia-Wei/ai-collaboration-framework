@@ -88,30 +88,55 @@ class DerivationDiagnosticsTests(unittest.TestCase):
         return {'selection_version': 2, 'catalog': parent.pin, 'skills': ['reviewer'],
                 'knowledge': list(knowledge_ids), 'adapters': [], 'bindings': [], 'skill_naming': 'original'}
 
-    def test_cli_reports_unavailable_selection_ids(self):
+    def run_subset_cli(self, parent, desired, output_root, scratch_root):
         from contextlib import nullcontext, redirect_stdout
         from io import StringIO
         import runpy
 
         cli = Path(__file__).absolute().parents[2] / 'src/tools/derive-subset.py'
         main = runpy.run_path(str(cli))['main']
-        parent = self.parent_catalog()
-        desired = self.desired(parent, ['dotnet-backend'])
-        desired['skills'] = ['retired-skill']
         argv = [str(cli), '--catalog-root', 'unused', '--catalog-identity', parent.pin['identity'],
                 '--preset', 'fixture', '--preset-version', '0.0.0', '--engine-pin', 'unused',
-                '--output-root', 'unused', '--scratch-root', 'unused']
+                '--output-root', str(output_root), '--scratch-root', str(scratch_root)]
         output = StringIO()
         with patch.object(sys, 'argv', argv), patch.dict(main.__globals__, {'verified_host': lambda *_: nullcontext()}), \
                 patch.object(catalog, 'read_catalog', return_value=parent), \
                 patch.object(catalog, 'expand_preset', return_value=desired), redirect_stdout(output):
             exit_code = main()
 
+        return exit_code, json_object(output.getvalue().encode(), 'CLI output')
+
+    def test_cli_reports_unavailable_selection_ids(self):
+        parent = self.parent_catalog()
+        desired = self.desired(parent, ['dotnet-backend'])
+        desired['skills'] = ['retired-skill']
+        exit_code, result = self.run_subset_cli(parent, desired, 'unused', 'unused')
         self.assertEqual(exit_code, 1)
-        self.assertEqual(json_object(output.getvalue().encode(), 'CLI output'), {
+        self.assertEqual(result, {
             'outcome': 'blocked', 'code': 'selection-unavailable',
             'reason': 'selection-unavailable: knowledge=dotnet-backend, skills=retired-skill',
         })
+
+    def test_cli_identifies_missing_derivation_parent(self):
+        from tempfile import TemporaryDirectory
+
+        parent = self.parent_catalog()
+        desired = self.desired(parent)
+        with TemporaryDirectory() as directory, patch.object(catalog, 'execution_sources'):
+            existing = Path(directory).resolve()
+            missing = existing / 'missing'
+            for option, output, scratch in (('--output-root', missing, existing),
+                                            ('--scratch-root', existing, missing)):
+                with self.subTest(option=option):
+                    exit_code, result = self.run_subset_cli(parent, desired, output, scratch)
+                    self.assertEqual(exit_code, 1)
+                    self.assertEqual(result['outcome'], 'blocked')
+                    self.assertEqual(result['code'], 'subset-input')
+                    reported_options = {flag for flag in ('--output-root', '--scratch-root')
+                                        if flag in result['reason']}
+                    self.assertEqual(reported_options, {option})
+                    self.assertIn('create', result['reason'].lower())
+                    self.assertEqual(list(existing.iterdir()), [])
 
     def test_public_result_reports_optional_gap_without_changing_artifact_identity(self):
         parent = self.parent_catalog()

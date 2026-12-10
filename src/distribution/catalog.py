@@ -8,7 +8,7 @@ from pathlib import Path
 import stat
 import sys
 import uuid
-from .data import json_bytes, require, runtime_skill_name, yaml_object
+from .data import DistributionError, json_bytes, require, runtime_skill_name, yaml_object
 from .contracts import validate
 from .content import (load_content_package, component_shape, descriptor, closure, desired_shape,
                       dependency_key, ordered, portable, resource_bindings, selected_references, selection_skill_naming, component_root, selected_keys, load_sub_agent_package, check_sub_agent, sub_agent_entries,
@@ -592,7 +592,20 @@ def execution_sources(source=None, catalog=None):
 
 def emit_artifact(metadata,payload,output_root,scratch_root,kind,ident,source_root=None,parent_root=None):
     from .assembly import OwnedDirectory
-    output=state._root(str(output_root)); scratch=state._root(str(scratch_root))
+
+    def checked_parent(path, option):
+        try:
+            return state._root(str(path))
+        except FileNotFoundError as exc:
+            if kind != 'subset':
+                raise
+            raise DistributionError(
+                f'{option} directory is missing. Create it before running derive-subset.',
+                code='subset-input',
+            ) from exc
+
+    output = checked_parent(output_root, '--output-root')
+    scratch = checked_parent(scratch_root, '--scratch-root')
     roots={'output':output,'scratch':scratch}
     if output==scratch: roots.pop('scratch')
     if source_root is not None: roots['source']=source_root
