@@ -1,6 +1,7 @@
-"""Build a local DocFX preview from the tracked product manuals."""
+"""Build the DocFX site from the tracked product manuals."""
 
 import argparse
+import json
 import posixpath
 import re
 import shutil
@@ -76,6 +77,11 @@ def validate(output, manuals):
     missing = expected - {urlsplit(link).path for link in pages["guide/toc.html"].links}
     if missing:
         raise ValueError(f"Missing from guide navigation: {sorted(missing)}")
+    index = json.loads((output / "index.json").read_text(encoding="utf-8-sig"))
+    indexed = {item["href"] for item in index.values()}
+    expected_index = {"index.html"} | {"guide/" + path for path in expected}
+    if indexed != expected_index:
+        raise ValueError(f"Search index differs from site: {sorted(indexed ^ expected_index)}")
     broken = []
     for path, page in pages.items():
         for link in page.links:
@@ -125,6 +131,8 @@ def main():
         shutil.copyfile(SITE / "guide.yml", stage / "guide/toc.yml")
         subprocess.run([tool, "build", "docfx.json", "--disableGitFeatures",
                         "--warningsAsErrors", "--output", str(output)], cwd=stage, check=True)
+    # DocFX records the absolute staging path here. The browser never needs it.
+    (output / "manifest.json").unlink()
     validate(output, manuals)
 
 

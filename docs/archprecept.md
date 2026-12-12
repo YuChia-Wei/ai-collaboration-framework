@@ -1,0 +1,141 @@
+# .NET 專案如何搭配 ArchPrecept
+
+[使用手冊](README.md) · [.NET 知識套件](knowledge-packages.md) · [ArchPrecept 官方手冊](https://yuchia-wei.github.io/ArchPrecept/)
+
+訂單明細的數量必須大於零。如果呼叫端可以直接寫入 `line.Quantity = 0`，即使團隊有檢查數量的規範，也可能繞過驗證。
+本章示範如何用 AICF 說明規則、用 ArchPrecept 在建置時找出寫入位置，再用測試確認拒絕修改時會發生什麼事。
+
+以下以 AICF 0.25.0 的 `dotnet` 知識包和 ArchPrecept 0.2.0 為例。兩者分開選用和升級。
+若要讓技能參考 AICF 的 .NET 規範，依[安裝說明](installation.md)選取 `dotnet` 和 `engineering-common`。
+安裝知識包不會修改專案的 NuGet 相依或啟用 Analyzer。
+
+## 先選要使用的能力
+
+| 團隊需求 | 採用方式 |
+| --- | --- |
+| 保留既有領域模型，只想在建置時檢查規則 | 在受檢專案使用 `ArchPrecept.Analyzers.Core`，依[角色映射說明](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.2.0/docs/getting-started.md)指定自有介面或型別。 |
+| 需要共用領域事件、重播或發送介面 | 按需引用 Contracts，只引用 Contracts 不會執行 Analyzer。 |
+| 想先看到一個違規如何被找出 | 跟著下方練習，同時使用 Analyzer 和 Domain 契約。 |
+| 暫不新增 NuGet 相依 | 沿用自有模型，依 AICF 的聚合規範審查修改入口，再用領域測試驗證行為。 |
+
+## 練習：找出兩個可以繞過規則的地方
+
+在空白練習目錄使用 .NET 8 或 10 SDK 和能還原上述套件的 NuGet 來源。
+下例用 PowerShell 建立類別庫。若使用 .NET 10 SDK，可將 `net8.0` 換成 `net10.0`。
+
+```powershell
+dotnet new classlib -n OrderDemo -f net8.0
+Set-Location OrderDemo
+```
+
+在 `OrderDemo.csproj` 的 `<Project>` 內加入以下內容。
+既有專案如果採用中央套件版本管理，請將版本寫在 `Directory.Packages.props`，
+並沿用原有的共用設定，避免重複引用。
+
+```xml
+<ItemGroup>
+  <PackageReference Include="ArchPrecept.Analyzers.Core" Version="[0.2.0]" PrivateAssets="all" />
+  <PackageReference Include="ArchPrecept.Contracts.Domain" Version="[0.2.0]" />
+  <AdditionalFiles Include="archprecept.project.xml" />
+</ItemGroup>
+```
+
+在同一目錄建立 `archprecept.project.xml`，選用 `ddd` 規則。
+若已有設定檔，先核對實際生效的 Profile 與角色映射。單獨調高診斷等級無法啟用未選取的規則。
+
+```xml
+<ArchPrecept version="1" profiles="ddd" namingConventions="false" />
+```
+
+將以下內容存為 `OrderLine.cs`。這裡故意開放寫入，讓你確認分析器有檢查到目標程式碼。
+
+```csharp
+using ArchPrecept.Contracts.Domain;
+
+public sealed class OrderLine(int id) : IDomainEntity<int>
+{
+    public int Id { get; } = id;
+    public int Quantity { get; set; } = 2;
+}
+
+public static class Cart
+{
+    public static void ClearLine(OrderLine line) => line.Quantity = 0;
+}
+```
+
+```powershell
+dotnet restore
+dotnet build --no-restore --no-incremental
+```
+
+在建置輸出中找下列兩個診斷。兩者預設為警告，因此建置成功也可能看到它們。
+
+| 診斷 | 位置 | 建議修改 |
+| --- | --- | --- |
+| [APDDD1025](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.2.0/docs/diagnostics/APDDD1025.md) | `Quantity` 的公開 setter | 將 setter 改成 `private set`，集中管理數量。 |
+| [APDDD1027](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.2.0/docs/diagnostics/APDDD1027.md) | `Cart` 直接修改既有明細 | 呼叫明細的領域操作。若目的是移除明細，交給訂單處理移除規則。 |
+
+沒看到預期診斷時，先確認編譯該檔案的專案已載入 Analyzer、XML 已列入 `AdditionalFiles`，
+且型別可被識別為 Entity。檢查 APDDD0001 的設定錯誤，並參考
+[APDDD0002 的檢查範圍](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.2.0/docs/diagnostics/APDDD0002.md)。
+命令列可能省略資訊等級的診斷。
+
+## 修正後，驗證業務規則
+
+用下面的內容取代 `OrderLine.cs`，再執行相同的建置指令。這次應不再出現上述兩筆診斷。
+
+```csharp
+using ArchPrecept.Contracts.Domain;
+
+public sealed class OrderLine(int id) : IDomainEntity<int>
+{
+    public int Id { get; } = id;
+    public int Quantity { get; private set; } = 2;
+
+    public bool TryChangeQuantity(int value)
+    {
+        if (value <= 0) return false;
+        Quantity = value;
+        return true;
+    }
+}
+
+public static class Cart
+{
+    public static bool ChangeLine(OrderLine line, int value) => line.TryChangeQuantity(value);
+}
+```
+
+若將 `value <= 0` 改為 `value < 0`，寫入位置仍然符合規則，零卻會被接受。
+請在測試專案用初始數量為 2 的明細分別驗證以下情境。
+
+| 輸入 | 預期回傳 | 操作後數量 |
+| --- | --- | --- |
+| 1 | `true` | 1 |
+| 0 | `false` | 2 |
+| -1 | `false` | 2 |
+
+若正式模型會記錄事件，先放入一筆待處理事件，再確認拒絕操作後原事件仍在且沒有新增事件。
+上面的簡化類別只示範數量變更。
+
+可以將下列任務交給已安裝的 [code-reviewer](skills/code-reviewer.md) 和
+[test-designer](skills/test-designer.md)，並附上實際建置輸出、設定檔與變更差異。
+
+```text
+請用 code-reviewer 對照 AGGREGATE-MUTATION-001，列出修改 OrderLine 的入口。
+說明 ArchPrecept 對每個入口檢查了什麼，標出沒有證據的部分。
+再用 test-designer 設計數量為 1、0、-1 的測試，核對回傳值與原有狀態。
+若既有模型含待處理事件，說明如何驗證拒絕時事件不變。
+```
+
+## 既有專案升級與其他 .NET 規範
+
+用相同的程式碼、SDK 和 Profile 比較升級前後的診斷。原本已採用 `ddd` 的專案升級到
+ArchPrecept 0.2.0 時，Entity 持有 `TimeProvider` 會觸發預設為錯誤的 APDDD1030。
+依 `AGGREGATE-CLOCK-001`，由應用層取得業務事實發生的時間，再將時間值傳入領域操作。
+重播歷史事件時使用事件原本記錄的時間。
+
+- [診斷與規範對照](../src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml)列出 APDDD1025～1032 能檢查的修改入口、時鐘與 I/O，以及仍需人工審查的情境。
+- [CT-005 範例](../src/knowledge/dotnet/testing/domain-contract-examples.md#optional-archprecept-020-consumer)示範五個 Contracts 套件的還原、建置與測試。實際資料庫交易與訊息投遞仍需驗證自己的介接程式。
+- [套件與規則對照](../src/knowledge/dotnet/references/policy-rationale.md#archprecept-020-domain-integration)列出各契約的用途。使用其他版本時，請核對 [ArchPrecept 的版本說明](https://github.com/YuChia-Wei/ArchPrecept/releases)。

@@ -10,6 +10,9 @@
 
 十項技能補強從初始化到驗收的交接。`dotnet@0.3.11` 說明 Rider、Roslyn、索引與 SDK 的選用邊界，並提供選用的 [Stryker.NET 變異測試實例](../src/knowledge/dotnet/testing/mutation-testing.md)。未選知識包時，仍可依團隊規定核對可用操作、建置與測試。ArchPrecept 只提供已選規則在該次分析輸入上的結果。
 
+已使用 `ddd` 的 .NET 專案可依[ArchPrecept 協作範例](archprecept.md)核對設定、
+比較升級前後的診斷，並確認哪些規則仍需透過測試驗證。
+
 ## 用一次程序集整併理解判斷方式
 
 兩個入口可以放在同一個程序集，也可以分開。先確認它們能改寫的事實與衝突條件。下圖的產品名稱只有一份，歷史回條分別屬於成功的入口。

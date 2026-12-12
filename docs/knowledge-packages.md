@@ -31,6 +31,10 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 | `engineering-common@0.4.5` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
 | `dotnet@0.3.11` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 60 個檔案 | 必要相依為 `engineering-common@0.4.5`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
 
+要在建置時檢查 .NET 領域模型，請看[搭配 ArchPrecept](archprecept.md)。
+專章示範如何選用 Analyzer 或 Contracts，從兩筆診斷找出直接寫入訂單數量的位置，
+再用行為測試驗證修改結果。選取 `dotnet` 知識包不會自動安裝這些 NuGet 套件。
+
 `.NET` 套件包含 EF Core、Dapper、PostgreSQL、Wolverine、RabbitMQ、Kafka、
 Outbox、Event Sourcing 等參考，不會因此替專案選定所有技術。
 Event Sourcing 等條件規則仍需條件成立；BDDfy／mocking 選擇仍由目標專案決定。

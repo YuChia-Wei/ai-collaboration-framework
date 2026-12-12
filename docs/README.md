@@ -11,6 +11,7 @@ AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與�
 | --- | --- | --- |
 | 第一次試用 | [下載與驗證](installation.md#1-先取得並驗證已發布封存檔) → [組裝候選子集](installation.md#5-僅組裝候選子集) → [空專案教學](installation.md#7-檢查計畫套用與復原) | 看到所選技能的入口，且 `inspect` 回報受管內容一致 |
 | 試做一項開發任務 | [用一張訂單設計兩個邊界測試](first-task.md) | 使用 `test-designer`，用可重算的預期值檢查 Agent 的回答 |
+| 檢查 .NET 領域模型 | [搭配 ArchPrecept](archprecept.md) | 能找出繞過領域操作的寫入，並驗證被拒絕的操作不改變狀態 |
 | 升級既有專案 | [更新選擇與保護輸入](installation.md#既有-managed-安裝的調整) → [工程政策升級說明](engineering-policy-upgrade.md) | 保留所需技能、自訂規則與檔案保護，知道哪些項目有變更 |
 | 建立團隊協作入口 | [初始化指南](skills/ai-context-init.md) | Agent 知道可以改什麼、怎麼驗證、哪些動作需要授權 |
 | 換模型後精簡 AGENTS.md | [評估與改寫範例](context-maintenance.md) | 減少無關的必讀文件，維持原有核准條件 |
