@@ -23,6 +23,7 @@ historical paths in retained records do not establish current availability.
 | Path | Purpose |
 | --- | --- |
 | `design/` | Source design records |
+| [Web UI design and knowledge maintenance](design/web-ui-2026-12-12/README.md) | UI/UX skill design, Web interaction and E2E responsibilities, browser evidence and the original study |
 | [Framework-next historical design](design/framework-next/README.md) | Historical redesign decisions and retained obligations; current product navigation is separate |
 | [Skill evolution design (2026-10-22)](design/skill-evolution-2026-10-22/README.md) | Authorized domain/software split: complete design, responsibility contracts, source mapping and references; local workflow/customization are separate future work |
 | [Workflow 0.22.0 design](design/workflow-0220-2026-10-25/design.md) | Issue 483 design: optional local work items, selected Board platform, migration and multi-carrier contract; remaining owner choices explicit |
