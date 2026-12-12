@@ -280,12 +280,16 @@ preset 重建 selection，必須明確加回作者才能保留。先檢查維護
 | [`engineering`](../src/profiles/engineering.yaml) | 需求、領域模型、軟體架構、規格、測試設計、診斷、實作與驗證（10） | Codex |
 | [`source-repository`](../src/profiles/source-repository.yaml) | 工程與記錄／編排 skills（14） | Codex |
 | [`collaboration`](../src/profiles/collaboration.yaml) | 工程與記錄／編排 skills，無 context 三項（14） | Codex |
-| [`complete`](../src/profiles/complete.yaml) | collaboration 加 auditor、governance；不含 init、user-story-author、workflow-records、workflow-board-experimental、實驗性 problem-frame-author（16） | Codex |
+| [`complete`](../src/profiles/complete.yaml) | collaboration 加 auditor、governance；不含 init、engineering-policy、ui-ux-designer、user-story-author、workflow-records、workflow-board-experimental、實驗性 problem-frame-author（16） | Codex |
 | [`sub-agents`](../src/profiles/sub-agents.yaml) | 六個角色，不含 skills | Codex |
 | [`sub-agents-claude`](../src/profiles/sub-agents-claude.yaml) | 六個角色，不含 skills | Claude |
 
 Preset 的精確 ID 陣列以下載 catalog 為準；若要基於 preset 增減 skill、
 knowledge 或 adapter，改用完整 JSON selection，勿以 preset 名稱猜測內容。
+
+若使用的 catalog 已包含 [ui-ux-designer](skills/ui-ux-designer.md)，可在
+`skills` 明選該 ID，保留所需的 adapter。此能力不預選於任何 preset，
+單獨使用時 `knowledge` 與 `bindings` 可留空，不必安裝瀏覽器工具。
 
 ## 4. 選擇 skill 與選擇知識是兩個獨立決定
 

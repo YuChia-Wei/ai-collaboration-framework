@@ -189,6 +189,42 @@ class ArchitectureSplitSelectionTests(unittest.TestCase):
                     "technology_profile": None, "file_types": ["markdown"], "execution_modes": ["local"]},
                 "authorities": [], "required_rule_ids": [], "required_for_coverage": False}
 
+    def test_web_design_and_review_are_opt_in_without_knowledge_on_both_adapters(self):
+        from distribution import claude, codex
+
+        name = "ui-ux-designer"
+        manifest, packages, contents = source_inventory()
+        package = packages[("skill", name)]
+        meta = package.metadata
+        self.assertEqual(meta["dependencies"], {"required": [], "optional": []})
+        self.assertIsNone(meta["configuration"])
+        self.assertFalse(meta.get("knowledge_consumption"))
+        self.assertEqual([(op["id"], op["execution"], op["instructions"]) for op in meta["operations"]],
+                         [(op, "instruction", f"references/{op}.md") for op in ("design", "review")])
+        for row in manifest["profiles"]:
+            preset = yaml_object((ROOT / row["path"]).read_bytes(), row["path"])
+            self.assertNotIn(name, preset["skills"], row["id"])
+        result = catalog.resolve_selection(self.parent_catalog, self.desired([name]))
+        self.assertEqual([(r["kind"], r["id"]) for r in result["components"]], [("skill", name)])
+        self.assertEqual(result["unavailable"], [])
+
+        row = next(r for r in manifest["components"] if r["kind"] == "skill" and r["id"] == name)
+        destinations = {item["source"]: item["destination"] for item in row["members"]}
+        blobs = {m: Blob(m, "0" * 40, "100644", contents[("skill", name, m)]) for m in package.members}
+        description = check_references(package, blobs)["description"]
+        for aid, adapter, root in (("codex", codex, ".agents"), ("claude", claude, ".claude")):
+            with self.subTest(adapter=aid):
+                path, raw = adapter.project_entry_v2(
+                    template_bytes=(ROOT / f"src/adapters/{aid}/skill-entry-v2.md.template").read_bytes(),
+                    package_id=name, package_version=package.version, description=description,
+                    destinations=destinations, configuration=meta["configuration"],
+                    metadata_version=meta["metadata_version"],
+                    knowledge_consumption=bool(meta.get("knowledge_consumption")))
+                self.assertEqual(path, f"{root}/skills/{name}/SKILL.md")
+                self.assertIn(f"{name}@{package.version}".encode(), raw)
+                for member in package.members:
+                    self.assertIn(f".ai/core/skills/{name}/{member}".encode(), raw)
+
     def test_problem_frames_is_independent_and_never_implicitly_selected(self):
         package = self.parent_catalog.packages[("knowledge", "problem-frames")]
         self.assertEqual(package.version, "0.1.0")
