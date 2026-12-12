@@ -55,8 +55,10 @@ work_item_binding:
     requires_explicit_owner_approval: true
     provider_state_alone_authorizes: false
     missing_binding: block material execution until an online GitHub Issue records
-      the scope and its workflow records explicit owner authorization
-    record_owner: workflow-mechanism
+      the scope and the selected execution record binds explicit owner authorization
+    record_owner: WORKFLOW-GATE-POLICY.md#work-item-binding-contract
+    direct: current-conversation
+    workflow: selected-native-store
     issue_authorization_or_handoff: forbidden
   merge_gate:
     mode: required

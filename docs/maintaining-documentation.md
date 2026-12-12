@@ -65,3 +65,31 @@ Git revision 與舊路徑可作為歷史來源證據，不是安裝時必須存�
 核對該版 source 與 `docs/` 的 skill 清單、操作及設定、安裝／移除、架構與資料流、
 相容性和限制。仍有落差時先修正文檔，再交付 tag；合併 main 或標記預計版號
 不等於已完成這項核對，也不代表發布。
+
+## 在本機預覽產品網站
+
+網站直接使用 Git 追蹤的 `docs/` Markdown 手冊。修改現有頁面後即可建置。
+新增頁面時，先用 `git add` 納入新檔，並在 `docs/.docfx/guide.yml` 加入對應項目。
+目錄中以 `index.md` 代表同層的 `README.md`。首頁文案在 `docs/.docfx/landing.html`。
+
+準備 Git、Python 3.11 以上版本與 .NET SDK。在儲存庫根目錄開啟 PowerShell，
+指定儲存庫外的工作目錄。第一次使用時安裝 DocFX 2.81.0。
+
+```powershell
+$Work = Read-Host '請輸入工作目錄的完整路徑'
+dotnet tool install docfx --tool-path "$Work\tools" --version 2.81.0
+```
+
+每次建置使用新的輸出目錄。建置程式會在暫存副本中轉換連結，檢查目錄是否涵蓋所有手冊，
+並驗證網站內的頁面、資源與段落連結。指向儲存庫原始檔的連結會開啟 GitHub 的 `main` 分支。
+
+```powershell
+$Preview = Join-Path $Work ("preview-" + [guid]::NewGuid())
+python -I -B docs/.docfx/build.py --docfx "$Work\tools\docfx.exe" --output "$Preview\ai-collaboration-framework"
+if ($LASTEXITCODE -eq 0) {
+    python -I -B -m http.server 4173 --bind 127.0.0.1 --directory $Preview
+}
+```
+
+開啟 `http://127.0.0.1:4173/ai-collaboration-framework/`，試著搜尋「升級」，
+再從技能目錄開啟單項說明。按 `Ctrl+C` 停止預覽。

@@ -4,7 +4,8 @@
 [知識選配](../knowledge-packages.md) · [工具型 skills 設定](../tool-skills.md) ·
 [自建／客製 skill 管理](../skill-management.md)
 
-本來源 catalog 有 23 個 skills。實際可用版本依下載的 catalog 與安裝 lock。
+下表已對照 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0)
+的 23 個技能。實際可用版本依下載的 catalog 與安裝 lock。
 先依要交付的成果選擇；不必為了使用其中
 一個就跑完整開發流程。明確指定的 skill 若在其契約範圍內，應沿用你的選擇。
 
@@ -47,6 +48,7 @@
 | 「這個專案還沒有協作入口文件」 | `ai-context-init initialize` |
 | 「既有 AGENTS 的規則、責任或 precedence 要調整」 | `ai-context-governance propose/apply` |
 | 「只確認 context 哪裡有問題」 | `ai-context-auditor audit` |
+| 「換模型後，怎麼精簡規則又不漏掉核准要求？」 | [評估、改寫與驗證範例](../context-maintenance.md) |
 | 「撰寫一份 Story，或只審查 AC-2」 | `user-story-author draft/review`（已安裝時） |
 | 「替網站規劃一條操作旅程，或看看這張畫面為什麼容易誤解」 | `ui-ux-designer design/review`（已安裝時） |
 | 「編寫系統規格與可觀察契約」 | `spec-author draft/normalize` |

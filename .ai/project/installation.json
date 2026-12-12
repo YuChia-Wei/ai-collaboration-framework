@@ -5,9 +5,9 @@
   ],
   "bindings": [],
   "catalog": {
-    "identity": "catalog:1:0.24.0:67ea9c2a1057a9b4a8826a2fdcfe9bbcbb45b4fe:c22b32acbc3c06496bcd4be20975d927c045c0ea28002996bec96489944768ba",
-    "catalog_sha256": "3b3b789bc1d46c22aa545cf9506848eadfe5655e4047c0448e719f33d552bbee",
-    "files_sha256": "1332bdbf9b3f9133d6951998adbc8769c981025a626823dc4c6b989fd6853b59"
+    "identity": "catalog:1:0.25.0:9c05034add792c1fe28f1a22e82080ab5073ce8c:717cfa943faa689e822e826ff780c3a1b83549d166e10404e88617e448e56289",
+    "catalog_sha256": "ce7ae3eceee22e8f434f76f08199f489bcb909ea36340bf4817c1c9ff5888857",
+    "files_sha256": "9ede8e576975f3df16276a2af87ee3ad36c04e9d3bd0b144e0a12d93cdc11df7"
   },
   "knowledge": [],
   "selection_version": 2,

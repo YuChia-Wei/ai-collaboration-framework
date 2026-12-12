@@ -2,151 +2,117 @@
 
 [Traditional Chinese](AGENTS.zh-TW.md)
 
-This file is the canonical English root collaboration guide. `AGENTS.zh-TW.md` is its Traditional Chinese (Taiwan) translation.
+This is the canonical collaboration guide for the AI Collaboration Framework
+source repository. For ordinary development, read the
+[source development policy](.dev/standards/SOURCE-DEVELOPMENT-POLICY.md).
+It owns validation, review, PR checks and rule maintenance.
 
-## Source Development Rules
+## Scope and authority
 
-Read [the source development policy](.dev/standards/SOURCE-DEVELOPMENT-POLICY.md)
-for ordinary source work: validation necessity, PR checks, conditional independent
-review and rule maintenance. It owns these rules; this entry supplies navigation.
-The owner's 2026-10-18 #461 decision simplifies this project's rules only;
-framework product changes under #463 require separate implementation authority.
-Release, support, credentials, protection and downstream adoption retain their
-owners. No merge or date proves CI success.
+- Within system and runtime limits, follow the user and explicit approvals,
+  then the deepest applicable `AGENTS.*`, this guide and other general documents.
+- For product work, use the editable resources in `src/`. This project's own
+  policies and records live in `.dev/`. For self-installation, identify the
+  installed target explicitly. Using a skill does not authorize changing it.
+- Make the smallest coherent change that meets the agreed outcome. Preserve
+  unrelated work. Treat implementation, commit, push, PR, merge, Issue and
+  Project changes, tag, release, publication, credential use and target
+  upgrade as separate actions unless authorized together.
+- Before writing, stop the affected action if authority is missing or
+  conflicting, scope would expand, target facts are unresolved, the fixed
+  subject changed, required evidence is unavailable or an owner decision is
+  needed. Repair ordinary in-scope implementation, test and CI failures.
 
-## Scope And Authority
+## Load context as needed
 
-- This is the source repository for a reusable AI collaboration framework, not a product application.
-- A deeper `AGENTS.*` file overrides this file in its subtree.
-- Precedence is: user and explicit approval, deeper `AGENTS.*`, this file, then other general documents.
-- Use current Git-tracked files, validated records, and live provider read-back. Historical workflows, assessments, releases, examples, and migrated records are evidence, not current state.
-- Keep source-framework, downstream target, provider, and runtime session truth separate.
-- Do not invent facts, authorization, availability, execution, validation, Issue state, or release state. Stop for unresolved owner-sensitive decisions.
+1. Start with the request, Git and worktree state, this guide and named
+   artifacts or Issues. Choose the owning policy or skill for the current step.
+2. Read its actual entry and follow applicable references. Expand only for
+   the current decision, phase, file type, finding, provider or boundary.
+   Do not preload the README, indexes, standards, references or history.
+   Limit searches in `src/`, `tests/`, `.dev/workflows/` and `.dev/assessments/`
+   to the requested scope.
+3. Verify material conclusions with tracked sources, validated records,
+   project checks or fresh provider reads. Check graph revision and coverage
+   before relying on discovery. Reindex or use an explicit tracked-file
+   fallback for missing or stale data. Empty searches cannot prove absence.
 
-- Public Epic/Feature/Story, Issue and PR content, including comments and review discussions, MUST follow [public requirement content](.dev/standards/PUBLIC-REQUIREMENT-CONTENT-POLICY.md). Keep execution authorization and handoff in the workflow mechanism, never in the Issue or PR channel; preserve functional discussion, dependencies, validation/review evidence and feature completion summaries.
+## Task routing
 
-## Execution Rules
+Check [installed selections](.ai/project/installation.json) and verify the
+actual entry before use. Use the original ID in `.agents/skills/<id>/SKILL.md`
+for Codex or `.claude/skills/<id>/SKILL.md` for Claude. Load full product
+sources only for metadata, maintenance or discrepancies. The
+[product catalog](docs/skills/README.md) includes optional packages.
+Never edit generated entries or managed `.ai/core/` files by hand.
 
-- Make the smallest coherent change that satisfies accepted scope and observable completion criteria.
-- Touch only required files; preserve unrelated user changes.
-- Treat implementation, push, pull request, merge, Issue or Project mutation, tag, release, publication, and credential use as separate actions unless authorized together.
-- Prefer deterministic tools for inventories, paths, hashes, schemas, Git identity, build, test, and receipts.
-- `failed`, `blocked-by-environment`, `not-applicable`, and `deferred-with-owner` are not `passed`.
-- Prefer an applicable and permitted IDE MCP refactoring operation.
-- Select sub-agent model and effort by task from `.ai/project/sub-agent-policy.json`, never by inheriting this conversation. Prefer deterministic tools; Codex defaults to Luna and uses Sol for substantive reasoning, Claude defaults to Haiku and uses Sonnet by task. Astra/Opus require separate explicit authorization. Check runtime overrides and actual invocation identity; missing policy or unavailable selection stops that delegation. Project model preferences are maintained separately from managed role packages; see [sub-agent management](docs/sub-agent-management.md).
-- Resolve registered sub-agent purposes through `.ai/project/sub-agent-registry.json`; verify the selected package and runtime entry before delegation. Project authoring lives under `.ai/project/sub-agents/`. Preserve unknown entries and keep upstream coverage, owner adoption, file readback and runtime activation separate. Registry records never grant framework ownership or authorize an automatic route switch.
-
-## Progressive Context Loading
-
-1. Start with the request, current Git/worktree state, this file, and explicitly named Issues or artifacts.
-2. Select one owning skill or policy, then load its canonical entry. A generated runtime entry may serve directly; reload its full source only for metadata, maintenance, or discrepancy resolution.
-3. Expand only for an applicable phase, finding, file type, provider, decision, or execution boundary.
-4. Do not preload `README.md`, all indexes, all standards, every skill reference, historical workflows, or assessment archives.
-5. Do not broad-scan `src/`, `tests/`, `.dev/workflows/`, or `.dev/assessments/` unless scope requires it.
-6. Verify material conclusions with Git-tracked evidence, current provider read-back, or repository-owned validators. No search result is not proof of absence.
-
-## Task Routing
-
-Use the original skill IDs in `.agents/skills/<skill-id>/SKILL.md` for Codex and `.claude/skills/<skill-id>/SKILL.md` for Claude. These generated entries and `.ai/core/skills/` are installed projections of editable product sources in `src/skills/`; select them through `.ai/project/installation.json`. Do not edit generated installed files. The current source distribution catalog has 23 skills; see the [skill catalog](docs/skills/README.md) for versions and responsibilities. It replaces `ddd-ca-hex-architect` with `domain-model-designer` and `software-architect`, without an alias. The four source presets that selected the old ID now select both new IDs. This source project's installation uses official GitHub Release `v0.24.0` with 16 skills, including `domain-model-designer` and `software-architect`; the retired combined architect entry is removed. Verify the actual runtime entry before invocation. Optional `ai-context-init`, `engineering-policy`, `ui-ux-designer`, `workflow-records` and `user-story-author` remain independently selectable source packages. Experimental `problem-frame-author` is available only by explicit source-package selection and is excluded from this installation. The `project-initialization` preset selects initialization separately. Installing the package supplies authoring resources, not initialized root documents. `standards-promotion@0.1.1-alpha.1` remains editable in `src/skills/` for independently copied experiments and is excluded from catalogs, presets and release products pending owner-selected validation; it is not an installed source-project route. Generated installation state is updated separately. Removed compatibility roots do not provide current executable routes.
-
-| Need | Owning route |
+| Need | Skill |
 | --- | --- |
-| AI-context audit or comparison | `ai-context-auditor` |
-| AI-context governance and reusable context maintenance | `ai-context-governance` |
-| Domain exploration/modeling or software architecture | Use [domain-model-designer](.agents/skills/domain-model-designer/SKILL.md) for domain exploration/modeling and [software-architect](.agents/skills/software-architect/SKILL.md) for software architecture (Claude: the matching `.claude/skills/<skill-id>/SKILL.md` entries). Use each installed contract; neither is an alias for the retired combined skill. |
-| Test design, code review, diagnosis, or implementation | `test-designer` / `code-reviewer` / `diagnostic-analyst` / `slice-implementer` / `local-change-implementer` |
-| Requirements, specifications, or selected compliance | `requirement-author` / `spec-author` / `spec-compliance-validator` |
-| Decisions, lessons, or pull requests | `adr-author` / `lesson-author` / `pr-author` |
-| Multi-stage software development | `software-development-orchestrator` for stage selection and specialist handoffs; source `.dev/` policy and Issue authority own workflow records and integration |
-| Initialization or upgrade of a previously published legacy package format | Retained source compatibility duty with no current portable or executable route; restore a verified source-owned procedure before execution. |
-| Historical or exceptional source release closeout | `releases/` and source release policy; no portable installed skill route. |
+| Assess or compare AI context | `ai-context-auditor` |
+| Maintain AI context and its rules | `ai-context-governance` |
+| Explore or model a domain | `domain-model-designer` |
+| Design software architecture | `software-architect` |
+| Requirements, specifications or compliance | `requirement-author`, `spec-author`, `spec-compliance-validator` |
+| Test design, review or diagnosis | `test-designer`, `code-reviewer`, `diagnostic-analyst` |
+| Implement a local change or a slice | `local-change-implementer`, `slice-implementer` |
+| Decisions, lessons or pull requests | `adr-author`, `lesson-author`, `pr-author` |
+| Coordinate connected development stages | `software-development-orchestrator` |
 
-For Issue operations, explicitly read `.ai/project/framework.json` and its
-`skills.software-development-orchestrator.issue_control` selection. Empty means
-use available authorized tools under the source GitHub policies. A selected
-project or experimental route must be available; never silently switch it.
-Standalone `local-backlog` is retired; no replacement issue-control skill is
-currently provided. Preserve existing external work references when settings change.
+- For code review read the installed entry and only applicable route and
+  finding references. For test execution resolve project commands directly.
+- Before Issue operations read `skills.software-development-orchestrator.issue_control`
+  in [.ai/project/framework.json](.ai/project/framework.json). An empty string
+  permits available authorized tools under source GitHub policy. Require any
+  explicitly selected route and preserve existing external references.
+- Before delegating, follow the [agent guardrails](.dev/contracts/AGENT-EXECUTION-GUARDRAILS-CONTRACT.md).
+  Resolve registered roles and task-specific model settings there. Keep one
+  tracked writer per worktree and independent review read-only.
 
-For source work, `.dev/standards/` continues to own source policy, GitHub work authority, release governance, U001 and the P7 deferrals. Preserve the retained source duties explicitly: source assessment persistence and terminal records; source customization and policy reconciliation; legacy CBF/SWF intake and active records; the target-selected legacy .NET 100% gate and rule resolver, only when maintaining that legacy downstream format or target (not for this framework source or its own installation); and old published-format initialization, upgrade and recovery. Duty retention does not establish tool availability. The removed legacy roots and validators that still depend on them are unavailable until a verified source-owned route is restored; they do not restore removed runtime discovery entries.
+## Workflow and change control
 
-- For AI-context placement or language changes, load `.dev/standards/AI-CONTEXT-BOUNDARY.md` and `.dev/standards/AI-CONTEXT-LANGUAGE-POLICY.md` only when applicable.
-- For code review, load the installed `code-reviewer` entry and only its applicable route and finding references.
-- `test-execution` has no required skill; resolve target-owned commands first.
-- Direct execution remains valid. Scope delegation under `.dev/contracts/AGENT-EXECUTION-GUARDRAILS-CONTRACT.md`; load a selected role's current instructions only when applicable. `.dev/contracts/ROLE-EXECUTION-CONTRACT.md` describes source execution evidence; its historical formats do not select ordinary-source procedures. Static profile presence is not invocation evidence.
+- Use a dedicated branch before material edits. For source-of-truth, AI
+  context, routing, wrappers, multi-stage or cross-session work, apply the
+  [workflow gate](.dev/standards/WORKFLOW-GATE-POLICY.md). Small bounded work
+  may stay direct. Use [assessment policy](.dev/standards/ASSESSMENT-ARTIFACT-POLICY.md)
+  for a retained read-only report.
+- In workflow mode follow [Git flow](.dev/TEAM-GIT-FLOW-RULES.MD),
+  [workflow artifacts](.dev/standards/WORKFLOW-ARTIFACT-POLICY.md) and
+  [native storage](.dev/standards/WORKFLOW-STORE-POLICY.md). For cross-session
+  transfer use the [handoff policy](.dev/standards/WORKFLOW-HANDOFF-POLICY.md).
+- Follow [public content rules](.dev/standards/PUBLIC-REQUIREMENT-CONTENT-POLICY.md)
+  for Issues, Epics, Features, Stories, PRs, comments and reviews. Keep
+  execution authorization and handoff out of those channels.
+- Before committing validate the complete message from a file under the
+  [commit policy](.dev/standards/GIT-COMMIT-POLICY.md).
 
-## Workflow And Change Control
+## Execution and evidence
 
-- Small, local, single-pass work may remain direct mode.
-- For source-of-truth, AI-context, routing, wrapper, multi-stage, or durable cross-session work, load `.dev/standards/WORKFLOW-GATE-POLICY.md`.
-- In workflow mode, follow `.dev/standards/WORKFLOW-ARTIFACT-POLICY.md` and `.dev/TEAM-GIT-FLOW-RULES.MD`; switch to the dedicated branch before material edits.
-- Daily execution storage and explicit native continuation follow [workflow storage](.dev/standards/WORKFLOW-STORE-POLICY.md). Use its explicit configuration and source CLI; the optional `workflow-records` package is not installed here. Formal artifacts stay Git-owned and historical workflow files remain provenance; no automatic discovery or Git fallback is selected.
-- A retained read-only report uses `.dev/standards/ASSESSMENT-ARTIFACT-POLICY.md`; it does not require a workflow by itself.
-- For cross-session transfer, follow `.dev/standards/WORKFLOW-HANDOFF-POLICY.md`; the checkpoint must not depend on hidden conversation state.
-- Before committing, follow `.dev/standards/GIT-COMMIT-POLICY.md` and validate the complete planned message from a message file before invoking `git commit`.
-- Merge, workflow completion, Issue closure, Project status, release allocation, publication, and target upgrade are distinct states.
+- Prefer deterministic tools for inventories, paths, hashes, schemas, Git
+  identity, builds, tests and receipts. Prefer permitted IDE MCP refactoring
+  when applicable. Never assign PowerShell automatic or reserved variables,
+  regardless of case.
+- For cross-boundary CLI execution or a saved route, read the
+  [CLI routing contract](.dev/contracts/CLI-EXECUTION-ROUTING-CONTRACT.md).
+  Never silently switch models, providers, execution surfaces, credentials
+  or permissions. Never persist a route without explicit consent.
+- Apply source policy to the actual diff before testing. Consult
+  [evidence guidance](.dev/contracts/VALIDATION-EVIDENCE-LIFECYCLE-CONTRACT.md)
+  only when interpreting earlier results. Report actual outcomes and limits.
+  Keep source, installed, runtime and provider facts separate. Configuration,
+  history and merge dates cannot prove invocation, CI success or acceptance.
 
-## Validation And Review
+## Resource ownership
 
-- Before running tests, apply the source policy's necessity decision to the actual diff, semantics and direct dependencies. An edit or file extension alone is not a local test trigger.
-- Preserve the PR hosted gate and applicable independent review. Local checks, review, hosted results and acceptance establish different facts.
-- For authorized rule changes, replace obsolete instructions at their owner. Preserve valid protections and unrelated content; do not stack priority disclaimers over conflicting operational text.
-- Keep failures and limitations visible. Do not claim an unexecuted test passed or weaken behavior merely to make a check green.
-- For delegated work, read [agent guardrails](.dev/contracts/AGENT-EXECUTION-GUARDRAILS-CONTRACT.md). Keep one tracked writer and immutable, read-only independent review; follow actual user-selected model/effort and permissions.
-- Use [evidence guidance](.dev/contracts/VALIDATION-EVIDENCE-LIFECYCLE-CONTRACT.md) only when interpreting an earlier result. Ordinary work needs no separate reuse receipt, hash inventory or acceptance ledger.
-- Verify code-graph index SHA and coverage before discovery claims. Reindex stale/missing graphs or use an explicit tracked-file fallback; search absence is not proof.
-- Never assign PowerShell automatic or reserved variables, case-insensitively; use purpose-specific names.
-
-### Historical Context — NOT AN EXECUTION TRIGGER
-
-Earlier U001/redesign and fixture-acceleration instructions are not ordinary
-source procedures. Do not load or execute them merely because they are mentioned
-in historical records. Only separately selected legacy/native/release obligations
-use their compatible revision and verified route; missing tooling remains
-unavailable and retained deferrals are not passes. Their owners retain release,
-support and recovery duties. The
-[temporary execution override](.dev/standards/FRAMEWORK-REDESIGN-EXECUTION-OVERRIDE.md)
-is historical context for those explicitly retained obligations only.
-
-## CLI And Runtime Boundaries
-
-- After higher-priority policy selects cross-boundary CLI execution, load `.dev/contracts/CLI-EXECUTION-ROUTING-CONTRACT.md`.
-- The optional binding may exist only at `.dev/ai-context/local/cli-execution-routing.yaml`; it must remain ignored, untracked, unstaged, secret-free, and outside package or provenance truth.
-- Never create or update it implicitly. Verify recovery first, then disclose the exact path, fields, `create/merge/replace` action, and secret exclusion; decline or no answer writes nothing.
-- Do not silently substitute a model, provider, execution surface, credential boundary, or permission. Static configuration does not prove current-session execution.
-
-## Stop Conditions
-
-Stop before mutation when authorization is missing or contradictory, authority cannot be resolved, the write exceeds scope, target-owned truth lacks reconciliation, required evidence cannot be proven, the fixed subject drifted, or a new owner-sensitive decision is required.
-
-Repairable implementation, test, or CI failures inside authorized scope are not owner checkpoints by themselves.
-
-## Documentation Ownership
-
-- Editable reusable resources belong in `src`; resources required by a framework capability must be included there or declared as knowledge dependencies. Every downstream package member and required runtime resource must originate in `src`. Root `tools` serves source-project orchestration and validation; product execution must not reuse it or any resource outside `src`.
-- `.dev` owns this project's records, policies and collaboration; `docs` owns product documentation. Source and installed copies may coexist because this repository develops and uses the framework.
-- Prepare reusable resources in source before separately selected self-installation/upgrade. Remove obsolete documents without experience-transfer value; preserve existing `.dev/design`, `.dev/assessments`, `.dev/requirement`, `.dev/adr` and `.dev/workflows` history in this cleanup.
-
-## Navigation And Language
-
-Use indexes only when needed:
-
-- `.ai/INDEX.MD`: generated installed content and source-tooling data.
-- `.dev/INDEX.md`: project knowledge and current records.
-- `.dev/standards/INDEX.MD`: standards navigation.
-- `docs/`: human-facing product manuals; `.dev/guides/` explains source-project work and experience.
-- `.agents/skills/README.md` and `.claude/skills/README.md`: installed skill inventories.
-
-### Root Entry Files
-
-| Path | Responsibility |
-| --- | --- |
-| `README.md` | Human-facing Traditional Chinese repository entry |
-| `README.en.md` | English repository entry |
-| `AGENTS.md` | Canonical English root collaboration guide |
-| `AGENTS.zh-TW.md` | Traditional Chinese translation |
-| `CLAUDE.md` | Thin Claude project-memory adapter |
-
-- Agent-facing execution contracts should prefer English.
-- Human-facing guides may use Traditional Chinese (Taiwan) or English.
-- Keep `AGENTS.zh-TW.md` structurally and normatively aligned; it must not add or remove rules.
+- All downstream package members and runtime resources must originate in
+  `src/`. Include required resources or declare knowledge dependencies.
+  Root `tools/` serves source orchestration and validation only.
+- Keep product manuals in `docs/` and project guidance in `.dev/guides/`.
+  For context placement or language changes consult the applicable
+  [boundary](.dev/standards/AI-CONTEXT-BOUNDARY.md) and
+  [language policy](.dev/standards/AI-CONTEXT-LANGUAGE-POLICY.md).
+  Preserve project history. Keep `AGENTS.zh-TW.md` structurally and normatively
+  aligned with `AGENTS.md`. `CLAUDE.md` imports the English original.
+- Only for explicitly selected legacy work consult
+  [retained duties](.dev/standards/SOURCE-DEVELOPMENT-POLICY.md#historical-context--not-an-execution-trigger).
+  Stop without a verified compatible procedure. For exceptional release
+  closeout use `releases/` and [source release policy](.dev/standards/AI-CONTEXT-SOURCE-RELEASE-POLICY.md).

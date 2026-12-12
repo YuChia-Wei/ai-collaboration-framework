@@ -61,6 +61,12 @@ authorizes a destination; no new record family or implicit config write.
 
 ## Establish the subject and authority
 
+For a structural change compare references, project membership and diagnostics
+on both sides. Check the adopted operation, worktree, solution, index coverage
+and permission before relying on provider evidence. Missing mandatory evidence
+stays open. Tool counts, analyzer loading and IDE inspection do not prove a
+build or preserved behavior. Check changed Git references in each relevant tree.
+
 Identify the requested files or diff, its base and reviewed revision when available,
 and any uncommitted content. Record included and excluded scope, intended behavior,
 acceptance criteria and relevant target decisions. When there is no Git revision,
@@ -119,6 +125,45 @@ Evaluate material maintainability risks through concrete consequences such as a
 broken ownership boundary or inconsistent duplicated behavior. A different valid
 design, unfamiliar library or style preference is not itself a defect.
 
+## Bounded Domain Behavior Review
+
+When the requested subject contains a domain model, inspect these paths against
+accepted target rules; this checklist does not adopt DDD or a .NET profile.
+Use the selected knowledge protocol for specialist rule coverage. A method name
+or analyzer diagnostic alone does not prove semantic enforcement.
+
+- Follow caller-side `Can*`/`Is*`/`Has*` checks into the command. Does the command
+  enforce the same precondition on every entry path, including direct/batch calls?
+- Locate each predicate/calculation's owner: entity/child/value object for owned
+  rules (including supplied external values), policy for cross-owner decisions,
+  validator for request shape and Query for display-only calculations. Does the
+  application visibly acquire external facts, or does a selected domain service
+  use an explicit port without hiding I/O inside an entity?
+- Check external mutation routes, collection aliases and mutable children. Does
+  the root protect aggregate invariants while children enforce local rules?
+  Do immutable facts and every construction path preserve valid state, including
+  any `init` usage, rather than relying solely on `required` or access labels?
+- Follow every failure after the first mutation. Can a later child/input/event
+  check leave root/child state or pending events changed? Postcondition exceptions
+  and transactions do not automatically roll back the in-memory object.
+- Identify the fact each time value describes. Does the application observe
+  now once at that fact's decision point, share it with its events, and reuse
+  the saved time on replay? Check effective dates/timezones and technical audit
+  stamps against their separate meanings.
+- Compare repeated status lists and predicates. Do names/comments match behavior,
+  and do apparently equivalent predicates have one meaning without divergence?
+- Inspect finite transition tables against all supported source states, including
+  accepted, rejected and specified no-op outcomes, state/child/event assertions
+  and duplicate/missing-row detection. Expected outcomes need accepted rules.
+- Trace reconstruction through a dedicated validated snapshot/constructor/replay
+  entry. Reject invalid identities/defaults, partial required state and usable
+  failed instances. Check historical compatibility separately from current
+  creation eligibility, no new effects/events and no public-setter bypass.
+
+Report only supported defects with the triggering path and impact. A legitimate
+alternative design, unavailable selected coverage or an unresolved business rule
+is not automatically a finding. No speculative analyzer mapping is required.
+
 ## Check upstream guarantees before judging reachability
 
 A supplied cross-step guarantee can rule out a trigger only when its accepted
@@ -146,6 +191,22 @@ revision and recheck condition; new revisions keep their own conclusions while
 prior results remain attached to their original subject.
 
 ## Evaluate tests and other evidence
+
+Look for a fault the case would miss. Challenge a live claim supported only by
+a mock, a form claim tested by hand-built HTTP, or an expectation computed by
+the subject. Check state and effects after rejection. Ask which real interaction
+requires an expensive boundary. Changing runner language alone leaves the
+boundary intact. Check a cross-language component wrapper or custom harness
+has a concrete constraint, while allowing native tests launched by shell and
+purpose-built browser/load tools. Confirm any claimed Red was discovered and
+failed for behavior before the same case went green.
+
+An empty starting history can hide a destructive refusal. Check that fixtures
+make the claimed fault observable. For mutation evidence compare the selected
+change, clean baseline, failing assertion and restoration. Flag unexamined
+survivors, missing cases and timeouts presented as assertion failures.
+Keep review read-only. For selected guidance use `member:references/mutation-testing.md`
+for diagnosis or `member:testing/mutation-testing.md` for tool results.
 
 Compare tests with observable behavior and contracts: relevant assertions, failure
 cases, isolation, boundary inputs and gaps. Follow helpers and step definitions into

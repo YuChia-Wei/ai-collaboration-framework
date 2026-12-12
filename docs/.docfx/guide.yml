@@ -1,0 +1,108 @@
+- name: 開始使用
+  items:
+  - name: 使用手冊
+    href: index.md
+  - name: 安裝與選配
+    href: installation.md
+  - name: 第一個開發任務
+    href: first-task.md
+  - name: 技能總覽
+    href: skills/index.md
+  - name: 知識套件
+    href: knowledge-packages.md
+  - name: 精簡協作規則
+    href: context-maintenance.md
+- name: 協作與任務管理
+  items:
+  - name: 初始化專案
+    href: skills/ai-context-init.md
+  - name: 評估協作規範
+    href: skills/ai-context-auditor.md
+  - name: 維護協作規範
+    href: skills/ai-context-governance.md
+  - name: 協調開發階段
+    href: skills/software-development-orchestrator.md
+  - name: 工程政策
+    href: skills/engineering-policy.md
+  - name: 架構決策
+    href: skills/adr-author.md
+  - name: 經驗紀錄
+    href: skills/lesson-author.md
+  - name: 撰寫 PR
+    href: skills/pr-author.md
+- name: 需求與設計
+  items:
+  - name: 需求分析
+    href: skills/requirement-author.md
+  - name: 使用者故事
+    href: skills/user-story-author.md
+  - name: 問題框架（實驗性）
+    href: skills/problem-frame-author.md
+  - name: 領域模型
+    href: skills/domain-model-designer.md
+  - name: 軟體架構
+    href: skills/software-architect.md
+  - name: 介面與體驗
+    href: skills/ui-ux-designer.md
+  - name: 系統規格與行為情境
+    href: skills/spec-author.md
+- name: 實作與驗證
+  items:
+  - name: 局部修改
+    href: skills/local-change-implementer.md
+  - name: 功能切片
+    href: skills/slice-implementer.md
+  - name: 測試設計
+    href: skills/test-designer.md
+  - name: 程式碼審查
+    href: skills/code-reviewer.md
+  - name: 問題診斷
+    href: skills/diagnostic-analyst.md
+  - name: 規格符合性
+    href: skills/spec-compliance-validator.md
+- name: 產品行為範例
+  items:
+  - name: 編寫產品行為說明書
+    href: product-behavior-manual.md
+  - name: 訂單與出貨
+    href: product-behavior-examples.md
+  - name: 訂閱與換帳戶
+    href: product-behavior-subscription-example.md
+- name: 團隊設定
+  items:
+  - name: 安裝子代理
+    href: sub-agents.md
+  - name: 模型與角色管理
+    href: sub-agent-management.md
+  - name: 自訂技能管理
+    href: skill-management.md
+  - name: 工具型技能設定
+    href: tool-skills.md
+- name: 工作流程
+  items:
+  - name: 工作項目與流程總覽
+    href: workflow-module-map.md
+  - name: 工作流程紀錄技能
+    href: skills/workflow-records.md
+  - name: Git 紀錄操作
+    href: workflow-records.md
+  - name: 接續工作實例
+    href: workflow-records-walkthrough.md
+  - name: Workflow Board（實驗性）
+    href: skills/workflow-board-experimental.md
+- name: 升級與復原
+  items:
+  - name: 升級工程政策
+    href: engineering-policy-upgrade.md
+  - name: 安裝操作復原
+    href: recovery.md
+  - name: 路徑長度限制
+    href: path-budgets.md
+  - name: 破壞性重裝
+    href: breaking-reinstall.md
+  - name: 舊版架構技能遷移
+    href: skills/domain-architecture-migration.md
+  - name: RC4 安裝（歷史版本）
+    href: installation-rc4.md
+  - name: 文件維護
+    href: maintaining-documentation.md

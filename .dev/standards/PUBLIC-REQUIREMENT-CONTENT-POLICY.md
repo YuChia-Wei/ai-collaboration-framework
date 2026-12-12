@@ -17,7 +17,7 @@ requirements. Public PRs are part of the Issue channel, not a workflow exception
 
 MUST NOT publish execution authorization or its approval/revision history, agent handoff,
 resume instructions or execution checkpoints in these public channels. Record
-and retrieve authorization and handoff through the target's workflow mechanism.
+and retrieve authorization and handoff through the target's selected execution records.
 An Issue system is not a substitute workflow store. If that mechanism is unavailable,
 report the missing record or blocked handoff; do not silently fall back to an Issue,
 PR, comment, or another store, and do not claim a transfer occurred.
@@ -45,9 +45,10 @@ provider, Workflow Board deployment or new storage product. Unselected historica
 records remain unchanged. Drafting or reviewing requirements never grants execution
 permission or proves implementation, adoption or acceptance.
 
-This repository uses the selected native store under
-[workflow storage](WORKFLOW-STORE-POLICY.md) for current workflow authorization
-and handoff. Historical `.dev/workflows/` files retain their provenance.
+This repository records approval according to the
+[work-item binding contract](WORKFLOW-GATE-POLICY.md#work-item-binding-contract).
+Use the [native store](WORKFLOW-STORE-POLICY.md) for durable workflow handoffs.
+Historical `.dev/workflows/` files retain their provenance.
 Live Issues retain requirement scope and functional status, and Project fields
 retain their existing planning responsibilities. A conversation can supply the
 owner decision; capture necessary continuation evidence in the workflow, never

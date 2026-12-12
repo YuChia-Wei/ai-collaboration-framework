@@ -25,10 +25,9 @@ obligation is explicitly selected.
 
 ## Eight source rules
 
-1. Bind material work to the authorized online Issue, owning capability and
-   bounded acceptance. Keep Issue, Project, execution, integration, publication
-   and adoption states separate. Small single-pass work may use direct mode;
-   durable transitions needing unique coordination state use one source workflow.
+1. Bind material work to an online Issue and explicit owner approval under the
+   [workflow gate](WORKFLOW-GATE-POLICY.md#work-item-binding-contract). Keep
+   planning, execution, integration, publication and adoption distinct.
 2. Use a dedicated branch and one tracked writer per worktree; preserve unrelated
    changes. Edit the actual source owner within authorization. Keep project
    configuration and released support with their owners; do not invent tooling.
@@ -202,27 +201,15 @@ Do not broaden this work into rewriting all repository history.
 
 ## Delegation and work records
 
-A bounded assignment names owning skill, input revision, scope, permissions,
-non-goals, result, stop conditions and integration owner. Select explicit model/effort by task under `.ai/project/sub-agent-policy.json`;
-never inherit the parent model as a fallback. Luna/Haiku are routine defaults,
-Sol/Sonnet serve substantive reasoning, and Astra/Opus require separate explicit
-authority. Never infer spending or privilege permission from a role name or available model. Configuration is
-not proof of actual runtime identity, usage or billing. Keep one tracked writer
-per worktree and a read-only reviewer on the immutable subject.
+Before delegation, follow the [agent guardrails](../contracts/AGENT-EXECUTION-GUARDRAILS-CONTRACT.md)
+for task, model, permissions, isolation and evidence. The project owns these
+settings separately from managed packages.
+For role execution evidence, consult the [role contract](../contracts/ROLE-EXECUTION-CONTRACT.md).
+Its historical formats do not select ordinary procedures.
 
-Use the selected native workflow/task identity fields in
-[workflow artifacts](WORKFLOW-ARTIFACT-POLICY.md) and the explicit configuration,
-complete references and source CLI of [workflow storage](WORKFLOW-STORE-POLICY.md)
-when workflow mode is needed.
-Check changed records, not every historical workflow. A
-[handoff](WORKFLOW-HANDOFF-POLICY.md) records source/branch, authority, completed
-and pending work, actual results, limitations and the next action.
-Daily execution uses that source-selected SQLite authority; formal artifacts stay
-Git-owned. Historical snapshots remain provenance, and explicit native
-continuation is separate from archive import. No automatic historical migration
-or Git fallback is selected.
-Graph discovery needs known source identity/coverage or an explicit tracked-file
-fallback. Never assign PowerShell automatic/reserved variables.
+Use the [workflow gate](WORKFLOW-GATE-POLICY.md) to select the record.
+Check changed records only. Follow the [handoff policy](WORKFLOW-HANDOFF-POLICY.md)
+when transferring unfinished work.
 
 ## CI and publication boundaries
 
@@ -239,6 +226,17 @@ rule requiring an absent path-filtered check with its owner; never fabricate
 success or silently change protection.
 
 ## Historical context — NOT AN EXECUTION TRIGGER
+
+Retained responsibilities include assessment persistence and terminal records,
+source customization and policy reconciliation, active legacy CBF/SWF intake
+and records, and initialization, upgrade and recovery of previously published
+formats. The legacy .NET 100% gate and rule resolver apply only when maintaining
+a downstream format or target that selected them. They never apply to this
+source repository or its own installation. Preserve U001 and P7 deferrals.
+The [redesign override](FRAMEWORK-REDESIGN-EXECUTION-OVERRIDE.md) and fixture
+acceleration instructions supply history only. Use a verified compatible
+source procedure for a selected obligation. Removed roots and dependent
+validators remain unavailable until restored.
 
 The [pre-simplification policy](https://github.com/YuChia-Wei/ai-collaboration-framework/blob/ba28cdbc3d7001dfb101cacba5e8f71406919797/.dev/standards/SOURCE-DEVELOPMENT-POLICY.md)
 records earlier cutover dispositions. Legacy aggregate/critical gates, packet,

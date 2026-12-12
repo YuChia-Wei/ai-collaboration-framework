@@ -4,17 +4,21 @@ The [source development policy](SOURCE-DEVELOPMENT-POLICY.md) owns current
 validation, review and PR requirements. This document owns execution-record
 selection and continuation; selecting a workflow does not select more tests.
 
-This policy defines when an agent should create workflow artifacts proactively instead of using direct mode.
-
 ## Default Modes
 
-| Mode | Use |
-| --- | --- |
-| Direct mode | Conversation, exploration, or small single-pass work that does not need a durable source-project execution record. |
-| Assessment mode | Read-only analysis that needs a durable report but does not authorize remediation or execution tracking. |
-| Workflow mode | Authorized execution that changes source-of-truth, crosses skill boundaries, or needs durable execution-task tracking. |
+Choose the record by the state the work must preserve. Evaluate each
+independently deliverable outcome once, even if it uses several skills.
 
-Mode is determined by intent, mutation, and execution tracking, not by the number of analysis steps alone. A transient read-only analysis may use multiple passes or sub-agents in direct mode when it does not write a repository report, mutate repository files, or perform remediation. A user request for a "report" means a durable repository artifact only when the user asks to save, persist, land, or otherwise retain it in the repository. Persistence by itself selects assessment mode, not workflow mode.
+| Situation | Execution record |
+| --- | --- |
+| Conversation, exploration or read-only analysis returned in chat | Direct, including multiple passes and read-only delegation |
+| A requested repository report without remediation or execution tracking | [Assessment](#assessment-mode) |
+| Bounded changes with no separate approval, handoff or recovery state | [Direct](#direct-mode-is-enough) |
+| Execution requiring unique durable state | [Workflow](#must-create-a-workflow) |
+
+A request for a report alone calls for a conversation response. Persist it
+only when asked to retain it. Confirm [authorization](#work-item-binding-contract)
+before starting material changes in either execution mode.
 
 ## Independent Delivery Decisions
 
@@ -37,11 +41,11 @@ Keep work-management state distinct from repository execution state. A planning
 word, a detailed breakdown, or a multi-step conversation does not by itself
 authorize repository work or create a workflow.
 
-| State | Durable home | Repository execution consequence |
+| State | Record | Repository execution consequence |
 | --- | --- | --- |
 | Conversation and exploration | The conversation only. | No branch, execution record, commit, or pull request. |
 | Candidate work and unapproved plan | For this source repository, a GitHub Issue; GitHub Projects provide the priority and status views. | The tracker item records possible work but does not authorize execution merely by existing or changing provider state. No repository branch or pull request is created merely to record it. |
-| Authorized execution | An online GitHub Issue recording material requirement scope, with authorization and handoff recorded through the workflow mechanism. | Create the dedicated branch before the selected execution record or material repository edits. Bind the workflow and pull request to the Issue; never fabricate a tracker identifier or infer authorization from provider state. |
+| Authorized execution | An online Issue for material scope and explicit approval in the [selected record](#work-item-binding-contract). | Switch to a dedicated branch before material edits or workflow creation. Bind any workflow and PR to the applicable Issue. |
 | Integrated repository fact | `main`, after the required pull request is merged. | Do not describe branch-only or tracker-only work as integrated repository truth. |
 
 GitHub Issues and Projects are this repository's selected work-management
@@ -58,53 +62,38 @@ overloading an `in_progress` workflow.
 Do not open an Issue or User Story solely to schedule, run, or record validation
 of already-defined behavior. Record release-candidate acceptance, upgrade trials,
 and other pre-release checks in the release preparation workflow. Record other
-validation-only work in the owning execution workflow or its verification tasks.
+validation-only work in the owning direct or workflow record.
 Retain the selected subject, scenarios, results, and outstanding evidence there.
 
 When validation discovers a concrete product defect or a missing user outcome,
 track that product change under the normal Issue rules and link the evidence.
-The verification tasks and release acceptance evidence remain in the workflow.
+Keep validation evidence in the selected record.
 
 ## Work-Item Binding Contract
 
-A valid work-item binding serves two purposes together:
+Material work changes a product, an adopted rule, installation, release or
+another source of truth. It requires an online Issue for scope and explicit
+owner approval for execution. A tracker state, a proposal or a plan cannot
+supply that approval. Apply the source [binding and merge policy](GITHUB-WORK-MANAGEMENT-POLICY.yaml).
 
-1. trace the execution and pull request to the approved work outcome; and
-2. preserve evidence that the owner authorized that outcome for execution.
+Record the Issue reference, authorized outcome, limits and actual owner
+decision before work starts. Reuse an existing decision only within its scope.
 
-An Issue, Project field, provider event, or provider state never authorizes
-execution by itself. The binding becomes authorization evidence only when the
-owner's explicit approval is captured in the workflow mechanism and bound to
-the requirement. A conversation may supply the decision, but the Issue system
-MUST NOT store authorization or handoff, including in comments. Follow the
-[public requirement content policy](PUBLIC-REQUIREMENT-CONTENT-POLICY.md). The workflow remains execution truth and `main` remains
-integrated repository truth.
+- **Direct:** Keep that binding in the current conversation. When the request
+  already identifies the scope and approval, use it directly. No separate
+  workflow artifact is needed.
+- **Workflow:** Capture the binding in the [native record](WORKFLOW-STORE-POLICY.md).
+  If direct work develops a durable handoff or approval checkpoint, transfer
+  the decision and remaining scope there before continuing across that boundary.
 
-Targets select a provider-neutral binding mode:
+If authority cannot be verified, stop the affected work. Never record execution
+approval or handoff in an Issue, PR or comment. See the
+[public content policy](PUBLIC-REQUIREMENT-CONTENT-POLICY.md).
 
-- `required`: an approved work item must be bound before execution;
-- `optional`: a binding is preferred but explicit owner authorization may be
-  recorded through the workflow without an Issue binding; or
-- `disabled`: no work-item binding is used and authorization is recorded
-  through the workflow mechanism, outside the Issue system.
-
-Targets separately select whether pull-request integration enforces the
-binding as `required`, treats it as `optional`, or leaves the merge gate
-`disabled`. This source repository selects `required` for both material
-work-item binding and the merge gate in
-`.dev/standards/GITHUB-WORK-MANAGEMENT-POLICY.yaml`.
-An owner authorization remains necessary, but it never removes the requirement
-to create and bind an online Issue before material work begins.
-
-For software-development work, activation is intent-based. A high-level request
-that spans planning, requirements, design, implementation, testing, review, or
-closeout may activate the repository's development orchestration without the
-user naming an orchestration skill. The restored `software-development-orchestrator`
-coordinates stage selection and specialist handoffs. This source project owns
-workflow records, source policy and Issue authority; the skill supplies no record
-store or replacement source policy. Determine stages from the
-requested outcome, current artifacts, repository policy, and approval state,
-not from skill names alone.
+Downstream targets choose their own binding and merge modes independently.
+Required binding needs an approved item, optional binding prefers one and
+disabled binding uses none. Each target still records authorization through
+its selected mechanism outside public channels.
 
 ## Delivery Cohesion For Multiple Work Items
 
@@ -132,14 +121,14 @@ than one Issue. Issue count is traceability input, not delivery cardinality.
 
 ## Must Create a Workflow
 
-Create a durable workflow in the selected store only when execution is
-authorized, or the owner requires durable cross-session execution tracking,
-**and both of these tests pass**:
+For authorized work, create a workflow in the selected store when **both**
+conditions hold. An explicit owner requirement for durable tracking counts
+as state that must be preserved.
 
 1. The workflow will preserve unique approval, coordination, execution,
    handoff, external-lifecycle, or recovery state that is not adequately owned
-   by an Issue, ADR, assessment, commit, pull request, release record, or the
-   conversation.
+   by the current conversation or an appropriate existing record. Respect
+   the public content boundary when considering which record can hold it.
 2. At least one material execution condition applies:
    - independently meaningful stages need status or approval checkpoints;
    - cross-skill, cross-owner, sub-agent, host, runtime, or session handoff is
@@ -179,9 +168,8 @@ be named, return to direct mode.
 Direct mode is acceptable when all of these are true:
 
 - the change is one coherent, bounded execution unit;
-- only one skill is needed;
-- an Issue, ADR, assessment, commit, pull request, release record, or the
-  conversation adequately owns any required decision trail;
+- the [binding](#work-item-binding-contract) is satisfied and the existing
+  records cover the needed decisions;
 - no independently resumable task state, approval transition, or external
   lifecycle must be preserved;
 - validation can be completed in the same turn.
@@ -191,12 +179,9 @@ within one ownership and validation boundary. Conversely, a one-file change may
 need workflow mode when it carries an external lifecycle or durable approval
 checkpoint.
 
-Transient read-only analysis is also direct mode even when it is multi-stage or uses sub-agents, provided that all of these are true:
-
-- the result is returned only in the conversation;
-- no durable report or workflow artifact is written to the repository;
-- no repository file is mutated;
-- no finding is remediated.
+Multiple skills can contribute within that boundary. For example, diagnosing
+and correcting one defect in the same turn can stay direct. A diagnosis that
+needs an independently resumable handoff for the fix requires a workflow.
 
 Creating or refining a selected external tracker item does not by itself change
 the repository mode. It must remain within the owner's authorization for that
@@ -284,24 +269,10 @@ inputs forward without repeating authoring stages. Record actual authority in
 the existing work record. Neither a workflow nor a plan grants provider writes,
 credentials, installation or publication permission.
 
-Before any test, apply the necessity and high-cost trigger rules in
-[source development policy](SOURCE-DEVELOPMENT-POLICY.md#decide-before-running-a-test).
-There is no default unit-plus-integration obligation for every edit and no
-test-execution skill or legacy target profile to load for ordinary source work.
-Use actual project commands and existing evidence. Required acceptance cannot
-be replaced by a cheaper claim; absent infrastructure remains a limitation.
-
-## Selected long-running work
-
-Choose an execution surface only after establishing why the test is needed.
-Keep relevant inputs stable, isolate writers and set a bounded command/timeout.
-Use direct execution or a bounded delegate within authorization; duration does
-not create another gate, packet, lease, external platform or report schema.
-Independent review still runs against an immutable commit under source policy.
-For delegated long-running work, use the available completion callback/event
-rather than repeated polling. Retain the command, source, outcome, limitations
-and available duration in the existing record. Interrupted, timed-out, drifted
-or incomplete execution is not passed. Investigate before any affected rerun.
+Use the [source validation rules](SOURCE-DEVELOPMENT-POLICY.md#decide-before-running-a-test)
+for test selection and [execution and retries](SOURCE-DEVELOPMENT-POLICY.md#reuse-and-stop-conditions)
+for long-running work. Retain available duration and limitations in the
+existing record. A workflow stage adds no test gate.
 
 ## Closeout
 

@@ -2,7 +2,7 @@
 
 [安裝手冊](installation.md) · [團隊採用與命令](skills/engineering-policy.md) · [技能目錄](skills/README.md)
 
-本頁以 v0.25.0 的來源內容說明工程政策與技能交接的變更。請以手上套件的 catalog、engine pin、來源提交與 lock 判斷實際能力。
+本頁以 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0) 說明工程政策與技能交接。既有專案請先核對[升級與選擇檔](installation.md#既有-managed-安裝的調整)，再決定是否調整團隊規則。只要整理 AGENTS.md 時，可直接參考[協作入口維護範例](context-maintenance.md)。
 
 ## 這一版帶來什麼
 

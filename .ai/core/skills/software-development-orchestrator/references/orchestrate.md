@@ -43,6 +43,21 @@ migrate items, change their provider references or grant permission.
 
 ## Resolve capabilities and sequence stages
 
+For affected operations resolve team requirements first. If adopted, use
+engineering-policy with the team's explicit decision. Required means stop
+dependent work without an eligible match. Prefer a verified preferred route,
+use optional ones only for a concrete need and never run disabled routes.
+Local preferences can order approved alternatives only. Ignore them in CI.
+Probe the current worktree, revision, solution, operation and permissions anew
+after edits, upgrades or host changes. Stale or empty indexes prove no absence.
+For docs alone, avoid IDE setup. Keep required build and test gates independent.
+
+Start with one capable everyday model and bounded context. Reuse verified
+facts until affected. On quota exhaustion, missing models or restricted
+services, continue deterministic work and explicitly allowed alternatives.
+Retain required independent checks. Escalate only for a named unresolved risk
+within approved cost and data boundaries. Retry after a relevant change only.
+
 Plan only the stages needed to reach the accepted outcome. For each, identify
 its goal, inputs, output, owner, dependencies, check and pending decision. Already
 accepted requirements, designs and specs are inputs; do not repeat their authoring
@@ -70,6 +85,7 @@ operation contract. The defaults below apply when installed.
 | What value, behavior or business policy should the product deliver? | A clarified requirement, PRD or Feature with observable acceptance and any decision still owed by the stakeholder. | `requirement-author` |
 | How should this user outcome be split, expressed or reviewed as a Story? | A Story plan, draft, normalized Story or review of the whole Story or selected acceptance criteria. | `user-story-author` |
 | Who owns a business rule, state change or consistency requirement? | Clarified domain language, a model or a review of its responsibilities and invariants. | `domain-model-designer` |
+| How can someone find an action on a website, understand its result and recover from a mistake? | A proposed journey, responsive layout and observable states, or a critique of the supplied interface. Leave implementation and test design with their owners. | `ui-ux-designer` |
 | Which structure or mechanism can meet the accepted behavior and quality constraints? | A design or review of dependencies, ports and integration mechanisms. Refer any required business-rule change to its owner. | `software-architect` |
 | How should general contracts or representative product histories be expressed? | A scoped System Specification or directly authored Behavior Scenarios, embedded or standalone, using existing sources, IDs and confirmation states. The product behavior manual links both for human reading. | `spec-author` |
 | Is a proposed mechanism feasible? | Evidence from an authorized lookup or bounded experiment with success and refutation signals and a stopping condition. | Direct investigation under project policy |
@@ -148,36 +164,29 @@ action. A plan, diagnosis, review or installed capability supplies no additional
 permission. Push, PR, merge, release, provider writes, credentials and adoption
 use their actual owners and separately applicable authorization.
 
-Before delegation, select the least costly model and supported reasoning effort
-sufficient for the concrete task under the target's adopted model policy. Prefer
-deterministic tools for mechanical work. Include task category, model, effort,
-selection reason and existing authority in the handoff. Never substitute parent
-inheritance for missing selection. Reconcile runtime profile/environment overrides
-and confirm actual invocation identity; static selection is not availability or
-billing evidence. Use fresh bounded context when full-history forks cannot change
-model. Missing policy or unavailable choice stops that delegation. Escalation
-outside the approved model/effort range needs explicit authority. Keep rapid model
-preferences project-owned, separate from managed skill/role bytes; package updates
-do not adopt or replace them. Reuse an existing approved choice without asking again.
+Apply the selected specialist skill in the current session when it can complete
+the stage with the context and authority already available. Prefer deterministic
+tools for mechanical work. Honor explicit executor choices and the target's
+writer and independent-review rules.
 
-When the target has selected a sub-agent resource registry, resolve the purpose
-and adapter through its explicit route before selecting the model. Verify the
-project package and runtime projection or the selected installed framework entry.
-Keep custom authoring outside managed core. An overlapping upstream capability
-is a comparison candidate, not automatic replacement authority. Use the selected
-resource manager for project-entry adoption/rebinding and the installation owner
-for managed drift; preserve baseline, local intent and unknown entries. Coverage,
-owner adoption, file readback and runtime discovery are distinct observations.
+For example, one executor can change a behavior, its callers and its tests as
+one slice. If the user assigns that slice to a worker, keep it together there.
+When the target requires independent review, give the reviewer the fixed change
+and acceptance criteria separately from the author's work.
 
-Give each specialist or delegated worker a bounded handoff: goal and non-goals,
-source/artifact identities, accepted decisions and current approval, owned
-paths/operations, expected output and check, dependencies, stop conditions and
-the integration owner. Include workflow/task IDs only when the project selected
-them. Load any applicable target delegation or role contract. Do not fabricate
-an invocation, model identity, independence or result from a dispatch description.
+Delegate when required or when an isolated assignment offers a concrete benefit,
+such as investigating two independent upgrade paths in parallel. For a delegated
+assignment, follow the [worker selection and handoff instructions](delegation.md).
 
-Apply the selected specialist instructions directly or genuinely delegate when
-supported and useful. Review its actual result against the stage criteria before
+Before splitting, assign one integrator and owners for shared solutions,
+packages, assembly wiring, contracts, acceptance scripts, CI and Git. Isolate
+writers. Agree on handoff checks and integration order. Check each proposed
+commit against its own tree for references, projects and runnable test entries.
+At significant milestones restore cleanly and build or run affected tests.
+Verify the integrated tip against all required gates. Keep worker, commit,
+tip and hosted results distinct even when a later change repairs the tip.
+
+Review the stage result against the stage criteria before
 dependent work. Preserve domain findings and uncertainty; an aggregate summary
 must not replace the specialist's evidence with the orchestrator's assertion.
 Reconcile conflicting outputs with their owner rather than silently choosing

@@ -28,6 +28,8 @@ problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱�
 
 ## 範例請求
 
+不確定該直接使用一項技能還是協調多個階段時，請看[從訂單測試設計延伸到實作和驗證](../first-task.md#下一步取決於還缺什麼)。
+
 使用 `software-development-orchestrator orchestrate`，以既有需求、架構決策與驗收條件規劃並推進這個 API 變更；保留每個外部寫入的授權邊界和未解決 owner 決定。
 
 ## 知識
