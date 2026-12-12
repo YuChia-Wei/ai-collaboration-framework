@@ -1,0 +1,37 @@
+{
+  "build": {
+    "content": [
+      {
+        "files": [
+          "index.md",
+          "toc.yml",
+          "guide/**/*.md",
+          "guide/toc.yml"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "mark.svg",
+          "layers.svg"
+        ]
+      }
+    ],
+    "template": [
+      "default",
+      "modern",
+      "theme"
+    ],
+    "globalMetadata": {
+      "_appName": "AICF",
+      "_appLogoPath": "mark.svg",
+      "_appFaviconPath": "mark.svg",
+      "_appTitle": "AI Collaboration Framework",
+      "_lang": "zh-Hant",
+      "_disableContribution": true,
+      "_enableSearch": true,
+      "_appFooter": "AI Collaboration Framework　·　<a href=\"https://github.com/YuChia-Wei/ai-collaboration-framework\">GitHub</a>"
+    }
+  }
+}

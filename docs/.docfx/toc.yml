@@ -1,0 +1,10 @@
+- name: 使用手冊
+  href: guide/
+- name: 安裝指南
+  href: guide/installation.md
+- name: 技能目錄
+  href: guide/skills/index.md
+- name: 知識套件
+  href: guide/knowledge-packages.md
+- name: 工作流程
+  href: guide/workflow-module-map.md
