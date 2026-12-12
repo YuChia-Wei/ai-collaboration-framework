@@ -108,6 +108,9 @@ Local snapshot 的來源 SHA、版本標籤與證據另行核對，不會因本�
 
 ### .NET generation
 
+要將 .NET 規範用於建置檢查，請參考[搭配 ArchPrecept](archprecept.md)。
+可以直接在既有專案選用 Analyzer，無須先安裝下列程式碼生成工具。
+
 v0.25.0 的 Framework ZIP 在 `generation/` 提供 .NET 範本、SnippetTool 與格式化腳本。
 只安裝協作技能時可直接跳到[目錄規則](#2-目錄與工作目錄規則)。需要 .NET 工具時，可另行安裝至
 既有專案。以下 `$PackageRoot` 是已解壓成品，`$ProjectRoot` 請填入既有專案的

@@ -10,6 +10,8 @@
     href: skills/index.md
   - name: 知識套件
     href: knowledge-packages.md
+  - name: .NET 與 ArchPrecept
+    href: archprecept.md
   - name: 精簡協作規則
     href: context-maintenance.md
 - name: 協作與任務管理

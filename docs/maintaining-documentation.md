@@ -66,6 +66,21 @@ Git revision 與舊路徑可作為歷史來源證據，不是安裝時必須存�
 相容性和限制。仍有落差時先修正文檔，再交付 tag；合併 main 或標記預計版號
 不等於已完成這項核對，也不代表發布。
 
+## 從 Markdown 更新線上手冊
+
+修改 `docs/` 或 `.github/workflows/documentation.yml` 後，送往 `main` 的 PR
+會執行 [Documentation](https://github.com/YuChia-Wei/ai-collaboration-framework/actions/workflows/documentation.yml)
+建置。先看 **Build and check the manual**，依錯誤訊息修正目錄、連結、段落錨點或搜尋索引。
+PR 的建置不會改動[線上網站](https://yuchia-wei.github.io/ai-collaboration-framework/)。
+
+合併後，工作流程從 `main` 重新建置。驗證成功才會將該次的靜態檔案直接交給
+GitHub Pages，省去提交 HTML、建立 tag 或發布套件的步驟。網站只包含手冊與網站資源。
+連到 `src/` 等位置的連結仍在 GitHub 開啟。
+
+需要重新部署時，在 **Actions → Documentation → Run workflow** 選取 `main`。
+確認 **Publish to GitHub Pages** 成功後，從該次執行的網站連結開啟修改過的頁面，
+再用搜尋確認能找到新內容。若建置失敗，前一版網站會繼續提供服務。
+
 ## 在本機預覽產品網站
 
 網站直接使用 Git 追蹤的 `docs/` Markdown 手冊。修改現有頁面後即可建置。
