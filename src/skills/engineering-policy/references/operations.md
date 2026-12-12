@@ -88,7 +88,9 @@ otherwise document a permitted alternative. `optional` is discretionary.
 has no default provider. A personal preference may only reorder approved matches.
 
 Run `resolve --policy FILE --operation rename --solution App.slnx --run NONCE
---observations FILE` with a fresh run ID. Supply `--prefer ID` per invocation
+--observations FILE` with a fresh run ID. Name an existing, direct solution
+file relative to the repository, with exact spelling and no linked path or
+parent traversal. Supply `--prefer ID` per invocation
 from local, untracked preferences. CI must pass `--ci` and ignores preferences.
 Capture the actual provider's repository, solution, revision, SDK compatibility,
 index coverage including unsaved changes, exact support and authorization anew.

@@ -7,11 +7,12 @@ from pathlib import Path
 import posixpath
 import re
 import shlex
+import stat
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 DEFAULTS = Path(__file__).with_name("defaults.json")
 TOKEN = r"[a-z0-9][a-z0-9.-]*"
 
@@ -177,6 +178,9 @@ def message_errors(message, policy, args):
 
 def node_entries(value, label, limits):
     """Recognize direct node invocations, never execute or expand shell text."""
+    if "\n" in value or "\r" in value or chr(96) in value:
+        limits.append(f"{label} needs separate command review")
+        return
     lexer = shlex.shlex(value, posix=False, punctuation_chars=";&|<>()")
     lexer.whitespace_split = True
     lexer.commenters = ""
@@ -280,6 +284,26 @@ def check(args, info):
             "checked" if any(r["status"] == "checked" for r in rows) else "pre-adoption", "results": rows}
 
 
+def solution_path(root, value):
+    """Match only direct, repository-relative files, including on Windows RAM disks."""
+    relative = Path(value)
+    require(not relative.anchor and relative.parts and ".." not in relative.parts,
+            "expected repository-relative solution")
+    current = root
+    for part in relative.parts:
+        require(":" not in part and not part.endswith((" ", ".")), "ambiguous solution path")
+        # A directory listing checks spelling without GetFinalPathNameByHandle,
+        # which is unavailable on some otherwise usable Windows volumes.
+        require(any(entry.name == part for entry in current.iterdir()), "wrong solution path")
+        current /= part
+        info = current.lstat()
+        require(not stat.S_ISLNK(info.st_mode)
+                and not getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT,
+                "linked solution path")
+    require(stat.S_ISREG(info.st_mode), "wrong solution")
+    return relative.as_posix()
+
+
 def resolve(args, policy):
     spec = policy["capabilities"].get(args.operation)
     if not spec or spec["mode"] == "disabled":
@@ -287,10 +311,8 @@ def resolve(args, policy):
     require(args.run and args.solution and args.observations, "supply run, solution and observations")
     observed = parse(args.observations.read_bytes())
     root = Path.cwd().resolve()
-    solution = (root / args.solution).resolve(strict=True)
-    require(solution.is_relative_to(root) and solution.is_file(), "wrong solution")
     expected = {"root": str(root), "head": revision("HEAD"), "run": args.run,
-                "solution": solution.relative_to(root).as_posix(), "operation": args.operation}
+                "solution": solution_path(root, args.solution), "operation": args.operation}
     fields(observed, [*expected, "providers"], [*expected, "providers"])
     require(all(observed[k] == v for k, v in expected.items()), "stale or wrong operation context")
     providers = observed["providers"]

@@ -106,12 +106,14 @@ class EngineeringPolicyTests(unittest.TestCase):
         (self.root / "unit.mjs").touch()
         (self.root / "package.json").write_text(json.dumps({"scripts": {
             "test": "node unit.mjs && node missing.mjs",
+            "multiline": "node unit.mjs\nnode not-present.mjs",
             "other": "node unit.mjs | custom-runner"}}))
         self.git("add", "package.json", "unit.mjs")
         self.git("commit", "-m", "test(core): chain commands")
         row = self.check("--commit", "HEAD", code=1)["results"][0]
         self.assertIn("package.json -> missing missing.mjs", row["errors"])
         self.assertTrue(any("other" in reason for reason in row["limits"]))
+        self.assertTrue(any("multiline" in reason for reason in row["limits"]))
 
     def test_ancestry_not_backdating_on_another_branch(self):
         self.policy["legacy_history_tip"] = self.base
@@ -167,6 +169,9 @@ class EngineeringPolicyTests(unittest.TestCase):
 
         self.assertEqual(resolve("--prefer", "sdk")["eligible"], ["sdk", "ide"])
         self.assertEqual(resolve("--prefer", "sdk", "--ci")["eligible"], ["ide", "sdk"])
+        for bad in ("sub/../App.slnx", "../App.slnx", str(self.root / "App.slnx")):
+            with self.subTest(solution=bad):
+                resolve("--solution", bad, code=2)
         obj["providers"]["ide"]["fresh"] = False
         self.assertEqual(resolve()["eligible"], ["sdk"])
         obj["providers"]["sdk"]["supported"] = False
