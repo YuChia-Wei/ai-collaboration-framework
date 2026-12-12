@@ -2,7 +2,7 @@
 
 [Skill 目錄](README.md) · [安裝與復原](../installation.md) · [完整命令契約](../../src/skills/engineering-policy/references/operations.md)
 
-來源候選 `engineering-policy@0.1.2`。團隊可獨立選用 Git 訊息、提交檔案與工具能力檢查。只需 Python 3.11 以上的 3.x 與 Git，不依賴來源庫、IDE、網路或選配知識。版本與可信度以實際取得的 catalog、安裝 lock 及受管檔案核對為準。
+來源版本 `engineering-policy@0.1.2`。團隊可獨立選用 Git 訊息、提交檔案與工具能力檢查。只需 Python 3.11 以上的 3.x 與 Git，不依賴來源庫、IDE、網路或選配知識。版本與可信度以實際取得的 catalog、安裝 lock 及受管檔案核對為準。
 
 ## 安裝、採用與拒用
 

@@ -545,11 +545,12 @@ destination collision 即使 bytes 相同也拒絕。重裝不是自動修復缺
 目前 `project_edits.path` 僅接受以下精確路徑：
 
 - `AGENTS.md`、`AGENTS.zh-TW.md`、`CLAUDE.md`、`README.md`、`README.en.md`
-- `.ai/INDEX.MD`、`.ai/project/installation.json`
+- `.ai/INDEX.MD`、`.ai/project/installation.json`（舊布局遷移時用 `.ai/custom/installation.json`）
 - `.agents/skills/README.md`、`.claude/skills/README.md`
 - `.codex/config.toml`、`.claude/settings.json`
 
-這是保護性相容性收斂：舊版接受的其他 project edits 現在回報
+編輯已保存的 selection 時，依目前解析出的布局選用搬移前的路徑，兩個路徑不能互換。
+舊版接受的其他 project edits 現在回報
 `project-edit-boundary`，須另由專案編輯處理；request 欄位、API 與 lock 版本不變。
 清單不是可整份重設的授權。必須逐項保留既有團隊規則、自訂 skill 引用與設定，
 僅修改已審閱的安裝差異。其他位置的 selection／導航仍可由專案自行維護，
@@ -613,7 +614,7 @@ v0.20.1 修正舊 adapter template 的相容性驗證，保留原始 digest 比�
 
 若所選 catalog 含 [engineering-policy](skills/engineering-policy.md)，可獨立選配。
 沿用團隊原有決策與拒用設定，另比對版本、摘要與覆寫。每次切換工作樹或主機都要
-重新確認所需能力。參閱[候選發行說明與升級案例](engineering-policy-upgrade.md)。
+重新確認所需能力。參閱[工程政策與跨入口重構升級案例](engineering-policy-upgrade.md)。
 
 ### 升級後整合公開需求規則
 
@@ -997,7 +998,7 @@ inspect／plan／apply 流程審閱並移除其 managed core 與 runtime entries
 專案既有 work-item records、客製設定和未知檔案不得因此刪除；套件移除不等於資料遷移。
 保留原 lock、舊 engine 和 recovery 資料，依實際 plan 處理 managed drift。
 
-目前來源的 `software-development-orchestrator@0.5.5` 提供空白／實驗性 issue-control／project
+目前來源的 `software-development-orchestrator@0.5.6` 提供空白／實驗性 issue-control／project
 自有 route 三種[設定](skills/software-development-orchestrator.md)。新的 issue-control
 skill 尚未提供，不會預設安裝；選取不可用 route 會明確停止。需要既有本機 backlog
 工具的專案應在升級前安排其資料及操作承接，不能假設新 skill 已可替代。
