@@ -21,13 +21,13 @@ or target-owned `repo-backlog` selection distributed by the framework.
 - Live GitHub Project #3 owns current priority, status, owner-review,
   target-release, and published-in views.
 - The selected native SQLite store under [workflow storage](WORKFLOW-STORE-POLICY.md)
-  owns daily execution records and their validation results. Formal artifacts
+  owns daily workflow records and their validation results. Formal artifacts
   remain Git-owned; `.dev/workflows/` retains historical provenance.
 - Integrated `main` owns repository-integrated truth. A branch, workflow,
   Issue, Project field, commit, or pull request is not integrated truth by
   itself.
 - Provider state alone never authorizes execution. Bind the applicable online
-  Issue to actual owner authorization recorded through the workflow mechanism.
+  Issue to owner authorization in the [selected execution record](WORKFLOW-GATE-POLICY.md#work-item-binding-contract).
   Apply [public requirement content](PUBLIC-REQUIREMENT-CONTENT-POLICY.md);
   never store authorization or handoff in the Issue system.
 

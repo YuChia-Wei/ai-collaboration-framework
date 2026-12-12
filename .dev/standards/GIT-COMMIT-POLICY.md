@@ -211,9 +211,17 @@ Daily native workflow creation, task completion, progress and handoff under
 Do not manufacture a tracked locator or evidence-sync diff to create such a
 boundary. Preserve workflow identity in actual workflow-stage commit messages.
 
+Unrelated unstaged or untracked files may remain untouched when their paths
+are separate from the intended changes and they do not affect validation.
+Check the working tree and index before staging. Stage only explicit owned
+paths, then inspect the entire staged diff and recheck status before commit.
+Preserve unrelated edits and index entries in place. Never stash, reset or
+unstage someone else's work to make the check pass.
+
 Do not commit when:
 
-- the working tree includes unrelated user changes;
+- unrelated changes are staged, a path overlaps someone else's work, ownership
+  is unclear, or the intended diff and validation cannot be isolated;
 - validation is still running or unresolved;
 - a task is halfway through a file move;
 - the next immediate step may invalidate the current diff;

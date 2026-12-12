@@ -15,57 +15,41 @@ role; a static profile or configuration is not proof of an invocation.
 For registered purposes, resolve `.ai/project/sub-agent-registry.json` and verify
 the selected project package/runtime projection before delegation. Supply that
 package's actual role path; do not substitute a similarly named framework role.
-Keep custom packages outside managed core and use explicit routes for overlapping
-capabilities. Registry metadata cannot grant installer ownership or prove adoption.
+Keep custom packages in `.ai/project/sub-agents/` and use explicit routes for
+overlapping capabilities. Preserve unknown entries. Distinguish upstream
+coverage, owner adoption, file readback and runtime activation. See
+[sub-agent management](../../docs/sub-agent-management.md). Registry metadata cannot grant installer ownership or prove adoption.
 
-Use task-selected model/effort from `.ai/project/sub-agent-policy.json` and the
-permitted execution surface. Supply task, model, effort, selection reason and
-authority in the bounded assignment. Do not inherit the parent model. Codex
-full-history forks cannot override the model here; use fresh bounded context.
-Reconcile custom profile pins and forced Claude model/effort overrides before
-invocation. Missing policy/availability stops delegation; deterministic direct
-work remains available. An explicit user choice may select a different reviewer. Do not silently raise model,
-effort, cost, credential privileges or provider scope. Record selected settings
-separately from actual runtime observations; unavailable identity remains unknown.
+Use [.ai/project/sub-agent-policy.json](../../.ai/project/sub-agent-policy.json)
+to choose model and effort by task. Astra and Opus require separate explicit
+authorization. Honor an explicit user choice within permitted limits.
+Provide the task, model, effort, selection reason and authority. Never inherit
+the parent model. Use fresh bounded context when a full-history fork cannot
+override the model. Check runtime overrides, including custom profile pins
+and forced Claude settings. Missing policy, unavailable selection or unresolved
+conflicts stop that delegation.
 
-There is one tracked writer per worktree. The parent stays read-only on that
-worktree while a delegated writer owns it. Read-only reviewers do not repair
-their own findings. Unknown ownership, authority or isolation blocks the
-affected operation, not unrelated authorized work.
+Check the actual invocation identity and report any unknowns separately
+from requested settings. Configuration proves neither usage nor billing.
+A role name grants no spending or privilege permission.
+
+Keep one tracked writer per worktree. The parent stays read-only while a
+delegated writer owns it. Reviewers do not repair their own findings. Stop
+the affected operation if ownership, authority or isolation is unclear.
 
 ## Independent review
 
-Use a clean immutable commit and explicit base-to-head diff, acceptance criteria
-and governing rules. Changes to authority, security, credentials, publication,
-installation or recovery require independent scoped review under source policy;
-ordinary work otherwise needs author inspection and maintainer PR acceptance.
-Policy edits cannot approve a lower review standard for themselves.
-
-Record the actual reviewer, reviewed commit, findings, limitations and
-disposition in the existing work record. An author's fixes are not independent
-verification. Return affected fixes to the reviewer when needed; unchanged
-conclusions need not be reviewed again. Identity-only drift uses a comparison
-of the reviewed subject, criteria and rules, not another behavioral review.
-
-No classifier invocation, machine-readable preflight, packet, snapshot lease or
-acceptance ledger is required for ordinary source review, including review of
-these project policies. Keep permission boundaries and the immutable input;
-do not replace them with an unsupported claim of independence.
+Apply [source development rule 6](../standards/SOURCE-DEVELOPMENT-POLICY.md#eight-source-rules)
+to select independent review and record its result. Supply the reviewer a
+clean immutable commit, explicit base-to-head diff, acceptance criteria and
+governing rules. Keep the reviewer read-only. Return affected fixes for
+verification under that same rule.
 
 ## Selected validation and retries
 
-First decide whether the change warrants the test under source policy. Only
-then choose direct or delegated execution suitable for the selected command.
-Keep inputs stable, bound the command and output location, and preserve actual
-errors and outcomes. Long duration alone does not select a matrix, external
-platform or new report schema. Use an available completion event/callback for
-delegated long-running work rather than repeated status polling.
-
-After a failure, identify the cause and relevant repair or new information;
-rerun only the affected checks. Do not repeat unchanged work without a concrete
-reason. Re-plan repeated failures; do not silently exceed an explicitly agreed
-retry/cost limit. Ordinary repair needs no separate fingerprint artifact or
-automatic third-attempt authorization ceremony.
+Follow [test selection](../standards/SOURCE-DEVELOPMENT-POLICY.md#decide-before-running-a-test)
+and [execution and retry rules](../standards/SOURCE-DEVELOPMENT-POLICY.md#reuse-and-stop-conditions).
+Return actual outcomes, evidence and limitations to the integration owner.
 
 ## Historical context — NOT AN EXECUTION TRIGGER
 

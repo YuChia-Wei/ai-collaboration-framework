@@ -1,30 +1,25 @@
 # CLI Execution Routing Contract
 
-This contract defines how an agent selects, verifies, and optionally preserves
-the local command-line execution route for an operation after higher-priority
-policy has selected CLI execution. It complements environment readiness:
-readiness describes whether a CLI capability appears available, allowed, and
-verified; routing describes where and how the authorized command executes.
+Apply this contract when the selected CLI operation crosses an execution
+boundary or uses or changes a saved CLI route. Examples include switching
+from the host to WSL or a container, changing sandbox or network access,
+or using different privileges or credentials. An ordinary local command
+within the approved surface needs no routing declaration. Its normal
+permissions and validation requirements still apply.
 
-This contract does not select between CLI and connectors, CI, external tasks,
-agent delegation, browser automation, or other non-CLI capabilities. Those
-decisions remain with their owning policies. A connector-first policy may
-authorize a CLI fallback, but the local binding records only that CLI route.
+The owning policy chooses between a connector, CLI, CI and other execution
+surfaces. A local binding can describe a permitted CLI route only.
 
 ## Authority Order
 
-Resolve execution decisions in this order:
-
-1. user instructions and explicit approvals;
-2. system, enterprise, runtime, sandbox, and credential restrictions;
-3. this portable contract and its schema;
-4. an optional repository-local binding at
-   `.dev/ai-context/local/cli-execution-routing.yaml`;
-5. fresh readiness evidence;
-6. the actual command receipt.
-
-A lower layer cannot weaken a higher layer. A configured or ready route does
-not prove that an operation ran or passed.
+1. Determine what system, enterprise, runtime, sandbox and credential
+   restrictions permit. Exclude prohibited routes even if requested.
+2. Within those limits, follow user instructions and explicit approvals.
+   Stop if the requested route is unavailable and no alternative is authorized.
+3. Apply this contract and schema to eligible candidates. An optional local
+   binding can order them but cannot grant access.
+4. Verify readiness now. Record what actually ran and its outcome separately
+   from configuration and readiness.
 
 ## Tracked And Local Boundaries
 
@@ -43,7 +38,7 @@ not prove that an operation ran or passed.
 
 ## Route Resolution
 
-Each CLI operation declares a stable `operation_id`, required `capability_id`,
+Each operation in scope declares a stable `operation_id`, required `capability_id`,
 and an ordered list of CLI route candidates. For each candidate:
 
 1. confirm the surface and selector are permitted by higher-priority policy;
@@ -64,13 +59,13 @@ successfully completes the requested operation:
 
 1. verify the requested operation succeeded;
 2. determine whether the successful route is stable and reusable;
-3. ask the user whether to preserve the minimal route facts locally;
-4. before asking for approval, disclose:
+3. before asking for approval, disclose:
    - the operation and capability;
    - the exact ignored local path;
    - the fields to be stored;
    - whether the write creates, merges, or replaces a binding;
    - that secret and credential values are excluded;
+4. ask the user whether to preserve these minimal facts locally;
 5. write nothing when the user declines or does not answer;
 6. after explicit approval, prove the exact path is ignored and untracked,
    write only the approved minimal data, and read it back;

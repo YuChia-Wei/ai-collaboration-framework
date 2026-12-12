@@ -19,13 +19,10 @@ Update the selected native workflow's existing entrypoint or work record under
   and explicit configuration path; preserve the exact pending operation request
   or receipt when its outcome is uncertain.
 
-The source-store policy gives the actual source CLI and complete-read procedure.
-`context`/`resume` are bounded projections: when complete metadata/tasks are
-needed, paginate `source-list`, select the matching native snapshot, compare
-`manifest.source.native_revision` with context and verify `_native/state.json`
-chunks and full hash before using its fields. Missing configuration/store stops
-dependent continuation without Git fallback. Local acceptance and pending replica
-intents must not be reported as Board synchronization completion.
+Follow [discovery and complete reads](WORKFLOW-STORE-POLICY.md#discovery-and-complete-reads)
+when the handoff needs more than the bounded context. Missing configuration
+or store blocks dependent continuation. Local acceptance and pending replica
+intents do not establish Board synchronization.
 
 The receiver must be able to continue without private conversation history.
 Keep one current entrypoint. Do not duplicate the same facts into a universal
