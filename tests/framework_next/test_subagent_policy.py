@@ -7,7 +7,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
@@ -173,6 +175,56 @@ class PolicyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'case collision'):
                 policy.plan(str(root), policy.defaults())
             self.assertEqual([p.name for p in root.iterdir()], ['.AI'])
+
+    def test_direct_rechecks_all_sibling_names_even_after_an_exact_match(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name).resolve()
+            target = root / 'strasse'
+            target.touch()
+            policy.direct(target)
+            # Simulate a case-sensitive volume even on hosts that cannot store both names.
+            listdir = os.listdir
+
+            def siblings(path):
+                if path == root:
+                    return [target.name, 'unrelated', 'Straße']
+                return listdir(path)
+
+            with patch.object(os, 'listdir', siblings):
+                with self.assertRaisesRegex(policy.PolicyError, 'case collision'):
+                    policy.direct(target, missing=True)
+            policy.direct(target)
+
+    def test_direct_rechecks_metadata_and_distinguishes_optional_from_required_paths(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name).resolve()
+            target = root / 'policy'
+            target.touch()
+            policy.direct(target)
+            target.write_bytes(b'x' * (policy.LIMIT + 1))
+            with self.assertRaisesRegex(policy.PolicyError, 'file type or budget'):
+                policy.direct(target, missing=True)
+            target.unlink()
+            policy.direct(target, missing=True)
+            with self.assertRaisesRegex(policy.PolicyError, 'required path missing'):
+                policy.direct(target)
+
+    def test_direct_rejects_reparse_ancestor_even_when_target_may_be_missing(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name).resolve()
+            target = root / 'optional'
+            policy.direct(target, missing=True)
+            lstat = Path.lstat
+
+            def reparse(path):
+                info = lstat(path)
+                if path == root:
+                    return SimpleNamespace(st_mode=info.st_mode, st_file_attributes=0x400)
+                return info
+
+            with patch.object(Path, 'lstat', reparse):
+                with self.assertRaisesRegex(policy.PolicyError, 'linked policy path'):
+                    policy.direct(target, missing=True)
 
     def test_three_way_comparison_does_not_adopt_or_erase_customization(self):
         base = policy.defaults()

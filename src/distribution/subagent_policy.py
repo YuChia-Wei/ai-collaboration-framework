@@ -112,9 +112,14 @@ def validate(value):
 def direct(target, *, directory=False, missing=False):
     require(target.is_absolute() and '..' not in target.parts, 'absolute direct path required')
     for part in reversed((target, *target.parents)):
-        if part.parent != part and part.parent.is_dir():
-            matches = [p.name for p in part.parent.iterdir() if p.name.casefold() == part.name.casefold()]
-            require(matches in ([], [part.name]), 'policy path case collision')
+        parent = part.parent
+        if parent != part and parent.is_dir():
+            # Check every sibling, including aliases after an exact match. Only
+            # names are needed here. Keep the fresh lstat below for the object.
+            name = part.name
+            folded = name.casefold()
+            matches = [entry for entry in os.listdir(parent) if entry.casefold() == folded]
+            require(matches in ([], [name]), 'policy path case collision')
         try:
             info = part.lstat()
         except FileNotFoundError:
