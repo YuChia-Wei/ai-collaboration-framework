@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本：`0.5.5`。操作名稱以實際安裝的 metadata 為準。
+來源套件版本：`0.5.6`。操作名稱以實際安裝的 metadata 為準。
 
 實驗性 `problem-frame-author` 需明確選配安裝；已安裝時，既有專案決策或本次
 problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱或選用確認。
@@ -11,6 +11,8 @@ problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱�
 ## 用途與操作
 
 `orchestrate` 將授權開發成果拆成必要階段並協調；`resume` 先將 checkpoint 與當前 project truth 調和後續作業。
+
+例如，使用者不知道在網站哪裡操作或如何找回送出結果時，已選配的 [ui-ux-designer](ui-ux-designer.md) 可先設計旅程或審查現有介面。既有設計足以實作時，可以直接沿用。
 
 例如，重新命名私有方法並更新直接呼叫端，即使涉及數個檔案，也可交給 `local-change-implementer`。若查明該名稱同時出現在公開事件中，先釐清事件相容性、受影響的消費端及驗證範圍。已有決策與授權涵蓋整項變更時，改由 `slice-implementer` 承接；相容性要求仍未定時，先交回負責人確認。其他情境見[專家選擇表](../../src/skills/software-development-orchestrator/references/orchestrate.md#choose-the-next-work-from-the-unresolved-question)。
 

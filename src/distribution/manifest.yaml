@@ -558,7 +558,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-development-orchestrator/skill-package.yaml
   kind: skill
-  version: 0.5.5
+  version: 0.5.6
 - id: spec-author
   source: src/skills/spec-author
   metadata: skill-package.yaml
@@ -619,6 +619,22 @@ components:
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
   version: 0.4.26
+- id: ui-ux-designer
+  source: src/skills/ui-ux-designer
+  metadata: skill-package.yaml
+  members:
+  - source: SKILL.md
+    destination: .ai/core/skills/ui-ux-designer/SKILL.md
+  - source: references/design.md
+    destination: .ai/core/skills/ui-ux-designer/references/design.md
+  - source: references/review.md
+    destination: .ai/core/skills/ui-ux-designer/references/review.md
+  - source: references/trade-offs.md
+    destination: .ai/core/skills/ui-ux-designer/references/trade-offs.md
+  - source: skill-package.yaml
+    destination: .ai/core/skills/ui-ux-designer/skill-package.yaml
+  kind: skill
+  version: 0.1.0
 - kind: skill
   id: user-story-author
   version: 0.2.6
