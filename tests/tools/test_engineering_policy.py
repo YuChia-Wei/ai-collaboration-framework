@@ -91,6 +91,28 @@ class EngineeringPolicyTests(unittest.TestCase):
         self.save()
         self.call("inspect", "--policy", self.path, code=2)
 
+    def test_human_credit_is_preserved_but_does_not_prove_ai_identity(self):
+        file = self.root / "msg"
+        human = "feat(core): shared work\n\nCo-Authored-By: Alice <alice@example.org>"
+        file.write_text(human)
+        self.check("--message-file", file)
+        self.check("--message-file", file, "--ai", code=1)
+        file.write_text(human + "\n" + SIGNATURE)
+        self.check("--message-file", file, "--ai")
+        file.write_text(human + "\n" + SIGNATURE.replace("sample, medium", "unknown, medium"))
+        self.check("--message-file", file, "--ai", code=1)
+
+    def test_later_node_entry_and_unparsed_commands_are_visible(self):
+        (self.root / "unit.mjs").touch()
+        (self.root / "package.json").write_text(json.dumps({"scripts": {
+            "test": "node unit.mjs && node missing.mjs",
+            "other": "node unit.mjs | custom-runner"}}))
+        self.git("add", "package.json", "unit.mjs")
+        self.git("commit", "-m", "test(core): chain commands")
+        row = self.check("--commit", "HEAD", code=1)["results"][0]
+        self.assertIn("package.json -> missing missing.mjs", row["errors"])
+        self.assertTrue(any("other" in reason for reason in row["limits"]))
+
     def test_ancestry_not_backdating_on_another_branch(self):
         self.policy["legacy_history_tip"] = self.base
         self.save()

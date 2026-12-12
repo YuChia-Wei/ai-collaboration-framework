@@ -11,7 +11,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 DEFAULTS = Path(__file__).with_name("defaults.json")
 TOKEN = r"[a-z0-9][a-z0-9.-]*"
 
@@ -157,7 +157,14 @@ def message_errors(message, policy, args):
     footer = message.rstrip().split("\n\n")[-1].splitlines() if len(lines) > 2 else []
     if args.assessment and f"Assessment-Id: {args.assessment}" not in footer:
         yield "assessment identity"
-    signatures = [line for line in lines if line.lower().startswith("co-authored-by:")]
+    # Conventional personal credit has no model tuple and never satisfies --ai.
+    signatures = []
+    for line in lines:
+        if not line.lower().startswith("co-authored-by:"):
+            continue
+        if re.fullmatch(r"Co-Authored-By: [^()<>]+ <[^<>\s@]+@[^<>\s@]+>", line, re.I):
+            continue
+        signatures.append(line)
     if not signatures and (policy["ai"] == "required" or args.ai):
         yield "missing AI signature"
     for line in signatures:
@@ -166,6 +173,31 @@ def message_errors(message, policy, args):
             yield "unverified AI signature"
     if signatures and (footer[-len(signatures):] != signatures or len(set(signatures)) != len(signatures)):
         yield "expected distinct final signatures"
+
+
+def node_entries(value, label, limits):
+    """Recognize direct node invocations, never execute or expand shell text."""
+    lexer = shlex.shlex(value, posix=False, punctuation_chars=";&|<>()")
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    words = []
+    try:
+        tokens = list(lexer)
+    except ValueError:
+        limits.append(f"{label} needs separate command review")
+        return
+    for word in [*tokens, ";"]:
+        if not re.fullmatch(r"[;&|<>()]+", word):
+            words.append(word)
+            continue
+        direct = len(words) >= 2 and words[0] == "node" and not words[1].startswith("-")
+        if direct:
+            yield words[1].strip("\"'")
+        if not direct or word not in ("&&", "||", ";"):
+            reason = f"{label} needs separate command review"
+            if reason not in limits:
+                limits.append(reason)
+        words.clear()
 
 
 def references(name, content, limits):
@@ -186,11 +218,7 @@ def references(name, content, limits):
         require(isinstance(scripts, dict), "invalid scripts")
         for script, value in scripts.items():
             require(isinstance(value, str), "invalid script")
-            words = shlex.split(value, posix=False)
-            if len(words) >= 2 and words[0] == "node" and not words[1].startswith("-"):
-                yield words[1].strip("\"'")
-            else:
-                limits.append(f"{name}:{script} needs separate command review")
+            yield from node_entries(value, f"{name}:{script}", limits)
 
 
 def check_tree(oid, entries):

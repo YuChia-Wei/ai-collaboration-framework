@@ -388,7 +388,7 @@ components:
   - source: tools/policy.py
     destination: .ai/core/skills/engineering-policy/tools/policy.py
   kind: skill
-  version: 0.1.0
+  version: 0.1.1
 - id: lesson-author
   source: src/skills/lesson-author
   metadata: skill-package.yaml

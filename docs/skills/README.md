@@ -19,7 +19,7 @@
 | [domain-model-designer](domain-model-designer.md) | 0.1.18 | 探索、設計或審查領域語言與模型 | 擁有不變條件與業務一致性需求；不選軟體機制 | 指令；可選知識 |
 | [software-architect](software-architect.md) | 0.1.17 | 設計或審查軟體結構、依賴與整合機制 | 遵循已接受模型；不自行改業務政策或執行部署 | 指令；可選知識 |
 | [diagnostic-analyst](diagnostic-analyst.md) | 0.1.1 | 解釋已觀察到的故障或效能症狀 | 診斷與修復建議不額外授權修復 | 指令 |
-| [engineering-policy](engineering-policy.md) | 0.1.0 | 查詢團隊採用、驗證 Git 訊息與檔案樹、判別可用操作 | 唯讀，不代替團隊決策、實際工具探測或建置 | Python 工具，獨立選配 |
+| [engineering-policy](engineering-policy.md) | 0.1.1 | 查詢團隊採用、驗證 Git 訊息與檔案樹、判別可用操作 | 唯讀，不代替團隊決策、實際工具探測或建置 | Python 工具，獨立選配 |
 | [lesson-author](lesson-author.md) | 0.2.0 | 保存有證據的經驗與接受決定 | 經驗接受不自動變成專案規則 | Python record 工具 |
 | [local-change-implementer](local-change-implementer.md) | 0.2.24 | 一個局部技術操作與直接影響範圍 | 保持接受的公開契約；協調性行為變更由 slice 承接 | 指令；可選知識 |
 | [pr-author](pr-author.md) | 0.1.2 | 準備 PR record，或執行另行授權的 GitHub draft 操作 | 不取代 defect review，也不包含 push、merge 或 Issue／Project 更新 | Python record／provider 工具 |

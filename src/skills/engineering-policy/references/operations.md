@@ -58,13 +58,15 @@ Declare AI contributions with `--ai`. End with distinct
 primary implementer and material coauthors. Mark delegated work with a
 ` Sub-Agent` suffix on the runtime. Identify material external contributions by
 actual source and approved attribution. Keep advice-only consultation out of
-coauthor trailers. A human coauthor uses the team's own convention. Without
+coauthor trailers. Conventional human credit (`Co-Authored-By: Name <mail>`,
+without a model tuple) can precede AI signatures and never fulfills `--ai`. Without
 verifiable identity, report the gap and stop where required. Never invent an
 effort or silently relabel an actor. Verify identity, issue relevance, validation
 claims and contribution roles separately. The parser checks syntax only.
 
 Tree checks cover literal ProjectReference includes in csproj, sln and slnx
-project entries, direct `node relative/file.mjs` package scripts and explicit
+project entries, direct `node relative/file.mjs` package scripts (including
+simple `&&`, `||` or `;` lists) and explicit
 entries. They check regular files in each Git tree, including unchanged
 manifests when a referenced file disappears. Review dynamic paths, shell chains,
 MSBuild conditions, generated files, imports and other formats separately.

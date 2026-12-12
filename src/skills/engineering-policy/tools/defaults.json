@@ -1,6 +1,6 @@
 {
   "id": "engineering-policy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "scope": "repository",
   "types": ["docs", "workflow", "feat", "fix", "refactor", "test", "chore", "merge"],
   "body": "workflow",
