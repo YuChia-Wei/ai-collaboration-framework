@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>Sub-agent 模型政策、客製資源與升級分流 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Sub-agent 模型政策、客製資源與升級分流 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="sub-agent-模型政策客製資源與升級分流">Sub-agent 模型政策、客製資源與升級分流</h1>
+
+<p>角色描述工作邊界；模型政策決定每次任務的模型與推理深度。兩者分開維護，
+讓模型改版、成本偏好與下游客製不必跟著 framework 發布，也不必修改 managed core。</p>
+<h2 id="所有權與交付">所有權與交付</h2>
+<table>
+<thead>
+<tr>
+<th>內容</th>
+<th>Owner／更新方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.ai/core/sub-agents</code> 與由 lock 管理的 runtime entries</td>
+<td>framework 套件，使用原安裝 plan/apply</td>
+</tr>
+<tr>
+<td><code>.ai/project/sub-agent-policy.json</code></td>
+<td>專案自有，管理工具只在明確 apply 時更新</td>
+</tr>
+<tr>
+<td><code>.ai/project/sub-agent-registry.json</code></td>
+<td>專案自有的來源、資源閉包、整合證據引用與用途路由</td>
+</tr>
+<tr>
+<td><code>.ai/project/sub-agents/&lt;project-id&gt;/</code></td>
+<td>自建／明確衍生的原稿與必要參考資源，不放進 managed core</td>
+</tr>
+<tr>
+<td>registry 明確登記的 runtime entries</td>
+<td>專案投影；與原稿相同 bytes，由資源管理 plan/apply 更新</td>
+</tr>
+<tr>
+<td><code>.codex/config.toml</code>、<code>.claude/settings.json</code></td>
+<td>專案／runtime 自有，明確檢視與合併必要設定</td>
+</tr>
+<tr>
+<td>未登記、自建或既有本地 agent entries</td>
+<td>保留原 owner，不自動接管、覆蓋或刪除</td>
+</tr>
+</tbody>
+</table>
+<p>管理工具是 pinned engine 的 <code>src/tools/manage-sub-agents.py</code>，不是新 installer
+或必裝 skill。只安裝角色不代表外部 engine 已存在。使用與該 engine 完全一致的
+pin；更新 framework 不更新 policy、不把它加入 lock，也不擅自採納新版預設。
+舊 engine closure 僅可作歷史 catalog/lock 的讀取資料；實際執行仍須驗證現行完整 pin。
+Policy 與 registry 各自版本化。初始 policy 提案採 version 2，既有 version 1 仍可讀寫。
+Registry 維持 version 1，不加入 framework lock。模型政策與角色內容可各自更新。</p>
+<h2 id="初始政策與任務選擇">初始政策與任務選擇</h2>
+<p><code>defaults</code> 只提出初始政策，不在檔案缺失時偷偷啟用。</p>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>Codex</th>
+<th>Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>步驟清楚且範圍有限的清點、翻譯、彙整（<code>inventory</code>、<code>translation</code>、<code>synthesis</code>）</td>
+<td><code>gpt-6-luna</code> / medium</td>
+<td>Haiku / 省略 effort</td>
+</tr>
+<tr>
+<td>日常推理、實作和審查（<code>general-reasoning</code>、<code>implementation</code>、<code>semantic-review</code>、<code>independent-review</code>）</td>
+<td><code>gpt-6.2-sol</code> / medium</td>
+<td>Sonnet / medium</td>
+</tr>
+<tr>
+<td>圖像、畫面或版面辨識（<code>visual-recognition</code>）</td>
+<td><code>gpt-6.1-terra</code> / medium</td>
+<td>Sonnet / medium</td>
+</tr>
+<tr>
+<td>明確選取 premium 且另行授權</td>
+<td>Astra / low</td>
+<td>Opus / medium</td>
+</tr>
+</tbody>
+</table>
+<p>優先用確定性工具完成可機械化工作。依實際任務分類。當清點、翻譯或彙整需要綜合判斷，
+可選一般推理任務。角色的 <code>default_task</code> 提供起始建議。任務對應、模型 ID 與 effort
+皆可由專案修改。
+提高 effort 或採用新模型仍受已接受範圍約束；不能藉改 policy 隱藏新的成本決定。
+已知 Astra/Opus 不得配置在普通 tier；未來未知模型的能力／成本分類由 owner 決定。
+premium 的 <code>authority_ref</code> 只是傳入的授權依據，工具不驗證人的同意、不執行模型。</p>
+<h2 id="provider-差異">Provider 差異</h2>
+<p>Codex 解析順序為 custom profile &gt; explicit spawn &gt; <code>[agents]</code> default &gt; parent。
+因此 task 型 Codex profiles 由每次委派傳入明確的 model 和 effort。
+下列 Luna 設定是可另行合併的低成本 native 預設，日常委派仍須明確選型。</p>
+<pre><code class="lang-toml">[agents]
+default_subagent_model = &quot;gpt-6-luna&quot;
+default_subagent_reasoning_effort = &quot;medium&quot;
+</code></pre>
+<p>若完整歷史 fork 不接受模型覆寫，使用 fresh bounded context，交代必要來源、
+授權與輸出；不能藉由省略 override 回到 Astra。</p>
+<p>Claude 的模型與 effort 依專案政策選擇，再用已驗證 engine 的
+<a href="#%E7%AE%A1%E7%90%86%E4%BB%8B%E9%9D%A2">task resolver（<code>resolve</code>／<code>route-resolve</code>）</a> 檢查相容性；下節提供實際指令。
+版本與能力條件以該 resolver 及呼叫者提供的 <code>observations</code> 為準。
+政策若為 <code>effort: null</code>，呼叫時省略 effort 覆寫，並核對 runtime 的有效設定。</p>
+<p>環境預設可選擇性合併，例如：</p>
+<pre><code class="lang-json">{&quot;env&quot;:{&quot;CLAUDE_CODE_SUBAGENT_MODEL&quot;:&quot;haiku&quot;}}
+</code></pre>
+<p>這是預設值，不能取代任務選型。核對角色 frontmatter、managed／local／user／shell
+與 provider 設定，尤其 <code>CLAUDE_CODE_SUBAGENT_MODEL_FORCE</code>、
+<code>CLAUDE_CODE_EFFORT_LEVEL</code>。能力不足或強制覆寫與選型衝突時停止處理，不默默換型。
+沒有 observations 時，可用性維持 unknown；caller-observed 仍須與實際呼叫分開記錄。
+內建 Explore／Plan 與自有角色各自核對有效設定；alias 可依 provider 改用確切 ID。</p>
+<p>Provider 設定參考：<a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Codex subagents</a>、
+<a href="https://code.claude.com/docs/en/sub-agents">Claude subagents</a>、
+<a href="https://code.claude.com/docs/en/model-config">Claude models</a>、
+<a href="https://code.claude.com/docs/en/settings">Claude settings</a>。原參考查核日期：2026-10-22；
+本次未重新查核外部頁面。</p>
+<h2 id="管理介面">管理介面</h2>
+<p>使用隔離 Python，從 stdin 傳入 JSON。每個 request 都需要 <code>engine_root</code> 與
+獨立取得的完整 <code>engine</code> pin，不載入 ambient/source checkout 來補缺檔：</p>
+<pre><code class="lang-text">python -I -B &lt;engine-root&gt;/src/tools/manage-sub-agents.py &lt; request.json
+</code></pre>
+<p>以下只列 operation 欄位；實際 request 加上上述 engine 欄位。</p>
+<table>
+<thead>
+<tr>
+<th>operation</th>
+<th>其他輸入</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>defaults</td>
+<td>無</td>
+<td>version 2 初始政策與 native settings 建議；無寫入</td>
+</tr>
+<tr>
+<td>inspect</td>
+<td>project_root</td>
+<td>policy、raw SHA、ownership，或 missing</td>
+</tr>
+<tr>
+<td>plan</td>
+<td>project_root、proposed</td>
+<td>綁定前後 bytes 的 plan、plan_sha256；唯讀</td>
+</tr>
+<tr>
+<td>apply</td>
+<td>project_root、plan、plan_sha256</td>
+<td>只原子更新固定 policy 路徑；拒絕 stale plan</td>
+</tr>
+<tr>
+<td>resolve</td>
+<td>project_root、adapter、task；可選 tier、authority_ref、observations、profile</td>
+<td>task-specific dispatch 建議；缺政策時拒絕，不繼承</td>
+</tr>
+<tr>
+<td>compare</td>
+<td>baseline、local、candidate（各為 policy document；baseline 可 null）</td>
+<td>三方欄位差異；缺 base 明示，不自動合併／採納</td>
+</tr>
+<tr>
+<td>registry-inspect</td>
+<td>project_root</td>
+<td>登記來源、local delta、資源／投影漂移、managed drift、未知 entry</td>
+</tr>
+<tr>
+<td>registry-plan</td>
+<td>project_root、proposed registry、files；可選 adopt、detach</td>
+<td>明確原稿與投影變更、全部 preimages、lock pin；唯讀</td>
+</tr>
+<tr>
+<td>registry-apply</td>
+<td>project_root、plan、plan_sha256</td>
+<td>寫入選定專案原稿／投影，最後發布 registry；可續作</td>
+</tr>
+<tr>
+<td>role-compare</td>
+<td>project_root、candidates</td>
+<td>完整 declared members 的三方差異、能力候選與 runtime 碰撞</td>
+</tr>
+<tr>
+<td>route-resolve</td>
+<td>project_root、purpose、adapter、task；可選 tier、authority_ref、observations</td>
+<td>檢查明確路由的資源閉包，再解析模型選擇</td>
+</tr>
+<tr>
+<td>layout-inspect</td>
+<td>project_root</td>
+<td>實際專案目錄、完整檔案清單與 lock identity；唯讀</td>
+</tr>
+<tr>
+<td>layout-plan</td>
+<td>project_root</td>
+<td>從舊目錄遷移的完整前後內容、參照修改與 lock transition；唯讀</td>
+</tr>
+<tr>
+<td>layout-apply</td>
+<td>project_root、plan、plan_sha256</td>
+<td>套用已接受的遷移；可續作，拒絕漂移與重播覆寫</td>
+</tr>
+</tbody>
+</table>
+<p>Policy schema versions 1 和 2 都包含 <code>on_unavailable: stop</code>、<code>tasks</code>、
+<code>adapters</code> 與 <code>extensions</code>。兩個版本都支援共用的 <code>routine</code>、<code>reasoning</code>
+與 <code>premium</code> tiers。Version 2 可為 Codex 加上 <code>visual</code> tier，也可為同一任務
+指定兩個 adapter 的 tier，例如
+<code>&quot;visual-recognition&quot;: {&quot;codex&quot;: &quot;visual&quot;, &quot;claude&quot;: &quot;reasoning&quot;}</code>。
+正式 reader/writer 為 engine 中的 <code>distribution.subagent_policy</code>，會拒絕未知版本與欄位，
+保留合法 extensions。</p>
+<p>若要採用新版選型，先 inspect，保留專案已採納的任務與模型設定，再把選定的變更納入
+proposed 並執行 plan/apply。要採用視覺任務的 adapter 對應時，將該提案改為 version 2。
+<code>defaults</code>、<code>inspect</code>、<code>plan</code> 和 framework 升級皆保留現有 policy。
+單檔 atomic replacement 搭配
+exclusive writer guard，配合 raw SHA 檢查；外部編輯器不遵守 guard 的競爭仍須避免。
+遇到遺留 <code>.json.writer</code>，確認原 writer 已停止後再由 owner 處理，不自動刪除。</p>
+<p><code>observations</code> 是 caller 明確提供的 adapter、runtime_version、models
+（每筆 model 與 efforts）、forced_model、forced_effort。無 observations 時只回報
+configured/availability unknown；有匹配資料時為 selected/caller-observed，兩者
+都不是 invocation observed。<code>profile</code> 可提供 model/effort，用於拒絕 Codex 固定
+profile 與 task 的衝突。caller 須提供實際有效設定，工具不讀私人 credentials。</p>
+<h2 id="升級與客製協調">升級與客製協調</h2>
+<h3 id="專案目錄更名與舊版相容">專案目錄更名與舊版相容</h3>
+<p><code>.ai/project/</code> 儲存專案維護的 AI 設定、選擇、資源與登錄。它和框架管理的
+<code>.ai/core/</code> 分開；目錄名稱表達管理歸屬，registry 保留內容來源與整合證據。
+共用目錄遷移同時處理已登記的 sub-agents 與 skills；技能的多檔投影與
+客製協調規則見<a href="skill-management.html">專案 skill 管理</a>。</p>
+<p>新專案使用 <code>.ai/project/</code>。既有安裝仍在舊目錄時，依
+<a href="installation.html">安裝升級程序</a> 檢視並套用同一次升級中的目錄遷移。
+管理工具可讀取舊目錄以供遷移及核對，現行角色的政策入口使用 <code>.ai/project/</code>。
+兩個目錄同時存在時，即使內容相同也停止，須先由專案釐清唯一來源。
+舊版 v3 role policy 路徑及既有 23、25、26、27 檔 engine closure 保留讀取相容性，
+執行仍須提供目前完整且驗證過的 engine pin。</p>
+<p>只執行目錄遷移時，先停止會修改專案設定、角色與安裝的其他工具：</p>
+<ol>
+<li>用 <code>layout-inspect</code> 核對舊目錄、lock 與完整清單。</li>
+<li>用 <code>layout-plan</code> 取得完整前後雜湊及修改清單，保留回傳的 plan 與 plan_sha256。</li>
+<li>檢視後將原 plan 原封不動傳入 <code>layout-apply</code>；有外部修改時重新評估，不覆寫。</li>
+<li>用 <code>registry-inspect</code>、<code>route-resolve</code> 及安裝檢查讀回實際結果。</li>
+</ol>
+<p>遷移以目錄 rename 保留未知檔案、二進位內容與空目錄，只修改已登錄原稿與其
+完全相符的 project runtime 投影中的舊路徑，並同步 registry member hashes。
+模型選擇、extensions、來源引用、baseline、路由與採納紀錄保留。未登錄的
+native entry 不改寫；若它自行引用舊路徑，由該資源的 owner 另行處理。</p>
+<p>安裝輸入不能只搬檔案：遷移透過正式 lock reader/serializer 將已驗證的
+<code>project_inputs</code> 路徑與相關雜湊改成新位置，記錄實際執行 engine，最後發布 lock。
+既有 candidate、selection、inventory 與 managed members 保持一致，沒有升級
+已安裝 skill 或接管 framework runtime entry。其他原已漂移的 project input
+不會被順便重新接受。若 desired binding 的 authority 位於舊目錄，遷移會拒絕；
+這需要另行規劃安裝選擇的變更，不能以目錄搬移偷偷改寫已接受的 authority。</p>
+<p>遷移是可續作的多檔操作，並非跨檔原子交易。復原資料只放在
+<code>.ai/local/project-layout-plan.json</code> 與 <code>project-layout-complete.json</code>，不作資源所有權
+或採納紀錄；保留原 plan，檢查 <code>interrupted</code> 回傳後才能明確續作。已完成重播只
+接受仍相符的 after-state，不能重新取得使用者後續修改的所有權。參與的新工具
+共用安裝 writer lock；舊版 <code>.writer</code> guard 也會阻擋搬移。外部編輯器的並行修改
+仍須由 caller 停止。舊版程式本身不會因搬移取得新路徑支援，後續操作須使用新 engine。</p>
+<ol>
+<li>保留原 policy 與 custom entries；未登記仍受安裝器原有保護。</li>
+<li>明確提供舊 baseline、local policy 與新 candidate；無 base 不推論差異來源。</li>
+<li>compare 只分類 local-only、candidate-only、same-change、conflict；語意涵蓋、
+採納與啟用都是 unknown，不因文字相同或可合併而宣稱已採納。</li>
+<li>Owner 接受後以選定 proposed 做 plan/apply；native settings proposal 另行檢視
+並合併，保留 hooks、permissions、plugins、MCP 與其他 env。</li>
+<li>檢查實際 runtime discovery 與呼叫身分；既有 session 可能須重新載入設定。</li>
+</ol>
+<h2 id="資源登記與標籤">資源登記與標籤</h2>
+<p>Sub-agents 與 <a href="skill-management.html">skills</a> 使用獨立 registry，沿用相同的
+來源、比較與明確路由概念；前者投影單一 native entry，後者明列多檔 mapping。
+正式 reader/writer 是 pinned engine 的 <code>distribution.subagent_registry</code>，不是單純放置
+一份沒人使用的標籤文件。未登記 custom 仍受原安裝器保護，不需先補登記才能保留。</p>
+<p>Registry 的 <code>roles</code> 以專案 ID 索引，每筆包括：</p>
+<ul>
+<li><code>origin</code>：<code>project-authored</code>、<code>project-derived</code> 或 <code>unknown</code>；搭配 <code>source_ref</code>。</li>
+<li><code>intent</code>、<code>acceptance</code> 與 <code>capabilities</code>：客製意圖、既有驗收引用、明確能力標籤。</li>
+<li><code>members</code>：相對 package root 的每個原稿／參考資源及 SHA-256。</li>
+<li><code>baseline</code>：來源 <code>ref</code> 與 <code>files</code> 的 UTF-8 原始快照；可為 null。缺 base 明示未知。</li>
+<li><code>projections</code>：每個 adapter 的原稿 <code>source</code> 與 <code>runtime_id</code>。檔案內 <code>name</code> 必須相符。</li>
+<li><code>integration</code>：<code>candidate_ref</code>、<code>coverage</code>、<code>status</code>、<code>evidence_ref</code>、<code>decision_ref</code>。</li>
+</ul>
+<p><code>routes</code> 以 <code>purpose → adapter</code> 指向 <code>{kind, id, decision_ref, expected_sha256}</code>。
+Project route 的 ID 是 registry role ID，<code>expected_sha256</code> 為 null；framework route
+使用 canonical role ID 與已選定 runtime bytes 的 hash。Framework route 必須讀回
+真正 lock ownership、runtime entry 與整個角色資源閉包，尚未安裝或漂移就停止。</p>
+<table>
+<thead>
+<tr>
+<th>顯示情境</th>
+<th>來源與判讀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使用者自建</td>
+<td>project-authored 原稿；來源引用是專案聲明，工具不重建作者身分</td>
+</tr>
+<tr>
+<td>使用者修改</td>
+<td>baseline 與實際 local tree 不同；缺 base 時回報 unknown，不猜測</td>
+</tr>
+<tr>
+<td>Framework 已整合客製需求</td>
+<td>coverage=covered、status=adopted，且附候選、驗證及 owner 決策引用；顯示帶 evidence reference 的標籤</td>
+</tr>
+<tr>
+<td>已寫入／已安裝</td>
+<td>實際 bytes 與 project registry／framework lock 相符</td>
+</tr>
+<tr>
+<td>Runtime 已發現／已啟用</td>
+<td>需要另外觀察；以上欄位均不證明這件事</td>
+</tr>
+</tbody>
+</table>
+<p>工具不驗證引用中的語意結論或人類同意，因此回傳 <code>evidence_verified: false</code>。
+「已整合」可與「本地仍保留客製路由」同時成立。不要把自行填寫 coverage 當作
+驗收；caller 必須用客製意圖與 AC 核對候選，並沿用真實 owner 決策。</p>
+<h2 id="原稿與-runtime-entry-的更新">原稿與 runtime entry 的更新</h2>
+<p><code>files</code> 是以完整專案相對路徑為 key、UTF-8 原稿文字為 value 的物件，只接受
+所選 <code>.ai/project/sub-agents/&lt;id&gt;/</code> 內已宣告 members。未提供的 member 從目前
+原稿讀取並驗 hash。投影直接複製選定原稿，不自行放寬 tools／sandbox／model。</p>
+<p>初次接管既有 runtime entry，即使 bytes 一樣，也要在 <code>adopt</code> 明確列出
+<code>{&quot;.codex/agents/&lt;id&gt;.toml&quot;: &quot;&lt;current-sha256&gt;&quot;}</code>。已登記檔案被外部修改時，
+重新接受它也需相同的明確 preimage。這只取得 project manager 的更新範圍；
+任何真正 lock-owned path 都拒絕，不因標籤變成可覆寫。</p>
+<p>換 runtime 名稱時，同時修改原稿中的 name 和 binding.runtime_id，並在 <code>detach</code>
+列出原登記 entry 路徑。工具只移除 bytes 仍完全相符且已退出新投影集合的舊 entry。
+未登記檔案不刪除；取消登記／切換路由也保留所有 custom authoring 與 baseline。
+若保留 entry、只改 route，native 工具仍可能列出兩者，caller 必須使用明確路由。</p>
+<p>Plan 綁定 registry、framework lock、每個檔案的前後 hash。Apply 先完整檢查，
+再寫原稿與新 entry、執行明確 detach，最後寫 registry。這是多檔可續作操作，
+不宣稱跨檔 atomic transaction。中斷會回報 <code>interrupted</code>、<code>changed: true</code> 與
+已寫路徑；保留 exact plan 後明確重試。每筆只能處於原 preimage 或已接受 after
+bytes，其他修改會阻擋。程序強制終止可能留下 <code>.json.writer</code>；先確認 writer
+已停止，再由 owner 處理 guard。外部 writer 不遵守 guard 的競爭仍須避免。
+Registry 已發布完成後，重播只接受所有 after bytes 仍相符；已解除登記的舊 entry
+若重新出現，即使與原 bytes 一樣也阻擋，不重新取得所有權或再次刪除。</p>
+<h2 id="新版-framework-出現重疊角色時">新版 framework 出現重疊角色時</h2>
+<p>向 <code>role-compare</code> 提供每個候選的 <code>{id, ref, capabilities, files, runtime_paths}</code>。
+<code>files</code> 使用與 baseline/local 相同的 package-relative 名稱。相同 ID、能力標籤或
+runtime path 只表示要比較的候選；工具不從文字近似推導語意等效。未知 entry 的
+名稱碰撞也會回報，即使沒有對應的已登記能力。</p>
+<ol>
+<li><strong>保留客製</strong>：維持目前 route，暫不選取會撞名的 framework role。</li>
+<li><strong>共存分流</strong>：選定唯一名稱，例如 <code>team-reviewer</code>，更新原稿 name／binding，
+以 registry-plan/apply 明確 detach 原 project entry；再交原 installer 安裝
+framework role。以 purpose route 決定每個任務用哪一個。</li>
+<li><strong>採用 framework</strong>：保留客製原稿與證據，明確 detach 舊 project entry，設定
+framework route 的精確預期 hash，再執行原安裝流程。安裝尚未完成時 resolver
+回報 pending，不能以 metadata 宣稱已切換成功。</li>
+</ol>
+<p>Managed 檔案若已直接改動，inspect 會顯示 managed-drift。可先在 project package
+保存客製內容／意圖，但本管理器不改 managed path。必須由原安裝／恢復 owner
+取得可驗證的舊 baseline，依支援程序恢復或處置；不能改 lock hash 消除漂移。</p>
+<p>本來源 repo 已選用 registry：7 個 project roles、20 份原稿／參考資源、8 個
+runtime entries；原有 runtime 名稱保留，避免把本次資源治理當作 native discovery
+遷移。未來自我安裝選中同名 framework roles 時，仍須先選上述共存／採用操作。
+這保留原本 unowned-collision 保護，並提供可執行的解決路徑。比較及安裝
+須使用實際取得並驗證的固定 artifact；版本名稱不能代替 catalog、engine pin 與檔案雜湊。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

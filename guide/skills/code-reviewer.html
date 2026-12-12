@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>code-reviewer 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="code-reviewer 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="code-reviewer-使用說明">code-reviewer 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a> · <a href="../knowledge-packages.html">知識選配</a></p>
+<p>套件版本：<code>0.2.26</code>。操作名稱以實際安裝的 metadata 為準。</p>
+<h2 id="用途與操作">用途與操作</h2>
+<p><code>review</code> 對指定程式、diff 或具體實作指引產生可行動缺陷 findings。</p>
+<h2 id="輸入與輸出">輸入與輸出</h2>
+<p>提供 subject、範圍、預期行為、目標規則和可讀證據；輸出位置、觸發條件、影響、證據、不確定性，以及覆蓋/未執行檢查。</p>
+<h2 id="何時用界線">何時用／界線</h2>
+<p>只讀且不修復；觀察到的症狀需要因果調查時用診斷；架構或情境 artifact 審查仍走其專用 route。它不自行提供 .NET 專門檢查。</p>
+<p>領域行為的有界檢查清單涵蓋指令自行驗證、Root／子 Entity 的規則歸屬、拒絕時
+狀態與事件保持不變、時間由應用層取得並傳值、狀態表完整性與專用還原入口。
+依目標已接受規則判斷，不會因方法名稱、analyzer 或初始化語法就推定安全；
+專門規則覆蓋仍依選定 knowledge／binding 驗證。</p>
+<p>跨步保證可協助判斷觸發是否被排除，但須引用保證ID、已接受契約及涵蓋實際入口／
+路徑／版本的落實證據。固定revision下，每條涵蓋入口的guard與作用點附<code>path:line</code>，
+證明guard必經、先於作用且條件吻合，可作有界靜態排除；執行驗證需另有觀察。
+政策、僅前端或缺owner接受的推論不足；範圍排除不等於runtime
+不可能。保留其他入口的可達缺陷，僅在有實質意義時記剩餘防禦缺口，不自動降severity。</p>
+<h2 id="範例請求">範例請求</h2>
+<p>使用 <code>code-reviewer review</code>，審查此 commit 的付款重試路徑，依提供的冪等契約找可重現 defect；不要改碼，不要把靜態閱讀稱為執行驗證。</p>
+<h2 id="知識">知識</h2>
+<p>可選 <code>engineering-common@0.4.5</code>（依當前 allowlist 選讀）與 <code>dotnet@0.3.11</code>（依當前 allowlist 選讀）審查 binding；未裝時不可宣稱有那些專門覆蓋。</p>
+<h2 id="開始使用">開始使用</h2>
+<p>先確認此 skill 已在專案的 runtime entries 中。向 agent 提供上面的操作、
+實際範圍與輸入；範例 prompt 是自然語言請求，不是 shell 指令。
+明確指定輸出位置及可寫範圍。使用 prefixed 安裝時，選單中的名稱可能是
+<code>aicf-code-reviewer</code>；canonical package ID 仍為 <code>code-reviewer</code>。</p>
+<p>此套件提供指令方法，不提供同名 CLI。Agent 依已安裝的 operation
+reference 執行；若本次任務需要編輯或測試，使用專案已有且被授權的工具。</p>
+<h2 id="宣告的知識資源">宣告的知識資源</h2>
+<p>以下宣告皆為 optional allowlist；不是每次必讀清單。未選、缺少或無法驗證時，揭露 coverage unavailable。</p>
+<h3 id="common-review">common-review</h3>
+<p><code>engineering-common@0.4.5</code>；操作：<code>review</code>。</p>
+<ul>
+<li><code>member:references/mutation-testing.md</code></li>
+<li><code>engineering-rule-catalog</code></li>
+</ul>
+<h3 id="dotnet-review">dotnet-review</h3>
+<p><code>dotnet@0.3.11</code>；操作：<code>review</code>。</p>
+<ul>
+<li><code>engineering-rule-catalog</code></li>
+<li><code>member:application-types/web-api/controller-standards.md</code></li>
+<li><code>member:architecture/ddd-cqrs/aggregate-standards.md</code></li>
+<li><code>member:architecture/ddd-cqrs/building-blocks-reconstruction.md</code></li>
+<li><code>member:architecture/ddd-cqrs/reactor-standards.md</code></li>
+<li><code>member:architecture/ddd-cqrs/usecase-standards.md</code></li>
+<li><code>member:core/csharp-conventions.md</code></li>
+<li><code>member:core/design-by-contract.md</code></li>
+<li><code>member:integration/messaging/transactional-messaging-standards.md</code></li>
+<li><code>member:integration/persistence/archive-standards.md</code></li>
+<li><code>member:integration/persistence/mapper-standards.md</code></li>
+<li><code>member:integration/persistence/projection-standards.md</code></li>
+<li><code>member:integration/persistence/repository-standards.md</code></li>
+<li><code>member:references/policy-rationale.md</code></li>
+<li><code>member:references/review-routing.yaml</code></li>
+<li><code>member:testing/test-scenario-review.md</code></li>
+<li><code>member:testing/mutation-testing.md</code></li>
+<li><code>member:testing/test-standards.md</code></li>
+</ul>
+<p>依目標已採用的技術與本次操作選讀；允許讀取不代表採用規則，連結不擴大 allowlist。</p>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/code-reviewer/SKILL.md">Skill 入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/code-reviewer/skill-package.yaml">版本、操作、依賴與 runtime metadata</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/code-reviewer/references/review.md">references/review.md</a></li>
+</ul>
+<p>上述連結方便在來源庫核對；實際使用時應讀取已安裝套件中的相同資源。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

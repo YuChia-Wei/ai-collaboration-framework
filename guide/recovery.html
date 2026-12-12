@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>安裝操作復原 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="安裝操作復原 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="安裝操作復原">安裝操作復原</h1>
+
+<p><a href="index.html">回手冊首頁</a> · <a href="installation.html">安裝與平台限制</a> ·
+<a href="breaking-reinstall.html">Breaking reinstall</a></p>
+<p>本頁說明 Catalog 1／Engine 2 的復原契約；執行時必須使用原操作配對的 engine 與 pin。入口為
+<code>engine/src/tools/maintain_framework.py</code> 的 JSON stdin <code>recover</code> operation。
+它只處理一份精確保留的安裝操作，不能當作一般 rollback、跨電腦搬移或清理工具。
+本頁提供來源契約與請求範例，沒有宣稱已完成你的目標環境復原驗收。</p>
+<h2 id="規劃時遇到舊目錄搬移收據">規劃時遇到舊目錄搬移收據</h2>
+<p>若 <code>inspect</code> 回報 <code>managed-bytes-consistent</code>，但 <code>plan</code> 回報
+<code>layout-receipt-conflict</code>，先看診斷中的 <code>path</code> 與 <code>reason</code>。受管檔案一致只能確認
+安裝清單內的內容。先前獨立搬移目錄的紀錄或協調檔仍可能阻止下一次寫入。</p>
+<ol>
+<li>保留 <code>.ai/local/project-layout-plan.json</code>、<code>.ai/local/project-layout-complete.json</code>、
+原操作的引擎與目前的 lock。若有檔案缺失，記錄缺失狀態。不要建立空收據或移除協調檔。</li>
+<li>比對完成收據的 <code>plan_sha256</code> 與原計畫檔案的 SHA-256。相符只能證明兩份紀錄互相對應。
+還要檢查搬移前後的目錄、後續升級紀錄及原操作是否完成。</li>
+<li>若是 <code>layout-migration-pending</code>，由原<a href="sub-agent-management.html">目錄搬移程序</a>處理續作。
+若無法辨認衝突原因，保留現況，由專案負責人釐清。勿以搬走收據作為通用排錯步驟。</li>
+<li>釐清後重新執行 <code>inspect</code> 和 <code>plan</code>。規劃被拒本身沒有產生可復原的安裝交易。
+只有存在可確認的中斷交易時，才依下節使用原引擎復原。</li>
+</ol>
+<h2 id="先確定操作與復原方向">先確定操作與復原方向</h2>
+<ol>
+<li>確認原工具已終止；介面回傳執行中或 yield 不表示操作失敗。
+停止該操作 scope 的 session、tool 與外部 writer，保留原 request／response。</li>
+<li>以原來已驗證的 engine 與完整 pin 執行 <code>inspect</code>。保留目前 lock、
+<code>.ai/framework.operation</code> 及可能存在的 <code>.ai/config-transition.operation</code>。
+不要手動刪除 marker、修改 lock、移動 operation 目錄或先做另一輪 apply。</li>
+<li>從原回應的 <code>details.operation_root</code> 或已保留的操作紀錄定位目錄，核對
+<code>operation.json</code>、<code>objects/</code> 與 journal。錯誤回應不保證已建好完整 operation；
+缺少紀錄時交由復原 owner 判定，不以新建 JSON 補齊。</li>
+<li>一般安裝操作可用 <code>finish</code> 完成原操作，或用 <code>restore</code> 回到操作前的狀態。
+若升級包含<a href="installation.html">舊專案目錄搬移</a>，請先核對目錄是否已從
+<code>.ai/custom/</code> 更名為 <code>.ai/project/</code>。更名前可選兩個方向；更名後只能用原
+operation 的 <code>finish</code> 完成路徑與 lock 更新。此時要求 <code>restore</code> 會收到
+<code>project-layout-finish-required</code>。已完成操作的重播只能確認相符狀態。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>請求欄位</th>
+<th>值的來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>api_version</code>／<code>operation</code></td>
+<td><code>2</code>／<code>recover</code></td>
+</tr>
+<tr>
+<td><code>project_root</code></td>
+<td>原 operation 記錄的專案絕對路徑</td>
+</tr>
+<tr>
+<td><code>engine_root</code>／<code>engine</code></td>
+<td>原來已驗證的 engine 目錄與完整 <code>engine-pin.json</code> 物件</td>
+</tr>
+<tr>
+<td><code>operation_root</code></td>
+<td>原操作目錄的原始絕對路徑</td>
+</tr>
+<tr>
+<td><code>operation_sha256</code></td>
+<td><strong>該目錄 <code>operation.json</code> 的原始 bytes SHA-256</strong>，不是 plan hash</td>
+</tr>
+<tr>
+<td><code>direction</code></td>
+<td>依上列目錄狀態選定方向；目錄已更名時填 <code>finish</code></td>
+</tr>
+<tr>
+<td><code>expected_lock_sha256</code></td>
+<td>當前 <code>.ai/framework.lock</code> 的 raw hash；不存在才填 <code>null</code></td>
+</tr>
+<tr>
+<td><code>expected_marker_sha256</code></td>
+<td>當前 <code>.ai/framework.operation</code> 的 raw hash；不存在才填 <code>null</code></td>
+</tr>
+<tr>
+<td><code>maintenance</code></td>
+<td>原 scope，加上本次重新確認的停止活動宣告</td>
+</tr>
+</tbody>
+</table>
+<p>這是 closed request，不加入 <code>candidate_root</code>、<code>expected_plan_sha256</code> 或舊版
+欄位。paired config marker 由引擎核對；不能因 request 沒有第二個 marker hash
+就刪掉它。<code>operation_sha256</code> 是 byte pin，仍須核對它確實來自所選的原操作。</p>
+<h2 id="產生完整請求powershell-7">產生完整請求：PowerShell 7</h2>
+<p>以下只寫出供審閱的 request，不執行復原。先把路徑及宣告改成這次原始操作的
+實際值；相同 engine 版本號不足以取代完整 pin 與 engine bytes 驗證。</p>
+<pre><code class="lang-powershell">$PackageRoot = 'C:\aicf\selected\package'   # 原操作使用且已驗證的 package
+$OperationRoot = 'C:\aicf\recovery\selected-operation' # 原回應中的精確目錄
+$RequestPath = 'C:\aicf\recover-request.json' # 新的外部輸出檔案
+$Direction = 'finish' # 續作範例。還原前先確認本次操作尚未更名舊目錄。
+$DeclaredBy = 'project-owner' # 改成實際宣告者
+$DeclarationReference = 'selected recovery decision' # 改成可定位的本次決策
+$EngineRoot = Join-Path $PackageRoot 'engine'
+$Engine = Get-Content -LiteralPath (Join-Path $PackageRoot 'engine-pin.json') -Raw |
+  ConvertFrom-Json -Depth 100
+$OperationPath = Join-Path $OperationRoot 'operation.json'
+$Operation = Get-Content -LiteralPath $OperationPath -Raw | ConvertFrom-Json -Depth 100
+if ($Operation.operation_root -ne $OperationRoot) { throw 'Use the original operation root.' }
+if ($Direction -notin @('finish','restore')) { throw 'Select one recovery direction.' }
+if (Test-Path -LiteralPath $RequestPath) { throw 'Choose a new request output file.' }
+$ProjectRoot = [string] $Operation.project_root
+
+function Get-OptionalRawSha256([string] $Path) {
+  if (Test-Path -LiteralPath $Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { throw 'Expected a file.' }
+    return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
+  }
+  return $null
+}
+
+# 只有本次實際停止所有受影響活動後才可建立此宣告。
+# scope 沿用原紀錄；三個 true 是新的事實宣告，不能由舊紀錄推論。
+$Maintenance = [ordered]@{
+  declared_by = $DeclaredBy
+  declaration_reference = $DeclarationReference
+  affected_capabilities = @($Operation.maintenance.affected_capabilities)
+  sessions_stopped = $true
+  tools_stopped = $true
+  external_writers_stopped = $true
+}
+$RecoverRequest = [ordered]@{
+  api_version = 2
+  operation = 'recover'
+  project_root = $ProjectRoot
+  engine_root = $EngineRoot
+  engine = $Engine
+  operation_root = $OperationRoot
+  operation_sha256 = (Get-FileHash -LiteralPath $OperationPath -Algorithm SHA256).Hash.ToLowerInvariant()
+  direction = $Direction
+  expected_lock_sha256 = Get-OptionalRawSha256 (Join-Path $ProjectRoot '.ai/framework.lock')
+  expected_marker_sha256 = Get-OptionalRawSha256 (Join-Path $ProjectRoot '.ai/framework.operation')
+  maintenance = $Maintenance
+}
+[IO.File]::WriteAllText($RequestPath, ($RecoverRequest | ConvertTo-Json -Depth 100),
+  [Text.UTF8Encoding]::new($false))
+</code></pre>
+<p>審閱完整 request、原操作 identity、engine pin、復原方向及 fresh maintenance
+宣告後，才以受支援平台的 Python 執行。保留 stdout、stderr 與 exit code；
+失敗時不要丟棄回應或以同一份過期 lock／marker hashes 盲目重試。</p>
+<pre><code class="lang-powershell">$PythonExe = 'C:\aicf\venv\Scripts\python.exe'
+$RecoveryResponsePath = 'C:\aicf\recover-response.json'
+$RecoveryErrorPath = 'C:\aicf\recover-stderr.txt'
+if ((Test-Path -LiteralPath $RecoveryResponsePath) -or (Test-Path -LiteralPath $RecoveryErrorPath)) {
+  throw 'Choose new response and error output paths.'
+}
+$RecoveryText = Get-Content -LiteralPath $RequestPath -Raw |
+  &amp; $PythonExe -I -B (Join-Path $EngineRoot 'src/tools/maintain_framework.py') 2&gt; $RecoveryErrorPath
+$RecoveryExitCode = $LASTEXITCODE
+[IO.File]::WriteAllText($RecoveryResponsePath, ($RecoveryText -join &quot;`n&quot;), [Text.UTF8Encoding]::new($false))
+$RecoveryText
+if ($RecoveryExitCode -ne 0) { throw &quot;Recovery failed; retained exit code: $RecoveryExitCode&quot; }
+</code></pre>
+<p>接著重新 <code>inspect</code>，核對結果符合選定方向及 marker 狀態。若涉及 project edits，
+也須核對 root 文件等內容的 before／after；這與 runtime discovery、工具可執行性
+及業務程式驗收分開。v0.19.0 的 macOS recover 不可用；v0.20.0 的
+暫時後端接受 recover，但只提供盡力復原，仍需相同 engine pin、原路徑與
+完整操作紀錄，見<a href="installation.html#8-%E5%B9%B3%E5%8F%B0%E8%88%87%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C">平台矩陣</a>。</p>
+<h2 id="需要人工判定的情況">需要人工判定的情況</h2>
+<p>operation／objects／journal 遺失、engine pin 不符、project 或 operation 路徑
+改變、未知檔案衝突、檔案漂移、其他 writer 仍存活，都須先保留證據再決定處置。
+完成安裝、可讀取 lock 或外部使用者曾經成功復原，不會使這些條件自動通過。
+Breaking reinstall 的舊檔 cleanup 由選定 Git baseline 負責回復；API 2 的
+<code>restore</code> 只負責新安裝 operation，詳見<a href="breaking-reinstall.html">重裝手冊</a>。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

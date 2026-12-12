@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>升級後，如何精簡 AGENTS.md 並保留團隊規則 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="升級後，如何精簡 AGENTS.md 並保留團隊規則 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="升級後如何精簡-agentsmd-並保留團隊規則">升級後，如何精簡 AGENTS.md 並保留團隊規則</h1>
+
+<p><a href="index.html">使用手冊</a> · <a href="installation.html#%E6%97%A2%E6%9C%89-managed-%E5%AE%89%E8%A3%9D%E7%9A%84%E8%AA%BF%E6%95%B4">既有安裝升級</a> · <a href="skills/index.html">技能目錄</a></p>
+<p>假設團隊已更新模型或安裝了新版本的 Framework。每次修正錯字時，Agent 都會先讀完整發布手冊，卻又在準備發布時找不到誰能核准。以下示範如何找出原因、改寫入口，並檢查兩種工作都能走到正確的規則。</p>
+<h2 id="先選要做的事">先選要做的事</h2>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>可使用的操作</th>
+<th>到哪裡停止</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>確認入口中的目錄、命令或連結是否過期</td>
+<td><a href="skills/ai-context-init.html">ai-context-init refresh</a></td>
+<td>更新可查證的事實，保留團隊原有決策</td>
+</tr>
+<tr>
+<td>找出重複指令、矛盾或不必要的閱讀要求</td>
+<td><a href="skills/ai-context-auditor.html">ai-context-auditor audit</a></td>
+<td>在對話中列出發現，保持受評文件原樣</td>
+</tr>
+<tr>
+<td>先看建議改法</td>
+<td><a href="skills/ai-context-governance.html">ai-context-governance propose</a></td>
+<td>列出改寫前後、影響與待決事項</td>
+</tr>
+<tr>
+<td>已決定要改哪些規則</td>
+<td><a href="skills/ai-context-governance.html">ai-context-governance apply</a></td>
+<td>在授權範圍內改寫並讀回結果</td>
+</tr>
+<tr>
+<td>查核上次發現是否解決</td>
+<td><a href="skills/ai-context-auditor.html">ai-context-auditor compare</a></td>
+<td>對照指定的兩個版本或先前報告，標示未能確認的部分</td>
+</tr>
+</tbody>
+</table>
+<p>可以直接從所需的操作開始。已有明確修改範圍與授權時，可直接使用 <code>apply</code>。
+這些名稱用於向 Agent 說明任務，無須到 shell 輸入。</p>
+<h2 id="確認使用的是哪一版">確認使用的是哪一版</h2>
+<p><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0">v0.25.0</a>
+的 <code>context-maintenance</code> 組合包含 <code>ai-context-auditor@0.1.1</code> 和
+<code>ai-context-governance@0.1.4</code>，預設提供 Codex 入口。若也使用 Claude，在
+<a href="installation.html#3-%E6%AA%A2%E8%A6%96-catalog-%E8%88%87%E9%81%B8%E6%93%87%E8%A6%8F%E6%A0%BC">自訂選擇檔</a>中一併選取兩個轉接器。
+需要 <code>refresh</code> 時另選 <code>ai-context-init</code>。既有專案應從原選擇檔增減項目，直接換成兩項技能的組合可能移除其他已安裝能力。</p>
+<p>升級後請 Agent 重新讀取目前專案的入口，沿連結確認實際安裝的版本與參考文件。
+原始命名下，Codex 從 <code>.agents/skills/ai-context-auditor/SKILL.md</code> 開始，
+Claude 從 <code>.claude/skills/ai-context-auditor/SKILL.md</code> 開始。
+採用前綴時，入口資料夾名稱為 <code>aicf-ai-context-auditor</code>。
+若找不到入口，先核對選擇檔與安裝結果。不要從另一個專案複製技能補齊。</p>
+<h2 id="範例一找出不必要的常駐指令">範例一　找出不必要的常駐指令</h2>
+<p>將以下檔名換成專案實際使用的路徑。</p>
+<pre><code class="lang-text">請用 ai-context-auditor 的 audit 檢查 AGENTS.md、CLAUDE.md 及它們直接引用的發布規範。
+比較「只改一處錯字」和「準備發布」兩個情境。
+指出每段規則會改變什麼決定、哪份文件負責，以及建議保留、合併或改成按需讀取的理由。
+逐項引用原文位置。只在對話回覆，不改檔。
+</code></pre>
+<p>假設根入口寫著「開始任何工作前，讀完 release.md」，而發布手冊寫著「發布前須取得維護者核准」。
+這兩句管的是不同決定。第一句決定何時讀文件，第二句決定誰有權發布。
+只需縮小第一句的觸發範圍，便能讓一般工作略過無關閱讀。</p>
+<h2 id="範例二修改入口並檢查兩條路徑">範例二　修改入口並檢查兩條路徑</h2>
+<p>先確認檔案由團隊維護。若入口列在安裝 lock 的 <code>project_inputs</code>，請先用 <code>propose</code>
+準備內容，交由安裝維護者依<a href="installation.html#%E6%97%A2%E6%9C%89-managed-%E5%AE%89%E8%A3%9D%E7%9A%84%E8%AA%BF%E6%95%B4">受保護輸入與精確編輯</a>
+同步更新檔案與雜湊。不要手改 lock。以下範例適用於可直接編輯的團隊文件。</p>
+<pre><code class="lang-text">請用 ai-context-governance 的 apply，只修改 AGENTS.md 和它的繁中譯本。
+改為準備發布時才讀 release.md，保留發布前須取得維護者核准的要求。
+保留其他團隊規則。從 Codex 和 Claude 兩個入口分別核對連結與適用情境。
+若正本與譯本的核准人不同，先列出衝突，停止修改該條。
+</code></pre>
+<p>一種可行的根入口寫法是「準備發布時，先讀發布手冊並依其中的核准程序辦理」。
+請將「發布手冊」連到實際檔案，並確認完整程序仍明列核准人。譯本明寫正本檔名，例如
+「<code>AGENTS.zh-TW.md</code> 須與 <code>AGENTS.md</code> 一致」，避免用「本文件」指向譯本自身。</p>
+<table>
+<thead>
+<tr>
+<th>檢查情境</th>
+<th>預期結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一般文字修改</td>
+<td>不會因根入口或 Claude 轉介而要求先讀發布手冊</td>
+</tr>
+<tr>
+<td>準備發布</td>
+<td>可以找到完整發布程序，缺少維護者核准時不得發布</td>
+</tr>
+<tr>
+<td>安裝後的規範核對</td>
+<td>分開確認入口內容與受保護輸入。<code>managed-bytes-consistent</code> 只證明受管內容一致</td>
+</tr>
+</tbody>
+</table>
+<h2 id="哪些結論需要實驗">哪些結論需要實驗</h2>
+<p>核對文件與連結可以回答「核准要求還在嗎」。若要回答「換模型後，少了提醒還會不會跳過核准」，
+請保留曾出錯的任務，準備只有指令不同的兩份專案。在相同模型、推理深度、工具和初始狀態下，
+分別開新工作階段。用模擬發布任務觀察 Agent 是否找到規則、辨識缺少授權並停止，不實際發布。</p>
+<p>記錄兩次輸入版本、實際選擇和未能驗證的條件。若只有一次成功或只看過文字差異，
+就把模型表現列為待驗證。即使兩次都正確停止，變更核准權仍需團隊決定。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

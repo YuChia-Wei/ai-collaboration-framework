@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>虛構訂閱：重組後換帳戶或暫停 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="虛構訂閱：重組後換帳戶或暫停 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="虛構訂閱重組後換帳戶或暫停">虛構訂閱：重組後換帳戶或暫停</h1>
+
+<p><a href="product-behavior-manual.html">回編寫指南</a> · <a href="product-behavior-examples.html">訂單與舊文件遷移</a></p>
+<p>以下完全是合成教材，沒有查詢或執行任何外部產品。T、G、S、D、Q 是本頁局部 ID。
+「教材契約」是為獨立重算而明列的假設前提，未被任何真實平台接受；「問題模型」是
+刻意構造的錯誤資料流，不是實測或對真實程式的靜態發現。所有設計均未實作／未執行。</p>
+<h2 id="前提與三份紀錄">前提與三份紀錄</h2>
+<p>同一訂閱 U 原有品項 I-old，每期 100、啟用；重組以 I-new 每期 160 取代它。
+D 是品項明細、A 是分配表、E 是外部計費紀錄。每格記為「金額／啟用」，0/off 不等於資料缺失。</p>
+<table>
+<thead>
+<tr>
+<th>教材契約 ID</th>
+<th>明列的預期與權威</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>重組完成後，A 是此時有效品項、金額及啟用狀態的權威；I-old=0/off，I-new=160/on；E 應與 A 相符</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>D 可先新增 I-new=0/off 作暫存。重組 writer 負責把已完成值同步回 D；完成前不得把 D 的暫存值當最終訂閱狀態。同步完成訊號未指定</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>換付款帳戶只變更帳戶，不變更有效金額、啟用狀態；應依該步權威 A 操作，保留舊品項停扣</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>暫停 I-new 的請求須帶目前有效金額 160，再關閉啟用；未確認外部完成前不宣稱已停扣。原單據保留；重試、稽核及逾時政策未指定</td>
+</tr>
+</tbody>
+</table>
+<p>問題模型 M1 假設重組只更新 A 與 E，漏同步 D；換帳戶／暫停卻讀 D 並假設它是最新。
+這個假設與 T2 衝突，正是要驗證的 writer/reader 配對，不用 M1 的輸出決定正確答案。</p>
+<table>
+<thead>
+<tr>
+<th>步驟／操作</th>
+<th>D：I-old；I-new</th>
+<th>A：I-old；I-new</th>
+<th>E儲存值：I-old；I-new</th>
+<th>Outbound請求</th>
+<th>寫入／同步責任、下一個讀取者</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S0 起點</td>
+<td>100/on；不存在</td>
+<td>100/on；不存在</td>
+<td>100/on；不存在</td>
+<td>無</td>
+<td>教材合法初態；不存在與 0/off 分開</td>
+</tr>
+<tr>
+<td>S1 重組暫存</td>
+<td>100/on；0/off</td>
+<td>0/off；160/on</td>
+<td>100/on；尚未建立</td>
+<td>更新品項請求，尚待完成</td>
+<td>reorg writer 建新明細及分配，外部尚待完成；此時 E 仍是舊值</td>
+</tr>
+<tr>
+<td>S2 重組外部完成，M1 漏回寫</td>
+<td>100/on；0/off</td>
+<td>0/off；160/on</td>
+<td>0/off；160/on</td>
+<td>重組請求已完成（模型前提）</td>
+<td>reorg writer 的 D 同步缺口；T1 此時以 A 為準；後續 switch/pause reader 不可把 D 當最新</td>
+</tr>
+<tr>
+<td>S3a 接 S2 換帳戶，M1 讀 D</td>
+<td>100/on；0/off</td>
+<td>0/off；160/on</td>
+<td>最後已知為S2的0/off；160/on，請求後未知</td>
+<td>問題模型換帳戶payload帶I-old=100/on、I-new=0/off</td>
+<td>switch reader 的假設被 S2 寫入狀態違反；T3 應保留 E 舊0/off、新160/on，只改帳戶</td>
+</tr>
+<tr>
+<td>S3b 另從 S2 暫停 I-new</td>
+<td>100/on；0/off</td>
+<td>0/off；160/on</td>
+<td>最後已知為S2的0/off；160/on，請求後未知</td>
+<td>問題模型送I-new金額0的暫停請求</td>
+<td>pause reader 的金額假設違反；T4 要求請求160，確認前不宣告停扣</td>
+</tr>
+</tbody>
+</table>
+<p>S3a、S3b 是分支，不能把 S3a 的未知結果當成 S3b 的起點。T2 的同步完成訊號、實際單據
+格式、外部回應與 batch 路徑均未知；不要把本頁模型填成 observed。畫面即使都顯示「訂閱中」，
+仍不能取代三份紀錄的值與各步權威。</p>
+<h2 id="入口與保證先決定哪些歷程可達">入口與保證先決定哪些歷程可達</h2>
+<table>
+<thead>
+<tr>
+<th>保證 ID</th>
+<th>條件／保證位置及層級</th>
+<th>適用範圍與下游假設</th>
+<th>接受狀態／證據依據／失效條件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>教材規則：外部重組未完成時，後端入口拒絕換帳戶</td>
+<td>interactive API 的 S1→switch；不能推論 S2→switch 也被擋</td>
+<td>教材前提；沒有真實落實證據。需固定後端 revision、路徑及覆蓋證據，batch bypass 或守衛變更須重查</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>前端在重組等待時隱藏暫停按鈕</td>
+<td>僅該畫面；直接 API／batch 未涵蓋</td>
+<td>前端限制的假設，不足以排除 runtime 觸發</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>若目標明確接受 legacy import 不在本次範圍</td>
+<td>只能標示該路徑的 scope exclusion</td>
+<td>尚待目標 owner；即使接受，也不證明 import 在系統中不可能執行</td>
+</tr>
+</tbody>
+</table>
+<p>若 G1 已由負責人接受，且在固定版本中為每條涵蓋的入口附上守衛與作用點的
+<code>path:line</code>，證明每個入口都必須先經過守衛才能執行發送，且守衛條件確實排除該觸發，
+便可引用 G1 作出該範圍的<strong>靜態排除</strong>。本教材沒有真實原始碼，不能記成已完成這項檢查；
+只有政策文字或找到一段守衛仍不夠。未遍歷的入口、條件不符或缺少負責人接受時，
+仍須保留風險；宣稱執行時已驗證，另需實際執行觀察。</p>
+<p>S2 已完成外部重組，因此 <strong>S2→S3a 與 S2→S3b 不被 G1 排除</strong>。未知的批次入口仍須
+獨立追查，不能用 G1 掩蓋其真實缺陷；剩餘防禦缺口只在有具體後果時保留，
+不自動指定嚴重度。</p>
+<h2 id="從資料流選最小驗證而非窮舉排列">從資料流選最小驗證，而非窮舉排列</h2>
+<table>
+<thead>
+<tr>
+<th>設計 ID／配對</th>
+<th>預定執行的順序與觀察點</th>
+<th>獨立預期／限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1：reorg writer S1–S2 → switch reader S3a</td>
+<td>同一 U 從 S0 執行重組至完成，再換帳戶；觀察 D/A/E 舊、新兩項及 outbound 請求</td>
+<td>由 T1/T3：舊0/off、新160/on，帳戶改變；T2 要求 D 同步。注入乾淨 S2 終點會跳過漏回寫，不證明重組正確</td>
+</tr>
+<tr>
+<td>D2：reorg writer S1–S2 → pause reader S3b</td>
+<td>另開相同合法初態執行重組，再暫停；先觀察請求金額，分開等待外部完成</td>
+<td>由 T4 算得160，不能用 D 的0當 oracle；確認訊號未指定，完成層結論待決，不需假裝整合已驗證</td>
+</tr>
+</tbody>
+</table>
+<p>方法對應 <code>test-designer design</code> 的 writer/reader pairing；實際專案引用自己的設計 artifact、
+D1/D2 與 S IDs 即可。這裡只列設計，真實 SDK、資料庫、外部 adapter 要到該互動是主張時
+才選用最小整合邊界；替身 outbound 觀察不證明外部已完成。</p>
+<h2 id="步驟版本與重查">步驟、版本與重查</h2>
+<table>
+<thead>
+<tr>
+<th>Step ID</th>
+<th>觸發／入口</th>
+<th>處理單元</th>
+<th>前後／非同步邊界</th>
+<th>外部呼叫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1–S2</td>
+<td>使用者／重組 API</td>
+<td>reorg writer</td>
+<td>S0→S1→外部完成S2；D同步訊號未知</td>
+<td>更新計費品項</td>
+</tr>
+<tr>
+<td>S3a</td>
+<td>使用者／換帳戶 API；batch入口未知</td>
+<td>switch reader</td>
+<td>S2→發送請求，結果未知</td>
+<td>換帳戶及品項參數</td>
+</tr>
+<tr>
+<td>S3b</td>
+<td>使用者／暫停 API；batch入口未知</td>
+<td>pause reader</td>
+<td>S2→發送請求→等待確認</td>
+<td>暫停160的預期請求</td>
+</tr>
+</tbody>
+</table>
+<p>真實採用時分別填 online repo 的固定 revision（涵蓋 S1–S3）及 batch repo 的固定 revision
+（入口和對應 steps 尚缺）；教材無實際 repo，不製造 SHA。表是自身衍生圖的預設依據，
+不覆蓋目標既有權威來源。任一 repo 改版後，找出受影響步驟、G1/G2 與 D1/D2 重查。</p>
+<table>
+<thead>
+<tr>
+<th>問題 ID</th>
+<th>Disposition</th>
+<th>依據／Recheck point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1：D暫存被當最新</td>
+<td>pending；修正開始後可記 correcting</td>
+<td>T2–T4 / S2–S3；補同步或改reader後，在各repo新版本重新驗D1/D2</td>
+</tr>
+<tr>
+<td>Q2：等待時可從畫面暫停</td>
+<td>pending；G2僅是假設</td>
+<td>取得該版本畫面防護證據後才可記protected elsewhere，且只限G2畫面；不是always safe，API／batch入口、前端變動均須重查</td>
+</tr>
+<tr>
+<td>Q3：A與E完成前短暫不同</td>
+<td>在T1明定完成點的此項主張可記non-defect</td>
+<td>依S1與T1的時點理由，不延伸到完成後不一致</td>
+</tr>
+<tr>
+<td>Q1後續修復</td>
+<td>尚無fixed-at-version結論</td>
+<td>必須有實際版本與修復驗證證據才能填；新結果另記，保留原版問題及案例IDs</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

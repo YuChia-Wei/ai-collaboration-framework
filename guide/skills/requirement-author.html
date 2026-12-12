@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>requirement-author 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="requirement-author 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="requirement-author-使用說明">requirement-author 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a> · <a href="../knowledge-packages.html">知識選配</a></p>
+<p>套件版本：<code>0.2.10</code>。操作名稱以實際安裝的 metadata 為準。</p>
+<h2 id="用途與操作">用途與操作</h2>
+<p><code>explore</code> 先釐清有界問題、證據、已決事項、例子與未知；已有接受輸入可直接 <code>draft</code> 或 <code>normalize</code> 一份需求文件，維持利害關係人意圖、商業規則、來源與可觀察驗收。</p>
+<h2 id="輸入與輸出">輸入與輸出</h2>
+<p>提供需求範圍/來源、目標規則及可選模板/目的地；輸出需求草稿或保留語意/身分/核准狀態的 normalised document，並列假設、未解決事項與實際交付位置。</p>
+<h2 id="何時用界線">何時用／界線</h2>
+<p>需求可包含 GWT 驗收例子；領域模型的 aggregate／不變條件設計由 domain-model-designer 負責，軟體機制由 software-architect 負責。不自動加規格、測試設計或 problem-frame 階段；文件作者不能宣稱 stakeholder 已核准、已實作或已跑驗收。</p>
+<p>探索需求的例子留在需求內容；要持續維護跨操作歷程時，spec-author 可直接編寫
+行為情境，AC 可引用既有情境 ID。程式與執行紀錄是現況證據，不能直接當需求或
+已接受意圖。沿用來源、IDs 與交付範圍；明確 skill 與所求產物衝突時先釐清，
+不默默換 route，也不替完整需求任務自動加規格階段。</p>
+<h2 id="範例請求">範例請求</h2>
+<p>使用 <code>requirement-author draft</code>，依訪談紀錄與既有商業規則撰寫退款需求，為每條驗收條件附來源與可觀察結果，未知決策獨立列出。</p>
+<h2 id="知識">知識</h2>
+<p>可明選 <code>problem-frames@0.1.0</code> 作為非規範方法參考；不會自動安裝，缺少時
+普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見<a href="../knowledge-packages.html#%E6%98%8E%E9%81%B8-problem-frames-%E6%96%B9%E6%B3%95">選配與讀取</a>。</p>
+<p>metadata 4 宣告 optional <code>engineering-common@0.4.5</code>。<code>explore</code> 可選 collaborative-discovery、BDD discovery、DDD domain-discovery；<code>draft</code>／<code>normalize</code> 可選 BDD discovery/formulation 與 DDD domain-discovery。只讀任務需要的資源，依 references/knowledge.md 驗證 lock、hash、allowlist 與 authority。缺少時揭露 unavailable，不偷讀 source，也不強制先 explore。</p>
+<h2 id="開始使用">開始使用</h2>
+<p>先確認此 skill 已在專案的 runtime entries 中。向 agent 提供上面的操作、
+實際範圍與輸入；範例 prompt 是自然語言請求，不是 shell 指令。
+明確指定輸出位置及可寫範圍。使用 prefixed 安裝時，選單中的名稱可能是
+<code>aicf-requirement-author</code>；canonical package ID 仍為 <code>requirement-author</code>。</p>
+<p>此套件提供指令方法，不提供同名 CLI。Agent 依已安裝的 operation
+reference 執行；若本次任務需要編輯或測試，使用專案已有且被授權的工具。</p>
+<h2 id="宣告的知識資源">宣告的知識資源</h2>
+<p>以下為 optional allowlist，依本操作的 installed-resource protocol 選讀，並保留既有
+binding 的 selector 限制。明選 Problem Frames 導引可依該 protocol 使用免新增 binding
+的導覽路徑；連結仍不擴大 allowlist。</p>
+<h3 id="common-requirement-authoring">common-requirement-authoring</h3>
+<p><code>engineering-common@0.4.5</code>；操作：<code>draft</code>、<code>normalize</code>。</p>
+<ul>
+<li><code>member:bdd/discovery.md</code></li>
+<li><code>member:bdd/formulation.md</code></li>
+<li><code>member:ddd/domain-discovery.md</code></li>
+</ul>
+<h3 id="common-requirement-exploration">common-requirement-exploration</h3>
+<p><code>engineering-common@0.4.5</code>；操作：<code>explore</code>。</p>
+<ul>
+<li><code>member:bdd/discovery.md</code></li>
+<li><code>member:ddd/domain-discovery.md</code></li>
+<li><code>member:discovery/collaborative-discovery.md</code></li>
+</ul>
+<h3 id="problem-frames-method">problem-frames-method</h3>
+<p><code>problem-frames@0.1.0</code>；操作：<code>draft</code>、<code>explore</code>、<code>normalize</code>。</p>
+<ul>
+<li><code>member:examples/dispatch-confirmation.md</code></li>
+<li><code>member:guidance.md</code></li>
+<li><code>member:method.md</code></li>
+</ul>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/requirement-author/SKILL.md">Skill 入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/requirement-author/skill-package.yaml">版本、操作、依賴與 runtime metadata</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/requirement-author/references/explore.md">Explore method</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/requirement-author/references/knowledge.md">Installed knowledge protocol</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/requirement-author/references/authoring.md">references/authoring.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/requirement-author/references/requirement-template.md">references/requirement-template.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/requirement-author/references/requirement-guide.md">references/requirement-guide.md</a></li>
+</ul>
+<p>上述連結方便在來源庫核對；實際使用時應讀取已安裝套件中的相同資源。</p>
+<p>已決事項不應重問；只有新的衝突證據影響本次產出時才重新釐清。探索完成不是需求核准或實作授權。</p>
+<p>PRD／Feature／一般需求可繼續使用本技能；獨立 Story 的 plan／draft／normalize 或整份／指定 AC 審查，可在已安裝時選 <a href="user-story-author.html">user-story-author</a>，不要求先經本技能。測試設計仍由 test-designer 負責。</p>
+<h2 id="公開需求內容的強制界線">公開需求內容的強制界線</h2>
+<p>公開 Epic／Feature／User Story／Issue 必須能獨立說明需求與驗收；授權與
+交接必須使用 workflow 機制，不得存入線上 Issue 系統或留言。功能盤點、
+設計討論、相依及已完成／待完成／延後的功能摘要可以保留；產品本身的
+權限或審核行為仍可作為需求。依內容用途判斷，不使用關鍵字黑名單。
+workflow 不可用時如實回報，不能改存 Issue 或宣稱已轉移紀錄。這是來源
+指令契約；不代表現有安裝已升級、模型行為已驗收或已發布套件。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>test-designer 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="test-designer 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="test-designer-使用說明">test-designer 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a> · <a href="../knowledge-packages.html">知識選配</a></p>
+<p>套件版本：<code>0.4.26</code>。操作名稱以實際安裝的 metadata 為準。</p>
+<h2 id="用途與操作">用途與操作</h2>
+<p><code>design</code> 設計或明確修訂一般測試設計、GWT 情境或正式測試規格；<code>review</code> 只讀審查固定設計成果。可依需求使用決策表、狀態轉移、性質導向或 GWT 表述。</p>
+<h2 id="輸入與輸出">輸入與輸出</h2>
+<p>提供需求/規格/驗收或標記的觀察行為、範圍、慣例與格式；輸出可追溯情境、具體資料、可觀察斷言、測試層級、設定與缺口/交接。</p>
+<h2 id="何時用界線">何時用／界線</h2>
+<p>產品閱讀用的系統規格與行為情境（含獨立歷程）由 <code>spec-author</code> 編寫；
+本 skill 負責工程驗證的風險、方法及獨立預期值，正式 Test Spec 依具體交接需要選用。
+只驗一個拒絕條件時不強加成功案例。正式測試規格與一般測試設計由本 skill 統一負責，包含 fixture、oracle、層級與 automation handoff。需求、Story、模型與 spec 的行為例子仍由各作者負責，不因使用 GWT 就轉交。本 skill 不實作或執行測試，也不因產生 <code>.feature</code> 而選擇 runner。</p>
+<h2 id="歷程與既有測試規格">歷程與既有測試規格</h2>
+<p>需要驗證累積效果時，比較直接注入終點與實際執行前置交易。以規則獨立重算
+每步預期，說明真實受測邊界、觀察與未覆蓋互動；不要求所有案例走 UI。
+正式 Test Spec 仍是選用；遷移保留 IDs、資料、環境、風險、失敗及 deferred cases，
+重複規則可引用既有權威來源。實作後才連到真實 test ID、呼叫、斷言與執行狀態。
+參閱<a href="../product-behavior-examples.html">同一訂單的設計比較與舊規格遷移</a>。</p>
+<p>多份紀錄的歷程可用writer/reader pairing：盤點每步留下的值（含暫存／缺值）及
+後步讀取假設，優先驗違反假設的配對，沿用step／record IDs；預期取自獨立契約。
+參閱<a href="../product-behavior-subscription-example.html">虛構訂閱示例</a>，設計不代表已執行。</p>
+<h2 id="範例請求">範例請求</h2>
+<p>使用 <code>test-designer design</code>，根據『取消訂單』驗收條件寫 GWT 情境矩陣，逐條標註可觀察斷言與適當測試層級，不要寫測試程式。</p>
+<h2 id="知識">知識</h2>
+<p>可選兩個 binding：<code>engineering-common@0.4.5</code>（<code>design</code>,<code>review</code>，依當前 allowlist 選讀）與 <code>dotnet@0.3.11</code>（依當前 allowlist 選讀）。缺失只會使這些專門準則不可用，通用情境設計仍可完成。</p>
+<p>需要釐清規則、例子與未決問題時，選讀 BDD 方法；明確要求 Gherkin 輸出或
+審查時，才選讀 Gherkin 表述指引。只探索需求可先交付問題與暫定例子，
+不必強制產生 <code>.feature</code>、驗收通過聲明或完整作者流程。Story 保持其作者責任，正式測試規格由本 skill 的 design 操作負責，方法知識不授予核准需求或實作的權限。</p>
+<p>想確認案例能否攔截特定錯誤時，先描述錯誤如何影響可觀察結果、需要哪些前置資料，
+再指定能判斷差異的斷言。參考<a href="../knowledge-packages.html#%E5%A6%82%E4%BD%95%E9%A9%97%E8%AD%89%E6%B8%AC%E8%A9%A6%E5%88%A4%E5%88%A5%E5%8A%9B">兩個變異驗證範例</a>。
+測試設計可提出預測，執行紀錄才說明實際結果。</p>
+<h2 id="開始使用">開始使用</h2>
+<p>先確認此 skill 已在專案的 runtime entries 中。向 agent 提供上面的操作、
+實際範圍與輸入；範例 prompt 是自然語言請求，不是 shell 指令。
+明確指定輸出位置及可寫範圍。使用 prefixed 安裝時，選單中的名稱可能是
+<code>aicf-test-designer</code>；canonical package ID 仍為 <code>test-designer</code>。</p>
+<p>此套件提供指令方法，不提供同名 CLI。Agent 依已安裝的 operation
+reference 執行；若本次任務需要編輯或測試，使用專案已有且被授權的工具。</p>
+<h2 id="宣告的知識資源">宣告的知識資源</h2>
+<p>以下宣告皆為 optional allowlist；不是每次必讀清單。未選、缺少或無法驗證時，揭露 coverage unavailable。</p>
+<h3 id="common-test-design">common-test-design</h3>
+<p><code>engineering-common@0.4.5</code>；操作：<code>design</code>、<code>review</code>。</p>
+<ul>
+<li><code>member:references/mutation-testing.md</code></li>
+<li><code>engineering-rule-catalog</code></li>
+<li><code>member:bdd/README.md</code></li>
+<li><code>member:bdd/discovery.md</code></li>
+<li><code>member:bdd/formulation.md</code></li>
+<li><code>member:bdd/architecture-boundaries.md</code></li>
+<li><code>member:bdd/automation.md</code></li>
+<li><code>member:bdd/gherkin.md</code></li>
+<li><code>member:bdd/examples/library-renewal.md</code></li>
+<li><code>member:references/TEST-DESIGN-HANDOFF-CONTRACT.md</code></li>
+<li><code>member:references/GWT-TEST-HANDOFF-CONTRACT.md</code></li>
+</ul>
+<h3 id="dotnet-test-design">dotnet-test-design</h3>
+<p><code>dotnet@0.3.11</code>；操作：<code>design</code>、<code>review</code>。</p>
+<ul>
+<li><code>engineering-rule-catalog</code></li>
+<li><code>member:references/policy-rationale.md</code></li>
+<li><code>member:testing/gherkin-feature-storage.md</code></li>
+<li><code>member:testing/test-spec-guide.md</code></li>
+<li><code>member:testing/test-scenario-review.md</code></li>
+<li><code>member:testing/mutation-testing.md</code></li>
+<li><code>member:testing/test-standards.md</code></li>
+</ul>
+<p>各份 .NET 指引由所選 operation 與適用 binding 限定，保留 <code>dotnet-backend</code> technology profile。
+共通 <code>bdd/architecture-boundaries.md</code> 可獨立選讀，也須符合自己的 binding；
+讀到文件連結不會自動取得其他資源或套件的讀取資格。允許讀取不等於採用規則。</p>
+<p>相容與遷移：目前 canonical package ID 是 <code>test-designer</code>；退役 ID 不提供 alias
+或隱含 fallback。既有安裝依所選 catalog 與 lock 選取此能力，歷史記錄保留原始 ID。</p>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/test-designer/SKILL.md">Skill 入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/test-designer/skill-package.yaml">版本、操作、依賴與 runtime metadata</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/test-designer/references/design.md">references/design.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/test-designer/references/review.md">references/review.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/test-designer/references/design.md#selected-installed-knowledge-for-design">Design installed-resource protocol</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/test-designer/references/review.md#selected-installed-knowledge-for-review">Review installed-resource protocol</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/test-designer/references/formal-test-template.md">Formal Test Spec outline</a></li>
+</ul>
+<p>上述連結方便在來源庫核對；實際使用時應讀取已安裝套件中的相同資源。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

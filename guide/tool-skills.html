@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>工具型 skills 共通設定 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="工具型 skills 共通設定 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="工具型-skills-共通設定">工具型 skills 共通設定</h1>
+
+<p><a href="index.html">回手冊首頁</a> · <a href="skills/index.html">Skill 目錄</a></p>
+<p><code>problem-frame-author</code> 在目前來源是實驗性明確選配，一般 presets 不安裝；
+操作前核對實際 selection 與 runtime entry。已發行成品以其 catalog 為準。</p>
+<p>以下四個 skill 不是只靠自然語言說明；它們有套件自有 Python 公開工具：<code>adr-author</code>、<code>lesson-author</code>、<code>pr-author</code>、<code>problem-frame-author</code>。每次執行都要傳入<strong>絕對</strong> <code>project_root</code> 與指向已選安裝副本的<strong>絕對</strong> <code>package_root</code>；不能由目前工作目錄、上層目錄或環境變數推測。<code>project_config</code>、<code>local_config</code>、<code>overrides</code>、<code>write_roots</code> 都是可選且必須明確傳入的 request 欄位。沒有指定設定檔時才使用 package default；明確指定但不存在的設定檔是不可用，而不是空設定。</p>
+<p>project config 的頂層是 <code>config_version: 2</code>，以 <code>skills.&lt;skill-id&gt;</code> 放設定，以 <code>constraints.&lt;skill-id&gt;</code> 放 project-only 約束；local config 只有 <code>config_version</code> 和 <code>skills</code>。例如 ADR 的設定 namespace 是 <code>skills.adr-author</code>，寫入範圍是 <code>constraints.adr-author.write_roots</code>。設定選項本身不構成實際寫入授權；request 的 <code>write_roots</code> 只能縮小、不能擴大 project 允許範圍。若在 Git 專案選用 local config，它必須已忽略且未追蹤；工具只用唯讀 Git 證明此事，絕不修改 ignore 或 Git 狀態。</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>設定 namespace / 預設 store</th>
+<th>公開工具</th>
+<th>基本 runtime 與寫入限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adr-author</code></td>
+<td><code>skills.adr-author</code> / <code>notes/adrs</code>；<code>constraints.adr-author</code></td>
+<td><code>python &lt;package_root&gt;/scripts/adr.py --request &lt;absolute-request.json&gt;</code></td>
+<td>Python &gt;=3.11,&lt;4、PyYAML &gt;=6,&lt;7、jsonschema &gt;=4.18,&lt;5、明確 filesystem roots；更新用實際 <code>expected_sha256</code>，單一 record 原子寫入。</td>
+</tr>
+<tr>
+<td><code>lesson-author</code></td>
+<td><code>skills.lesson-author</code> / <code>notes/lessons</code>；<code>constraints.lesson-author</code></td>
+<td><code>python &lt;package_root&gt;/scripts/lesson.py --request &lt;absolute-request.json&gt;</code></td>
+<td>同 ADR；v1/v2 config 不會自動轉換，<code>accept</code> 額外需要 project 設定的決策證據來源。</td>
+</tr>
+<tr>
+<td><code>pr-author</code></td>
+<td><code>skills.pr-author</code> / <code>notes/pull-requests</code>；<code>constraints.pr-author</code></td>
+<td>本機 record：<code>python &lt;package_root&gt;/scripts/pr.py --request &lt;absolute-request.json&gt;</code>；GitHub：<code>python &lt;package_root&gt;/scripts/github.py --request &lt;absolute-request.json&gt;</code></td>
+<td>本機操作需 Python/PyYAML/jsonschema/filesystem/Git。provider 操作另需現有 Git、<code>gh</code>、已授權的 GitHub 認證和精確 grant；不會登入、存 token 或補發 credential。</td>
+</tr>
+<tr>
+<td><code>problem-frame-author</code></td>
+<td><code>skills.problem-frame-author</code> / <code>specs/problem-frames</code>；<code>constraints.problem-frame-author</code></td>
+<td><code>python &lt;package_root&gt;/scripts/problem_frame.py --request &lt;absolute-request.json&gt;</code></td>
+<td>Python/PyYAML/jsonschema/referencing、明確既有本機 roots；CBF create 需要已存在的 destination ancestors 與支援 hard link 的本機 NTFS 或 Linux ext4/xfs/btrfs/tmpfs。</td>
+</tr>
+</tbody>
+</table>
+<p>所有工具 request 都是單一嚴格 UTF-8 JSON object，且以 <code>operation</code> 選定公開操作；未知欄位和憑證欄位會失敗。先執行 <code>explain</code> 是安全的方式，可讀出實際生效設定、來源、鎖定欄位及可寫根目錄，但它不建立 store，也不證明 runtime 或寫入權可用。對既有 record 的寫入必須先 <code>inspect</code>，再使用工具回傳的 digest；失敗或不確定寫入必須先讀回，不能盲目重試。</p>
+<p><code>adr-author</code>、<code>lesson-author</code> 的預設 store 缺少父目錄時，只能在 project 和 <code>write_roots</code> 都允許的範圍建立；<code>pr-author</code> 同樣限制建立 parent，並保留失敗時已建立的空目錄。<code>problem-frame-author</code> 不建立任何 ancestor。四者皆拒絕預設 volume root、路徑走訪、UNC/device/drive-relative path、symlink/junction/reparse point 與 package/config/template 重疊；外部絕對 store 另需明確 project <code>write_roots</code> 和實際任務授權。</p>
+<p><code>pr-author</code> 的 <code>provider-create</code> 與 <code>provider-update</code> 僅支援 GitHub.com 同 repository 的 draft PR。建立/更新前要以 <code>render</code> 搭配 <code>repository_root</code> 取得 <code>subject_verified=true</code>，提供 record/template/body SHA-256、<code>coordinated-single-writer</code> mode 和覆蓋同一 target/body digest 的 grant。它只會建立或更新 PR 的 title/body；不支援 push、merge、close、auto-merge、review、labels、Issue/Project、release、branch 或 credential 動作。</p>
+<h3 id="四個工具型-skill-的操作意義">四個工具型 skill 的操作意義</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>唯讀操作</th>
+<th>寫入/狀態操作</th>
+<th>特有語意與限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>adr-author</code></td>
+<td><code>explain</code>、<code>query</code>、<code>inspect</code>、<code>validate</code>、<code>render</code></td>
+<td><code>create</code>、<code>revise</code>、<code>derive</code>、<code>decide</code>、<code>retire</code>、<code>supersede</code></td>
+<td><code>create</code>/<code>derive</code> 前先以實際 query 選新身分；<code>revise</code> 只改 draft；<code>decide</code> 讀設定的 decision source 並接受既有 option 或拒絕；accepted 才能 supersede。</td>
+</tr>
+<tr>
+<td><code>lesson-author</code></td>
+<td><code>explain</code>、<code>query</code>、<code>inspect</code>、<code>validate</code>、<code>render</code></td>
+<td><code>create</code>、<code>revise</code>、<code>derive</code>、<code>accept</code>、<code>retire</code>、<code>supersede</code></td>
+<td><code>accept</code> 讀設定的 decision source；v1 是只讀相容資料，修正/提升要以 <code>derive</code> 建新 v2 identity。</td>
+</tr>
+<tr>
+<td><code>pr-author</code></td>
+<td><code>explain</code>、<code>query</code>、<code>inspect</code>、<code>render</code>、<code>provider-read</code></td>
+<td><code>prepare</code>、<code>revise</code>、<code>provider-create</code>、<code>provider-update</code></td>
+<td><code>prepare</code> 固定真實 base/head Git comparison；source 改了必須重新 prepare。provider write 是另一個明確授權動作，且不更新本機 record。</td>
+</tr>
+<tr>
+<td><code>problem-frame-author</code></td>
+<td><code>explain</code>、<code>inspect</code>、<code>validate</code>、<code>render</code></td>
+<td><code>create</code></td>
+<td><code>draft</code>/<code>review-draft</code> 是另行的 instruction 操作，可依請求輸出草稿或審查結果；CBF tool 不提供 query/revise/delete/migration，<code>create</code> 只接受呼叫者給的新 identity，絕不覆寫。</td>
+</tr>
+</tbody>
+</table>
+<p>以下 JSON 是每個工具 envelope 的最小 <code>explain</code> request。把檔案存成 UTF-8，
+將範例磁碟根目錄換成實際存在、已選安裝的路徑。CLI 的 <code>--request</code> 請提供
+<strong>絕對檔案路徑</strong>；上表的 request 路徑是需替換的參數，不是相對檔名。
+它們只讀設定，沒有建立 store 或 record。</p>
+<p><code>adr-author</code> 的 <code>request.json</code>：</p>
+<pre><code class="lang-json">{&quot;operation&quot;:&quot;explain&quot;,&quot;project_root&quot;:&quot;C:\\work\\my-project&quot;,&quot;package_root&quot;:&quot;C:\\work\\my-project\\.ai\\core\\skills\\adr-author&quot;}
+</code></pre>
+<p><code>lesson-author</code> 的 <code>request.json</code>：</p>
+<pre><code class="lang-json">{&quot;operation&quot;:&quot;explain&quot;,&quot;project_root&quot;:&quot;C:\\work\\my-project&quot;,&quot;package_root&quot;:&quot;C:\\work\\my-project\\.ai\\core\\skills\\lesson-author&quot;}
+</code></pre>
+<p><code>pr-author</code> 的 <code>request.json</code>：</p>
+<pre><code class="lang-json">{&quot;operation&quot;:&quot;explain&quot;,&quot;project_root&quot;:&quot;C:\\work\\my-project&quot;,&quot;package_root&quot;:&quot;C:\\work\\my-project\\.ai\\core\\skills\\pr-author&quot;}
+</code></pre>
+<p><code>problem-frame-author</code> 的 <code>request.json</code>：</p>
+<pre><code class="lang-json">{&quot;operation&quot;:&quot;explain&quot;,&quot;project_root&quot;:&quot;C:\\work\\my-project&quot;,&quot;package_root&quot;:&quot;C:\\work\\my-project\\.ai\\core\\skills\\problem-frame-author&quot;}
+</code></pre>
+<p>實際讀寫 operation 按各自 <code>references/operations.md</code> 所列欄位加上 <code>reference</code>、實際 <code>expected_sha256</code>、完整 <code>content</code>/<code>record</code> 等資料；不要以範例 placeholder 或自造 hash 取代工具讀回的值。</p>
+<p>例如已安裝 ADR 後，可使用<a href="installation.html">安裝手冊</a>建立的 Python venv：</p>
+<pre><code class="lang-powershell">$SkillPython = 'C:\aicf\venv\Scripts\python.exe'
+$SkillPackage = 'C:\work\my-project\.ai\core\skills\adr-author'
+$RequestPath = 'C:\aicf\adr-explain.json'
+$ExplainRequest = @{
+  operation = 'explain'
+  project_root = 'C:\work\my-project'
+  package_root = $SkillPackage
+}
+[IO.File]::WriteAllText($RequestPath, ($ExplainRequest | ConvertTo-Json -Depth 20), [Text.UTF8Encoding]::new($false))
+&amp; $SkillPython (Join-Path $SkillPackage 'scripts/adr.py') --request $RequestPath
+</code></pre>
+<p>記錄驗證／寫入等操作另需要 <code>jsonschema&gt;=4.18,&lt;5</code>；CBF tool 的 runtime
+另列 <code>referencing</code>。使用相同 interpreter 依實際 metadata 安裝依賴，
+例如 <code>&amp; $SkillPython -m pip install 'jsonschema&gt;=4.18,&lt;5'</code>。
+<code>explain</code> 成功不等於 <code>create</code> 或 provider 操作的所有相依已備齊。</p>
+<h2 id="共通操作怎麼選">共通操作怎麼選</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>explain</code></td>
+<td>讀取有效設定及其來源，先找出 roots、constraints 與尚缺設定</td>
+</tr>
+<tr>
+<td><code>query</code></td>
+<td>在已選 store 查詢既有資料，避免未查就新增；CBF tool 沒有此操作</td>
+</tr>
+<tr>
+<td><code>inspect</code></td>
+<td>讀取精確 record 與 digest，作為後續操作的輸入</td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td>檢查選定 record 的結構；只在該 skill 宣告此操作時使用</td>
+</tr>
+<tr>
+<td><code>render</code></td>
+<td>依指定 record／模板產生 Markdown 結果；不是發布或自動保存成果</td>
+</tr>
+<tr>
+<td><code>create</code>／<code>prepare</code></td>
+<td>建立新的本機 record；PR 使用 <code>prepare</code>，其他按 metadata 選擇</td>
+</tr>
+<tr>
+<td><code>revise</code></td>
+<td>在可修改的 lifecycle 狀態更新內容，保留 identity，使用先前 digest</td>
+</tr>
+<tr>
+<td><code>derive</code></td>
+<td>從既有資料建立新 identity，保留來源關係；不就地覆蓋舊版本</td>
+</tr>
+<tr>
+<td><code>retire</code>／<code>supersede</code></td>
+<td>記錄停止使用或替代關係；不是刪除原始歷史</td>
+</tr>
+</tbody>
+</table>
+<p>若 <code>explain</code> 回報選定目錄不存在，先依專案授權建立實際需要的目錄，再重新讀取。
+特別是 CBF 的 store、write roots 與所有 ancestors 必須已存在；不要假設工具會補齊。
+以上四份 JSON 是最小設定讀取範例，沒有包含建立 record 所需的完整業務內容。</p>
+<h2 id="自訂設定範例">自訂設定範例</h2>
+<p>以下內容可儲存到專案選定的 JSON 檔；路徑不是框架強制標準。
+先確定 <code>notes/adrs</code> 是你要管理的目錄，再將設定檔絕對路徑傳入 request 的
+<code>project_config</code>。<code>installation.json</code> 管安裝選擇，這份設定管 skill 作業，兩者勿混用。</p>
+<pre><code class="lang-json">{
+  &quot;config_version&quot;: 2,
+  &quot;skills&quot;: {
+    &quot;adr-author&quot;: {
+      &quot;store&quot;: {&quot;kind&quot;: &quot;filesystem&quot;, &quot;root&quot;: &quot;notes/adrs&quot;, &quot;tracking&quot;: &quot;tracked&quot;}
+    }
+  },
+  &quot;constraints&quot;: {
+    &quot;adr-author&quot;: {&quot;write_roots&quot;: [&quot;notes/adrs&quot;]}
+  }
+}
+</code></pre>
+<p>其餘 namespace 請按各 skill 的 configuration reference 設定；不要將 ADR 的
+欄位整份複製給其他工具。變更 store 選擇不會搬移、升級或合併既有資料。
+工具回傳非成功時，保留 outcome、mutation state 與 diagnostics；
+<code>unknown</code> mutation 需要先讀回實際狀態，再決定復原方式。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

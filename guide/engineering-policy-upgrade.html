@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>工程政策與跨入口重構升級指南 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="工程政策與跨入口重構升級指南 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="工程政策與跨入口重構升級指南">工程政策與跨入口重構升級指南</h1>
+
+<p><a href="installation.html">安裝手冊</a> · <a href="skills/engineering-policy.html">團隊採用與命令</a> · <a href="skills/index.html">技能目錄</a></p>
+<p>本頁以 <a href="https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0">v0.25.0 正式版</a> 說明工程政策與技能交接。既有專案請先核對<a href="installation.html#%E6%97%A2%E6%9C%89-managed-%E5%AE%89%E8%A3%9D%E7%9A%84%E8%AA%BF%E6%95%B4">升級與選擇檔</a>，再決定是否調整團隊規則。只要整理 AGENTS.md 時，可直接參考<a href="context-maintenance.html">協作入口維護範例</a>。</p>
+<h2 id="這一版帶來什麼">這一版帶來什麼</h2>
+<p>團隊可以單獨安裝 <code>engineering-policy@0.1.2</code>，查看 Git 預設、在提交前檢查完整訊息、逐筆找出缺失的專案和測試入口，或依當次工作區證據判斷可用操作。預設不改任何現有規則、hook 或帳戶設定。</p>
+<p>十項技能補強從初始化到驗收的交接。<code>dotnet@0.3.11</code> 說明 Rider、Roslyn、索引與 SDK 的選用邊界，並提供選用的 <a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/knowledge/dotnet/testing/mutation-testing.md">Stryker.NET 變異測試實例</a>。未選知識包時，仍可依團隊規定核對可用操作、建置與測試。ArchPrecept 只提供已選規則在該次分析輸入上的結果。</p>
+<h2 id="用一次程序集整併理解判斷方式">用一次程序集整併理解判斷方式</h2>
+<p>兩個入口可以放在同一個程序集，也可以分開。先確認它們能改寫的事實與衝突條件。下圖的產品名稱只有一份，歷史回條分別屬於成功的入口。</p>
+<pre><code class="lang-mermaid">sequenceDiagram
+    participant A as 登錄入口
+    participant P as 產品
+    participant B as 待辦入口
+    A-&gt;&gt;P: 讀取 Alpha，修訂 7
+    B-&gt;&gt;P: 讀取 Alpha，修訂 7
+    A-&gt;&gt;P: 以修訂 7 改為 Beta
+    P--&gt;&gt;A: 成功，修訂 8
+    Note over A: 保存 Beta 回條
+    B-&gt;&gt;P: 以修訂 7 改為 Gamma
+    P--&gt;&gt;B: 拒絕過期修改
+    Note over P,B: 仍是 Beta，修訂 8，B 未新增成功回條
+</code></pre>
+<p>若兩者一起更新與部署，整併可減少專案引用與版本同步。代價是原有的編譯邊界消失。用依賴測試或架構規則確認產品不反向依賴待辦，並透過兩個入口讀回同一事實。若日後需要獨立發版、權限隔離或相依套件互斥，重新評估拆分。另一個例子是任務完成、交付成立、部署嘗試及環境讀回各有自己的時間與結果，不能用第一項的成功推定最後一項。</p>
+<table>
+<thead>
+<tr>
+<th>風險</th>
+<th>足以分辨錯誤的觀察</th>
+<th>尚未證明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表單欄位或選取對象綁錯</td>
+<td>真正送出表單後用 API 讀回。切換同修訂的 A、B，讓 A 延遲或回 503，確認 B 沒有被錯寫</td>
+<td>只手寫 HTTP 不能證明表單</td>
+</tr>
+<tr>
+<td>每任務上限與去重</td>
+<td>明定反向引用是否表示同一關係。若是，雙向合計一次。31 加到 32，重送不增，拒絕第 33 個後讀回完整集合，解除再加，另一任務獨立</td>
+<td>記憶體集合不能證明資料庫交易</td>
+</tr>
+<tr>
+<td>異庫復原</td>
+<td>FT-X05 先在來源仍在線時還原到另一實體庫，再停止及移除拋棄式來源，舊憑證失效而新憑證續寫</td>
+<td>共享儲存上同時首次發布 FT-X06 或中斷 FT-X07，兩者都要確認看不到部分資料，各自另驗</td>
+</tr>
+<tr>
+<td>測試根本沒跑</td>
+<td>固定版號、命令、環境、案例與實際結果。採 TDD 時先見行為錯誤，再見同案通過，重構後再驗</td>
+<td>單一綠燈無法證明曾有 Red、hosted 結果或使用者接受</td>
+</tr>
+</tbody>
+</table>
+<h2 id="從舊版升級">從舊版升級</h2>
+<ul>
+<li><strong>新專案</strong> 先確認 catalog 含所選技能，再依安裝手冊產生 subset、inspect、plan、apply 與回讀。按需選初始化，另行建立入口。只安裝政策工具時也能使用，不需要 IDE、模型清單或選配知識。</li>
+<li><strong>0.24.x 或其他相容的受管安裝</strong> 先保留舊版來源、selection、lock 摘要及團隊決策。沿用原有 skills、adapters、bindings 與知識，依新版目錄更新三個 catalog 欄位。選用新版 .NET 知識時一起核對相依的 engineering-common 和各技能精確版本。要用檢查器才加入新 skill。比較受保護的輸入、將移除的 pin、衝突及預期差異。成功套用後讀回 lock、入口與原有團隊規則。已有 AGENTS 應以 refresh 核對差異，避免整份覆蓋。</li>
+<li><strong>舊目錄、退役能力或不相容格式</strong> 先依<a href="installation.html">安裝與遷移說明</a>確認維護工具與來源格式。沒有相容路徑就停止該次升級，保留原安裝。不可用首次安裝覆蓋舊版。未實測的跨版路徑不承諾可直接跳升。</li>
+<li><strong>預覽與正式</strong> 先確認預覽套件實際包含哪些檢查器、技能與知識。切換正式成品時重新核對來源、pin 和計畫，即使 skill 版本相同也不沿用舊 catalog 身分。正式版需要獨立的交付與驗證結果。</li>
+<li><strong>拒用、失敗與復原</strong> 保留拒用決策。舊 pin 與新預設不符時先比較差異，經決策再換 pin。失敗時停止並行寫入，保留維護紀錄和 journal，使用同一 engine 與復原資料依 inspect 所示方向執行 recover。核對受管檔與團隊檔後才重試。不要刪除衝突檔來換取成功。</li>
+</ul>
+<h2 id="多機與額度">多機與額度</h2>
+<p>共用政策選操作與必要驗證，不放個人帳戶、絕對路徑、憑證、已安裝工具或模型清單。切換工作樹後重查 repo、solution、SDK 與索引。個人偏好只能排列核准的等效選項。CI 忽略個人偏好。操作缺失時，保留其他可完成的工作與所缺證據。</p>
+<p>日常先用單一一般模型，按需讀取相關章節。用確定性工具核對檔案、Git 和測試。遇到額度耗盡或外部服務受限，保留已驗證成果，依政策改用核准的等效途徑。只有具體未解風險需要更高能力且成本及資料範圍已授權時才升級。獨立審查仍需獨立執行。比較模型時，固定起點與任務，分列結果、失敗、成本可見度和限制，避免把一次成功當成普遍保證。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

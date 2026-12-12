@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>編寫產品行為說明書 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="編寫產品行為說明書 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="編寫產品行為說明書">編寫產品行為說明書</h1>
+
+<p><a href="index.html">回使用手冊</a> · <a href="skills/spec-author.html">spec-author</a> · <a href="skills/test-designer.html">test-designer</a></p>
+<p>產品行為說明書是預設的人類閱讀入口，讓產品、開發與測試按業務流程找到兩類知識：
+**System Specification（系統規格）**保存有界範圍的一般契約；
+**Behavior Scenarios（行為情境）**保存有來源的代表性具體歷程。
+入口可以就是同一份文件，不要求三份檔案。短情境可內嵌；跨功能歷程可獨立維護，
+由入口連回系統規格與情境，沿用專案的名稱、目的地及維護者。</p>
+<h2 id="依編寫目標開始">依編寫目標開始</h2>
+<table>
+<thead>
+<tr>
+<th>要回答的問題</th>
+<th>編寫目標與保留內容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>哪些條件下一般應該怎麼做？</td>
+<td>系統規格：資料語意、身份、數量與單位、前後條件、不變量、拒絕條件及其效果；依範圍選 production、entity、adapter 的適用章節，不必拆成固定檔案</td>
+</tr>
+<tr>
+<td>同一筆業務接連發生幾件事後，會變成什麼？</td>
+<td>行為情境：對象身份、逐步前後值、單據的新增與保留、合法下一步及守衛、來源與確認狀態；可直接以 spec-author draft/normalize 撰寫獨立情境</td>
+</tr>
+<tr>
+<td>要如何驗證這個主張？</td>
+<td>測試設計：風險、邊界、資料、方法、獨立預期值、觀察及覆蓋缺口；正式 Test Spec 依具體交接或專案需要選用</td>
+</tr>
+<tr>
+<td>真正執行了什麼、看到了什麼？</td>
+<td>實作與執行證據：真實 test ID、呼叫與斷言、程式版本、命令、環境、結果及限制，連回情境與設計 IDs</td>
+</tr>
+</tbody>
+</table>
+<p>提供範圍、受眾、已有規則／例子與版本及狀態，並沿用目標指定的格式。
+沒有模板時可使用套件內的<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/behavior-scenarios-template.md">可攜行為情境大綱</a>。
+這份大綱隨 skill 交付，不依賴本手冊或 optional 知識包。沒有寫入目的地時可交付對話草稿。</p>
+<p>需要先建立流程入口時，可直接使用上述套件大綱內的選用流程索引：每個業務流程
+連到契約、情境 ID、測試設計 ID、證據狀態與引用、維護者及未決事項／決策 owner。
+已有文件原地連結即可；缺少資料可填 missing／unknown／not run，不必先重寫內容。
+只安裝 spec-author 也能建立這個入口，不要求另一個 skill 或知識包。</p>
+<p>需求探索用的例子仍是需求內容；需要持續維護跨操作歷程時，才依原交付範圍選
+spec-author 的情境目標，驗收條件可引用既有情境 ID。明確指定的 skill 與產出
+不一致時先處理該衝突，不默默改 route 或加一整個規格階段。</p>
+<h2 id="寫出可追查的歷程">寫出可追查的歷程</h2>
+<ol>
+<li>先定義業務對象、數量意義與單位、文件身份及來源狀態；一般規則包含拒絕效果。</li>
+<li>選與範圍有關的正常／拒絕歷程。每步列前值、操作或事件與輸入、觀察完成點、後值及保留單據，讓下一列接續上一列。</li>
+<li>列出下一個合法操作與守衛；狀態標籤不能代替實際數量。用來源規則或已接受個案重算預期，不能拿程式輸出當正確答案。</li>
+<li>對事件驅動流程，分開受理、等待、確認完成與逾時未知；只在有來源的觀察點宣告變更，不自行補上重試、順序或一致性政策。</li>
+<li>保留情境／步驟 IDs，連回契約、測試設計及實際結果；沒有實作／未執行便明記，規則變更時沿 IDs 檢查受影響項目。</li>
+</ol>
+<p>例如專案若已接受「取消受理時仍保留 4；收到該取消的完成事件後減為 2；原出貨單保留」，
+可寫同一訂單 O、取消 C 的兩步：受理前後保留均為 4；匹配 C 的完成事件後為 2，
+原出貨單保留；再列該時點允許的操作。這是條件式寫法示意，沒有制定任何產品政策。
+若等待時能否出貨、事件重複或逾時後行為尚未決定，保留問題與 owner，不推論答案。</p>
+<h2 id="從既有程式或執行紀錄整理現況">從既有程式或執行紀錄整理現況</h2>
+<p>accepted 指專案指定 owner 已接受該範圍的行為主張，須有決策依據；observed 指
+實際執行中看見的結果，須連到版本、操作／命令、環境及原始紀錄。只讀固定版本
+程式得到的是 inferred-from-code，記錄提交、路徑／符號與推論限制，不能說它已執行。
+這些是獨立資訊：已接受的預期可以同時有相符或衝突的觀察。受理回應、確認完成事件
+是流程時點，並不代表產品 owner 接受了規格。</p>
+<p>使用大綱的現況表，逐步記錄身份、前後值、單據、觀察或推論方法及來源版本；
+有契約時另外保留預期表，依 step ID 對照差異。缺少獨立行為依據時，預期與
+「合法下一步」保持未決，只能記錄程式顯示的守衛或執行結果，不能把現況抄成規則。
+沒有實際執行便標未觀察，不以靜態推論或未提供結果冒充通過／失敗。</p>
+<h2 id="讓探索與權威一起可見">讓探索與權威一起可見</h2>
+<p>一般規則可以推導例子，具體例子也可以揭露新需求。目標權威允許時，已接受例子可先確立
+<strong>該個案</strong>，不必等所有一般規則成文；它不能自動證明相鄰案例或通用政策。
+對每項主張分別保留來源、版本、接受狀態與觀察／推論依據；探索及衝突保持可見。
+規則與例子衝突時，列出受影響 IDs、兩方主張及尚待確認部分，交給專案指定的決策 owner。
+文字形式沒有自動優先權，作者也沒有業務核准權。</p>
+<p>專案指定規則 owner、情境維護者及獲授權編輯者；領域歸屬交 domain-model-designer，
+機制可行性交 software-architect，驗證設計交 test-designer。只補缺少的決定，
+不要求每次重新跑完整 pipeline，也不強制 DbC、Gherkin 或固定文件格式。</p>
+<h2 id="跨步保證三份紀錄與重查">跨步保證、三份紀錄與重查</h2>
+<p>可用大綱的保證欄位記錄條件、保證位置／層級、實際入口與版本、下游假設、
+接受狀態、落實證據與失效條件。只有涵蓋該路徑的已接受業務／後端保證及支持證據
+才能排除觸發。靜態審查可用已接受保證及固定revision的<code>path:line</code>證明每條涵蓋
+入口的guard必經、先於作用且條件擋住trigger，結論標靜態；runtime驗證另需執行證據。
+政策文字、僅前端、缺owner接受或未遍歷路徑都不足。明確排除的業務範圍只標
+scope exclusion，不能宣告所有入口不可達，也不掩蓋其他入口的缺陷。</p>
+<p>同一事實有多份紀錄時，逐步列出每份的值（含暫存0、停用與缺資料）、該步權威、
+寫入／同步責任及下一個讀取假設。test-designer 的 writer/reader pairing 優先挑
+「前步寫入值可能違反後步假設」的配對；規格可引用設計 artifact、方法及IDs，
+不要求另一個skill或知識包才能編寫歷程。</p>
+<p>選用Step map可共用步驟ID連回觸發、入口、處理單元、前後狀態、非同步及外部呼叫；
+每個服務與批次repo各固定revision。預設表只優先於它自己衍生的圖，目標明定權威優先。
+改版時標出受影響步驟與保證待重查；Disposition可記pending、correcting、protected
+elsewhere、non-defect或fixed at version。由他處防護不等於永遠安全，非缺陷需理由，
+已修復需版本及證據；新結果不覆寫舊版本結論。</p>
+<p><a href="product-behavior-subscription-example.html">虛構訂閱重組後換帳戶／暫停</a>示範三份紀錄、
+舊新項目、入口保證、獨立預期及未知項；沒有真實產品執行證據。</p>
+<h2 id="整理既有-test-spec">整理既有 Test Spec</h2>
+<p>大量既有文件先做流程索引並原地引用，無須先全量搬移。優先整理跨功能、共用數量
+或操作順序會改變結果的流程；在實際維護該流程時才依授權範圍逐段遷移（migrate on touch）。
+保留案例 IDs、原始版本及證據連結，尚未整理的內容仍可從入口找到。</p>
+<p>逐段辨認內容的責任，不以檔名決定整份搬移。一般規則與有來源的產品歷程可整理到
+相應知識，等價時以引用替換重複規則；測試風險、資料、fixtures、獨立 oracle、
+觀察、失敗與延後項目繼續保留。案例 IDs 和證據引用連同原始版本保留。
+找不到等價權威來源的內容保持未決，不直接刪除或升成一般規則。
+只需驗證一個拒絕條件時，可交付該範圍的完整設計，不強加成功／失敗數量配額。</p>
+<p><a href="product-behavior-examples.html">訂單歷程與舊 ShipOrder Test Spec 的逐段示範</a>
+提供同一張訂單的跨功能歷程、終點與序列驗證比較，以及保留 Scenario 1／2 的最小遷移。
+訂單 S1 與 D1–D3 是教材預期及設計，沒有商務產品執行證據；獨立 CT-005 的固定結果
+仍只支持它實際執行的 pending-batch 邊界。範例不能代替目標產品的規則或驗收。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

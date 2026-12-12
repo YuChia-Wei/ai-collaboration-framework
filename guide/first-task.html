@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>第一次用技能完成開發任務 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="第一次用技能完成開發任務 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="第一次用技能完成開發任務">第一次用技能完成開發任務</h1>
+
+<p><a href="index.html">使用手冊</a> · <a href="skills/index.html#%E5%B8%B8%E8%A6%8B%E9%81%B8%E6%93%87">依成果選技能</a> · <a href="product-behavior-examples.html">訂單教材</a></p>
+<p>一張訂單買了 10 件，先出了 4 件，取消 2 件，再出 3 件。現在有人要求再出 2 件。你想知道系統應如何回應，以及要怎麼證明它做對了。</p>
+<p>這個練習只需要 <a href="skills/test-designer.html">test-designer</a>。請先確認目標專案已安裝該技能。把下方文字交給 Agent，就能在對話中檢查結果，不需要先建一套訂單系統。</p>
+<h2 id="先試一個有明確答案的任務">先試一個有明確答案的任務</h2>
+<pre><code class="lang-text">使用 test-designer 的 design，為下面的訂單規則設計邊界測試。只在對話回覆。
+
+單品項訂單完成每次交易後，可出貨量等於訂購量減去累計已出貨量及累計取消量。
+正整數出貨量不得超過可出貨量。超量須拒絕，原數量與成功出貨紀錄均不變。
+訂購 10 件，依序出貨 4、取消 2、再出貨 3。每次操作都已完成。
+
+請分別從這個狀態嘗試出貨 1 件和 2 件。列出各自的預期值、計算方式，
+以及只看回應訊息可能漏掉的錯誤。不要修改檔案或宣稱已執行測試。
+</code></pre>
+<p><strong>檢查回答時，先看兩個案例的起點。</strong> 兩案都應從可出貨量 <code>10 − 4 − 2 − 3 = 1</code> 開始。
+如果先成功出完最後一件，才用同一筆資料試第二案，便測不到「只多一件」的邊界。</p>
+<table>
+<thead>
+<tr>
+<th>獨立案例</th>
+<th>預期結果</th>
+<th>交易後要讀回的資料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>再出 1 件</td>
+<td>成功</td>
+<td>累計出貨 8、累計取消 2、可出 0。保留原來的兩筆成功紀錄，新增一筆 1 件</td>
+</tr>
+<tr>
+<td>再出 2 件</td>
+<td>拒絕</td>
+<td>累計出貨 7、累計取消 2、可出 1。原來 4 件和 3 件的成功紀錄都在，沒有第三筆成功紀錄</td>
+</tr>
+</tbody>
+</table>
+<p>拒絕訊息正確，資料仍可能被誤扣。若回答只檢查狀態碼，請再問「如何發現拒絕後可出貨量變成負數？」
+完整教材列出<a href="product-behavior-examples.html#%E4%BA%8C%E5%8F%AF%E9%87%8D%E7%AE%97%E7%9A%84%E8%A8%82%E5%96%AE%E5%A5%91%E7%B4%84">規則與每次交易後的狀態</a>。成功出貨 1 件是由規則推導的另一條分支。</p>
+<h2 id="下一步取決於還缺什麼">下一步取決於還缺什麼</h2>
+<table>
+<thead>
+<tr>
+<th>目前的問題</th>
+<th>適合的技能</th>
+<th>可以怎麼問</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取消後是否仍可出貨尚未決定</td>
+<td><a href="skills/requirement-author.html">requirement-author</a></td>
+<td>「列出會改變使用者結果的未決問題，區分已確認和假設。」</td>
+</tr>
+<tr>
+<td>團隊已決定規則，需要一份共同閱讀的契約</td>
+<td><a href="skills/spec-author.html">spec-author</a></td>
+<td>「分開寫所有訂單適用的規則，以及這張訂單的兩條具體歷程。」</td>
+</tr>
+<tr>
+<td>已有契約和測試設計，要修改專案</td>
+<td><a href="skills/slice-implementer.html">slice-implementer</a></td>
+<td>「在已授權的出貨命令範圍實作超量拒絕，補上兩個獨立測試。回報實際執行的命令及結果。」</td>
+</tr>
+<tr>
+<td>已有測試結果，要判斷哪些條件有證據</td>
+<td><a href="skills/spec-compliance-validator.html">spec-compliance-validator</a></td>
+<td>「用 assess-runtime 對照這份契約與執行紀錄，指出哪些資料只檢查了回應，沒有讀回持久化結果。」</td>
+</tr>
+</tbody>
+</table>
+<p>如果需要串連多項工作，可以使用 <a href="skills/software-development-orchestrator.html">software-development-orchestrator</a>。
+提供已有決策、允許修改的範圍和驗收條件。例如「沿用上述兩個案例，先核對專案現有測試入口，
+只修改出貨命令與對應測試，若要改公開 API 請停下說明」。已經有測試設計時可直接沿用。</p>
+<p>這是合成教材。套用到真實專案前，請換成團隊採用的規則。退貨、付款與併發重試都超出這個範例。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

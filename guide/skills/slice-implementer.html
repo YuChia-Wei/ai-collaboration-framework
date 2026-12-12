@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>slice-implementer 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="slice-implementer 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="slice-implementer-使用說明">slice-implementer 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a> · <a href="../knowledge-packages.html">知識選配</a></p>
+<p>套件版本：<code>0.2.25</code>。操作名稱以實際安裝的 metadata 為準。</p>
+<h2 id="用途與操作">用途與操作</h2>
+<p><code>implement</code> 一個已授權行為、協調重構或具體測試 slice；主模式必須剛好選 <code>command</code>、<code>query</code>、<code>reactor</code>、<code>generic</code> 之一，<code>remediation</code> 只是 overlay。</p>
+<h2 id="輸入與輸出">輸入與輸出</h2>
+<p>提供目標、意圖/驗收/非目標、既有授權、架構、技術、可寫路徑、驗證命令，測試時附情境；輸出實作、實際 touched files、驗證、延後工作、情境到斷言 mapping 和 finding disposition。</p>
+<h2 id="何時用界線">何時用／界線</h2>
+<p>適合協調行為或公開合約改動；單一局部技術操作可留給 local-change。需要授權 editor，不能自行選技術或把 finding 當權限。</p>
+<h2 id="範例請求">範例請求</h2>
+<p>使用 <code>slice-implementer implement</code>，以 command mode 實作『建立預約』行為和已選 GWT 情境測試；範圍限於 application、domain、immediate tests，沿用已接受的 outbox 決策；如發現尚未決定的交易邊界，先回報該阻塞。</p>
+<h2 id="知識">知識</h2>
+<p>可選 <code>engineering-common@0.4.5</code>（依當前 allowlist 選讀）與 <code>dotnet@0.3.11</code>（依當前 allowlist 選讀）binding；未裝時 generic/common slice 仍能執行，但不能自稱 .NET 專門設計/交易/測試涵蓋。</p>
+<p>將既有驗證計畫視為初步安排，實作期間依實際差異校正條件式檢查，執行前確認必要性。
+修改完成後確認驗收證據齊備；必要 gate 與已接受驗收不得自行取消。
+新增的跨 task 影響交回編排 owner；未選用 orchestrator 時由既有 task owner 協調。
+重現 bug、TDD 或分段檢查可在修改前或修改中進行，不要求所有測試等到最後。
+無語意影響的說明或空白不自動觸發測試；會影響解析、schema 或輸出的空白仍需檢查。
+高成本驗證須有受影響行為／邊界或明確要求，且不自動展開全矩陣。
+專案必要的 PR、安全及發版義務仍有效；未執行不代表通過。</p>
+<h2 id="開始使用">開始使用</h2>
+<p>先確認此 skill 已在專案的 runtime entries 中。向 agent 提供上面的操作、
+實際範圍與輸入；範例 prompt 是自然語言請求，不是 shell 指令。
+明確指定輸出位置及可寫範圍。使用 prefixed 安裝時，選單中的名稱可能是
+<code>aicf-slice-implementer</code>；canonical package ID 仍為 <code>slice-implementer</code>。</p>
+<p>此套件提供指令方法，不提供同名 CLI。Agent 依已安裝的 operation
+reference 執行；若本次任務需要編輯或測試，使用專案已有且被授權的工具。</p>
+<h2 id="宣告的知識資源">宣告的知識資源</h2>
+<p>以下宣告皆為 optional allowlist；不是每次必讀清單。未選、缺少或無法驗證時，揭露 coverage unavailable。</p>
+<h3 id="common-implementation">common-implementation</h3>
+<p><code>engineering-common@0.4.5</code>；操作：<code>implement</code>。</p>
+<ul>
+<li><code>member:references/mutation-testing.md</code></li>
+<li><code>engineering-rule-catalog</code></li>
+<li><code>member:references/GWT-TEST-HANDOFF-CONTRACT.md</code></li>
+<li><code>member:references/TEST-DESIGN-HANDOFF-CONTRACT.md</code></li>
+</ul>
+<h3 id="dotnet-implementation">dotnet-implementation</h3>
+<p><code>dotnet@0.3.11</code>；操作：<code>implement</code>。</p>
+<ul>
+<li><code>engineering-rule-catalog</code></li>
+<li><code>member:application-types/web-api/controller-standards.md</code></li>
+<li><code>member:architecture/ddd-cqrs/aggregate-standards.md</code></li>
+<li><code>member:architecture/ddd-cqrs/usecase-standards.md</code></li>
+<li><code>member:core/design-by-contract.md</code></li>
+<li><code>member:integration/messaging/transactional-messaging-standards.md</code></li>
+<li><code>member:integration/persistence/repository-standards.md</code></li>
+<li><code>member:references/policy-rationale.md</code></li>
+<li><code>member:testing/mutation-testing.md</code></li>
+<li><code>member:testing/test-standards.md</code></li>
+<li><code>member:tooling/development-tools.md</code></li>
+<li><code>member:tooling/generation/README.md</code></li>
+<li><code>member:tooling/implementation-guidance.md</code></li>
+</ul>
+<p>依目標已採用的技術與本次操作選讀；允許讀取不代表採用規則，連結不擴大 allowlist。</p>
+<p>通用 skill 入口與操作方法保持技術中立。只有選用 <code>dotnet</code> 知識套件時，共用 skill 的 <code>references/knowledge/dotnet/tooling/</code> 才放入該套件的 <code>implementation-guidance.md</code> 參考檔，引導按需讀取開發及 generation 指引；取消選用並透過既有更新流程套用後，相應參考檔會移除，<code>SKILL.md</code> 與 Codex／Claude 入口主文保持相同。選用不等於採用規約或安裝工具，實際讀取仍遵守 installed-resource protocol。</p>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/SKILL.md">Skill 入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/skill-package.yaml">版本、操作、依賴與 runtime metadata</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/references/implement.md">references/implement.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/references/modes/command.md">references/modes/command.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/references/modes/query.md">references/modes/query.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/references/modes/reactor.md">references/modes/reactor.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/references/modes/generic.md">references/modes/generic.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/references/test-handoff.md">references/test-handoff.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/slice-implementer/references/remediation.md">references/remediation.md</a></li>
+</ul>
+<p>上述連結方便在來源庫核對；實際使用時應讀取已安裝套件中的相同資源。</p>
+<p>明確選擇程式碼產生時，可按需讀取 generation 指引，使用原生模板或 snippet 工具。先 inspect 適用位置與參數，再將 render 的文字插入已檢查的脈絡；展開不等於語意整合或通過編譯。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

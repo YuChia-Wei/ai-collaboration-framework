@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>專案 skill 的原稿、升級比較與明確路由 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="專案 skill 的原稿、升級比較與明確路由 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="專案-skill-的原稿升級比較與明確路由">專案 skill 的原稿、升級比較與明確路由</h1>
+
+<p>專案 skill 可以保留自己的原稿、資源與客製意圖，再明確選擇保留、共存或轉用
+framework skill。Registry 保存這些決策的引用；檔案相符、owner 採納與 runtime
+已探索各自需要對應證據。</p>
+<p>本頁描述目前來源的 skill 管理能力。使用前核對實際取得的 engine 是否含有
+<code>src/tools/manage-skills.py</code>，以及獨立取得的完整 pin；來源實作不表示已公開發布、
+已升級既有專案或已在目前 AI session 載入。</p>
+<h2 id="所有權">所有權</h2>
+<table>
+<thead>
+<tr>
+<th>內容</th>
+<th>Owner 與操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.ai/core/skills/</code> 與 framework lock 登記的 native entries</td>
+<td>原 installer 維護；本工具不覆寫</td>
+</tr>
+<tr>
+<td><code>.ai/project/skill-registry.json</code></td>
+<td>專案所有的 version 1 registry，透過明確 plan/apply 更新</td>
+</tr>
+<tr>
+<td><code>.ai/project/skills/&lt;project-id&gt;/</code></td>
+<td>自建或明確衍生的原稿、參考資料與程式資源</td>
+</tr>
+<tr>
+<td><code>.agents/skills/&lt;runtime-id&gt;/</code>、<code>.claude/skills/&lt;runtime-id&gt;/</code></td>
+<td>依 registry 明列 mapping 建立的專案投影</td>
+</tr>
+<tr>
+<td>未登記 entry、同目錄中的 unknown 檔案</td>
+<td>保留原 owner；相同內容也不自動接管</td>
+</tr>
+</tbody>
+</table>
+<p>新專案使用 <code>.ai/project/</code>；只有 legacy <code>.ai/custom/</code> 時，reader/writer 一致沿用
+舊根並回報實際位置。兩根同時存在會停止，須先釐清來源。Registry 不加入
+framework lock，也不是所有 custom 資源受到保護的先決條件。</p>
+<h2 id="多檔-skill-與資源閉包">多檔 skill 與資源閉包</h2>
+<p><code>skills</code> 以 project ID 索引。每筆保存 <code>origin</code>、<code>source_ref</code>、<code>intent</code>、<code>acceptance</code>、
+<code>capabilities</code>、完整 <code>members</code> hashes、可用的 <code>baseline</code>、<code>projections</code> 與
+<code>integration</code>。來源及決策引用是 caller 提供的紀錄；工具不獨立驗證作者身分、
+人的同意或語意涵蓋結論。</p>
+<p><code>members</code> 的 key 是相對原稿目錄的路徑。每個 adapter 的 projection 明列
+<code>runtime_id</code> 及 <code>files</code> mapping；mapping 的 key 是相對 native skill 目錄的
+目的路徑，value 是原稿 member。例如：</p>
+<pre><code class="lang-json">{
+  &quot;codex&quot;: {
+    &quot;runtime_id&quot;: &quot;team-review&quot;,
+    &quot;files&quot;: {
+      &quot;SKILL.md&quot;: &quot;entries/codex.md&quot;,
+      &quot;references/checklist.md&quot;: &quot;references/checklist.md&quot;,
+      &quot;scripts/check.py&quot;: &quot;scripts/check.py&quot;,
+      &quot;scripts/support.py&quot;: &quot;scripts/support.py&quot;
+    }
+  }
+}
+</code></pre>
+<p>必須有 <code>SKILL.md</code>，且 YAML frontmatter 的 <code>name</code> 必須等於 <code>runtime_id</code>。
+Codex 與 Claude 可選不同 entry 原稿並共享其他資源。<code>SKILL.md</code> 中的相對連結
+與 script 的 sibling imports 需符合投影後的結構；工具不猜測或改寫這些參照。</p>
+<p>首版接受有界 UTF-8 資源，不支援 opaque/binary assets。錯 hash、漏掉 declared
+member、不安全或大小寫別名路徑、不合法 mapping 與不支援內容會在寫入前或
+resolve 時拒絕。一般 native skill 不需要 framework metadata；若宣告支援的
+<code>skill-package.yaml</code>，才使用既有 package/reference reader 檢查其契約。</p>
+<h2 id="公開管理介面">公開管理介面</h2>
+<p>從與 pin 完全相符的 engine 執行，使用 stdin 傳入 JSON：</p>
+<pre><code class="lang-text">python -I -B &lt;engine-root&gt;/src/tools/manage-skills.py &lt; request.json
+</code></pre>
+<p>每個 request 都需要 <code>engine_root</code> 與獨立取得的完整 <code>engine</code> pin。歷史
+23、25、26、27-file closure 保留為讀取資料，不是新入口的 execution fallback。
+以下省略共同 pin 欄位：</p>
+<table>
+<thead>
+<tr>
+<th>operation</th>
+<th>主要輸入</th>
+<th>證據／結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registry-inspect</code></td>
+<td><code>project_root</code></td>
+<td>實際 registry、來源、local delta、資源／投影觀察與 managed/unknown 狀態</td>
+</tr>
+<tr>
+<td><code>registry-plan</code></td>
+<td><code>project_root</code>、<code>proposed</code>、<code>files</code>；可選 <code>adopt</code>、<code>detach</code></td>
+<td>完整 preimages 與 plan hash；無寫入</td>
+</tr>
+<tr>
+<td><code>registry-apply</code></td>
+<td><code>project_root</code>、原 <code>plan</code>、<code>plan_sha256</code></td>
+<td>寫入原稿／投影，最後發布 registry；支援精確續作</td>
+</tr>
+<tr>
+<td><code>skill-compare</code></td>
+<td><code>project_root</code>、<code>candidates</code></td>
+<td>baseline/local/candidate 三方差異及待比較的重疊線索</td>
+</tr>
+<tr>
+<td><code>route-resolve</code></td>
+<td><code>project_root</code>、<code>purpose</code>、<code>adapter</code></td>
+<td>驗證明確路由的完整資源；不選模型、不執行 skill</td>
+</tr>
+</tbody>
+</table>
+<p><code>files</code> 使用完整專案相對路徑作 key，value 是 UTF-8 原稿文字；只接受所選
+project skill 的 declared members。未提供的 member 讀取既有原稿並核對 hash。
+先 inspect、編輯 proposed、取得 plan，再檢視與 apply；不要從空白範例覆蓋
+現有 registry。</p>
+<h2 id="比較採納與路由">比較、採納與路由</h2>
+<p>候選提供 <code>id</code>、<code>ref</code>、<code>capabilities</code>、<code>files</code> 與 <code>runtime_paths</code>。三方比較使用
+baseline/local/candidate 的 member 聯集，包含新增與刪除；區分 local-only、
+candidate-only、same-change、conflict，缺 baseline 明示 unknown。名稱、能力
+或 native path 重疊只產生比較或碰撞線索，不代表語意等效。</p>
+<p><code>integration</code> 的 coverage、status、candidate/evidence/decision references
+和實際 route 分開；即使記錄 framework 已涵蓋需求，也可保留 local route。
+工具不因文字相等或 coverage 標籤，自動刪除客製、改 route 或宣稱 owner 採納。</p>
+<p><code>routes</code> 以 purpose/adapter 選擇 project 或 framework：</p>
+<ul>
+<li>Project route 使用 registry project ID，驗證完整原稿和該 adapter 的全部投影。</li>
+<li>Framework route 使用 canonical skill ID 及預期 entry hash，從已驗證安裝的
+binding/owner 找出真正的 original 或 prefixed native entry，並驗證必要資源。</li>
+</ul>
+<p>缺 route、未安裝、錯 owner、錯 hash 或資源漂移均停止。框架 ID 不一定等於
+native 目錄名；不能靠同名或檔案順序猜測優先權。選擇 route 也不會自動影響
+provider 的自動探索或既有 session cache。</p>
+<h2 id="明確接管共存與解除投影">明確接管、共存與解除投影</h2>
+<p><code>adopt</code> 明列 <code>{ &quot;&lt;native-member-path&gt;&quot;: &quot;&lt;current-sha256&gt;&quot; }</code>。既有 unowned
+檔案即使 bytes 完全相同，也需這個明確 preimage；已登記投影被外部修改後，
+重新接受也需明確處理。真正 lock-owned 路徑永遠由 installer 維護。</p>
+<p>換名共存時，同時更新 entry 的 frontmatter name、runtime ID 與 projection
+mapping，並用 <code>detach</code> 列出退出新 projection 的舊 member 路徑。工具只移除
+已登記且仍符合原 hash 的選定檔案，不遞迴刪除 native skill 目錄。未列出的
+unknown siblings、原稿與 baseline 保留。解除投影／路由時保留既有 skill record、
+provenance 與 baseline；<code>registry-plan</code>／<code>registry-apply</code> 拒絕刪除既有 record。
+這個操作不提供原稿或歷史紀錄刪除。</p>
+<p>採用 framework skill 時，先保留客製原稿及 owner 決策，再明確處理會碰撞的
+project projection，交給原 installer 安裝 framework entry。安裝成功後讀回
+framework route；尚未安裝的 metadata 不能證明已切換。</p>
+<h2 id="寫入恢復與目錄遷移">寫入、恢復與目錄遷移</h2>
+<p>管理器與 installer/project-layout 共用 writer 排他。Apply 完整核對 lock、
+registry 與檔案 preimages，先寫資源與精確 detach，最後發布 registry。這是
+可續作的多檔操作，不是跨檔 atomic transaction。</p>
+<p>中斷後保留原 plan 與 hash，明確重試。每個檔案只能處於已接受的 before 或
+已寫入的 after 狀態；外部變更會阻擋。完成後重播要求 after-state 仍相符，
+已 detach 的舊檔案重新出現時，即使 bytes 與以前相同也不能再刪一次。
+每次產生的 plan 包含新的 UUIDv4 <code>operation_id</code>，並納入 plan hash。成功完成
+後，在 <code>.ai/local/skill-registry-completed/&lt;plan-sha256&gt;.json</code> 保留該次完成標記；
+這是重播防護所需的執行狀態，不是 owner 採納或語意驗收紀錄。即使 registry
+內容沒有改變，舊 plan 也不能重新接管後來出現的檔案。若要明確修復新的漂移，
+重新 inspect、接受目前 preimages 並產生新 plan；不要刪除舊標記來重播。
+標記損壞或不符會停止。完成標記發布失敗回報 interrupted，可保留原 plan 續作。
+外部編輯器仍需由 caller 停止；遺留 writer guard 須確認原程序已停止後由 owner
+處置，不自動清除。</p>
+<p>Legacy layout 的明確遷移沿用 pinned <code>manage-sub-agents.py</code> 的
+<code>layout-inspect</code>、<code>layout-plan</code>、<code>layout-apply</code>。新 engine 同時處理已登記 skill
+原稿與其相符投影內的舊根參照，更新 member hashes；保留 provenance、baseline、
+意圖與決策引用。未知檔案和空目錄隨 rename 保留，未登記 native entry 不改寫。
+遷移不安裝新版 skill，也不把既有 managed drift 重新接受為正常。</p>
+<h2 id="驗收時分開回報">驗收時分開回報</h2>
+<table>
+<thead>
+<tr>
+<th>證據</th>
+<th>可支持的結論</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registry schema 與 references 有效</td>
+<td>輸入結構與選定資源契約有效</td>
+</tr>
+<tr>
+<td>實際 plan/apply 及 hash 讀回</td>
+<td>所選原稿／projection 已寫入並相符</td>
+</tr>
+<tr>
+<td>原 installer 的實際碰撞／選配移除結果</td>
+<td>被測 consumer 的保護與安裝邊界成立</td>
+</tr>
+<tr>
+<td>Native skill list</td>
+<td>該 runtime 在該次探索找到 entry</td>
+</tr>
+<tr>
+<td>Native 檔案讀取及相對資源定位</td>
+<td>所選資源在該 runtime 檔案介面可讀</td>
+</tr>
+<tr>
+<td>實際執行符合原 AC</td>
+<td>只支持該行為情境，不擴大成所有模型／平台保證</td>
+</tr>
+</tbody>
+</table>
+<p>Codex 與 Claude 各自取得原生證據。沒有 runtime 介面或帳號時保留未驗證；
+目錄、registry 或另一 runtime 的結果不能代替。這個管理器不登入帳號、呼叫
+付費模型或讓 skill 綁定 sub-agent 模型政策。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

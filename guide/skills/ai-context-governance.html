@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>ai-context-governance 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ai-context-governance 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ai-context-governance-使用說明">ai-context-governance 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a> · <a href="../knowledge-packages.html">知識選配</a></p>
+<p>套件版本：<code>0.1.4</code>。操作名稱以實際安裝的 metadata 為準。</p>
+<h2 id="用途與操作">用途與操作</h2>
+<p><code>propose</code> 產生既有專案 AI context 的可審查變更；<code>apply</code> 對已授權的專案自有內容進行有界調整。</p>
+<h2 id="輸入與輸出">輸入與輸出</h2>
+<p>指定問題、檔案、擁有者、權威與目標行為；輸出 before/after 或實際修改、來源/決策綁定、讀回、檢查與未解事項。</p>
+<h2 id="何時用界線">何時用／界線</h2>
+<p>適用規則、職責、導覽或衝突調和；不可改 managed core、生成 projection、安裝 lock 或 framework 安裝設定。未授權的語意決定應停下來交還 owner。</p>
+<p>已授權取代的舊規則應直接刪除或改寫，保留一套完整有效正文及仍有效的保護。
+必要歷史內容放入明確非執行區段，並清理有效入口；標籤本身不保證模型不誤觸發。
+檢查依實際語意、直接相依及專案必要 gate 選擇，不因文件有修改就自動跑產品測試。</p>
+<h2 id="範例請求">範例請求</h2>
+<p>請將發布指南改為準備發布時才讀，保留獨立發布授權，並確認修改後仍能從根入口找到完整規則。詳見<a href="../context-maintenance.html#%E7%AF%84%E4%BE%8B%E4%BA%8C%E4%BF%AE%E6%94%B9%E5%85%A5%E5%8F%A3%E4%B8%A6%E6%AA%A2%E6%9F%A5%E5%85%A9%E6%A2%9D%E8%B7%AF%E5%BE%91">改寫與讀回範例</a>。</p>
+<p>使用 <code>ai-context-governance propose</code>，針對 <code>AGENTS.md</code> 與專案規則的重複職責提出最小改寫，保留自訂段落，先不要寫入。</p>
+<h2 id="知識">知識</h2>
+<p>無套件綁定。</p>
+<h2 id="開始使用">開始使用</h2>
+<p>先確認此 skill 已在專案的 runtime entries 中。向 agent 提供上面的操作、
+實際範圍與輸入；範例 prompt 是自然語言請求，不是 shell 指令。
+明確指定輸出位置及可寫範圍。使用 prefixed 安裝時，選單中的名稱可能是
+<code>aicf-ai-context-governance</code>；canonical package ID 仍為 <code>ai-context-governance</code>。</p>
+<p>此套件提供指令方法，不提供同名 CLI。Agent 依已安裝的 operation
+reference 執行；若本次任務需要編輯或測試，使用專案已有且被授權的工具。</p>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-governance/SKILL.md">Skill 入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-governance/skill-package.yaml">版本、操作、依賴與 runtime metadata</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-governance/references/maintenance.md">references/maintenance.md</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-governance/references/simplification.md">精簡既有指令的編輯準則</a></li>
+</ul>
+<p>上述連結方便在來源庫核對；實際使用時應讀取已安裝套件中的相同資源。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

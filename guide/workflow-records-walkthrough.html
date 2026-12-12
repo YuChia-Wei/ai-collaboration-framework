@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>Git workflow 共通入口的完整操作範例 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Git workflow 共通入口的完整操作範例 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="git-workflow-共通入口的完整操作範例">Git workflow 共通入口的完整操作範例</h1>
+
+<p>這個範例使用 <a href="workflow-records.html">source checkout CLI</a>，串起同一筆紀錄的
+建立、接手、checkpoint、指定文件讀取與操作結果查詢。Git 情境已在隔離的
+真實 Git repository 執行。文內 local／remote 的對照保留最初設計時的義務說明；
+目前 SQLite 能力請依 <a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/workflow-records/references/operations.md">套件操作契約</a>。
+本頁既有 Git 證據不能代替 SQLite 或 installed runtime 驗收。</p>
+<p>先由專案原有 writer 建立 <code>workflow.yaml</code>、至少一個 <code>tasks/*.json|yaml|yml</code>
+及 locator 指定的 entrypoint。目標目錄須有 Git commit；共通入口不替代這個
+writer，也不修改 task 或 workflow 的生命週期狀態。範例驗證使用現有
+<code>2026-10-02-skill-routing</code> 紀錄的隔離複本，沒有改動原紀錄。</p>
+<p>將各請求存成 UTF-8 JSON，再以同一個 <code>--root</code> 執行：</p>
+<pre><code class="lang-powershell">python -I -B src/skills/workflow-records/tools/workflow-records.py --root C:/path/to/project --request C:/path/to/request.json
+</code></pre>
+<p>每次同時檢查 exit code、<code>status</code>、<code>mutation_state</code> 和結果／錯誤。
+以下回覆片段只顯示相關欄位；實際回覆還有版本、operation 與部分 limitation。</p>
+<h2 id="1-確認能力查找並讀取-context">1. 確認能力，查找並讀取 context</h2>
+<pre><code class="lang-json">{&quot;contract_version&quot;:&quot;workflow-records/1&quot;,&quot;operation&quot;:&quot;capabilities&quot;}
+</code></pre>
+<p>Git provider 會列出可用 operations，且 <code>create</code> 為 <code>false</code>。送出
+<code>{&quot;contract_version&quot;:&quot;workflow-records/1&quot;,&quot;operation&quot;:&quot;create&quot;,&quot;workflow_ref&quot;:{&quot;provider_id&quot;:&quot;git&quot;,&quot;store_id&quot;:&quot;project-workflows&quot;,&quot;workflow_id&quot;:&quot;example&quot;}}</code> 會以 exit 1
+回傳 <code>status: error</code>、<code>mutation_state: none</code>、<code>unsupported_capability</code>；不會
+假裝建立空紀錄。既有 writer 建立好紀錄後，查找它：</p>
+<pre><code class="lang-json">{&quot;contract_version&quot;:&quot;workflow-records/1&quot;,&quot;operation&quot;:&quot;find&quot;,&quot;provider_id&quot;:&quot;git&quot;,&quot;limit&quot;:10}
+</code></pre>
+<p>從 <code>result.items</code> 保存完整 <code>workflow_ref</code>。此範例使用：</p>
+<pre><code class="lang-json">{&quot;provider_id&quot;:&quot;git&quot;,&quot;store_id&quot;:&quot;project-workflows&quot;,&quot;workflow_id&quot;:&quot;2026-10-02-skill-routing&quot;}
+</code></pre>
+<p>後續請求使用這份 ref；若你選的是其他紀錄，請一致替換所有範例中的 ref。</p>
+<pre><code class="lang-json">{
+  &quot;contract_version&quot;:&quot;workflow-records/1&quot;,
+  &quot;operation&quot;:&quot;context&quot;,
+  &quot;workflow_ref&quot;:{&quot;provider_id&quot;:&quot;git&quot;,&quot;store_id&quot;:&quot;project-workflows&quot;,&quot;workflow_id&quot;:&quot;2026-10-02-skill-routing&quot;}
+}
+</code></pre>
+<p>保存以下值，並檢查 <code>missing</code>、<code>tasks_truncated</code> 與各摘要的 <code>truncated</code>：</p>
+<table>
+<thead>
+<tr>
+<th>本文符號</th>
+<th>取值來源</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R0</code></td>
+<td><code>result.revision</code></td>
+<td>這次 checkpoint 依據的核心紀錄版本</td>
+</tr>
+<tr>
+<td><code>H0</code></td>
+<td><code>result.source_head</code></td>
+<td>這次 checkpoint 依據的 Git HEAD</td>
+</tr>
+<tr>
+<td><code>D0</code></td>
+<td><code>result.entrypoint.revision</code></td>
+<td>指定文件的原始 bytes 版本</td>
+</tr>
+<tr>
+<td>entrypoint</td>
+<td><code>result.entrypoint.document</code></td>
+<td>此例為 <code>workflow-plan.md</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>R0</code>、<code>H0</code>、<code>D0</code> 是範例符號，不是有效值。送出下列 JSON 前，須以剛讀到的
+完整字串替換 <code>&lt;R0&gt;</code>、<code>&lt;H0&gt;</code>、<code>&lt;D0&gt;</code>；不要使用別次範例的雜湊值。</p>
+<h2 id="2-條件寫入-checkpoint保留可重試的原始請求">2. 條件寫入 checkpoint，保留可重試的原始請求</h2>
+<pre><code class="lang-json">{
+  &quot;contract_version&quot;:&quot;workflow-records/1&quot;,
+  &quot;operation&quot;:&quot;checkpoint&quot;,
+  &quot;workflow_ref&quot;:{&quot;provider_id&quot;:&quot;git&quot;,&quot;store_id&quot;:&quot;project-workflows&quot;,&quot;workflow_id&quot;:&quot;2026-10-02-skill-routing&quot;},
+  &quot;expected_revision&quot;:&quot;&lt;R0&gt;&quot;,
+  &quot;expected_source_head&quot;:&quot;&lt;H0&gt;&quot;,
+  &quot;operation_id&quot;:&quot;checkpoint-001&quot;,
+  &quot;checkpoint&quot;:{
+    &quot;summary&quot;:&quot;完成來源盤點，準備審核設計&quot;,
+    &quot;authority&quot;:&quot;隔離 fixture 示範，不代表正式採用&quot;,
+    &quot;completed&quot;:[&quot;盤點目前讀取與寫入路徑&quot;],
+    &quot;pending&quot;:[&quot;審核設計&quot;],
+    &quot;blockers&quot;:[],
+    &quot;evidence&quot;:[&quot;inventory.md&quot;],
+    &quot;next_action&quot;:&quot;核對設計與驗收案例&quot;
+  }
+}
+</code></pre>
+<p><code>evidence</code> 等文字是呼叫者提供的觀察／引用，工具不會因此驗證檔案存在、
+批准範圍或執行結果。此示範只用來核對傳輸與儲存行為。</p>
+<p>首次成功是 exit 0，主要欄位為：</p>
+<pre><code class="lang-json">{&quot;status&quot;:&quot;ok&quot;,&quot;mutation_state&quot;:&quot;applied&quot;,&quot;result&quot;:{&quot;state&quot;:&quot;applied&quot;,&quot;operation_id&quot;:&quot;checkpoint-001&quot;,&quot;replayed&quot;:false}}
+</code></pre>
+<p>完整結果另含 <code>checkpoint_revision</code> 與 <code>source_head</code>。保存原始請求與操作 ID。
+原封不動再送一次會得到 <code>replayed: true</code> 及相同 receipt，journal bytes 不變。
+此時 <code>mutation_state: applied</code> 表示該操作已有套用結果，不表示又寫入一次。
+若重用 ID 卻改了 checkpoint 或原條件，會得到 <code>operation_id_conflict</code>。</p>
+<h2 id="3-分辨過期寫入與安全重試">3. 分辨過期寫入與安全重試</h2>
+<p>成功寫入後，若把同一份請求的 ID 改成 <code>checkpoint-002</code>，卻保留舊的 <code>R0</code>，
+這是另一個依據過期版本的寫入；它以 exit 1 回傳：</p>
+<pre><code class="lang-json">{
+  &quot;contract_version&quot;:&quot;workflow-records/1&quot;,
+  &quot;operation&quot;:&quot;checkpoint&quot;,
+  &quot;status&quot;:&quot;error&quot;,
+  &quot;mutation_state&quot;:&quot;none&quot;,
+  &quot;error&quot;:{&quot;code&quot;:&quot;revision_conflict&quot;,&quot;message&quot;:&quot;Workflow inputs changed; read context again.&quot;}
+}
+</code></pre>
+<p>重新取得 context 並核對差異，再決定新的 checkpoint 內容與唯一操作 ID。
+不要單純換上新 revision 以強行重送舊決策。若問題是 Git HEAD 改變，另有
+<code>source_conflict</code>；先確認 source 再形成新的請求。</p>
+<h2 id="4-指定文件版本查操作結果與接手">4. 指定文件版本、查操作結果與接手</h2>
+<p>再次取得 context 後，使用當次回傳的 entrypoint <code>document</code> 與文件 revision。
+只新增 checkpoint 時，核心 revision 會改變，但未修改的 plan 仍保有 <code>D0</code>。</p>
+<pre><code class="lang-json">{
+  &quot;contract_version&quot;:&quot;workflow-records/1&quot;,
+  &quot;operation&quot;:&quot;read&quot;,
+  &quot;workflow_ref&quot;:{&quot;provider_id&quot;:&quot;git&quot;,&quot;store_id&quot;:&quot;project-workflows&quot;,&quot;workflow_id&quot;:&quot;2026-10-02-skill-routing&quot;},
+  &quot;document&quot;:&quot;workflow-plan.md&quot;,
+  &quot;revision&quot;:&quot;&lt;D0&gt;&quot;,
+  &quot;offset&quot;:0,
+  &quot;limit&quot;:256
+}
+</code></pre>
+<p>結果有 <code>content</code>、<code>revision</code>、<code>truncated</code>、<code>next_offset</code>。若要續讀，以相同文件
+revision 和回傳的 <code>next_offset</code> 當下一次 <code>offset</code>；文件變了會明確衝突。
+此處 offset／limit 是字元數，輸出另外受 <code>max_output_bytes</code> 上限約束。</p>
+<p>查詢原操作：</p>
+<pre><code class="lang-json">{&quot;contract_version&quot;:&quot;workflow-records/1&quot;,&quot;operation&quot;:&quot;operation&quot;,&quot;workflow_ref&quot;:{&quot;provider_id&quot;:&quot;git&quot;,&quot;store_id&quot;:&quot;project-workflows&quot;,&quot;workflow_id&quot;:&quot;2026-10-02-skill-routing&quot;},&quot;operation_id&quot;:&quot;checkpoint-001&quot;}
+</code></pre>
+<p>成功查詢是 <code>status: ok</code>、<code>mutation_state: none</code>，<code>result.state: applied</code>，
+<code>checkpoint_revision</code> 與首次 receipt 一致。查不到 <code>not-recorded</code> 這個 ID 時，
+結果則為 <code>state: unknown</code>；查詢成功不等於原寫入成功或失敗。</p>
+<pre><code class="lang-json">{&quot;contract_version&quot;:&quot;workflow-records/1&quot;,&quot;operation&quot;:&quot;resume&quot;,&quot;workflow_ref&quot;:{&quot;provider_id&quot;:&quot;git&quot;,&quot;store_id&quot;:&quot;project-workflows&quot;,&quot;workflow_id&quot;:&quot;2026-10-02-skill-routing&quot;},&quot;limit&quot;:256}
+</code></pre>
+<p>Resume 整合 context、checkpoint 摘要及 plan，仍須保留截斷／缺漏標記。
+Receipt 查詢與重試都要求核心紀錄可解析；若原紀錄損壞，依
+<a href="workflow-records.html">復原指引</a>先保留 journal 並核對，不把查詢失敗當成未寫入。</p>
+<h2 id="5-更換預設值不會替既有紀錄改綁-provider">5. 更換預設值不會替既有紀錄改綁 provider</h2>
+<p>把下列 JSON 存為另行指定的設定檔，呼叫時加上 <code>--config C:/path/to/config.json</code>。
+工具不會儲存或自動採用這份設定：</p>
+<pre><code class="lang-json">{
+  &quot;contract_version&quot;:&quot;workflow-records/1&quot;,
+  &quot;default_provider&quot;:&quot;board&quot;,
+  &quot;stores&quot;:{
+    &quot;git&quot;:{&quot;kind&quot;:&quot;git&quot;,&quot;store_id&quot;:&quot;project-workflows&quot;,&quot;root&quot;:&quot;.dev/workflows&quot;},
+    &quot;board&quot;:{&quot;kind&quot;:&quot;remote&quot;,&quot;store_id&quot;:&quot;board-records&quot;}
+  }
+}
+</code></pre>
+<p>此時不指定 provider 的 <code>find</code> 選到尚未實作的 remote，exit 1 回覆：</p>
+<pre><code class="lang-json">{
+  &quot;contract_version&quot;:&quot;workflow-records/1&quot;,
+  &quot;operation&quot;:&quot;find&quot;,
+  &quot;status&quot;:&quot;unavailable&quot;,
+  &quot;mutation_state&quot;:&quot;none&quot;,
+  &quot;error&quot;:{&quot;code&quot;:&quot;provider_unavailable&quot;,&quot;message&quot;:&quot;Selected provider is not implemented; no fallback was attempted.&quot;}
+}
+</code></pre>
+<p>前面保存的完整 Git ref 仍可讀取同一筆 Git 紀錄，不受這個 default 影響。
+若另送一個明確使用 <code>board</code>／<code>board-records</code> ref 的 checkpoint，亦回報
+<code>provider_unavailable</code>、<code>mutation_state: none</code>，既有 Git journal 不變。
+這是現行入口拒絕未實作 provider 的實際結果，沒有執行網路連線或遠端故障測試。
+不要為了消除 unavailable 而另建一份可寫副本。</p>
+<h2 id="同一情境對照三種模式">同一情境對照三種模式</h2>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>Git：現行可執行範圍</th>
+<th>Local：設計要求</th>
+<th>Remote：設計要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建立</td>
+<td>原 project writer 建立；共通 create 明確不支援</td>
+<td>若宣告 create，選定資料庫並回完整 ref</td>
+<td>若宣告 create，由 adapter 映射建立結果及完整 ref</td>
+</tr>
+<tr>
+<td>接手</td>
+<td>context／resume，有界且標示缺漏</td>
+<td>讀一致的資料庫 snapshot</td>
+<td>讀服務宣告的版本與 snapshot</td>
+</tr>
+<tr>
+<td>修改</td>
+<td>同 clone 內 cooperating lock＋條件檢查＋單文件 replace</td>
+<td>同一交易內檢查 revision 並保存 outcome</td>
+<td>使用服務提供的條件命令與 outcome</td>
+</tr>
+<tr>
+<td>指定文件</td>
+<td>以原始 bytes digest 綁定 read</td>
+<td>以保存的文件 revision 讀取</td>
+<td>以 server revision／ETag 映射讀取</td>
+</tr>
+<tr>
+<td>查結果</td>
+<td>查保留 journal；缺 receipt 是 unknown</td>
+<td>查已提交的 operation row</td>
+<td>查服務 operation；非終態可回 pending</td>
+</tr>
+<tr>
+<td>不可用</td>
+<td>不切換到其他 store 寫入</td>
+<td>unavailable，沒有 Git fallback</td>
+<td>unavailable／pending，沒有 Git／local fallback</td>
+</tr>
+</tbody>
+</table>
+<p>後兩欄尚無 runtime，也沒有通過 provider 驗收。<code>pending</code> 是未來 remote 的結果
+契約要求，並非目前 Git CLI 已觀察到的回覆。Git 跨 branch／clone 沒有中央交易，
+RAM disk／本機測試亦不證明斷電持久性。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>spec-author 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="spec-author 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="spec-author-使用說明">spec-author 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a> · <a href="../knowledge-packages.html">知識選配</a></p>
+<p>來源套件版本：<code>0.3.12</code>。實際操作與版本以已安裝 metadata 為準。</p>
+<h2 id="用途與操作">用途與操作</h2>
+<p>以 <code>draft</code> 或 <code>normalize</code> 直接選擇兩個編寫目標：System Specification（系統規格）
+保存有界範圍的一般契約、資料語意、不變量與拒絕效果；Behavior Scenarios（行為情境）
+保存有來源的正常／拒絕歷程，包含事件驅動流程。系統規格可選 production/use-case、
+entity/value-object、adapter/interface 的適用章節，情境也可以是完整的獨立交付。
+預設以產品行為說明書作人類閱讀入口，按業務流程連回兩者；短情境可內嵌，無須重複檔案。
+已有完整設計時直接引用，不要求重新執行 designer。</p>
+<h2 id="輸入與輸出">輸入與輸出</h2>
+<p>提供有界 subject、來源需求與版本、已接受設計及其決策狀態、適用目標規則、
+選定 schema／版本、格式與目的地。輸出保留來源 identities、決策、invariants、
+可觀察驗收結果、開放問題與實際交付位置的系統規格。</p>
+<p>缺少設計決策時，可以依明確請求提供 provisional draft，保留未知及其影響；
+不得自行決定 aggregate ownership、技術機制或失敗政策並冒稱已接受。
+<code>normalize</code> 保留語意、IDs、例外、來源、核准狀態與未決問題，語意變更需另行指出。</p>
+<h2 id="責任界線">責任界線</h2>
+<p>正式 test specification、測試案例矩陣、fixtures／oracle 與 assertion 設計由 <code>test-designer</code> 負責。
+系統契約可以包含 GWT 或其他可觀察例子；格式本身不轉移 authoring owner。
+系統規格仍須保留可觀察 acceptance，並在有需要時引用已存在的測試設計與 IDs；
+責任轉移不代表刪除系統可驗證性。</p>
+<p>若使用者明確指定本 skill，卻要求測試設計等不同產物，先釐清這個有界衝突，
+不可私自換 route。沒有強制 requirement → designer → spec → test pipeline。
+模板是普通文字指引，不是 schema；目標專案選定的格式與存放位置優先。
+本 skill 不代替領域或架構決策、不實作、不跑測試，也不宣告驗收或合規通過。</p>
+<h2 id="跨功能情境與規則維護">跨功能情境與規則維護</h2>
+<p>一般規則、不變量及拒絕結果保留在系統契約；情境可直接內嵌，串起同一物件的
+前後值、既有紀錄、下一步條件與規則 ID。草案例子與已確認行為須有不同狀態；
+例子揭露未知政策時交給規則 owner 決定，已接受情境可直接重用。
+accepted 表示 owner 已接受該主張；observed 是有版本／操作／環境／結果的執行觀察，
+靜態程式推論另記 inferred-from-code。預期與現況分表連回 step ID，可相符或衝突；
+缺少獨立行為依據時預期保持未決。大綱另有選用流程索引，可直接連結既有文件。
+目標專案指定可改規則、情境、設計及結果的人；作者操作不授予核准權。
+具體例子也可揭露需求；目標權威允許時，已接受例子確立該個案，不推論所有情形。
+規則與情境衝突時保留兩方主張、IDs、確認狀態與指定決策 owner。
+參閱<a href="../product-behavior-manual.html">通用編寫指南</a>與
+<a href="../product-behavior-examples.html">訂單產品行為說明書與最小遷移</a>。</p>
+<p>大綱可選填跨步保證、多份紀錄、Step map與問題處置／重查點；保留既有接受狀態及
+證據依據兩軸，版本變動只重查受影響步驟。參閱<a href="../product-behavior-subscription-example.html">虛構訂閱示例</a>。</p>
+<h2 id="範例請求">範例請求</h2>
+<p>使用 <code>spec-author draft</code>，依需求 R1 與已接受的取消設計 D1 撰寫取消訂單的
+production specification，保留其 ownership、invariants、輸入、輸出與可觀察
+失敗結果；引用已有測試設計 T1，未決退款政策保持未決，不重新設計 D1。</p>
+<p>另一個可直接使用的請求：使用 <code>spec-author draft</code> 整理已接受的取消受理／完成事件
+歷程，保留同一訂單及取消 ID、每步保留量、原單據、下一步守衛及來源狀態；
+未定的重複事件政策列給決策 owner，直接交付行為情境，不先另寫 production spec。</p>
+<h2 id="知識與開始使用">知識與開始使用</h2>
+<p>可明選 <code>problem-frames@0.1.0</code> 作為非規範方法參考；不會自動安裝，缺少時
+普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見<a href="../knowledge-packages.html#%E6%98%8E%E9%81%B8-problem-frames-%E6%96%B9%E6%B3%95">選配與讀取</a>。</p>
+<p>本 skill 使用 metadata 4，optional engineering-common@0.4.5 可供 draft/normalize
+選讀 BDD formulation、DDD discovery/tactical 與 authoring boundary。這些方法只幫助
+表達已接受模型，不授權新 aggregate、交易或業務決策。缺少時揭露 unavailable，
+依 <a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/knowledge.md">knowledge protocol</a> 驗證安裝資源。
+先確認已安裝 runtime entry，提供操作、範圍、來源及可寫目的地。
+範例是自然語言請求，不是 shell 指令；prefixed 名稱可能是 <code>aicf-spec-author</code>，
+canonical package ID 仍為 <code>spec-author</code>。本套件提供指令方法，沒有同名 CLI。
+需要工具時沿用目標專案已授權的能力。</p>
+<h2 id="宣告的知識資源">宣告的知識資源</h2>
+<p>以下為 optional allowlist，依本操作的 installed-resource protocol 選讀，並保留既有
+binding 的 selector 限制。明選 Problem Frames 導引可依該 protocol 使用免新增 binding
+的導覽路徑；連結仍不擴大 allowlist。</p>
+<h3 id="common-specification">common-specification</h3>
+<p><code>engineering-common@0.4.5</code>；操作：<code>draft</code>、<code>normalize</code>。</p>
+<ul>
+<li><code>member:bdd/formulation.md</code></li>
+<li><code>member:ddd/domain-discovery.md</code></li>
+<li><code>member:ddd/tactical-design.md</code></li>
+<li><code>member:references/AUTHORING-BOUNDARY-CONTRACT.md</code></li>
+</ul>
+<h3 id="problem-frames-method">problem-frames-method</h3>
+<p><code>problem-frames@0.1.0</code>；操作：<code>draft</code>、<code>normalize</code>。</p>
+<ul>
+<li><code>member:examples/dispatch-confirmation.md</code></li>
+<li><code>member:guidance.md</code></li>
+<li><code>member:method.md</code></li>
+</ul>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/SKILL.md">Skill 入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/skill-package.yaml">版本、操作及依賴 metadata</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/authoring.md">Authoring method</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/knowledge.md">Installed knowledge protocol</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/behavior-scenarios-template.md">Behavior Scenarios outline</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/production-template.md">Production template</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/entity-template.md">Entity template</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/adapter-template.md">Adapter template</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/spec-guide.md">Presentation guide</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/spec-author/references/spec-organization-guide.md">Organization guide</a></li>
+</ul>
+<p>連結供來源庫核對；實際操作讀取已安裝資源。正式測試模板的搬移由其工作負責者處理。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

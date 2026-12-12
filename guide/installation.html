@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>安裝與選配說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="安裝與選配說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="安裝與選配說明">安裝與選配說明</h1>
+
+<p><a href="index.html">回手冊首頁</a> · <a href="skills/index.html">Skill 目錄</a> ·
+<a href="knowledge-packages.html">知識效果</a> · <a href="sub-agents.html">Sub-agents</a> ·
+<a href="recovery.html">復原</a> · <a href="breaking-reinstall.html">Breaking reinstall</a> · <a href="installation-rc4.html">RC4 舊版指令</a></p>
+<p>本頁描述 Catalog 1／Engine 2 的安裝契約：engine 成員全部來自 <code>src/</code>，
+安裝、subset 與重裝入口位於 <code>engine/src/tools/</code>；完整成員以所選套件的
+<code>engine.json</code> 與 pin 為準，不含來源庫 build 工具。
+請使用同一封存檔的 catalog、engine 與獨立選定的 pin。RC4 使用舊目錄，
+不能混用本頁指令；其已發布位元組與<a href="installation-rc4.html">舊版說明</a>維持原樣。</p>
+<p>自 v0.20.0 提供的暫時 macOS 安裝路徑見<a href="#8-%E5%B9%B3%E5%8F%B0%E8%88%87%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C">平台說明</a>。
+請下載對應版本的 ZIP；舊版封存檔不會因本頁更新而取得新行為。</p>
+<p>本手冊位於來源庫 <code>docs/</code>，不屬於安裝 payload。下載 archive 不需要 clone
+來源庫；是否已有某個正式版本，請以實際公開 Release 為準。文件出現版本
+範例不代表該 Release 已發布。以下下載範例只在所選公開 Release 存在時繼續。</p>
+<p>流程是 <strong>下載與校驗 → 選能力／知識／adapter → 組裝 subset → inspect／plan
+→ apply → inspect → 另行初始化或執行所選 skill</strong>。目前使用明確 JSON 與 CLI，
+沒有互動式勾選安裝器。</p>
+<pre><code class="lang-text">請依本手冊安裝我指定且已公開的 framework 版本。
+目標專案是 &lt;絕對路徑&gt;；skills 選 &lt;ID 清單&gt;；adapters 選 &lt;codex/claude&gt;；
+knowledge 選 &lt;空清單或明選 engineering-common、dotnet、problem-frames&gt;，名稱用 original。
+先驗證所選版本的實際位元組，產生 plan 並列出增刪與衝突。
+沿用已給的安裝授權；需要尚未決定的清理或規則採用時，提出精確變更。
+安裝完成不代表已授權執行初始化、開發、提交或發布。
+</code></pre>
+<h2 id="1-先取得並驗證已發布封存檔">1. 先取得並驗證已發布封存檔</h2>
+<p>以下以 <a href="https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0">v0.25.0 正式版</a> ZIP 的 README 為準，請準備 Python 3.11 以上及 PyYAML 6.x。引擎以 <code>python -I -B</code> 執行；<code>-I</code> 會隔離目前工作目錄、使用者 site 與 <code>PYTHONPATH</code>，<code>-B</code> 禁止建立 <code>.pyc</code>。請先在要使用的 venv 中確認 <code>import yaml</code> 可用且主版本為 6。</p>
+<p>下面完整範例使用 PowerShell 7（Windows）、Python 3.13 與短路徑；不需要 .NET SDK、
+Docker 或本來源庫 checkout。要執行 record 型 skill 工具時，另依其手冊安裝
+<code>jsonschema</code> 等 runtime 相依。<code>gh</code> 只用來下載公開 asset，也可從
+<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/releases">公開 Release 頁面</a>
+手動下載相同檔案。</p>
+<p>請在同一個 PowerShell 工作階段依序操作，讓後續步驟沿用已驗證的路徑。
+已有相容環境時，將 <code>$PythonExe</code> 設為該環境的 Python 絕對路徑，直接檢查版本。
+若另外建立 venv，先選擇尚未存在、可寫的目錄。</p>
+<pre><code class="lang-powershell">py -3.13 -m venv C:\aicf\venv
+if ($LASTEXITCODE -ne 0) { throw 'venv 建立失敗' }
+$PythonExe = 'C:\aicf\venv\Scripts\python.exe'
+&amp; $PythonExe -m pip install 'PyYAML&gt;=6,&lt;7'
+if ($LASTEXITCODE -ne 0) { throw 'PyYAML 安裝失敗' }
+&amp; $PythonExe -I -B -c 'import sys,yaml; print(sys.version); print(yaml.__version__)'
+if ($LASTEXITCODE -ne 0) { throw '隔離 Python 無法載入依賴' }
+</code></pre>
+<p>以下凡是 <code>python -I -B</code>，若使用此 venv，請寫成 <code>&amp; $PythonExe -I -B</code>。
+不用啟用 venv 或修改 PowerShell execution policy。</p>
+<p>已有 <code>uv</code> 管理的環境時，將 <code>$PythonExe</code> 指向該環境的 Python，先檢查套件位置。
+如果隔離模式能載入正確版本，就可略過建立環境和安裝套件的步驟。</p>
+<pre><code class="lang-powershell">uv pip show --python $PythonExe PyYAML
+&amp; $PythonExe -I -B -c 'import sys,yaml; print(sys.executable, yaml.__version__, yaml.__file__); sys.exit(yaml.__version__.split(&quot;.&quot;)[0] != &quot;6&quot;)'
+if ($LASTEXITCODE -ne 0) { throw '請先確認這個 Python 環境有 PyYAML 6.x' }
+</code></pre>
+<p>以下以 GitHub CLI 下載已選公開版本的 manifest，再下載其精確檔名。使用新的
+短路徑保留這次產物，不覆蓋舊下載。先確認 Release 的來源、tag 與發布者符合
+你的選擇；checksum 比對證明位元組一致，不代表 target 或 agent 驗收。</p>
+<pre><code class="lang-powershell">$ReleaseTag = 'v0.25.0'
+$ReleaseRoot = 'C:\aicf\v0250'
+$ReleaseText = gh release view $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework --json tagName,isDraft,isPrerelease
+if ($LASTEXITCODE -ne 0) { throw '所選公開 Release 尚不可用；停止下載與安裝' }
+$Release = $ReleaseText | ConvertFrom-Json
+if ($Release.isDraft -or $Release.isPrerelease -or $Release.tagName -cne $ReleaseTag) { throw '請確認正式版本與標籤' }
+New-Item -ItemType Directory -Path $ReleaseRoot -ErrorAction Stop | Out-Null
+gh release download $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework --pattern 'release-manifest.json' --dir $ReleaseRoot
+if ($LASTEXITCODE -ne 0) { throw 'Manifest 下載失敗；保留本次目錄' }
+$Manifest = Get-Content -LiteralPath &quot;$ReleaseRoot\release-manifest.json&quot; -Raw | ConvertFrom-Json
+$ArchiveName = [string] $Manifest.archive.name
+$NamePattern = '^ai-collaboration-framework-' + [regex]::Escape($ReleaseTag) + '-[0-9a-f]{40}\.zip$'
+if ($Manifest.source.tag -ne $ReleaseTag -or $ArchiveName -notmatch $NamePattern) { throw 'Manifest identity 不符' }
+gh release download $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework `
+  --pattern $ArchiveName --pattern &quot;$ArchiveName.sha256&quot; --dir $ReleaseRoot
+if ($LASTEXITCODE -ne 0) { throw 'Archive 下載失敗；保留本次目錄' }
+$ArchivePath = Join-Path $ReleaseRoot $ArchiveName
+$ExpectedArchiveHash = ((Get-Content -LiteralPath &quot;$ArchivePath.sha256&quot; -Raw).Trim() -split '\s+')[0]
+if ($ExpectedArchiveHash -notmatch '^[0-9a-fA-F]{64}$' -or
+    $Manifest.archive.sha256 -ne $ExpectedArchiveHash -or
+    (Get-FileHash -Algorithm SHA256 $ArchivePath).Hash -ne $ExpectedArchiveHash) {
+  throw 'ZIP checksum 不符；停止解壓縮與執行'
+}
+$PackageRoot = Join-Path $ReleaseRoot 'package'
+Expand-Archive -LiteralPath $ArchivePath -DestinationPath $PackageRoot
+if ((Get-FileHash -Algorithm SHA256 &quot;$PackageRoot\engine-pin.json&quot;).Hash -ne $Manifest.engine_pin_sha256) {
+  throw '獨立 manifest 與 engine pin 不符'
+}
+</code></pre>
+<p>解壓後應有 <code>catalog/</code>、<code>engine/</code>、<code>engine-pin.json</code>、<code>content-hashes.json</code> 與
+<code>README.md</code>。外部 manifest 保留 source/tag、archive hash 與 build provenance。
+Local snapshot 的來源 SHA、版本標籤與證據另行核對，不會因本頁範例而成為
+正式 Release；已驗證的本機候選可從其實際 <code>$PackageRoot</code> 接續第 2 節。</p>
+<h3 id="net-generation">.NET generation</h3>
+<p>v0.25.0 的 Framework ZIP 在 <code>generation/</code> 提供 .NET 範本、SnippetTool 與格式化腳本。
+只安裝協作技能時可直接跳到<a href="#2-%E7%9B%AE%E9%8C%84%E8%88%87%E5%B7%A5%E4%BD%9C%E7%9B%AE%E9%8C%84%E8%A6%8F%E5%89%87">目錄規則</a>。需要 .NET 工具時，可另行安裝至
+既有專案。以下 <code>$PackageRoot</code> 是已解壓成品，<code>$ProjectRoot</code> 請填入既有專案的
+實體絕對路徑（不可經過 symlink／junction）：</p>
+<pre><code class="lang-powershell">$ProjectRoot = 'C:\projects\MyApp'
+$GenerationInstaller = Join-Path $PackageRoot 'generation/install-generation.py'
+if (!(Test-Path -LiteralPath $GenerationInstaller -PathType Leaf)) {
+  throw '此成品沒有 generation 工具；請核對所選版本內容'
+}
+&amp; $PythonExe -I -B $GenerationInstaller --project $ProjectRoot
+if ($LASTEXITCODE -ne 0) { throw '生成工具安裝未完成；請依 JSON 診斷處理' }
+</code></pre>
+<p>此步驟使用 Python 3.11+，將完整工具包安裝到 <code>.ai/tools/dotnet-generation/</code>，
+包含 <code>formatting/Format-Dotnet.ps1</code> 與使用說明。安裝器依同一份
+<code>generation.json</code> 校驗、更新與復原套件。若舊安裝內容維持原樣，更新會以
+腳本和說明取代舊 FormatTool 執行檔。既有 JSON 呼叫端需改用 SDK 參數與輸出。
+腳本需要 PowerShell 7.3+ 和 PATH 上的 <code>dotnet</code>，並沿用工作區的 SDK 選擇
+及 <code>.editorconfig</code>。在其他 shell 可直接執行 <code>dotnet format</code>。
+<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/tools/dotnet/formatting/README.md">格式化腳本使用說明</a></p>
+<p>先確認所選 Release 的資產清單與 manifest，並核對 Framework ZIP 內
+<code>generation/generation.json</code> 列出的 RID、交付模式與檔案雜湊。三平台 Native AOT
+交付包含 Windows x64（<code>win-x64</code>）、Linux x64（<code>linux-x64</code>）與 Apple silicon
+（<code>osx-arm64</code>）。v0.23.0 等兩平台成品僅提供前兩個 RID，請使用各版本實際提供的成品。
+<code>native-aot</code> 的 SnippetTool 內含啟動所需的 .NET runtime 支援。維護者也可
+明確選擇使用 host runtime 的 framework-dependent CoreCLR 比較版。
+範本註冊、生成與建置仍需明確執行，開發主機須先安裝 .NET 10 SDK。
+目錄式／nupkg 註冊、自訂與復原指令見成品的 <code>generation/README.md</code> 或來源交付指南。</p>
+<p>若 Release 提供對應 RID 的獨立執行檔，先依同列的 <code>.sha256</code> 核對。Apple silicon
+執行檔名為 <code>SnippetTool-&lt;version&gt;-osx-arm64</code>，ZIP 內對應的檔案是
+<code>generation/snippets/osx-arm64/SnippetTool</code>。獨立下載時，請從同版 Framework ZIP 的
+<code>generation/snippets/&lt;RID&gt;/snippets/</code> 取得片段資料，將整個 <code>snippets/</code> 目錄放在
+執行檔旁。Linux 與 macOS 若缺少執行權限，可在核對後為檔案加上 <code>chmod +x</code>。
+在 macOS 可先用 <code>--version</code> 確認啟動，再用 <code>--request</code> 查詢片段清單。</p>
+<p><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/issues/582">#582</a> 的
+macOS arm64 成品來自限期 Actions 試用；<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/issues/637">#637</a>
+追蹤三平台交付。macOS 原生驗證使用 macOS 26 arm64 runner。請以所選成品的
+驗證結果和 Release 資產判定可用性；Intel Mac、最低 macOS 版本以及瀏覽器下載後
+的 Gatekeeper 驗收仍無對應結論。
+<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/knowledge/dotnet/tooling/generation/DELIVERY.md">來源交付指南</a></p>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>Windows x64</th>
+<th>Linux x64</th>
+<th>macOS arm64</th>
+<th>SDK 比對規則</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SnippetTool</td>
+<td>支援</td>
+<td>支援</td>
+<td>三平台成品有 <code>osx-arm64</code> 時可用</td>
+<td>建置產生的專案需要 .NET 10 SDK</td>
+</tr>
+<tr>
+<td>Format-Dotnet.ps1</td>
+<td>需要 PowerShell 7.3+</td>
+<td>需要 PowerShell 7.3+</td>
+<td>需要 PowerShell 7.3+</td>
+<td>依工作區選擇的 SDK 執行 <code>dotnet format</code></td>
+</tr>
+<tr>
+<td>RefactorTool</td>
+<td>支援</td>
+<td>不支援</td>
+<td>不支援</td>
+<td>接受 .NET 10 SDK，驗收使用 10.0.403</td>
+</tr>
+</tbody>
+</table>
+<p>C# 語意重構工具 <code>RefactorTool</code> 採 Windows x64 framework-dependent 單檔交付。
+下載 <code>RefactorTool-&lt;version&gt;-win-x64.exe</code>、對應的 <code>.sha256</code> 與授權 ZIP，
+執行前以 <code>Get-FileHash -Algorithm SHA256</code> 核對。工具使用已安裝的 .NET 10 Runtime，
+評估專案仍需 .NET 10 SDK。啟動時 Roslyn／BuildHost 依賴會解至 .NET bundle 快取。
+支援矩陣、安裝／更新、參數及失敗恢復見
+<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/tools/dotnet/refactoring/README.md">RefactorTool 使用說明</a>。</p>
+<p>工具包包含多平台執行檔與可重新取得的產物；建議由專案自行加入以下 <code>.gitignore</code>
+規則，並以版本控制保存自訂來源、所選 release 與 checksum 的重建說明：</p>
+<pre><code class="lang-gitignore">/.ai/tools/dotnet-generation/
+/.ai/tools/.dotnet-generation-*
+</code></pre>
+<p>安裝器不修改 <code>.gitignore</code>。Framework 的 <code>.ai/framework.lock</code> 與 <code>inspect</code>
+不追蹤此獨立工具；請以 <code>generation.json</code> 的 <code>version</code>、<code>source_commit</code> 核對
+所選成品。新 clone 需依重建說明重新安裝，更新時也要另行執行此步驟。</p>
+<h2 id="2-目錄與工作目錄規則">2. 目錄與工作目錄規則</h2>
+<p>所有 CLI 路徑都必須使用既有的絕對直接目錄，且 <code>project</code>、<code>engine</code>、<code>candidate</code>、<code>scratch</code>、<code>staging</code>、<code>recovery</code> 彼此不能重疊或互為父子。<code>scratch</code> 與 <code>staging</code> 唯一可共用同一個目錄。不可將 output/scratch 放回來源工作樹或 catalog 下。</p>
+<p>Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路徑上限，並檢查操作時的暫存與復原路徑；這不只適用於 Windows。<code>.NET</code> 知識包的最長檔名會讓深層暫存根目錄超出此限制；建議把封存、candidate、scratch、staging 與 recovery 放在短根目錄，例如 <code>C:\aicf\v0250</code>，而不是使用很深的使用者暫存資料夾。可從 plan 的 <code>path_budget</code> 讀回估算；這是輸入路徑預檢，不是內容相依性錯誤。</p>
+<p>各階段責任、根角色與中間布局的計算方式，見<a href="path-budgets.html">路徑預算與拒絕處理</a>。
+超限診斷指出階段、根角色、實際 UTF-16 計量及下一步；復原仍須保留原 operation
+與原始路徑，不能直接搬移目錄來繞過限制。</p>
+<p>具體例子：Fable 的 v0.19.0 全選測量中，含 <code>.NET</code> 知識的最長 payload 相對
+路徑為 138 個 ASCII 字元。derive 會加上 <code>\subset-&lt;32 hex&gt;\payload\</code>，共 49 個
+字元，因此沒有結尾分隔符的 output root 最多約 <code>240 - 49 - 138 = 53</code>
+個 UTF-16 code units。這是該版本與選擇的路徑估算，不是所有 candidate 的固定
+上限或安裝證明；非 BMP 字元需計為兩個 code units，scratch、project、staging
+及 recovery 的實際路徑也要各自通過預檢。選更短的根目錄可保留餘裕。</p>
+<p>所有可攜 CLI 都從其檔案位置解析引擎或 bootstrap；以絕對 script 路徑呼叫時，呼叫端的目前工作目錄不影響封存內容選取。<code>maintain_framework.py</code> 的 <code>engine_root</code> 必須剛好等於該 script 所在封存的 <code>engine</code> 根目錄。</p>
+<h2 id="3-檢視-catalog-與選擇規格">3. 檢視 catalog 與選擇規格</h2>
+<p>目前沒有一個「列出 catalog」的互動式 CLI。請讀取 <code>catalog/metadata/catalog.json</code> 檢視 components 與 presets，並讀取 <code>catalog/metadata/build.json</code> 取得 catalog identity 與兩個 digest。本來源 catalog 的 skills 見<a href="skills/index.html">skill 目錄</a>（包括明確標示的實驗性能力，選取前請先核對），另有三個知識包、六個 sub-agent 角色及 Codex/Claude adapters；既有下載成品以其 catalog 為準。知識與角色都是明確選配，不能由 preset 名稱推定。</p>
+<pre><code class="lang-powershell">$Catalog = Get-Content -Raw &quot;$PackageRoot\catalog\metadata\catalog.json&quot; | ConvertFrom-Json
+$Catalog.components | Select-Object kind,id,version
+$Catalog.adapters | Select-Object id,version,template,members
+$Catalog.presets | Select-Object id,version,skills,knowledge,sub_agents,adapters
+Get-Content -Raw &quot;$PackageRoot\catalog\metadata\build.json&quot;
+</code></pre>
+<p><code>components</code> 不包含 skill adapters；可用 adapters 在同一份 catalog 的頂層
+<code>adapters</code>。Preset 或專案 selection 的 <code>adapters</code> 是選擇結果，不能據此判定
+完整 ZIP 沒有其他 adapter。通用 ZIP 內的 <code>catalog/adapters/claude/</code> 與
+<code>catalog/adapters/codex/</code> 保存模板，derive 才依 selection 產生 runtime entries，
+apply 才寫入目標的 <code>.claude/skills/</code> 與 <code>.agents/skills/</code>。</p>
+<p>套件 README 的 classification 由打包來源身分產生；是否已公開仍須核對該版本
+GitHub Release 的 draft／prerelease 狀態及資產 checksum。<code>build.json</code> 與
+<code>release-manifest.json</code> 的 <code>publication: not-performed</code> 記錄建置階段，
+不表示後續尚未公開。舊 v0.21.0 README 保留 snapshot／rc.N 共用文案，
+不能單憑該段將已公開的非 prerelease 版本判為開發快照。</p>
+<p>手動選擇檔的副檔名可以自行命名，但內容必須是 JSON；YAML 會被 <code>derive-subset.py</code> 以 <code>invalid-json</code> 拒絕。selection 必須含下列封閉欄位，陣列須依字典序排列：</p>
+<p>從該 archive 的實際 raw bytes 建立 pin，不沿用舊版 hash 或只替換版本字串。
+以下產生一份只選 init、不選知識的有效 JSON；請按需求修改已排序的 ID 清單。</p>
+<pre><code class="lang-powershell">$CatalogBuild = Get-Content -LiteralPath &quot;$PackageRoot\catalog\metadata\build.json&quot; -Raw | ConvertFrom-Json
+$CatalogIdentity = [string] $CatalogBuild.identity
+$Desired = [ordered]@{
+  selection_version = 2
+  catalog = [ordered]@{
+    identity = $CatalogIdentity
+    catalog_sha256 = (Get-FileHash -Algorithm SHA256 &quot;$PackageRoot\catalog\metadata\catalog.json&quot;).Hash.ToLowerInvariant()
+    files_sha256 = (Get-FileHash -Algorithm SHA256 &quot;$PackageRoot\catalog\metadata\catalog-files.json&quot;).Hash.ToLowerInvariant()
+  }
+  skills = @('ai-context-init'); knowledge = @(); adapters = @('claude','codex')
+  bindings = @(); skill_naming = 'original'
+}
+$Selection = Join-Path $ReleaseRoot 'selection.json'
+if (Test-Path -LiteralPath $Selection) { throw '請選擇新的 selection 檔名，保留既有選擇' }
+[IO.File]::WriteAllText($Selection, ($Desired | ConvertTo-Json -Depth 100), [Text.UTF8Encoding]::new($false))
+</code></pre>
+<p>選 sub-agents 時改用 selection version 3 並明列已排序的 <code>sub_agents</code>，見
+<a href="sub-agents.html">角色安裝說明</a>。Version 2 不會隱含安裝角色。來源中的
+<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/distribution/schemas/selection.schema.json">selection schema</a>供核對；實際
+catalog 與配對 engine 的閉包才是這次操作的依據。</p>
+<p><code>skill_naming</code> 是 <code>original</code> 或 <code>prefixed</code>。<code>original</code> 讓 runtime entry 使用原始 skill ID；<code>prefixed</code> 會使用 <code>aicf-</code> 前綴。使用 <code>--preset</code> 時預設 <code>original</code>，可用 <code>--skill-naming</code> 覆寫；使用已儲存的 <code>--selection</code> 時，名稱模式只能由 selection 本身決定。</p>
+<p>lock 中 adapter metadata 的 <code>prefix: &quot;aicf-&quot;</code> 表示可用的前綴設定；
+只有 <code>skill_naming: &quot;prefixed&quot;</code> 才套用。選 <code>original</code> 時仍可能看到這份
+metadata，應以 selection 與實際 runtime entry 名稱核對，不能只看 prefix 欄位。</p>
+<p>修改 <code>skills</code> 為你要的 canonical IDs；<a href="skills/index.html">skill 目錄</a>
+可逐一挑選。只用 Claude 時填 <code>&quot;adapters&quot;: [&quot;claude&quot;]</code>，兩者都用填
+<code>[&quot;claude&quot;, &quot;codex&quot;]</code>；這裡是 JSON 欄位內容，不是 YAML selection 範例。
+多數技能可獨立安裝。若技能宣告必要相依，須一併選取，例如 <code>workflow-board-experimental</code> 需要 <code>workflow-records</code>。</p>
+<p>目前來源的 <code>problem-frame-author</code> 是 <strong>Experimental，明確選配</strong>；下列所有
+presets 都不預選它，<code>complete</code> 也不代表全選實驗性技能。已發行／RC 成品
+保留各自的 catalog 行為，不由此來源文件改寫。需要作者時，使用上面的完整
+JSON selection，將 <code>problem-frame-author</code> 加入已排序的 <code>skills</code>，再以
+<code>derive-subset.py --selection</code> 產生 candidate；只選作者時用
+<code>skills = @('problem-frame-author')</code>，其餘必要 pin／欄位保持實際 catalog 值。
+明確選配是安裝選擇；已安裝時，現有專案決策或本次 CBF／problem-frame 目的
+即可沿用，不需每次重新要求使用者說出 skill 名稱或確認選用。snapshot 寫入
+仍須遵守原操作的目標寫入授權。</p>
+<p>一般規格與 <code>spec-compliance-validator</code> 可單獨使用。只有明確選 CBF 結構結果
+才需要實際 owner 操作或真實 supplied result；缺少兩者時回報結構層
+<code>unavailable</code>，不自動安裝作者、不以文字閱讀充作結構成功。</p>
+<p>既有目標若已明選作者，可在升級的新 catalog pin 下保留 selection 中的
+<code>problem-frame-author</code>。preset 的變更不會自行重寫目標 selection；若改用新
+preset 重建 selection，必須明確加回作者才能保留。先檢查維護 plan 與 diff，
+再按本指南既有維護流程套用；此來源變更不自動移除套件或刪除 CBF 紀錄。</p>
+<p>以下十一個 preset 的預設 knowledge 選擇皆為空。點選名稱可查看來源宣告中的 <code>version</code> 與完整選擇；安裝既有 Release 時，以該版 catalog 為準。</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>能力範圍</th>
+<th>Adapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/lesson-minimal.yaml"><code>lesson-minimal</code></a></td>
+<td>只有 lesson-author（1）</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/knowledge.yaml"><code>knowledge</code></a></td>
+<td>adr-author、lesson-author（2）；名稱不代表知識套件</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/work-management.yaml"><code>work-management</code></a></td>
+<td>pr-author、orchestrator（2）</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/context-maintenance.yaml"><code>context-maintenance</code></a></td>
+<td>auditor、governance（2）</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/project-initialization.yaml"><code>project-initialization</code></a></td>
+<td>ai-context-init（1）</td>
+<td>Claude、Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/engineering.yaml"><code>engineering</code></a></td>
+<td>需求、領域模型、軟體架構、規格、測試設計、診斷、實作與驗證（10）</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/source-repository.yaml"><code>source-repository</code></a></td>
+<td>工程與記錄／編排 skills（14）</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/collaboration.yaml"><code>collaboration</code></a></td>
+<td>工程與記錄／編排 skills，無 context 三項（14）</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/complete.yaml"><code>complete</code></a></td>
+<td>collaboration 加 auditor、governance；不含 init、engineering-policy、ui-ux-designer、user-story-author、workflow-records、workflow-board-experimental、實驗性 problem-frame-author（16）</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/sub-agents.yaml"><code>sub-agents</code></a></td>
+<td>六個角色，不含 skills</td>
+<td>Codex</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/profiles/sub-agents-claude.yaml"><code>sub-agents-claude</code></a></td>
+<td>六個角色，不含 skills</td>
+<td>Claude</td>
+</tr>
+</tbody>
+</table>
+<p>Preset 的精確 ID 陣列以下載 catalog 為準；若要基於 preset 增減 skill、
+knowledge 或 adapter，改用完整 JSON selection，勿以 preset 名稱猜測內容。</p>
+<p>若使用的 catalog 已包含 <a href="skills/ui-ux-designer.html">ui-ux-designer</a>，可在
+<code>skills</code> 明選該 ID，保留所需的 adapter。此能力不預選於任何 preset，
+單獨使用時 <code>knowledge</code> 與 <code>bindings</code> 可留空，不必安裝瀏覽器工具。</p>
+<h2 id="4-選擇-skill-與選擇知識是兩個獨立決定">4. 選擇 skill 與選擇知識是兩個獨立決定</h2>
+<p>目前來源宣告的可選知識包如下；既有下載成品請核對其 catalog，來源版本
+不代表該成品已更新，也不授權自動升級已安裝專案。</p>
+<table>
+<thead>
+<tr>
+<th>知識包</th>
+<th>版本</th>
+<th>相依性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>engineering-common</code></td>
+<td><code>0.4.5</code></td>
+<td>無</td>
+</tr>
+<tr>
+<td><code>problem-frames</code></td>
+<td><code>0.1.0</code></td>
+<td>無；明選方法包，沒有 CBF 工具</td>
+</tr>
+<tr>
+<td><code>dotnet</code></td>
+<td><code>0.3.11</code></td>
+<td>必須同時選 <code>engineering-common@0.4.5</code></td>
+</tr>
+</tbody>
+</table>
+<p>舊 <code>dotnet-backend</code> selection 不會自動 alias 到 <code>dotnet</code>。升級前請依
+<a href="knowledge-packages.html#%E5%BE%9E-dotnet-backend-%E9%81%B7%E7%A7%BB%E5%88%B0-dotnet">知識套件遷移說明</a>
+核對 package／resource IDs 與自有引用，保留既有規則 profile，讓引擎重新產生 lock。</p>
+<p>引擎不會自動補上遺漏的相依性。選 <code>dotnet</code> 而未選 <code>engineering-common</code> 會在組裝前以 <code>dependency-closure</code> 拒絕。另一方面，所有 skill 都可以只選自己而不選知識；缺少 optional 知識會以 <code>unavailable</code> 表示其知識增強能力不可用，不會使子集組裝失敗。</p>
+<p><code>derive_subset</code> API 與 <code>derive-subset.py</code> 的成功 JSON 結果都包含 <code>unavailable</code>
+陣列，沿用 resolver 的逐項診斷；沒有缺口時為 <code>[]</code>。例如 skill 的項目包含
+consumer <code>package</code>、<code>consumption</code>、缺少的 resource IDs <code>missing</code> 與 <code>status</code>。
+這是本次選配的診斷輸出，不寫入 desired selection、lock 或 artifact identity，
+也不代表已安裝、執行 skill 或採納知識規則。</p>
+<p>三種常用選擇只需替換 selection 的 <code>knowledge</code>：</p>
+<pre><code class="lang-json">&quot;knowledge&quot;: []
+</code></pre>
+<pre><code class="lang-json">&quot;knowledge&quot;: [&quot;engineering-common&quot;]
+</code></pre>
+<pre><code class="lang-json">&quot;knowledge&quot;: [&quot;dotnet&quot;, &quot;engineering-common&quot;]
+</code></pre>
+<p>以上是欄位片段，必須放回完整 selection object 才能作為 CLI 輸入。</p>
+<h3 id="已宣告會受知識缺少影響的-skill">已宣告會受知識缺少影響的 skill</h3>
+<p>下列 skill 的 package metadata 宣告 optional <code>knowledge_consumption</code>。若未安裝對應包，該表列出的作業無法使用該包的規則、標準或範例，應在 skill 操作結果中保留為 unavailable，而不要假設有完整技術指引。</p>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th><code>engineering-common</code> 缺少時</th>
+<th><code>dotnet</code> 缺少時</th>
+<th>缺少 <code>problem-frames</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requirement-author</code></td>
+<td><code>explore</code>／<code>draft</code>／<code>normalize</code> 選定方法的 coverage 不可用</td>
+<td>沒有直接宣告 .NET binding</td>
+<td><code>explore</code>／<code>draft</code>／<code>normalize</code> 的明選 Problem Frames 方法不可用</td>
+</tr>
+<tr>
+<td><code>test-designer</code></td>
+<td><code>design</code>、<code>review</code> 的共通測試設計與 BDD 邊界指引不可用</td>
+<td><code>design</code>、<code>review</code> 的 .NET 測試規範、正式 Test Spec 與 Gherkin 儲存指引不可用</td>
+<td>無直接 consumption</td>
+</tr>
+<tr>
+<td><code>code-reviewer</code></td>
+<td><code>review</code> 的 engineering rule catalog 不可用</td>
+<td><code>review</code> 的 .NET design-by-contract、aggregate、repository、test、use-case standards 不可用</td>
+<td>無直接 consumption</td>
+</tr>
+<tr>
+<td><code>domain-model-designer</code></td>
+<td>explore/design/review 的選定模型與 BDD 方法不可用</td>
+<td>design/review 的 aggregate／DbC 覆蓋不可用；explore 不選 .NET</td>
+<td>無直接 consumption</td>
+</tr>
+<tr>
+<td><code>software-architect</code></td>
+<td>design/review 的選定架構方法不可用</td>
+<td>design/review 的 building blocks／DbC／messaging／usecase／structure 不可用</td>
+<td>無直接 consumption</td>
+</tr>
+<tr>
+<td><code>user-story-author</code></td>
+<td>plan/draft/normalize/review 的選定 discovery/formulation 不可用</td>
+<td>無直接 .NET binding</td>
+<td>無直接 consumption</td>
+</tr>
+<tr>
+<td><code>spec-author</code></td>
+<td>draft/normalize 的選定 BDD/DDD 方法與 authoring boundary 不可用</td>
+<td>無直接 .NET binding</td>
+<td><code>draft</code>／<code>normalize</code> 的明選 Problem Frames 方法不可用</td>
+</tr>
+<tr>
+<td><code>local-change-implementer</code></td>
+<td><code>implement</code> 的 common rule catalog 不可用</td>
+<td><code>implement</code> 的 .NET aggregate、repository、test、use-case standards 不可用</td>
+<td>無直接 consumption</td>
+</tr>
+<tr>
+<td><code>slice-implementer</code></td>
+<td><code>implement</code> 的 common engineering/GWT handoff 資源不可用</td>
+<td><code>implement</code> 的 .NET design、aggregate、repository、test、messaging、use-case standards 不可用</td>
+<td>無直接 consumption</td>
+</tr>
+</tbody>
+</table>
+<p>未列於上表的 skills 沒有直接宣告上述三包的 knowledge consumption；這不表示任務無需
+目標專案的領域、規則、事實或其他所選能力。</p>
+<h2 id="5-僅組裝候選子集">5. 僅組裝候選子集</h2>
+<p>沿用第 1 節的 <code>$PackageRoot</code>、<code>$ReleaseRoot</code> 和 <code>$PythonExe</code>。手動選擇時另需第 3 節寫好的 <code>$Selection</code>。
+先執行下面的共用設定，再選 <strong>A 或 B 其中一種</strong>。每次組裝都要使用新的空目錄，且不能與專案、引擎或 catalog 重疊。</p>
+<pre><code class="lang-powershell">$CatalogRoot = Join-Path $PackageRoot 'catalog'
+$EngineRoot = Join-Path $PackageRoot 'engine'
+$CatalogIdentity = (Get-Content &quot;$CatalogRoot\metadata\build.json&quot; -Raw | ConvertFrom-Json).identity
+$OutputRoot = Join-Path $ReleaseRoot 'candidate-output'
+$ScratchRoot = Join-Path $ReleaseRoot 'candidate-scratch'
+New-Item -ItemType Directory -Path $OutputRoot, $ScratchRoot -ErrorAction Stop | Out-Null
+$DeriveTool = Join-Path $EngineRoot 'src\tools\derive-subset.py'
+$CommonArgs = @(
+  '--catalog-root', $CatalogRoot, '--catalog-identity', $CatalogIdentity,
+  '--engine-pin', &quot;$PackageRoot\engine-pin.json&quot;,
+  '--output-root', $OutputRoot, '--scratch-root', $ScratchRoot
+)
+</code></pre>
+<p><strong>A．使用自己的選擇檔</strong>。這會保留檔案指定的技能、轉接器與命名方式。</p>
+<pre><code class="lang-powershell">&amp; $PythonExe -I -B $DeriveTool @CommonArgs --selection $Selection
+if ($LASTEXITCODE -ne 0) { throw '子集組裝失敗，請先處理診斷' }
+</code></pre>
+<p><strong>B．使用現成組合</strong>。以下範例只選初始化技能，提供 Codex 及 Claude 入口。
+若要用 Codex 評估與維護既有規範，可將組合改為 <code>context-maintenance</code>，在此版同為 <code>0.1.0</code>。</p>
+<pre><code class="lang-powershell">&amp; $PythonExe -I -B $DeriveTool @CommonArgs --preset project-initialization --preset-version 0.1.0 --skill-naming original
+if ($LASTEXITCODE -ne 0) { throw '請檢查該版 catalog 中的組合 ID 與版本' }
+</code></pre>
+<p>組裝成功只表示所選資源已實體產生；<code>installation</code> 與 <code>behavioral_validation</code>
+仍是 <code>not-performed</code>。實際安裝與操作需接續執行並保留各自結果。</p>
+<h2 id="6-知識的採納與-bindings">6. 知識的採納與 bindings</h2>
+<p>組裝選擇後仍須實際 apply，才會把知識 bytes 寫入 <code>.ai/core/knowledge/&lt;package&gt;/</code>。
+它不會自行建立或覆寫目標專案的根 <code>AGENTS.md</code>、專案政策、技術選擇或啟用設定。
+要讓技術知識成為目標操作可讀取的受約束輸入，目標擁有者還要做以下採納：</p>
+<ol>
+<li>在 selection 的 <code>bindings</code> 明確選擇 resource、使用目的與 selector；要作為 <code>normative-rule</code> 使用時，必須列出 resource 的 rule IDs 與目標 authority 檔案的 SHA-256。</li>
+<li>以包含該 bindings 的 selection 重建 candidate，讓 digest 與 candidate identity 改變。</li>
+<li>安裝後以 lock SHA-256 與同一組 authority allowlist 讀取已安裝資源；authority 位元組或 selector 改變就必須重新選擇並審閱。</li>
+<li>由目標專案擁有者決定那些資源是否適用。引擎只驗證 identity、resource、authority hash 與未漂移狀態，並不推論語意適用性。</li>
+</ol>
+<p>因此，「安裝 knowledge」和「將其當成目標的規範」是兩個獨立動作。沒有 bindings 的 knowledge 仍可作為 package 內容存在，但不會自動成為目標專案規則。</p>
+<p>例如，已選 <code>code-reviewer</code> 與 <code>engineering-common</code>，想把共通 catalog 當作
+<code>src/</code> 下 C# review 的<strong>參考知識</strong>，可以將以下 object 放進 selection 的
+<code>bindings</code> 陣列。這個範例沒有採用 normative rules，也沒有宣稱測試覆蓋：</p>
+<pre><code class="lang-json">{
+  &quot;id&quot;: &quot;common-review-reference&quot;,
+  &quot;package&quot;: &quot;engineering-common&quot;,
+  &quot;resources&quot;: [&quot;engineering-rule-catalog&quot;],
+  &quot;use_as&quot;: &quot;knowledge&quot;,
+  &quot;selector&quot;: {
+    &quot;capabilities&quot;: [&quot;review&quot;],
+    &quot;operations&quot;: [&quot;review&quot;],
+    &quot;path_prefixes&quot;: [&quot;src&quot;],
+    &quot;technology_profile&quot;: null,
+    &quot;file_types&quot;: [&quot;cs&quot;],
+    &quot;execution_modes&quot;: [&quot;direct&quot;]
+  },
+  &quot;authorities&quot;: [],
+  &quot;required_rule_ids&quot;: [],
+  &quot;required_for_coverage&quot;: false
+}
+</code></pre>
+<p>先依自己的目標調整 selector；檔案存在不會自動決定 technology profile。
+若改用 <code>normative-rule</code>，<code>required_rule_ids</code> 必須是所選 resource 的實際
+rule IDs，<code>authorities</code> 必須提供目標採納文件的相對 <code>path</code>、實際 raw
+<code>sha256</code> 與可定位決策的 <code>selector</code>。不能用空清單或虛構 hash 取代。
+例如本機檔案的 raw hash 可由 <code>Get-FileHash -Algorithm SHA256 &lt;實際檔案&gt;</code>
+取得並轉成小寫；這只證明 bytes，仍須由專案 owner 決定語意是否適用。</p>
+<p>完整 closed schema 位於
+<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/distribution/schemas/contracts.schema.json">Binding／Selector／Authority</a>。
+新增、修改、撤回 binding 都需要新的 selection／candidate 和 plan；
+不要直接修改 managed lock 或 knowledge 副本。</p>
+<h2 id="7-檢查計畫套用與復原">7. 檢查、計畫、套用與復原</h2>
+<p><code>engine/src/tools/maintain_framework.py</code> 是固定的 JSON stdin API：沒有命令列選項，只有 <code>inspect</code>、<code>plan</code>、<code>apply</code>、<code>recover</code> 四個 operation。呼叫形式如下；request 必須含 <code>api_version: 2</code>、<code>operation</code>、<code>project_root</code>、<code>engine_root</code> 與完整 <code>engine</code> pin（<code>engine-pin.json</code> 的內容）。</p>
+<pre><code class="lang-powershell"># 已有完整 request.json 時才使用此呼叫方式。下方新專案教學會自行建立請求。
+Get-Content -Raw (Join-Path $ReleaseRoot 'request.json') |
+  &amp; $PythonExe -I -B &quot;$PackageRoot\engine\src\tools\maintain_framework.py&quot;
+</code></pre>
+<p>下列是 PowerShell 7 的完整教學範例。先在<strong>全新且空白</strong>的暫存專案使用它，確認目標擁有者的 selection、candidate 與 maintenance 宣告都正確後，才以相同 <code>inspect → plan → apply → inspect</code> 順序處理既有專案。範例從實際 derive 產物的 <code>metadata/build.json</code> 讀取 candidate identity，而不是手動抄寫它；<code>engine-pin.json</code> 本身就是 <code>engine</code> 物件，不能再取 <code>.engine</code>。</p>
+<pre><code class="lang-powershell"># 此範例故意使用一個新的空目錄；不要把它指向既有 consumer 專案。
+$TutorialRoot = &quot;C:\aicf\t-&quot; + [guid]::NewGuid().ToString('N').Substring(0,8)
+# 沿用前面校驗過的 $PackageRoot、$PythonExe 和第 5 節的輸出目錄。
+$EngineRoot = Join-Path $PackageRoot 'engine'
+$CandidateOutputRoot = $OutputRoot
+$ProjectRoot = Join-Path $TutorialRoot 'project'
+$ScratchRoot = Join-Path $TutorialRoot 'scratch'
+$StagingRoot = Join-Path $TutorialRoot 'staging'
+$RecoveryRoot = Join-Path $TutorialRoot 'recovery'
+
+New-Item -ItemType Directory -Path $ProjectRoot,$ScratchRoot,$StagingRoot,$RecoveryRoot -ErrorAction Stop | Out-Null
+if (@($ProjectRoot,$ScratchRoot,$StagingRoot,$RecoveryRoot | ForEach-Object { Get-ChildItem -LiteralPath $_ -Force }).Count -ne 0) {
+  throw 'Tutorial roots must be empty and mutually disjoint.'
+}
+
+# 使用第 1 節確認可載入 PyYAML 的同一個 Python。
+$MaintenanceTool = Join-Path $EngineRoot 'src\tools\maintain_framework.py'
+$Engine = Get-Content -LiteralPath (Join-Path $PackageRoot 'engine-pin.json') -Raw | ConvertFrom-Json
+$Candidates = @(Get-ChildItem -LiteralPath $CandidateOutputRoot -Directory | Where-Object Name -like 'subset-*')
+if ($Candidates.Count -ne 1) { throw 'Select exactly one derive-subset output directory.' }
+$CandidateRoot = $Candidates[0].FullName
+$CandidateIdentity = (Get-Content -LiteralPath (Join-Path $CandidateRoot 'metadata\build.json') -Raw | ConvertFrom-Json).identity
+
+function Invoke-AicfMaintenance([object] $Request) {
+  $Wire = $Request | ConvertTo-Json -Depth 100 -Compress
+  $EvidenceId = [guid]::NewGuid().ToString('N')
+  [IO.File]::WriteAllText((Join-Path $TutorialRoot &quot;$EvidenceId-request.json&quot;), $Wire, [Text.UTF8Encoding]::new($false))
+  $Text = $Wire | &amp; $PythonExe -I -B $MaintenanceTool
+  $MaintenanceExitCode = $LASTEXITCODE
+  [IO.File]::WriteAllText((Join-Path $TutorialRoot &quot;$EvidenceId-response.json&quot;), ($Text -join &quot;`n&quot;), [Text.UTF8Encoding]::new($false))
+  if ($MaintenanceExitCode -ne 0) { throw &quot;Maintenance operation failed: $Text&quot; }
+  return $Text | ConvertFrom-Json -Depth 100
+}
+
+$InspectRequest = [ordered]@{
+  api_version = 2; operation = 'inspect'; project_root = $ProjectRoot; engine_root = $EngineRoot
+  engine = $Engine; candidate_root = $CandidateRoot
+}
+$Before = Invoke-AicfMaintenance $InspectRequest
+if ($Before.outcome -ne 'inspected' -or $Before.details.managed_state -ne 'uninstalled') {
+  throw 'The tutorial project is not empty/uninstalled; do not apply this plan.'
+}
+
+$PlanRequest = [ordered]@{
+  api_version = 2; operation = 'plan'; project_root = $ProjectRoot; engine_root = $EngineRoot; engine = $Engine
+  candidate_root = $CandidateRoot; candidate_identity = $CandidateIdentity; expected_lock_sha256 = $null
+  mode_policy = 'windows-inventory-only'; scratch_root = $ScratchRoot; staging_root = $StagingRoot; recovery_root = $RecoveryRoot
+  durability = [ordered]@{ declared_by = 'target-owner'; declaration_reference = 'approved isolated tutorial'; failure_domain = 'process-termination' }
+  protected_inputs = @(); project_data_action = 'none'; project_edits = @()
+}
+$Plan = Invoke-AicfMaintenance $PlanRequest
+if ($Plan.outcome -ne 'planned') { throw 'Plan was not produced.' }
+$Plan.plan_sha256             # Read this exact value; it binds the following apply.
+$Plan.plan.maintenance_scope  # Review the exact sorted affected capabilities.
+$Plan.plan.delta              # Review adds/changes/removes before writing.
+$Plan.plan.preserved_unknown  # Preserve this result; do not delete unknown files to force an apply.
+
+# 先確認計畫，再由目標負責人確認受影響的工作階段、工具與外部寫入者都已停用。
+$Answer = Read-Host '已審閱計畫並停用上述範圍的所有使用者與工具？輸入 APPLY 才繼續'
+if ($Answer -cne 'APPLY') { throw '已停在規劃階段，尚未套用' }
+$MaintenanceConfirmedUtc = (Get-Date).ToUniversalTime().ToString('o')
+Write-Host &quot;Maintenance declared at UTC $MaintenanceConfirmedUtc for: $($Plan.plan.maintenance_scope -join ', ')&quot;
+$ApplyRequest = [ordered]@{}
+$PlanRequest.GetEnumerator() | ForEach-Object { $ApplyRequest[$_.Key] = $_.Value }
+$ApplyRequest.operation = 'apply'
+$ApplyRequest.expected_plan_sha256 = [string] $Plan.plan_sha256
+$ApplyRequest.maintenance = [ordered]@{
+  declared_by = 'target-owner'; declaration_reference = 'approved isolated tutorial'
+  affected_capabilities = @($Plan.plan.maintenance_scope)
+  sessions_stopped = $true; tools_stopped = $true; external_writers_stopped = $true
+}
+$Applied = Invoke-AicfMaintenance $ApplyRequest
+if ($Applied.outcome -ne 'applied') { throw 'Apply did not reach applied; retain recovery evidence and inspect.' }
+
+$After = Invoke-AicfMaintenance $InspectRequest
+if ($After.outcome -ne 'inspected' -or $After.details.managed_state -ne 'managed-bytes-consistent') {
+  throw 'Post-apply inspection did not prove managed-byte consistency.'
+}
+$After.details.owned          # Installed files and hashes.
+</code></pre>
+<p>此範例僅宣告 process-termination 的失敗範圍與 Windows inventory 模式，
+沒有宣稱斷電 durability、Linux mode bits 或 recovery 驗收。<code>maintenance</code> 的三個
+停止欄位只能在實際沒有其他 session／tool／writer 使用該 scope 時填 <code>true</code>。</p>
+<p>這個範例的 <code>project_data_action: &quot;none&quot;</code> 與空的 <code>project_edits</code> 不會編輯目標業務資料。對既有專案，先以 <code>inspect</code> 和 <code>plan</code> 讀回 lock、<code>delta</code>、<code>preserved_unknown</code> 與 protected inputs；任何 marker、drift、未知衝突或未審閱的 removal 都是停止條件，不能以手動遞迴刪除來取得「乾淨」結果。</p>
+<h3 id="安裝寫入邊界">安裝寫入邊界</h3>
+<p>安裝／更新／重裝只能處理可驗證 ownership 的 payload，以及明列、審閱且
+pin before／after bytes 的必要安裝設定與導覽。<code>.dev</code> 或其他 target-owned
+spec、requirement、lesson、ADR、workflow、design、assessment 紀錄不是安裝資料。
+額外的自訂 skill、references、設定與 runtime entries 預設保留，無須先補登記。
+位於 <code>.ai</code>、已 commit 或與新版內容相同，都不代表 installer 擁有它。
+受管內容缺失或被修改時回報 drift（包括已 commit 的刪除／修改）；unowned
+destination collision 即使 bytes 相同也拒絕。重裝不是自動修復缺失檔案的捷徑。</p>
+<p>目前 <code>project_edits.path</code> 僅接受以下精確路徑：</p>
+<ul>
+<li><code>AGENTS.md</code>、<code>AGENTS.zh-TW.md</code>、<code>CLAUDE.md</code>、<code>README.md</code>、<code>README.en.md</code></li>
+<li><code>.ai/INDEX.MD</code>、<code>.ai/project/installation.json</code>（舊布局遷移時用 <code>.ai/custom/installation.json</code>）</li>
+<li><code>.agents/skills/README.md</code>、<code>.claude/skills/README.md</code></li>
+<li><code>.codex/config.toml</code>、<code>.claude/settings.json</code></li>
+</ul>
+<p>編輯已保存的 selection 時，依目前解析出的布局選用搬移前的路徑，兩個路徑不能互換。
+舊版接受的其他 project edits 現在回報
+<code>project-edit-boundary</code>，須另由專案編輯處理；request 欄位、API 與 lock 版本不變。
+清單不是可整份重設的授權。必須逐項保留既有團隊規則、自訂 skill 引用與設定，
+僅修改已審閱的安裝差異。其他位置的 selection／導航仍可由專案自行維護，
+不因未列入 paired edit 清單而失去保護。復原既有 operation 使用原先精確配對
+engine／journal；不要用新 engine 或改 journal 來規避路徑限制。</p>
+<p>準備 plan 時分開列出 owned 增刪、額外 preservation pins、明確 project edits、
+衝突及無法驗證的 ownership。不需要將全部自訂資源／歷史紀錄加入 request。
+重裝退役舊 lock 時，不在新 candidate 的舊受管檔案須明確清除或保留，不能漏列。
+明確保留後即退出新安裝管理，runtime entry 仍可能被發現；參閱
+<a href="breaking-reinstall.html#%E9%81%B8%E5%AE%9A-baseline-%E8%88%87%E6%AA%94%E6%A1%88%E8%99%95%E7%BD%AE">重裝檔案處置與回應欄位</a>。
+完成後依這次風險核對 Git 差異與重要自訂內容 raw bytes；來源測試與檢查清單
+不等於實際專案已通過更新驗收。</p>
+<p>自訂 skill／AI 資源應依目標專案既有的 authoring 與 runtime 慣例選擇位置，
+保留 project ownership；<code>.ai/core</code> 是 framework managed output，不能當成
+自訂 authoring 位置。需要讓人或 agent 找到新資源時，維護專案既有 index／
+reading map 與必要相依連結，不要把任意 custom ID 加進 catalog selection 或
+手改 lock。沒有既定慣例時，先由專案 owner 選定位置與導覽方式。導覽登記不代表
+runtime 已發現、啟用或採用該資源；沒有登記也不會使既有資源失去安裝保護。
+本修補版未新增強制 registry、全歷史補登或自訂套件安裝功能。</p>
+<ul>
+<li><code>inspect</code> 是唯讀檢查，回報 <code>uninstalled</code>、<code>managed-bytes-consistent</code>、<code>drift</code> 或 <code>recovery-needed</code>，但 <code>project_readiness</code> 一律是 <code>not-assessed</code>。</li>
+<li><code>plan</code> 是唯讀預覽，不配置 operation directory、不取得 writer lock、不宣告 caller quiescence。它需額外提供 <code>candidate_root</code>、<code>candidate_identity</code>、<code>expected_lock_sha256</code>、<code>mode_policy</code>、<code>scratch_root</code>、<code>staging_root</code>、<code>recovery_root</code>、<code>durability</code>、<code>protected_inputs</code>、<code>project_data_action: &quot;none&quot;</code>、<code>project_edits</code>。回傳的 <code>plan_sha256</code> 必須是後續 apply 的精確輸入。</li>
+<li><code>apply</code> 是實際寫入。它以相同 plan 欄位加上 <code>expected_plan_sha256</code> 與新鮮 <code>maintenance</code> 宣告，並在 writer lock 下重新計算 plan。maintenance 的 <code>affected_capabilities</code> 必須與 plan 的排序 scope 完全相同，且 <code>sessions_stopped</code>、<code>tools_stopped</code>、<code>external_writers_stopped</code> 都必須確實為 <code>true</code>。套用前應先由專案擁有者審閱 plan、衝突、protected inputs 與候選來源。</li>
+<li><code>recover</code> 只處理一份精確保留的 operation，需提供原 <code>operation_root</code>、<code>operation_sha256</code>、<code>direction</code>（<code>finish</code> 或 <code>restore</code>）、當前 lock/marker hashes 及新鮮 maintenance 宣告。它不是一般性修復或 cleanup 工具。</li>
+</ul>
+<p>此 API 沒有名為 <code>validate</code> 或 <code>upgrade</code> 的 operation。候選及安裝完整性分別由 <code>derive-subset</code>、<code>inspect</code> 與 plan/apply 讀回檢查；它們不能代替下游的建置、測試、runtime 或 agent acceptance。升級是「組裝新的 selection/candidate → inspect 既有 lock → plan 差異 → 經授權 apply」的程序，不是單一命令。</p>
+<p><strong>v0.19.1 → v0.20.0 已知限制：</strong> 2026-10-19 使用兩個正式發布 ZIP 的
+Windows 隔離實測中，v0.19.1 的 skill 安裝以原版引擎檢查正常，但 v0.20.0
+引擎在讀取舊安裝時回報 <code>unsupported-adapter</code>；Codex-only、Claude-only
+及兩者並用的最小案例皆停在 inspect／plan，未進入升級 apply。
+v0.20.1 修正舊 adapter template 的相容性驗證，保留原始 digest 比對；
+支援的 v0.19.1／v0.20.0 安裝仍使用上述 inspect／plan／apply 程序。
+請使用完整所選版本 archive 的 engine 與 pin，保留原 lock、安裝檔案與原版 engine；
+不要改寫 hash、混用模板或刪除 lock 來繞過檢查。已發布的 v0.20.0 archive
+維持原樣，升級至 v0.20.0 的上述限制不會因文件更新而消失。</p>
+<p>既有安裝若只有 <code>.ai/custom/</code>，新 engine 的 <code>plan</code> 會在 <code>project_layout</code> 列出
+應搬移的目錄、已登錄 skill／sub-agent 原稿及其原封相符的 native 投影改寫、
+以及 lock 路徑與雜湊轉換。請以搬移前的實際路徑提交保護輸入和 saved selection
+編輯。核對後的 <code>apply</code> 透過同一安裝操作更新受管檔案、將資料移至 <code>.ai/project/</code>，
+並讀回更新後的 lock。兩個目錄同時存在時須先由專案 owner 釐清。未登錄文件與
+未知檔案隨目錄搬移，保留原始位元組。若某項改寫會變更保護輸入的位元組，
+計畫會拒絕該衝突。選擇中的知識 authority 仍指向舊目錄時，由 owner 另行協調
+該 binding。</p>
+<p>若專案只有舊目錄且沒有安裝 lock，先審閱並完成
+<a href="sub-agent-management.html#%E5%8D%87%E7%B4%9A%E8%88%87%E5%AE%A2%E8%A3%BD%E5%8D%94%E8%AA%BF">獨立目錄遷移</a>，再計畫首次安裝。
+獨立遷移已有接受的計畫但尚未完成時，須以原計畫續作，才能開始安裝或升級。
+完成後保留遷移收據及實際狀態供首次安裝核對。</p>
+<p>若搬移前中斷，可用原 engine 與 maintenance record <code>recover finish</code> 或
+<code>recover restore</code>。目錄已更名後，須用同一個 record 及目前 lock／marker 的
+原始 SHA-256 執行 <code>recover finish</code>，完成路徑改寫和鎖定資料更新。</p>
+<p>取消選擇或卸載某個 skill/knowledge 同樣沒有單獨 <code>uninstall</code> 命令：建立不含該 component 的新 selection，再用 plan 審閱 <code>remove</code> delta。若要撤除 runtime skill entry，任何未知的 discovery 子樹、未受舊 inventory 擁有的檔案或漂移都會造成 conflict，不應以手動遞迴刪除繞過它。<code>reinstall-framework.py</code> 是另一條 Git-backed breaking reinstall 路徑，要求完整 quiescence、乾淨 Git baseline、明確 cleanup/preservation pins 與可恢復的 content；它不是一般 upgrade 或 deselect 的替代方案。</p>
+<h3 id="工程政策與主機切換">工程政策與主機切換</h3>
+<p>若所選 catalog 含 <a href="skills/engineering-policy.html">engineering-policy</a>，可獨立選配。
+沿用團隊原有決策與拒用設定，另比對版本、摘要與覆寫。每次切換工作樹或主機都要
+重新確認所需能力。參閱<a href="engineering-policy-upgrade.html">工程政策與跨入口重構升級案例</a>。</p>
+<h3 id="升級後整合公開需求規則">升級後整合公開需求規則</h3>
+<p>公開需求／workflow 邊界由 requirement-author 0.2.6、user-story-author 0.2.4、
+ai-context-init 0.2.6 與 software-development-orchestrator 0.5.1 的來源指引提供。
+版本號描述來源能力，不表示已有對應公開 Release；實際使用須核對所選成品的
+catalog、engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入。</p>
+<table>
+<thead>
+<tr>
+<th>對象</th>
+<th>更新與採納方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已選配的受管理 skill 與 native entry</td>
+<td>依 derive／inspect／plan／apply 更新，讀回 lock 與完整資源；有 drift／碰撞時先處理，不手改 managed 檔案。</td>
+</tr>
+<tr>
+<td>新專案的根入口</td>
+<td>另行執行初始化，採用新版 AGENTS 基線並調和目標規則；安裝本身不會產生已採納的根文件。</td>
+</tr>
+<tr>
+<td>已有 AGENTS／自訂政策的專案</td>
+<td>套件升級後，由已授權的 context governance 或目標維護流程合併規則；不能把 initialize／refresh 當整份範本更新器。</td>
+</tr>
+</tbody>
+</table>
+<p>既有專案的整合須檢查：</p>
+<ol>
+<li>讀取目前根入口、公開需求撰寫規則、授權與交接的 workflow 位置，確認
+ownership、既有客製內容及允許修改的範圍。</li>
+<li>在原本的規則 owner 位置替換「授權或交接必須貼進 Issue」等矛盾指令。
+明列授權與交接使用 workflow，不能以 Issue 正文或留言替代；保留功能
+盤點、設計討論、需求修訂、相依與完成／待完成／延後的功能摘要。</li>
+<li>保留其他團隊規則與未知內容；既有自訂 skill 如重疊，先比較再明確決定
+採納與路由，不因安裝新版而自動切換或覆寫。可用既有 skill 管理流程；
+沒有該工具時維持目標既有方式，不能假稱完成自動合併。</li>
+<li>讀回實際差異、入口連結及雙語語意。分開記錄「套件已更新」、「專案規則
+已整合」及「runtime 已載入／行為已驗證」；檔案完整性不能代替後兩者。</li>
+</ol>
+<p>若 workflow 機制不可用，保留未完成紀錄／交接狀態，不改存 Issue 系統。
+初始化不擁有既有根文件；若明確選用 installer 的 project-edit 配對操作，
+仍須提供精確 before／after bytes 並遵守上節寫入邊界，不可整份重設。</p>
+<h3 id="升級後檢查專案自有的規格與測試規範">升級後檢查專案自有的規格與測試規範</h3>
+<p>套件升級不會改寫專案自有指南或已採用的規則。既有規範可能仍要求跨 context
+一律寫正式 Test Spec、固定 requirement → production spec → test spec 文件順序，
+或每份設計至少一個成功及失敗案例。專案負責人應檢查目前權威來源，明確決定
+保留或調整；新套件的較彈性指引不會自動取代這些專案規則。</p>
+<p>負責人明確採納調整後，才由已授權的 <code>ai-context-governance</code> 或專案維護流程
+在規則 owner 位置調和舊文與入口，保留其他客製內容；未採納前保留差異及待決事項。
+這與更新 managed skill 分開，也不授權自動修改下游文件。大量既有 Test Spec 可
+先原地引用建立流程索引，優先跨功能、共用數量及順序敏感流程，按需維護時逐段遷移，
+保留案例 ID、版本與證據。參閱<a href="product-behavior-manual.html">產品行為說明書指南</a>。</p>
+<h3 id="既有-managed-安裝的調整">既有 managed 安裝的調整</h3>
+<ol>
+<li><p>保留舊 selection、下載的 catalog／engine、目前 lock 和 recovery records。
+先 inspect；有 drift 或 recovery marker 就處理該狀態，不進行下一次 apply。</p>
+</li>
+<li><p>編輯 project-owned selection 中的 skills／knowledge／adapters／bindings，
+由所選新版本重新 derive。專案可以選用 <code>.ai/project/installation.json</code>
+保存 selection，來源庫自己採此位置；它不是必須存在的固定設定檔。
+本教學 <code>project_edits: []</code> 不會自動複製該檔，actual desired selection
+仍保存在 managed <code>.ai/framework.lock</code>。不要手動改 lock 代替新 candidate。</p>
+</li>
+<li><p><code>expected_lock_sha256</code> 改成<strong>實際現有 lock 的 raw hash</strong>，不能沿用初裝
+範例的 <code>null</code>：</p>
+<pre><code class="lang-powershell">$ExpectedLockHash = (Get-FileHash -Algorithm SHA256 (Join-Path $ProjectRoot '.ai/framework.lock')).Hash.ToLowerInvariant()
+$PlanRequest.expected_lock_sha256 = $ExpectedLockHash
+</code></pre>
+</li>
+<li><p>從<strong>舊 lock 的全部 <code>project_inputs</code></strong> 開始審閱下一次的保護集合，逐一決定
+保留或撤銷。保留且不修改的檔案，以目前 raw bytes 的 <code>{path, sha256}</code> 放入
+按 path 排序的 <code>protected_inputs</code>；<code>sha256: null</code> 只表示必須不存在。
+要修改的允許檔案改用精確 <code>project_edits</code>，同一路徑不要同時列入兩者。
+binding authority 也會進入下一份 pin 集合；不要把 managed payload 列為
+project-owned protected input。省略舊 pin 不會刪檔，但會撤銷該檔後續的 drift
+保護；<code>managed-bytes-consistent</code> 本身不能證明專案 pins 已保留。</p>
+</li>
+<li><p>更新 saved selection 時，以下節方式同步更新 catalog 的三個欄位及明選 IDs。
+只把舊 saved selection 列為 protected input，不會讓它符合新的 candidate：
+不一致仍以 <code>saved-selection-binding</code> 拒絕，應提交已審閱的 project edit。</p>
+</li>
+<li><p>用新的 request 重做 plan，審閱 <code>delta</code>／衝突／<code>preserved_unknown</code>、
+<code>plan.project_inputs</code> 與頂層 <code>diagnostics</code>。支援本提醒的 engine 會以
+<code>project-input-omitted</code> 逐一列出不再進入下一份 lock 的舊 path；部分或全部
+撤銷都會列出。它是成功 <code>planned</code> 回應中的非阻擋提醒，不代替 owner 的決定，
+也不改寫精確 plan hash；舊 archive 不會因本文件更新而新增提醒。</p>
+</li>
+<li><p>確認真實 maintenance scope 已停用後，以新的 <code>plan_sha256</code> apply，再 inspect。
+另外讀回 <code>.ai/framework.lock</code> 的 <code>selection.desired</code> 與 <code>project_inputs</code>，
+逐一核對預期 path 集合、每個 hash 與磁碟 raw bytes；如發生 layout migration，
+依 plan 中的 relocation 核對 <code>.ai/custom/</code> → <code>.ai/project/</code>，不能把搬移誤判成撤銷。</p>
+</li>
+</ol>
+<h4 id="精確更新-saved-selection-的-catalog-pins">精確更新 saved selection 的 catalog pins</h4>
+<p>新版本的 <code>catalog.identity</code>、<code>catalog.catalog_sha256</code>、<code>catalog.files_sha256</code>
+都須取自同一份已驗證 archive。保留原選擇中的其他欄位，明確處理本頁下方的
+退役 IDs、bindings 與新選擇；升級不會替使用者自動加裝替代 skill。
+以下 Python 範例只替換這三個 JSON 字串值，保留其他 bytes，包括 CRLF、空白、
+UTF-8 編碼；它不經文字檔換行轉換或 JSON 重新序列化。
+配對 engine 的 JSON reader 只接受 UTF-8、無 BOM；範例對 BOM／其他編碼、
+重複欄位或非預期原始 hash 停止處理，不會悄悄轉碼。</p>
+<p>將以下程式存到操作者指定的工作目錄。參數依序為 saved selection、新 catalog
+目錄、已讀回的原始 SHA-256、既存 staging root。它不修改目標檔案；輸出物件
+供 <code>project_edits</code> 使用，並印出 before／after hashes：</p>
+<pre><code class="lang-python">import hashlib, json, re, sys
+from pathlib import Path
+selection, catalog_root, expected, staging = sys.argv[1:]
+source = Path(selection)
+raw = source.read_bytes()
+digest = lambda b: hashlib.sha256(b).hexdigest()
+if digest(raw) != expected:
+    raise ValueError(&quot;saved selection raw hash changed&quot;)
+if raw.startswith((b&quot;\xef\xbb\xbf&quot;, b&quot;\xff\xfe&quot;, b&quot;\xfe\xff&quot;)) or b&quot;\x00&quot; in raw:
+    raise ValueError(&quot;saved selection must already be UTF-8 without BOM&quot;)
+text = raw.decode(&quot;utf-8&quot;)
+if text.encode(&quot;utf-8&quot;) != raw:
+    raise ValueError(&quot;encoding roundtrip changed bytes&quot;)
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(&quot;duplicate JSON key&quot;)
+        result[key] = value
+    return result
+before = json.loads(text, object_pairs_hook=unique)
+root = Path(catalog_root)
+pins = {
+    &quot;identity&quot;: json.loads((root / &quot;metadata/build.json&quot;).read_bytes())[&quot;identity&quot;],
+    &quot;catalog_sha256&quot;: digest((root / &quot;metadata/catalog.json&quot;).read_bytes()),
+    &quot;files_sha256&quot;: digest((root / &quot;metadata/catalog-files.json&quot;).read_bytes()),
+}
+blocks = list(re.finditer(r'&quot;catalog&quot;\s*:\s*\{[^{}]*\}', text))
+if len(blocks) != 1 or set(before[&quot;catalog&quot;]) != set(pins):
+    raise ValueError(&quot;expected one closed catalog object&quot;)
+block = blocks[0]
+body = block.group()
+for key, value in pins.items():
+    pattern = r'(&quot;' + key + r'&quot;\s*:\s*)&quot;[^&quot;\\]*&quot;'
+    body, count = re.subn(pattern, lambda m: m[1] + json.dumps(value), body)
+    if count != 1:
+        raise ValueError(&quot;expected exactly one catalog field: &quot; + key)
+new_text = text[:block.start()] + body + text[block.end():]
+after = new_text.encode(&quot;utf-8&quot;)
+parsed = json.loads(new_text, object_pairs_hook=unique)
+if parsed != {**before, &quot;catalog&quot;: pins}:
+    raise ValueError(&quot;unexpected selection change&quot;)
+# Outside the catalog object, the exact bytes must be identical.
+if (new_text[:block.start()] != text[:block.start()] or
+        new_text[block.start() + len(body):] != text[block.end():]):
+    raise ValueError(&quot;unexpected byte substitution&quot;)
+after_hash = digest(after)
+objects = Path(staging) / &quot;objects&quot;
+objects.mkdir(exist_ok=True)
+object_path = objects / after_hash
+if object_path.exists():
+    if object_path.read_bytes() != after:
+        raise ValueError(&quot;existing content object differs&quot;)
+else:
+    with object_path.open(&quot;xb&quot;) as stream:
+        stream.write(after)
+if digest(object_path.read_bytes()) != after_hash or source.read_bytes() != raw:
+    raise ValueError(&quot;content or original selection changed&quot;)
+print(json.dumps({&quot;before_sha256&quot;: expected, &quot;after_sha256&quot;: after_hash,
+                  &quot;after_content_ref&quot;: &quot;objects/&quot; + after_hash}))
+</code></pre>
+<p>在已確認的 resolved layout，例如 <code>.ai/project/installation.json</code>，把輸出的三個
+欄位加上 <code>path</code> 放入 <code>project_edits</code>。先從該 staging object 衍生 candidate
+（使用 <code>--selection &lt;staging&gt;/objects/&lt;after_sha256&gt;</code>），再以相同 staging root
+plan／apply；engine 會檢查 saved selection 的 after-state 與 candidate 是否相同。
+若還需變更退役 IDs，先在工作副本完成明確、保留格式的字串替換與差異審閱，再以
+最終 bytes 重算 after hash／object；不要在產生 plan 後修改 object。
+保留其他舊 pins 的操作範例如下（<code>$OldLock</code> 是 apply <strong>前</strong>的 raw lock 解析結果）：</p>
+<pre><code class="lang-powershell">$OldLock = Get-Content -LiteralPath (Join-Path $ProjectRoot '.ai/framework.lock') -Raw | ConvertFrom-Json -Depth 100
+$EditedPaths = @($PlanRequest.project_edits | ForEach-Object path)
+$PlanRequest.protected_inputs = @($OldLock.project_inputs |
+  Where-Object { $_.path -cnotin $EditedPaths } |
+  ForEach-Object {
+    $Actual = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $ProjectRoot $_.path)).Hash.ToLowerInvariant()
+    if ($Actual -ne $_.sha256) { throw &quot;Project input drift: $($_.path)&quot; }
+    @{ path = $_.path; sha256 = $Actual }
+  })
+</code></pre>
+<p>舊 lock 的 <code>project_inputs</code> 已採 engine 要求的 canonical path 順序；篩選時保留
+該陣列順序，不使用 PowerShell 依文化／大小寫規則的 <code>Sort-Object</code> 重排。<code>-cnotin</code>
+按精確大小寫比對編輯路徑；新增 entries 時也須依 engine 的 ordinal 順序調和。
+這是保留全部未編輯舊 pins 的起點；明確撤銷、變更 authority 或新增 protected
+inputs 時，先調和 expected 集合再 plan。完成後從 lock 和檔案讀回，不以回傳
+exit code 或 managed 檔案數代替 pin／selection 核對。</p>
+<p>上面的教學程式刻意在既有安裝時停止；不要只移除其保護判斷就拿去重裝。
+Legacy v0.18／早期 RC 的移轉、跨電腦復原、全專案清除都不是這個更新範例
+已驗證的行為。破壞性重裝必須另外閱讀
+<a href="breaking-reinstall.html">本版 breaking reinstall 手冊</a>，
+選定精確 cleanup／preservation 與 Git baseline 後才執行。</p>
+<h3 id="發生失敗時">發生失敗時</h3>
+<p>保留 operation/recovery 目錄、原 engine pin、request／response 與目前 lock；
+不要刪除 <code>.ai/framework.operation</code> 或 <code>.ai/config-transition.operation</code> 來繞過狀態。
+先 inspect。工具仍執行時應等待其完成；工具介面的 yield 不是安裝逾時或失敗。</p>
+<p>確實需要 recover 時，依<a href="recovery.html">復原手冊</a>選擇方向。本次升級若已將
+<code>.ai/custom/</code> 更名為 <code>.ai/project/</code>，只能選 <code>finish</code>。請使用相同 API
+共同欄位，加上 <code>operation_root</code>、原 operation 的 <code>operation_sha256</code>、
+<code>direction</code>、目前 <code>expected_lock_sha256</code>、<code>expected_marker_sha256</code> 和真實
+maintenance 宣告。雜湊必須來自保留輸出或實際 raw bytes，不能猜測。
+<code>restore</code> 是該次 operation 的回復，不是一般舊版降版命令。
+若 operation 資料遺失、內容漂移或仍有其他 writer，先交回復原 owner；
+本手冊沒有以成功安裝推論 recovery 測試也成功。</p>
+<p>完整欄位、<code>operation.json</code> raw hash 的取得方式及請求產生範例，見
+<a href="recovery.html">復原手冊</a>。</p>
+<h3 id="安裝後的使用驗收">安裝後的使用驗收</h3>
+<p>確認 <code>.ai/core/skills/&lt;id&gt;/</code>、所選 knowledge、Codex 的 <code>.agents/skills/</code>
+或 Claude 的 <code>.claude/skills/</code>，以及實際 lock selection 都符合計畫。
+開啟使用該專案的 runtime，以一個手冊範例呼叫已裝 skill，核對它使用的
+入口、版本、允許路徑與缺少知識的回報。runtime discovery 若尚未更新，
+依該 runtime 的專案載入方式重新開啟／載入，不能把檔案存在當作已執行。</p>
+<p>安裝 <code>ai-context-init</code> 後仍須另行呼叫 <code>initialize</code>；工具型 skills 的
+project config 依<a href="tool-skills.html">共通設定</a>準備。此框架不替你的應用程式
+執行 build/test，也不自動採納來源庫的 GitHub、workflow 或授權政策。</p>
+<h2 id="8-平台與常見問題">8. 平台與常見問題</h2>
+<p>以下矩陣區分舊版 v0.19.0 行為與已發布 v0.20.0 的暫時 macOS 路徑；
+平台列為支援不代表你的檔案系統、candidate 或 runtime 已完成驗收。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>Windows</th>
+<th>64-bit Linux</th>
+<th>macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>derive-subset</code></td>
+<td>可組裝；依本機 mode materialization</td>
+<td>可組裝；依本機 mode materialization</td>
+<td>Fable 回報可組裝；不代表可原生套用</td>
+</tr>
+<tr>
+<td><code>inspect</code></td>
+<td>唯讀檢查</td>
+<td>唯讀檢查</td>
+<td>可走唯讀檢查；不評估 runtime readiness</td>
+</tr>
+<tr>
+<td><code>plan</code>／<code>apply</code>／<code>recover</code></td>
+<td>原生 backend；本機 NTFS／ReFS</td>
+<td>原生 backend；需 <code>renameat2</code> 與允許的檔案系統</td>
+<td>v0.19.0 拒絕；v0.20.0 接受 64-bit macOS，保證較弱，見下文</td>
+</tr>
+<tr>
+<td>breaking reinstall</td>
+<td>同樣受原生 backend 與 Git 前置條件限制</td>
+<td>同樣受原生 backend 與 Git 前置條件限制</td>
+<td>v0.20.0 使用同一暫時後端，並保留 Git 前置條件</td>
+</tr>
+</tbody>
+</table>
+<h3 id="v0200-的暫時-macos-路徑">v0.20.0 的暫時 macOS 路徑</h3>
+<p>依 2026-10-08 的 owner 決定，64-bit macOS 暫時使用 Python 標準函式庫後端。
+使用對應的新 engine 與完整 pin，重新 derive POSIX candidate，並設定
+<code>mode_policy: &quot;posix-permissions&quot;</code>、<code>failure_domain: &quot;process-termination&quot;</code>。
+維護 request 的欄位沒有新增開關；此路徑會自動選用，plan、apply、recover
+及 breaking reinstall 的結果會帶有 <code>macos-reduced-guarantees</code> 診斷。</p>
+<p>仍保留 candidate／engine pins、檔案雜湊、link／路徑邊界、明確 project edits、
+maintenance 宣告及參與 writer 的鎖定。既有目的檔案在未指定 replacement 時
+仍會被拒絕，但「確認不存在 → rename」之間可能被其他 writer 插入變動；
+這不提供原生的 atomic create-if-absent 保證。</p>
+<p>檔案內容仍 flush、fsync 並讀回；目錄 flush 與檔案系統類型資格檢查則省略。
+<code>process-termination</code> 在此只代表保留 journal 的盡力復原，不代表和 Windows／Linux
+原生後端相同的保證。<code>project-volume-loss</code>、斷電與硬體故障不受支援。
+使用時須實際停止所有受影響 session／tool／external writer；中斷或競爭寫入
+可能需要人工核對。這個診斷不是互動式確認，也不等於 macOS 實機驗收通過。</p>
+<p>此路徑已包含在 v0.20.0 的 engine；舊版 v0.19.0 的 engine 與 pin 維持原樣。</p>
+<h3 id="windowslinux-原生後端與既有回饋">Windows／Linux 原生後端與既有回饋</h3>
+<p>Windows backend 接受本機 fixed／RAM volume 的 NTFS／ReFS。Linux backend
+檢查 ext-family（<code>0xef53</code>）、XFS、Btrfs、tmpfs、ramfs 的檔案系統識別，
+並需要 <code>renameat2</code>；路徑、mode、掛載／link 與 durability 宣告仍須通過檢查。
+網路分享、FUSE、overlayfs 不在這個允許集合。容器內的 project、candidate、
+engine、scratch、staging、recovery 都須核對；named volume 的底層檔案系統
+不一定符合條件。<code>process-termination</code> 宣告也不是斷電或 VM 消失後的保證。</p>
+<p>Fable 在 macOS 主機搭配 Linux VM 的回饋，包含 XFS volume 上的操作及
+將 Linux materialized files 複製回 macOS 後的 inspect；這是外部回饋，
+本頁修訂沒有重跑原生安裝。複製時若改變 mode bits，可能造成 drift。
+Git clone 的跨平台攜帶、runtime 自動 discovery 和各工具型 skill 的平台
+支援都須分別驗證，不能由 <code>managed-bytes-consistent</code> 推論全部可用。</p>
+<h3 id="常見問題">常見問題</h3>
+<table>
+<thead>
+<tr>
+<th>情況</th>
+<th>處理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout-migration-pending</code></td>
+<td>獨立目錄搬移尚未完成。保留原計畫，先核對原操作的續作條件</td>
+</tr>
+<tr>
+<td><code>layout-receipt-conflict</code></td>
+<td>先核對<a href="recovery.html#%E8%A6%8F%E5%8A%83%E6%99%82%E9%81%87%E5%88%B0%E8%88%8A%E7%9B%AE%E9%8C%84%E6%90%AC%E7%A7%BB%E6%94%B6%E6%93%9A">目錄搬移收據</a>。即使 inspect 顯示受管內容一致，仍須單獨釐清此衝突</td>
+</tr>
+<tr>
+<td><code>invalid-json</code></td>
+<td>selection/request 使用無 BOM 的 UTF-8 JSON；不傳 YAML、重複 key 或未知欄位</td>
+</tr>
+<tr>
+<td><code>project-input-omitted</code></td>
+<td>成功 plan 的非阻擋提醒：審閱該 path 的舊 pin 是否刻意撤銷；要保留則補入 protected input 或允許的 project edit 後重新 plan</td>
+</tr>
+<tr>
+<td><code>dependency-closure</code></td>
+<td>依下載 catalog 補齊必要依賴；<code>.NET</code> 要明列 common</td>
+</tr>
+<tr>
+<td><code>path-budget</code></td>
+<td>依診斷指定的根角色與實測量調整，重新 plan；recover 保留原身分與路徑，依<a href="path-budgets.html">預算指引</a>處理，不放寬限制</td>
+</tr>
+<tr>
+<td><code>path-limit</code></td>
+<td>修正選取的相對 member／layout；縮短根無法解決相對長度或深度限制</td>
+</tr>
+<tr>
+<td><code>native-platform</code></td>
+<td>核對 engine 版本與平台；v0.19.0 的 macOS 維護仍不支援，v0.20.0 需 64-bit macOS</td>
+</tr>
+<tr>
+<td><code>macos-reduced-guarantees</code></td>
+<td>v0.20.0 的暫時 macOS 路徑；先停止所有 writer，保留復原紀錄並依上文解讀較弱保證</td>
+</tr>
+<tr>
+<td>不支援的 filesystem／volume</td>
+<td>核對每個 root 的實際掛載與檔案系統；保留證據後選支援的本機位置</td>
+</tr>
+<tr>
+<td>managed drift／conflict</td>
+<td>比較原 lock 擁有的 bytes 和目前客製變動，再由 owner 決定保留方式</td>
+</tr>
+<tr>
+<td>recovery-needed</td>
+<td>保留 marker 與 operation，走精確復原流程，先停止受影響能力</td>
+</tr>
+<tr>
+<td>已裝知識但沒有專門規範覆蓋</td>
+<td>核對 resource、bindings、authority hash 與 task selector；存在不等於採用</td>
+</tr>
+<tr>
+<td>找不到 <code>ai-context-init</code></td>
+<td>舊 <code>complete</code> 不含它；另選該 skill／initialization preset</td>
+</tr>
+<tr>
+<td>工具讀不到 Python 套件</td>
+<td>確認 <code>-I</code> 使用的同一個 interpreter/venv；user site 或 PYTHONPATH 不會補依賴</td>
+</tr>
+</tbody>
+</table>
+<p>Windows 使用 <code>mode_policy: windows-inventory-only</code>。Linux 與 v0.20.0 macOS 要求
+<code>posix-permissions</code>；需在目標平台重新 derive candidate，使 build 的 mode
+materialization 與該平台相符，不能直接把 Windows subset 當成 Linux 安裝驗收。
+Linux／macOS 可將相應版本的 JSON request 透過 stdin 交給
+<code>python -I -B /absolute/engine/src/tools/maintain_framework.py &lt; request.json</code>，
+並使用該平台的絕對本機路徑。Windows 教學範例本身不構成 Linux／macOS
+安裝、檔案系統 durability 或跨平台還原的驗收證據；各平台須另行驗證。</p>
+<p>診斷中的 <code>Keep affected capabilities inactive</code> 是要求保持受影響能力停止，
+不是 runtime 已停用的探測結果。<code>original</code>／<code>prefixed</code> 則只控制 runtime
+skill 名稱是否加 <code>aicf-</code> 前綴，不控制能力啟用與否；是否真正停止活動或
+成功呼叫 skill，仍需實際核對。</p>
+<h2 id="9-驗收範圍與限制">9. 驗收範圍與限制</h2>
+<p>以實際所選 source、catalog、engine、candidate、lock 與保留的操作結果判定
+這次安裝。舊版或不同 candidate 的測試不能自動證明本次成功。先以隔離目標
+驗證所選情境，再依授權操作實際專案。</p>
+<p>檔案完整、初始化文件、新對話中的 skill 行為、recover、breaking reinstall、
+知識語意採納及 hosted／產品執行是不同證據。只執行了其中一項就只回報那一項；
+未執行、受環境限制或需要其他 owner 決策的部分保持明確。</p>
+<p>安裝 init 後，請依 <a href="skills/ai-context-init.html">init 手冊</a> 另行建立協作起點；
+初始化產出的專案文件不歸 managed skill 所有，更新／移除套件不重設團隊規則。</p>
+<h2 id="升版後的協作入口對齊">升版後的協作入口對齊</h2>
+<p>若要實際檢查與精簡現有規則，請參考<a href="context-maintenance.html">升級後的操作範例</a>。</p>
+<p>已安裝且一致的 <code>inspect</code>，以及成功 <code>apply</code>（包括 <code>unchanged</code>）會在
+<code>details.context_follow_up</code> 回報 <code>status: review-needed</code> 與
+<code>semantic_assessment: not-performed</code>。這是後續工作提示，並未檢查根目錄
+規則或確認語意 drift；<code>project_readiness</code> 仍為 <code>not-assessed</code>。未安裝、
+drift、失敗及 recovery-needed 不提供安裝完成的交接，先依原診斷處理。
+這是 API 2 details 的新增欄位；舊 engine 沒有它時，仍可依下列流程檢視。</p>
+<p>原地更新與預覽交付採以下順序：</p>
+<ol>
+<li>完成安裝讀回，記錄 managed state；保留規則及自訂檔案的安裝前後證據。</li>
+<li>檢視現有協作入口與索引，以及實際 installation selection、configuration、
+model policy 和已選用 registry。即使本次 managed bytes 全部未變，仍可能
+存在較早留下的入口落差。已有且仍適用的維護結果可以沿用。</li>
+<li>使用已選定的 <code>ai-context-init refresh</code> 或目標事實維護方法，更新事實與
+導覽。不要因 template hash 不同就宣告專案政策錯誤。</li>
+<li>將需要改變條文的差異交給專案維護 owner；可使用既有 governance
+<code>propose/apply</code>。已明確授權的有界維護不必重跑 proposal。保留刻意的
+客製差異，缺少採納決策時列為未解決，不自動裝入另一個 skill。</li>
+<li>分別回報安裝一致性、事實刷新、政策對齊及未解決事項。安裝階段的
+「project bytes 保留」不應成為後續已授權文件維護的永久禁止條件。</li>
+</ol>
+<p>例如可以向 Agent 指定：「依目前實際安裝與已採納的模型政策，刷新既有
+AGENTS 與索引導覽；有明確政策依據的過時委派條文，以有界治理修改對齊。
+保留其他團隊規則，回報未解決的採納差異及實際讀回結果。」這個範例是
+指令型操作，沒有同名 refresh CLI；應選用實際可用入口與目標寫入權限。</p>
+<p>提示每次符合條件的讀回都可出現，因 installer 不保存 context 完成狀態。
+不需要建立第二份採納 ledger。根目錄可透過已審閱的精確 project edits
+處理；<code>.dev/INDEX.md</code> 等其他專案文件由一般授權文件維護處理，無須擴大
+installer allowlist。兩者不構成跨文件原子交易，也不證明 runtime 已遵循政策。</p>
+<h2 id="新-test-designer-id-的受控升級">新 test-designer ID 的受控升級</h2>
+<p>目前 source catalog 使用 canonical <code>test-designer</code>；新 catalog 不接受舊 <code>bdd-gwt-test-designer</code> ID，也沒有 alias engine。既有安裝不能只改名稱當作已升級。</p>
+<ol>
+<li>明確把 selection 的舊 ID 換成 <code>test-designer</code>，並核對所選 catalog 的 knowledge resource IDs。舊 BDD 文件已拆為主題文件，不能原封不動帶入引用它們的 bindings。</li>
+<li>依下表明確選擇替代資源；保留 binding ID、selector、authority、coverage 設定、未受影響的 bindings、其他 components 與專案 custom 內容，再依既有 derive 流程產生 subset，檢視 catalog 與選擇差異。</li>
+<li>以既有 plan 流程確認刪除舊 managed entry／新增新 entry 的計畫；確認沒有非預期變更。</li>
+<li>僅 apply 該精確 plan。若有 managed drift 或 custom collision，停在原本衝突處理流程；不得自動刪除或改名 custom 內容。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>舊 resource ID</th>
+<th>新 catalog 的選擇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>member:references/BDD-METHOD.md</code></td>
+<td>依原用途選 <code>member:bdd/discovery.md</code>、<code>member:bdd/formulation.md</code>、<code>member:bdd/automation.md</code>；需要導覽時另選 <code>member:bdd/README.md</code></td>
+</tr>
+<tr>
+<td><code>member:references/GHERKIN-SCENARIOS.md</code></td>
+<td><code>member:bdd/gherkin.md</code></td>
+</tr>
+<tr>
+<td><code>member:references/GWT-TEST-HANDOFF-CONTRACT.md</code></td>
+<td>ID 保持不變；新的通用 <code>member:references/TEST-DESIGN-HANDOFF-CONTRACT.md</code> 須按需要明確選入</td>
+</tr>
+</tbody>
+</table>
+<p>這是由升級者檢視的資源對應，不是自動 alias 或隱含擴大允許讀取的範圍。只有套件宣告和 binding 同時允許、且符合本次任務的文件才可消費；不得以來源倉庫檔案補足缺少的安裝資源。</p>
+<p>Prefixed entry 為 <code>aicf-test-designer</code>，canonical package ID 仍為 <code>test-designer</code>，prefix 不建立另一個 ID。這是來源能力的升級說明，不代表已執行安裝或遷移。</p>
+<p>保留的 legacy target-authority 標記屬其選定歷史 target，不是新 catalog 的 alias 或現行 runtime route；本次未遷移 legacy authority。既有 spec／Test Spec／測試證據保留原 ID、版本與來源，歷史引用不須為了退役 ID 全面改寫；只調和目前有效的選擇、入口和規範 owner。</p>
+<h2 id="領域軟體架構-skill-退役與升級">領域／軟體架構 skill 退役與升級</h2>
+<p>本版 catalog 不再提供 ddd-ca-hex-architect，且沒有 alias；明選 domain-model-designer、
+software-architect 或兩者，再依本頁既有 inspect/plan/apply 流程與授權升級。
+domain-model-designer 負責領域探索／建模，software-architect 負責軟體架構；原來需要兩者的選擇應明列兩者，不能把其中一個當成舊 skill 的 alias。保留專案規格與歷史決策紀錄，不以套件退役刪除它們。
+詳細 selection、bindings、managed drift 與既有 installed snapshot 的區別見
+<a href="skills/domain-architecture-migration.html">遷移指南</a>。來源修改不自動改寫本專案的安裝。</p>
+<h3 id="local-backlog-退役與-issue-操作選擇">local-backlog 退役與 Issue 操作選擇</h3>
+<p>目前來源已移除獨立 <code>local-backlog</code> 套件。升級選擇須移除該 ID，然後依本頁
+inspect／plan／apply 流程審閱並移除其 managed core 與 runtime entries。
+專案既有 work-item records、客製設定和未知檔案不得因此刪除；套件移除不等於資料遷移。
+保留原 lock、舊 engine 和 recovery 資料，依實際 plan 處理 managed drift。</p>
+<p>目前來源的 <code>software-development-orchestrator@0.5.6</code> 提供空白／實驗性 issue-control／project
+自有 route 三種<a href="skills/software-development-orchestrator.html">設定</a>。新的 issue-control
+skill 尚未提供，不會預設安裝；選取不可用 route 會明確停止。需要既有本機 backlog
+工具的專案應在升級前安排其資料及操作承接，不能假設新 skill 已可替代。</p>
+<h3 id="實驗性-workflow-board-選配">實驗性 Workflow Board 選配</h3>
+<p><code>complete</code> 是來源列出的 16-skill preset，不是 catalog 全選。
+離線工作可單獨明確選取 <code>workflow-records@0.2.0</code>；需要 Board bridges 時再明確
+選取 <code>workflow-board-experimental@0.1.0</code>（required dependency 為前者），
+以正常 derive／inspect／plan／apply 流程檢查選擇與移除。安裝不等於啟用；實驗性
+CLI 每次須明確 <code>--activate</code>。升級不根據既有 binding 自動新增套件，也不改寫
+production DB 或設定。參閱<a href="workflow-module-map.html">模組圖與相容性</a>。</p>
+<p>Problem Frames 方法可明選 <code>&quot;knowledge&quot;: [&quot;problem-frames&quot;]</code>，不需選 skills。
+一般預設、common-only 及 CBF-author-only 不會帶入；讀取路徑、binding 範例
+與普通／正式 CBF 工作的界線見<a href="knowledge-packages.html#%E6%98%8E%E9%81%B8-problem-frames-%E6%96%B9%E6%B3%95">方法選配</a>。</p>
+<h3 id="skill-入口的版本指引">Skill 入口的版本指引</h3>
+<p>來源 Codex／Claude adapter <code>0.2.0</code> 依 skill 的實際 metadata 產生入口：版本 1／2
+沿用工具介面，版本 3 起依 <code>execution</code> 選擇指令或工具；版本 4／5 僅在宣告
+<code>knowledge_consumption</code> 時顯示知識選配指引，版本 5 僅在工具宣告 <code>support_files</code>
+時顯示執行資源完整性要求。各版本的 runtime requirement 仍按 <code>for_operations</code>
+生效。這是入口呈現更新，既有 metadata 的操作語意維持原樣。</p>
+<p>Engine protocol 仍為 <code>2.0.0</code>，實際工具來源由 <code>source_commit</code> 與逐檔雜湊固定；
+adapter 版本、模板識別與 skill metadata 版本各有其契約。受支援的歷史模板依原始
+雜湊重建原始產物，舊 Codex 入口路由也繼續保留。新來源不會改寫既有安裝；
+使用時依所選發布成品核對版本、pin 與 lock。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

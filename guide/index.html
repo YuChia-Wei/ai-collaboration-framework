@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>AI Collaboration Framework 使用手冊 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="AI Collaboration Framework 使用手冊 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ai-collaboration-framework-使用手冊">AI Collaboration Framework 使用手冊</h1>
+
+<p>AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與協作角色。
+你可以只安裝一項技能，例如審查程式碼，也可以讓多個技能接續完成需求、設計與驗證。
+本頁以 <a href="https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0">v0.25.0 正式版</a>
+為操作範例。已安裝的專案請先核對自己的版本與選擇。</p>
+<h2 id="從你的任務開始">從你的任務開始</h2>
+<table>
+<thead>
+<tr>
+<th>我想完成的事</th>
+<th>先看這裡</th>
+<th>完成時可以確認</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一次試用</td>
+<td><a href="installation.html#1-%E5%85%88%E5%8F%96%E5%BE%97%E4%B8%A6%E9%A9%97%E8%AD%89%E5%B7%B2%E7%99%BC%E5%B8%83%E5%B0%81%E5%AD%98%E6%AA%94">下載與驗證</a> → <a href="installation.html#5-%E5%83%85%E7%B5%84%E8%A3%9D%E5%80%99%E9%81%B8%E5%AD%90%E9%9B%86">組裝候選子集</a> → <a href="installation.html#7-%E6%AA%A2%E6%9F%A5%E8%A8%88%E7%95%AB%E5%A5%97%E7%94%A8%E8%88%87%E5%BE%A9%E5%8E%9F">空專案教學</a></td>
+<td>看到所選技能的入口，且 <code>inspect</code> 回報受管內容一致</td>
+</tr>
+<tr>
+<td>試做一項開發任務</td>
+<td><a href="first-task.html">用一張訂單設計兩個邊界測試</a></td>
+<td>使用 <code>test-designer</code>，用可重算的預期值檢查 Agent 的回答</td>
+</tr>
+<tr>
+<td>升級既有專案</td>
+<td><a href="installation.html#%E6%97%A2%E6%9C%89-managed-%E5%AE%89%E8%A3%9D%E7%9A%84%E8%AA%BF%E6%95%B4">更新選擇與保護輸入</a> → <a href="engineering-policy-upgrade.html">工程政策升級說明</a></td>
+<td>保留所需技能、自訂規則與檔案保護，知道哪些項目有變更</td>
+</tr>
+<tr>
+<td>建立團隊協作入口</td>
+<td><a href="skills/ai-context-init.html">初始化指南</a></td>
+<td>Agent 知道可以改什麼、怎麼驗證、哪些動作需要授權</td>
+</tr>
+<tr>
+<td>換模型後精簡 AGENTS.md</td>
+<td><a href="context-maintenance.html">評估與改寫範例</a></td>
+<td>減少無關的必讀文件，維持原有核准條件</td>
+</tr>
+<tr>
+<td>處理安裝中斷</td>
+<td><a href="recovery.html">復原指南</a></td>
+<td>能辨識原操作、復原方向與停止條件</td>
+</tr>
+<tr>
+<td>為既有任務挑選技能</td>
+<td><a href="skills/index.html#%E5%B8%B8%E8%A6%8B%E9%81%B8%E6%93%87">依成果選擇技能</a></td>
+<td>找到合適的操作、需要提供的資料與可取得的結果</td>
+</tr>
+</tbody>
+</table>
+<h2 id="第一次使用">第一次使用</h2>
+<p>以 Windows、PowerShell 7 和空專案為例，準備 Python 3.11 以上與 PyYAML 6.x。
+下載正式版的 Framework ZIP、同名的 <code>.sha256</code> 及 <code>release-manifest.json</code>。
+只試協作技能時，無須安裝 .NET 或複製來源庫。安裝手冊可照著操作，也可把下面的需求交給 Agent。</p>
+<pre><code class="lang-text">請依 v0.25.0 安裝手冊，在我指定的空專案 &lt;絕對路徑&gt; 試用 project-initialization。
+使用 Codex 和 Claude 入口。先驗證下載檔、列出預計安裝的內容與實際寫入位置。
+這次只產生計畫，在 apply 之前停止。
+</code></pre>
+<p>這個組合包含 <code>ai-context-init</code>。確認計畫並完成安裝後，再請 Agent 讀取已安裝的技能，
+依專案現況提出第一份協作入口。若只需要一種轉接器，請用<a href="installation.html#3-%E6%AA%A2%E8%A6%96-catalog-%E8%88%87%E9%81%B8%E6%93%87%E8%A6%8F%E6%A0%BC">自訂選擇檔</a>。
+已有安裝的專案請使用升級流程，避免用初裝範例取代既有選擇。</p>
+<h2 id="先決定要安裝什麼">先決定要安裝什麼</h2>
+<table>
+<thead>
+<tr>
+<th>使用情境</th>
+<th>選擇方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只要一項能力</td>
+<td>明確列出該 skill；必要相依項由 selection contract 檢查</td>
+</tr>
+<tr>
+<td>系統規格、產品情境與驗證設計</td>
+<td><code>spec-author</code> 編寫一般契約與具體歷程；<code>test-designer</code> 補驗證設計，正式 Test Spec 按需選用</td>
+</tr>
+<tr>
+<td>一般需求、設計、實作、審查</td>
+<td>選需要的 skills；可不安裝工程或 .NET 知識</td>
+</tr>
+<tr>
+<td>設計或審查桌面與行動瀏覽器的操作流程</td>
+<td>明選 <a href="skills/ui-ux-designer.html">ui-ux-designer</a>，規劃使用旅程、互動狀態與驗收方式</td>
+</tr>
+<tr>
+<td>檢查 Git 提交訊息、檔案與工具能力</td>
+<td>明選 <a href="skills/engineering-policy.html">engineering-policy</a>，再由團隊決定採用哪些檢查</td>
+</tr>
+<tr>
+<td>要共通工程方法、命名／測試／審查等參考</td>
+<td>另外選 <code>engineering-common</code></td>
+</tr>
+<tr>
+<td>要配套 .NET 後端架構、實作、範例與規範</td>
+<td>選 <code>dotnet</code>，並滿足它對 <code>engineering-common</code> 的必要相依</td>
+</tr>
+<tr>
+<td>要用 Problem Frames 方法釐清世界／機器邊界</td>
+<td>明選獨立知識包 <code>problem-frames</code>，不需要 CBF 工具</td>
+</tr>
+<tr>
+<td>要編寫或審查 problem frame，或保存支援格式的 CBF snapshot</td>
+<td>明選實驗性 <code>problem-frame-author</code>；一般 presets 不包含它，方法知識另選</td>
+</tr>
+<tr>
+<td>新團隊或既有專案需要協作起點</td>
+<td>另選 <code>ai-context-init</code> 或 <code>project-initialization</code> preset，再執行初始化操作；不需要知識包</td>
+</tr>
+<tr>
+<td>需要可重用委派角色</td>
+<td>明確選 sub-agents；角色不會自動執行或改選較昂貴模型</td>
+</tr>
+<tr>
+<td>只使用 Codex 或 Claude</td>
+<td>只選對應 adapter；兩者也可同時選</td>
+</tr>
+</tbody>
+</table>
+<p>Preset 是選擇的起點，名稱不保證包含所有你需要的項目。
+例如 <code>complete</code> 與 <code>project-initialization</code> 分開；新增初始化 skill
+沒有偷偷更動既有 preset。完整清單與可直接修改的 selection 範例見安裝說明。</p>
+<h2 id="使用前的共同觀念">使用前的共同觀念</h2>
+<ul>
+<li><strong>安裝與操作分開。</strong> 安裝讓 runtime 找得到 skill；不會自動建立根目錄
+<code>AGENTS.md</code>、需求文件、ADR 或 workflow，也不表示已執行測試。</li>
+<li><strong>設定與授權分開。</strong> 選定檔案路徑、寫入根目錄或 provider，不等於授權
+寫入、發 PR、合併或發布。已給出的明確授權應沿用，不必逐步重問。</li>
+<li><strong>知識與規則採用分開。</strong> 知識檔存在可以提供參考；要宣稱套用規範，還需要
+專案選定的 binding、適用條件與 authority。未安裝的專業覆蓋應明確標示。</li>
+<li><strong>查自己的安裝。</strong> <a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/.ai/project/installation.json">來源庫的安裝選擇</a>僅供參考。
+請依專案需求選配，並用安裝 lock 核對實際版本。</li>
+<li><strong>保留專案資料。</strong> <code>.ai/core/</code> 與 runtime entries 由 installer 管理；
+<code>.ai/project/</code> 與專案工作紀錄由專案擁有。更新前先閱讀 plan 中的增刪內容。</li>
+</ul>
+<h2 id="專題指南">專題指南</h2>
+<ul>
+<li><strong>需求與測試</strong>　從<a href="product-behavior-manual.html">產品行為說明書</a>串起契約與情境，
+再看<a href="product-behavior-examples.html">訂單範例</a>及<a href="product-behavior-subscription-example.html">訂閱範例</a>。</li>
+<li><strong>技能與知識</strong>　查閱<a href="skills/index.html">技能目錄</a>、<a href="knowledge-packages.html">知識套件</a>、
+<a href="tool-skills.html">工具型技能設定</a>或<a href="skill-management.html">自訂技能管理</a>。</li>
+<li><strong>協作與接續</strong>　選擇<a href="sub-agents.html">子代理角色</a>、<a href="sub-agent-management.html">管理團隊角色</a>，
+或從<a href="workflow-records-walkthrough.html">工作流程紀錄教學</a>了解如何接續中斷的工作。</li>
+<li><strong>.NET 工具</strong>　查看<a href="installation.html#net-generation">範本、程式片段、格式化與重構</a>的下載方式與平台需求。</li>
+<li><strong>安裝疑難</strong>　先查<a href="installation.html#8-%E5%B9%B3%E5%8F%B0%E8%88%87%E5%B8%B8%E8%A6%8B%E5%95%8F%E9%A1%8C">平台與常見問題</a>和<a href="path-budgets.html">路徑長度</a>。
+只有確認需要清除重裝時才使用<a href="breaking-reinstall.html">破壞性重裝指南</a>。RC4 使用<a href="installation-rc4.html">獨立的舊版指令</a>。</li>
+</ul>
+<p>手冊位於來源庫 <code>docs/</code>，未隨 ZIP 配送。連到 <code>src/</code> 的文件會隨來源分支變動，
+實際操作請以所選版本及已安裝的 <code>SKILL.md</code>、操作說明與 <code>skill-package.yaml</code> 為準。
+來源庫的開發規範與 GitHub 工作流程不會自動套用至使用端。</p>
+<h2 id="已知版本邊界">已知版本邊界</h2>
+<p><code>software-development-orchestrator</code> 已恢復開發階段協調；舊的 portable
+workflow-v2 紀錄操作已退場，workflow 儲存方式由專案決定。
+<code>standards-promotion</code> 是未發佈的實驗，不在現行可安裝的 skill 目錄中。
+舊版 published-format 升級／復原不能套用新的安裝命令便宣稱相容。
+實際 runtime discovery、跨電腦復原與穩定版升級，仍須各自取得對應驗收。</p>
+<p>職責沿革可參考<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/.dev/guides/ai-collaboration-guides/SKILL-RESPONSIBILITY-CHANGES.md">來源庫的變遷說明</a>；
+它提供歷史對照，不取代下載版本的實際 metadata。</p>
+<p>產品文件維護方式見<a href="maintaining-documentation.html">維護產品文件</a>。共通知識中的
+資源所有權、技術選擇與 skill／角色分類方法已包含於 v0.19.0；RC4 ZIP 保持
+原樣。本來源專案未安裝知識包，不能由來源文件存在推論本專案已採用其規則。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

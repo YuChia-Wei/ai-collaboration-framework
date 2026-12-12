@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>從 ddd-ca-hex-architect 遷移 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="從 ddd-ca-hex-architect 遷移 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="從-ddd-ca-hex-architect-遷移">從 ddd-ca-hex-architect 遷移</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝流程</a></p>
+<p>本版 catalog 將原 combined skill 直接退役，提供
+<a href="domain-model-designer.html">domain-model-designer</a> 與
+<a href="software-architect.html">software-architect</a>。沒有 alias、過渡 router 或新 catalog 的舊 entry。
+本頁是遷移說明，不是可呼叫的 compatibility skill。</p>
+<h2 id="先選要保留的工作">先選要保留的工作</h2>
+<table>
+<thead>
+<tr>
+<th>你需要的成果</th>
+<th>新 canonical ID／operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>語言／規則歧義、領域探索</td>
+<td>domain-model-designer / explore</td>
+</tr>
+<tr>
+<td>Context、aggregate、狀態、不變條件與一致性責任的設計／審查</td>
+<td>domain-model-designer / design、review</td>
+</tr>
+<tr>
+<td>軟體元件、依賴、ports/adapters、交易／失敗機制的設計／審查</td>
+<td>software-architect / design、review</td>
+</tr>
+<tr>
+<td>原先兩類工作都需要</td>
+<td>明確選取兩個新 ID，按問題分工，不強制串接</td>
+</tr>
+</tbody>
+</table>
+<p>四個原本含舊 ID 的 presets（collaboration、complete、engineering、source-repository）
+改選兩個新 ID，以保留原組合能力；knowledge 仍為空。自訂 selection 可只選其中一個。
+新 catalog 的 selection resolver 對舊 ID 回報 <code>selection-unavailable</code>。ID 字串本身
+仍符合通用 schema；不使用歷史 ID blacklist，也不重寫舊 catalog／lock。</p>
+<h2 id="規劃升級">規劃升級</h2>
+<ol>
+<li>核對目前安裝 lock、desired selection、選用的 catalog／版本與實際 runtime entries。
+下載新套件不等於完成安裝。既有未升級專案仍可能有舊 skill snapshot。</li>
+<li>在明確選定的 desired selection 移除舊 ID，加入需要的新 ID；保留其餘 components
+與專案設定。先 inspect／plan，不手改 managed lock/core/wrappers。</li>
+<li>檢查 knowledge bindings：兩新 skills 沿用 architecture capability。既有 design/review
+bindings 保留 ID、authority、selectors 與 coverage 意圖，逐項核對新 allowlist。
+Domain 的 explore、Story 的 plan 是不同 operations，不能由名稱替換推論已被採納。</li>
+<li>從所選 catalog 確認 <code>dotnet</code> 要求的 <code>engineering-common</code> 精確版本；
+metadata pins 必須和所用 catalog 一致。Story plan 的 discovery 與 formulation
+不可混成含 plan 的同一 binding，因 formulation 不宣告 plan。</li>
+<li>依既有 derive/inspect/plan 與現有授權 apply，再讀回 managed inventory、選擇與 entries。
+Plan 中應可看見舊 managed package 移除及新項目加入。發現 drift、unowned 同名路徑
+或 custom collision，保留現況並解決具體衝突，不因 skill 退役默刪客製內容。</li>
+</ol>
+<p>可選的 .NET 資源按責任分配：Domain 使用 aggregate／DbC；Software 使用
+building blocks、DbC、transactional messaging、usecase、project structure。兩者都可讀
+catalog，但規則適用仍由目標 adopted authority 決定。完整資源 ID 見各新 skill metadata。</p>
+<h2 id="驗證與限制">驗證與限制</h2>
+<p>安裝器在更新完成時回收符合 managed 路徑規則的空目錄，包括舊 skill 的
+<code>.ai/core/skills/ddd-ca-hex-architect/</code>、<code>.agents/skills/ddd-ca-hex-architect/</code>
+及 <code>.claude/skills/ddd-ca-hex-architect/</code> 空殼。回收採非遞迴刪除，保留 managed roots、
+未知檔案與不符合 managed 路徑規則的名稱，也不追蹤連結或跨磁碟掛載。
+有殘留時應核對 lock、managed inventory、實際 entry 與操作回報；
+不要自行遞迴刪除舊路徑，因其中可能包含未受管理的客製檔案。</p>
+<p>升級後舊 entry 不再由新 catalog 提供；直接呼叫不存在的 runtime 名稱如何回應，
+由該 runtime 決定，本頁不承諾特定診斷訊息。尚未升級的舊 entry 仍執行其安裝版本，
+並不因此成為新 source 的 alias。</p>
+<p>分別記錄 plan/apply/read-back、runtime discovery、實際操作與接受結果。檔案存在、
+metadata 有效或作者自檢不能代替行為驗收。套件發布不會自動升級任何專案。
+客製 skill 的三方比較、資源保存與明確路由見<a href="../skill-management.html">專案 skill 管理</a>；
+比較結果不代表已完成語意整合或 runtime 啟用。本機 workflow 整併不屬於此遷移。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

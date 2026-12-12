@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>domain-model-designer 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="domain-model-designer 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="domain-model-designer-使用說明">domain-model-designer 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a> · <a href="../knowledge-packages.html">知識選配</a> ·
+<a href="domain-architecture-migration.html">舊 architect 遷移</a></p>
+<p>來源套件版本：<code>0.1.19</code>。實際可用性以已安裝 metadata 與 runtime entry 為準。
+這是指令型 skill，沒有同名 CLI、record store 或強制技術依賴。</p>
+<h2 id="用途輸入與輸出">用途、輸入與輸出</h2>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>提供的輸入</th>
+<th>取得的成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>explore</td>
+<td>有界領域疑問、可讀來源、已有語言／規則／例子及接受狀態</td>
+<td>來源化語言、規則、反例、歧義、模型假設與最小下一步</td>
+</tr>
+<tr>
+<td>design</td>
+<td>建模目標、行為與限制、既有模型、已接受決策、來源 ID</td>
+<td>context／aggregate 等責任、不變條件、狀態與事件、例子映射、替代方案與未定決策</td>
+</tr>
+<tr>
+<td>review</td>
+<td>固定模型身份、來源需求、接受決策、指定覆蓋與允許證據</td>
+<td>唯讀 findings、位置／準則／觸發／影響／證據、有效選項與限制</td>
+</tr>
+</tbody>
+</table>
+<p>不用先建立完整 PRD 或 Context Map，也不必先執行 explore 才能 design。
+以 DDD 理解業務概念與一致性責任，以 BDD 例子挑戰模型；不強制每個戰術模式。
+預設回覆於對話，指定可寫目的地時才保存；模型提案不等於 owner 已接受。</p>
+<h2 id="責任界線">責任界線</h2>
+<p>本 skill 說明哪些業務事實必須一致成立；<a href="software-architect.html">software-architect</a>
+決定資料、交易、整合等實現機制。機制做不到時回傳衝突，不默改業務規則。
+Bounded context 不等於微服務、部署單位或資料庫。</p>
+<p>需求／模型／規格都能使用 GWT 例子。測試層級、資料、fixtures、隔離、oracle 與
+覆蓋由 test-designer 設計；本 skill 不實作程式、不核准業務政策或選部署方案。
+Review 綁定固定 artifact，作者自檢與具有證據的獨立審核分開。</p>
+<p>Design/review 會區分 Root 的一致性協調、子 Entity／Value Object 的本地規則、
+使用外部已提供值的領域計算、跨聚合 Policy、請求格式驗證與純顯示 Query。
+有限狀態生命週期需指出各來源狀態的接受／拒絕／指定 no-op 結果，並保留拒絕時
+不得改變的狀態與事件；這些模型輸入可交給測試設計，不代表已執行驗證。</p>
+<h2 id="範例請求">範例請求</h2>
+<pre><code class="lang-text">使用 domain-model-designer explore，釐清訂單取消與付款競爭的語言和規則。
+已接受規則是出貨後不可取消；退款政策尚未決定。請用具體例子與反例指出
+需要 owner 決策的問題，不選資料庫或 broker，先回覆於對話。
+</code></pre>
+<pre><code class="lang-text">使用 domain-model-designer design，依我提供的已接受規則比較 aggregate 責任。
+保留規則 ID、接受狀態與必須原子成立的業務事實；技術實現交由後續架構判斷。
+</code></pre>
+<h2 id="知識選配">知識選配</h2>
+<ul>
+<li><code>engineering-common@0.4.5</code>：explore 使用 DDD／BDD discovery 與 collaborative discovery；
+design/review 可選 DDD 各主題、domain-language、Context Map、BDD discovery/formulation。</li>
+<li><code>dotnet@0.3.11</code>：只供 design/review 使用 rule catalog、DbC、aggregate standards 與政策理由 guidance；
+需要搭配其 required common dependency。Explore 不消費 .NET 規則。</li>
+</ul>
+<p>兩者使用既有 <code>architecture</code> capability，以不同 operation／allowlist 控制資源。
+這不是舊 skill 的 alias。每次只讀所需資源；選取不等於採納規則，缺少選配仍可依
+caller sources 進行通用工作，但不能宣稱該專業覆蓋已具備。依 installed protocol
+驗證 lock、hash、authority 與 selectors，不回讀 framework source 代替安裝。</p>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/domain-model-designer/SKILL.md">來源入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/domain-model-designer/skill-package.yaml">完整 operations／knowledge allowlist</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/domain-model-designer/references/explore.md">Explore</a>、<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/domain-model-designer/references/design.md">Design</a>、<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/domain-model-designer/references/review.md">Review</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/domain-model-designer/references/knowledge.md">Installed resource protocol</a></li>
+</ul>
+<p>以上供來源核對；實際使用讀取已安裝版本。Prefixed 模式的 entry 可能叫
+<code>aicf-domain-model-designer</code>，canonical ID 不變。安裝、呼叫與驗收是不同證據。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>user-story-author 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="user-story-author 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="user-story-author-使用說明">user-story-author 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a></p>
+<p>套件版本：<code>0.2.6</code>。這是來源 catalog 的獨立選配能力；可用性依實際安裝
+版本與 runtime entry，不代表本來源專案已自行安裝。</p>
+<h2 id="用途與操作">用途與操作</h2>
+<p><code>plan</code> 依獨立價值／技術成果或學習成果提出 Story 切分、依賴及理由。
+<code>draft</code> 從一個明確需求撰寫 Story；<code>normalize</code> 保留既有意義、ID、狀態與
+格式並記錄實際調整。<code>review</code> 可只審查整份 Story 或指定一個／多個 AC，
+僅回報選定範圍的問題、依據、影響與有界建議。</p>
+<h2 id="範本與輸出">範本與輸出</h2>
+<p>caller／目標專案範本優先，否則依成果選 user-value、business-rules 或
+technical 三套 Description 範本；研究可調整 technical 範本，保留學習問題、
+證據輸出、時間／範圍界線、停止條件與決策 owner，缺少的條件保持未知。
+輸出分開的 Title、Description、Acceptance Criteria，可分別貼入 Azure
+DevOps 等系統，不強制 provider 或自訂欄位。另附必要來源／版本／狀態、
+真實依賴或明標的本機提案代號，以及需求未知事項的影響。執行授權、
+下一位 Agent 的操作與交接必須另存 workflow 機制，不得附加到 Issue 正文或留言。支援 caller 語言，包括臺灣繁體中文。</p>
+<p>既有 GWT、非 Gherkin 技術 AC 與自訂範本均可保留，不會自動轉寫或改變
+驗收意義。缺少資料只阻擋相關主張，不必先建立 PRD 或完整技能管線。</p>
+<h2 id="責任界線">責任界線</h2>
+<p>requirement-author 保留 PRD／Feature／一般需求；此技能負責獨立 Story
+規劃、撰寫及需求／AC 審查。test-designer 負責測試案例、層級、資料、oracle
+機制與覆蓋。Story review 不修改受審內容或 provider 狀態，僅在要求時匯出
+報告；無發現不代表產品驗收通過。撰寫也不授予實作、核准或外部寫入權限。</p>
+<h2 id="範例請求">範例請求</h2>
+<pre><code class="lang-text">使用 user-story-author review，只審查以下 Story 的 AC-2。
+保留既有 GWT；可讀 Description 和相鄰 AC 作為解讀脈絡。
+只回報 AC-2 的問題、來源、影響與建議；不修改 Story。
+</code></pre>
+<p>沒有 configuration、工具或必要 skill 相依。Metadata 4 宣告 optional
+engineering-common@0.4.5：plan 可選 BDD/DDD discovery 與 collaborative discovery；
+draft/normalize/review 可選 BDD discovery/formulation 與 DDD discovery。依
+<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/user-story-author/references/knowledge.md">knowledge protocol</a> 驗證
+lock／hash／authority 與 allowlist，缺少時揭露 unavailable，不讀 source 補缺。
+方法不授權模型／技術選型，GWT AC 不等於測試層級／資料／oracle 設計。
+這是指令技能，沒有同名 CLI。選配時在 skills 清單明確加入
+<code>user-story-author</code>；既有 presets 不因此新增它。prefixed 安裝的 runtime
+名稱可為 <code>aicf-user-story-author</code>，canonical ID 不變。</p>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/user-story-author/SKILL.md">Skill 入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/user-story-author/skill-package.yaml">套件 metadata</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/user-story-author/references/story-contract.md">共同 Story／AC／交接契約</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/user-story-author/references/examples.md">範例</a></li>
+</ul>
+<p>以上來源連結供核對；實際執行讀取已安裝套件資源。</p>
+<h2 id="公開需求內容的強制界線">公開需求內容的強制界線</h2>
+<p>公開 Epic／Feature／User Story／Issue 必須能獨立說明需求與驗收；授權與
+交接必須使用 workflow 機制，不得存入線上 Issue 系統或留言。功能盤點、
+設計討論、相依及已完成／待完成／延後的功能摘要可以保留；產品本身的
+權限或審核行為仍可作為需求。依內容用途判斷，不使用關鍵字黑名單。
+workflow 不可用時如實回報，不能改存 Issue 或宣稱已轉移紀錄。這是來源
+指令契約；不代表現有安裝已升級、模型行為已驗收或已發布套件。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

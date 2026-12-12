@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>維護產品文件 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="維護產品文件 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../mark.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="維護產品文件">維護產品文件</h1>
+
+<p><code>docs</code> 說明 framework 成品的安裝、選擇、使用方式、輸出與限制。
+<code>src</code> 擁有產品會提供的 skill、知識、role、template、schema 及工具；
+<code>.dev</code> 保留此來源專案的規範、紀錄與協作流程。</p>
+<p>本專案同時開發及使用 framework，來源與安裝副本重複出現是正常情況。
+先修改 <code>src</code> 與套件宣告，成品準備好後才依另行選定的安裝／升級流程
+更新 <code>.ai/core</code> 和 runtime entries。直接修改安裝副本會產生漂移。</p>
+<h2 id="專案格式設定">專案格式設定</h2>
+<p>根目錄 <code>.editorconfig</code> 由各專案團隊維護，包含縮排、換行、行長、命名與
+程式碼風格等選擇。本來源庫的 <code>.editorconfig</code> 只供本專案開發使用，
+不作為 framework 預設配送或升級覆寫的檔案；使用端沿用自己的設定。</p>
+<p>若某項能力需要特定設定，framework 可在 <code>src</code> 提供最小參考片段與用途說明，
+由使用端審閱後自行採用。例如 .NET 知識包的
+<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/knowledge/dotnet/tooling/on-demand-mechanical-validation/recipes/analyzer-severity.editorconfig.snippet">Analyzer severity 片段</a>
+只提供診斷嚴重度參考，不代表已採用或啟用，也不取代團隊的完整 <code>.editorconfig</code>。
+使用端採用後的設定由使用端維護，安裝知識包本身不會寫入其根目錄設定。</p>
+<h2 id="撰寫使用說明">撰寫使用說明</h2>
+<p>從使用者的任務開始，說明用途、適用情境、所需輸入、操作、輸出與限制。
+提供可直接改寫的 prompt 範例；依情境選擇數量，不強制每份文件套用相同模板。
+指南引用產品來源或固定發行版本，避免完整複製 agent 的執行契約。
+人類指南是說明；實際 skill 指令與 metadata 仍由產品來源及安裝版本擁有。</p>
+<p>保留文件的版本基準。尚未發布的來源能力應標明來源分支範圍，不得當成
+已下載 ZIP 的內容。安裝、規則採用、執行、測試、合併及發布各有自己的證據。</p>
+<h2 id="skill-選讀表與演進">Skill 選讀表與演進</h2>
+<p><a href="skills/index.html">Skill 目錄</a>是現行來源能力的人類選讀入口，彙整版本、主要責任、
+邊界與操作形式；<code>docs/skills/&lt;skill-id&gt;.md</code> 補充輸入、輸出、範例與限制。
+來源的 <code>SKILL.md</code>、operation references 與 package metadata 擁有實際能力契約，
+此表不建立第二套路由或批准規則。</p>
+<p>Skill 新增、拆分、改名、退役或職責改變時，同一產品變更也更新選讀表與受影響的
+單項說明、常見選擇、知識覆蓋及安裝／遷移導航。檢查來源 ID、版本、操作、可選性
+與描述一致；未實作的提案留在規劃文件，不提前列成可用能力。
+一般入口以連結到本表為主，避免重複維護 skill 總數；固定發行指南保留原版本事實。</p>
+<p><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/.dev/guides/ai-collaboration-guides/SKILL-RESPONSIBILITY-CHANGES.md">職責變遷文件</a>
+保存歷史比較、原因與承接狀態；新交付可新增有來源的變更紀錄，不能重寫既有固定比較
+來冒充目前狀態。文件核對是相應交付的一部分，不另建立維護平台或每次必跑的產品測試。</p>
+<h2 id="整理與引用">整理與引用</h2>
+<p>可重用方法應放入 <code>src</code> 的所屬 component，宣告成員及跨套件相依，
+再由文件提供導航。產品資源可以要求 caller-selected 的專案事實，
+但不應要求 framework 作者專案的特定 <code>.dev</code> 政策或私有紀錄。
+Git revision 與舊路徑可作為歷史來源證據，不是安裝時必須存在的資源。</p>
+<p>移除過時且無獨立經驗價值的操作說明；保留有用的決策理由及相容性責任。
+此輪整理保留 <code>.dev/design</code>、<code>.dev/assessments</code>、<code>.dev/requirement</code>、
+<code>.dev/adr</code>、<code>.dev/workflows</code> 的既有內容。它們的舊引用代表歷史狀態，
+不應批次改寫成目前操作說明。</p>
+<p>修改後檢查 current 文件引用、套件 closure 與受影響的 source checks。
+內容檢查不能代替 runtime、native、hosted 或發布驗收。</p>
+<p>正式版本 tag 前，依<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/.dev/standards/AI-CONTEXT-SOURCE-RELEASE-POLICY.md">來源發布政策</a>
+核對該版 source 與 <code>docs/</code> 的 skill 清單、操作及設定、安裝／移除、架構與資料流、
+相容性和限制。仍有落差時先修正文檔，再交付 tag；合併 main 或標記預計版號
+不等於已完成這項核對，也不代表發布。</p>
+<h2 id="在本機預覽產品網站">在本機預覽產品網站</h2>
+<p>網站直接使用 Git 追蹤的 <code>docs/</code> Markdown 手冊。修改現有頁面後即可建置。
+新增頁面時，先用 <code>git add</code> 納入新檔，並在 <code>docs/.docfx/guide.yml</code> 加入對應項目。
+目錄中以 <code>index.md</code> 代表同層的 <code>README.md</code>。首頁文案在 <code>docs/.docfx/landing.html</code>。</p>
+<p>準備 Git、Python 3.11 以上版本與 .NET SDK。在儲存庫根目錄開啟 PowerShell，
+指定儲存庫外的工作目錄。第一次使用時安裝 DocFX 2.81.0。</p>
+<pre><code class="lang-powershell">$Work = Read-Host '請輸入工作目錄的完整路徑'
+dotnet tool install docfx --tool-path &quot;$Work\tools&quot; --version 2.81.0
+</code></pre>
+<p>每次建置使用新的輸出目錄。建置程式會在暫存副本中轉換連結，檢查目錄是否涵蓋所有手冊，
+並驗證網站內的頁面、資源與段落連結。指向儲存庫原始檔的連結會開啟 GitHub 的 <code>main</code> 分支。</p>
+<pre><code class="lang-powershell">$Preview = Join-Path $Work (&quot;preview-&quot; + [guid]::NewGuid())
+python -I -B docs/.docfx/build.py --docfx &quot;$Work\tools\docfx.exe&quot; --output &quot;$Preview\ai-collaboration-framework&quot;
+if ($LASTEXITCODE -eq 0) {
+    python -I -B -m http.server 4173 --bind 127.0.0.1 --directory $Preview
+}
+</code></pre>
+<p>開啟 <code>http://127.0.0.1:4173/ai-collaboration-framework/</code>，試著搜尋「升級」，
+再從技能目錄開啟單項說明。按 <code>Ctrl+C</code> 停止預覽。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

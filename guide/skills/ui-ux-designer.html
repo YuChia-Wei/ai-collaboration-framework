@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>ui-ux-designer 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ui-ux-designer 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ui-ux-designer-使用說明">ui-ux-designer 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝與選取</a> · <a href="../knowledge-packages.html">知識選配</a></p>
+<p>來源版本 <code>0.1.0</code>。適用於桌面與行動瀏覽器中的網站。使用前確認下載的 catalog
+包含此 ID 且已明確選裝。它不在預設組合中，不依賴其他 skill、知識包、設計工具
+或瀏覽器。採用 prefixed 命名時，選單顯示 <code>aicf-ui-ux-designer</code>。</p>
+<h2 id="尚未做出畫面時">尚未做出畫面時</h2>
+<blockquote>
+<p>使用 <code>ui-ux-designer design</code>。住戶管理兩個地址，想替其中一處報修。相片選填。
+服務可以立即收件，師傅到訪時間稍後才知道。請畫出桌面與窄版的關鍵畫面，
+說明送出後去哪裡確認，並準備一個不提示按鈕的使用者任務。</p>
+</blockquote>
+<p>提供使用者目標、起點、已知限制，有現成用語或元件也一起提供。預期取得
+旅程、畫面配置、狀態變化、可恢復的操作、待決取捨及無提示驗收任務。
+例如「已收到報修」與「已排定到訪」應有可分辨的結果。若只想處理一個
+對話框，可以只指定它及相關狀態。</p>
+<h2 id="已有畫面或流程時">已有畫面或流程時</h2>
+<blockquote>
+<p>使用 <code>ui-ux-designer review</code>。以下是住戶收到「完成」提示的手機畫面。
+他需要確認報修地址和到訪時間。請依影響排列問題，分清可見事實、
+可能誤解及還需怎麼確認。</p>
+</blockquote>
+<p>可提供截圖、文字線框、原型或操作紀錄。輸出包含觸發位置、受影響的任務、
+證據、改善選項和重驗方法。單張截圖無法證實重整後資料、鍵盤操作或使用者理解度。
+審查不改動受評畫面。</p>
+<h2 id="分工與來源">分工與來源</h2>
+<p>這是由 Agent 閱讀指引執行的能力。設計者提出可觀察的互動及工程限制帶來的取捨。
+產品負責人確認規則，工程團隊決定實作機制，測試設計者規劃驗證案例，
+使用者與產品負責人判斷是否可接受。需要儲存設計時另依專案的文件與寫入規則。</p>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ui-ux-designer/SKILL.md">Skill 入口</a>與<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ui-ux-designer/skill-package.yaml">套件宣告</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ui-ux-designer/references/design.md">設計</a>與<a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ui-ux-designer/references/review.md">審查</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ui-ux-designer/references/trade-offs.md">報修旅程的設計取捨</a></li>
+</ul>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

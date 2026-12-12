@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+      <title>ai-context-init 使用說明 | AI Collaboration Framework </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="ai-context-init 使用說明 | AI Collaboration Framework ">
+      
+      
+      <link rel="icon" href="../../mark.svg">
+      <link rel="stylesheet" href="../../public/docfx.min.css">
+      <link rel="stylesheet" href="../../public/main.css">
+      <meta name="docfx:navrel" content="../../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="本頁內容">
+      <meta name="loc:searchResultsCount" content="「{query}」的搜尋結果共 {count} 筆">
+      <meta name="loc:searchNoResults" content="找不到與「{query}」相符的內容">
+      <meta name="loc:tocFilter" content="篩選標題">
+      <meta name="loc:nextArticle" content="下一篇">
+      <meta name="loc:prevArticle" content="上一篇">
+      <meta name="loc:themeLight" content="淺色">
+      <meta name="loc:themeDark" content="深色">
+      <meta name="loc:themeAuto" content="跟隨系統">
+      <meta name="loc:changeTheme" content="切換主題">
+      <meta name="loc:copy" content="複製">
+      <meta name="loc:downloadPdf" content="下載 PDF">
+
+      <script type="module" src="./../../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../../index.html">
+            <img id="logo" class="svg" src="../../mark.svg" alt="AICF">
+            AICF
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="搜尋手冊" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="ai-context-init-使用說明">ai-context-init 使用說明</h1>
+
+<p><a href="index.html">回 Skill 目錄</a> · <a href="../installation.html">安裝</a> · <a href="../knowledge-packages.html">知識選配</a></p>
+<p>本頁對應 <code>ai-context-init@0.2.7</code>；實際操作仍以已安裝 metadata 為準。
+RC4 的舊資源不會因來源手冊更新就取得這次入門擴充。</p>
+<h2 id="目的與完成點">目的與完成點</h2>
+<p>這個 skill 協助團隊建立最小可用的 AI 協作起點：知道專案在做什麼、
+可以修改什麼、依據在哪裡、如何驗證，以及如何開始下一個有限任務。</p>
+<p>入口、必要背景與規則、實際指令狀態及下一步指引可理解後，初始化就結束。
+未知事實可以明確保留；不會接著執行第一個開發任務或持續管理專案。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>用途</th>
+<th>界線</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>initialize</code></td>
+<td>辨識既有內容，補齊缺少的協作入口、基線、背景引用及起步指引</td>
+<td>不制定產品策略、不設計完整團隊制度、不覆寫既有規則</td>
+</tr>
+<tr>
+<td><code>refresh</code></td>
+<td>更新指定文件中的事實、指令、連結與導覽</td>
+<td>不因新版範本而重設政策、產品範圍、文件責任或 precedence</td>
+</tr>
+</tbody>
+</table>
+<p>這是指令型 skill，沒有同名 CLI，也不是 framework 安裝器。Agent 使用
+已授權的一般檔案工具完成文件工作；不需要工程知識包或其他 skill。</p>
+<h2 id="安裝與開始">安裝與開始</h2>
+<p>可只選 <code>ai-context-init</code>，或選 <code>project-initialization@0.1.0</code> preset。
+這個 preset 選取 init 與 Codex／Claude adapters，knowledge 為空。
+Preset 版本與其中 skill 的版本是不同欄位，請查實際 catalog。
+使用 prefixed 命名時，runtime 名稱為 <code>aicf-ai-context-init</code>。</p>
+<p>安裝只放入方法與範本，不自動建立根目錄文件。先完成
+<a href="../installation.html">安裝與 inspect</a>，再向 agent 指定初始化。</p>
+<pre><code class="lang-text">請用已安裝的 ai-context-init initialize，為 &lt;專案絕對路徑&gt; 建立最小協作起點。
+可修改根目錄 AGENTS.md、必要的 runtime 入口與專案文件；不得改應用程式碼、
+CI、Git 歷史、安裝選擇或 managed framework 檔案。
+先沿用現有產品說明、CONTRIBUTING、架構與規則，不建立重複權威。
+在缺少時補上協作基線與第一次任務指南；產品目的只能取自我提供的資料或
+已有文件，未知處明確標示。完成後回報檔案、引入的起始條款與實際檢查。
+這次不執行第一次開發任務，也不提交或推送 Git。
+</code></pre>
+<p>已有明確初始化授權時，不需要每份文件再確認一次；真正無法由證據解決的
+產品或權威決策才交回適合的 owner。只要求 root entry 時，也不會強迫建立
+整組 <code>.dev</code> 文件。</p>
+<h2 id="提供的入門資源">提供的入門資源</h2>
+<table>
+<thead>
+<tr>
+<th>資源</th>
+<th>如何使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>產品背景範本</td>
+<td>整理目的、使用者、範圍／非目標、系統邊界、限制與目前階段；已有等效 README／PRD 就引用它</td>
+</tr>
+<tr>
+<td>協作基線範本</td>
+<td>提供可改寫採用的工作意圖、授權、完成證據、適度審查／紀錄、委派／成本與反思條款</td>
+</tr>
+<tr>
+<td>第一次任務指南</td>
+<td>依真實檔案改寫「只讀理解功能」及「完成已指定的小修改」兩個例子；不自動啟動任務</td>
+</tr>
+<tr>
+<td>根目錄與導覽範本</td>
+<td>保留必要的工作邊界，指出何時讀取哪些實際文件；連結存在不代表 runtime 已載入</td>
+</tr>
+<tr>
+<td>可選技術盤點</td>
+<td><code>project-config.template.yaml</code> 記錄技術事實、命令與文件位置；不重複整份產品背景，也不是 framework 設定契約</td>
+</tr>
+</tbody>
+</table>
+<p>沒有既有慣例時，可以選擇以下布局；不會為了符合範例建立空資料夾：</p>
+<pre><code class="lang-text">AGENTS.md
+.dev/
+  README.MD
+  project-context.md
+  project-config.yaml                 # 有需要才建立
+  standards/ai-collaboration.md
+  guides/first-task.md
+</code></pre>
+<p>已有 <code>CONTRIBUTING.md</code>、<code>docs/product-overview.md</code> 或其他布局時，沿用原位置。
+沒有 .NET 或工程知識選擇，不會加入其特定規範。沒有安裝 specialist 時，
+指南不能假裝它存在，也不會為了範例自動安裝。</p>
+<h2 id="責任分工與維護">責任分工與維護</h2>
+<ul>
+<li>init 可以寫下已有證據的產品背景；需要制定產品方向、範圍或驗收時，
+交給產品 owner 與選定的需求／規格工作。</li>
+<li>init 可以補上缺少的協作起始條款；改變既有制度或解決政策衝突時，
+交給專案維護 owner，<code>ai-context-governance</code> 是已安裝時可選的路由。</li>
+<li>init 提供第一次任務指引；實作、審查與開發階段協調由後續另行選定的
+任務負責。這些責任分工不會增加必裝 skill 或強制工作流程。</li>
+<li>重複 initialize 會檢查缺口；不會重新套版。refresh 保留客製規則、
+註解、語言與既有決策。新版模板值得採納的差異可另提維護建議。</li>
+<li>初始化產出的文件由目標專案擁有。Framework 更新或移除 init 不會自動
+覆寫或刪除它們；不要把它們加入 managed package inventory。</li>
+</ul>
+<pre><code class="lang-text">請用 ai-context-init refresh，只更新 AGENTS.md 的專案事實區及
+&lt;既有導覽文件&gt; 的指令與連結。以目前 repository 的檔案為證據，
+保留產品範圍、協作規則、客製區段與歷史。不要套用新版範本重寫文件。
+</code></pre>
+<p>文件中的授權與成本條款是行為指引，不是 sandbox 或計費限制器。
+初始化完成、套件安裝成功、runtime 載入及 agent 實際遵守規則，仍是不同證據。</p>
+<h2 id="framework-更新後">Framework 更新後</h2>
+<p>refresh 核對實際 project 設定位置與用途，更新既有入口及索引的導覽。
+starter 新增的模型政策或協作條文差異，交給現有維護 owner／governance
+處理；不以重跑 initialize 自動採納。根目錄只導向已採納政策，模型對照
+留在該政策。不存在或未採納的資源不可產生有效連結或規範宣稱。
+操作結果分別列出事實刷新、待維護條文、保留的刻意差異及未解決決策。
+完整原地更新順序見<a href="../installation.html#%E5%8D%87%E7%89%88%E5%BE%8C%E7%9A%84%E5%8D%94%E4%BD%9C%E5%85%A5%E5%8F%A3%E5%B0%8D%E9%BD%8A">安裝指引</a>。</p>
+<h2 id="權威參考">權威參考</h2>
+<ul>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/SKILL.md">Skill 入口</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/skill-package.yaml">版本、操作與資源宣告</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/references/initialize.md">初始化與 refresh 方法</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/references/project-structure.md">專案結構與文件分工</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/templates/project-context.md">產品背景範本</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/templates/ai-collaboration.md">協作基線範本</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/templates/first-task.md">第一次任務指南範本</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/templates/public-root/AGENTS.md">AGENTS 範本</a></li>
+<li><a href="https://github.com/YuChia-Wei/ai-collaboration-framework/blob/main/src/skills/ai-context-init/templates/project-config.template.yaml">技術盤點範本</a></li>
+</ul>
+<p>來源連結供核對；實際執行應讀取所安裝套件中的對應資源。</p>
+<h2 id="公開需求內容的強制界線">公開需求內容的強制界線</h2>
+<p>公開 Epic／Feature／User Story／Issue 必須能獨立說明需求與驗收；PR 描述、
+留言與 review 討論適用相同界線，可保留問題、行為變更、驗證／審查結果與
+限制。執行授權與交接必須使用 workflow 機制，不得存入 Issue 或 PR。功能盤點、
+設計討論、相依及已完成／待完成／延後的功能摘要可以保留；產品本身的
+權限或審核行為仍可作為需求。依內容用途判斷，不使用關鍵字黑名單。
+workflow 不可用時如實回報，不能改存 Issue／PR 或宣稱已轉移紀錄。這是來源
+指令契約；不代表現有安裝已升級、模型行為已驗收或已發布套件。</p>
+
+</article>
+
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          AI Collaboration Framework　·　<a href="https://github.com/YuChia-Wei/ai-collaboration-framework">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
