@@ -138,6 +138,11 @@ inspection cannot establish completeness. Reassess assembly changes as a slice.
    guarantees; tolerate behavior-preserving refactors. Inspect affected dependencies for source gaps;
    ask a focused inclusion question before adding unsourced cases/assertions.
    Sourced boundaries need no approval; omit speculation.
+   Prefer the smallest credible native test of the real subject. Never mock
+   that subject or copy its calculation into the expectation. State what a
+   smaller test misses before adding a larger one. A shell can launch native tests.
+   Justify a custom runner or cross-language component wrapper by a concrete
+   limitation. Use dedicated browser or load tools for those behaviors.
 5. Select checks from the actual diff, semantics, direct dependencies and target
    gates. An edit, path, extension, report or SHA alone selects no test; prose
    and whitespace need checks for actual parsing, schema, output or behavior
@@ -148,6 +153,14 @@ inspection cannot establish completeness. Reassess assembly changes as a slice.
 6. Inspect the diff, acceptance coverage and touched radius. Stop dependent work
    for unaccepted wider operations or semantic/architecture decisions; return
    them to the coordination or task owner without unrelated cleanup.
+
+If a regression may escape and a mutation check is authorized, isolate one
+wrong change. Compare clean and altered runs. If both pass, check the fixture,
+oracle and assertions before adding protection. Repeat the pair after repairs,
+verify restoration and keep the mutant out of delivery. Missing tests or
+tools prove no detection.
+For selected guidance use `member:references/mutation-testing.md` for survivors
+or `member:testing/mutation-testing.md` for tool reports under the allowed binding.
 
 Revise conditional validation as edits reveal or remove impacts; confirm
 necessity before execution and required evidence afterward. Bug reproduction,

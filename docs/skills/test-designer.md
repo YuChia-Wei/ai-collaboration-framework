@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.4.25`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.4.26`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -36,11 +36,15 @@
 
 ## 知識
 
-可選兩個 binding：`engineering-common@0.4.4`（`design`,`review`，依當前 allowlist 選讀）與 `dotnet@0.3.10`（依當前 allowlist 選讀）。缺失只會使這些專門準則不可用，通用情境設計仍可完成。
+可選兩個 binding：`engineering-common@0.4.5`（`design`,`review`，依當前 allowlist 選讀）與 `dotnet@0.3.11`（依當前 allowlist 選讀）。缺失只會使這些專門準則不可用，通用情境設計仍可完成。
 
 需要釐清規則、例子與未決問題時，選讀 BDD 方法；明確要求 Gherkin 輸出或
 審查時，才選讀 Gherkin 表述指引。只探索需求可先交付問題與暫定例子，
 不必強制產生 `.feature`、驗收通過聲明或完整作者流程。Story 保持其作者責任，正式測試規格由本 skill 的 design 操作負責，方法知識不授予核准需求或實作的權限。
+
+想確認案例能否攔截特定錯誤時，先描述錯誤如何影響可觀察結果、需要哪些前置資料，
+再指定能判斷差異的斷言。參考[兩個變異驗證範例](../knowledge-packages.md#如何驗證測試判別力)。
+測試設計可提出預測，執行紀錄才說明實際結果。
 
 ## 開始使用
 
@@ -58,8 +62,9 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### common-test-design
 
-`engineering-common@0.4.4`；操作：`design`、`review`。
+`engineering-common@0.4.5`；操作：`design`、`review`。
 
+- `member:references/mutation-testing.md`
 - `engineering-rule-catalog`
 - `member:bdd/README.md`
 - `member:bdd/discovery.md`
@@ -73,16 +78,17 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### dotnet-test-design
 
-`dotnet@0.3.10`；操作：`design`、`review`。
+`dotnet@0.3.11`；操作：`design`、`review`。
 
 - `engineering-rule-catalog`
 - `member:references/policy-rationale.md`
 - `member:testing/gherkin-feature-storage.md`
 - `member:testing/test-spec-guide.md`
 - `member:testing/test-scenario-review.md`
+- `member:testing/mutation-testing.md`
 - `member:testing/test-standards.md`
 
-兩份 .NET 指引各由所選 operation 與適用 binding 限定，保留 `dotnet-backend` technology profile。
+各份 .NET 指引由所選 operation 與適用 binding 限定，保留 `dotnet-backend` technology profile。
 共通 `bdd/architecture-boundaries.md` 可獨立選讀，也須符合自己的 binding；
 讀到文件連結不會自動取得其他資源或套件的讀取資格。允許讀取不等於採用規則。
 

@@ -195,10 +195,18 @@ prior results remain attached to their original subject.
 Look for a fault the case would miss. Challenge a live claim supported only by
 a mock, a form claim tested by hand-built HTTP, or an expectation computed by
 the subject. Check state and effects after rejection. Ask which real interaction
-requires an expensive boundary. A native runner can still exercise too much.
-Check a custom component harness has a concrete constraint, while allowing
+requires an expensive boundary. Changing runner language alone leaves the
+boundary intact. Check a cross-language component wrapper or custom harness
+has a concrete constraint, while allowing native tests launched by shell and
 purpose-built browser/load tools. Confirm any claimed Red was discovered and
 failed for behavior before the same case went green.
+
+An empty starting history can hide a destructive refusal. Check that fixtures
+make the claimed fault observable. For mutation evidence compare the selected
+change, clean baseline, failing assertion and restoration. Flag unexamined
+survivors, missing cases and timeouts presented as assertion failures.
+Keep review read-only. For selected guidance use `member:references/mutation-testing.md`
+for diagnosis or `member:testing/mutation-testing.md` for tool results.
 
 Compare tests with observable behavior and contracts: relevant assertions, failure
 cases, isolation, boundary inputs and gaps. Follow helpers and step definitions into

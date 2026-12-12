@@ -25,7 +25,7 @@ profiles:
 components:
 - kind: knowledge
   id: dotnet
-  version: 0.3.10
+  version: 0.3.11
   source: src/knowledge/dotnet
   metadata: content-package.yaml
   members:
@@ -95,6 +95,8 @@ components:
     destination: .ai/core/knowledge/dotnet/testing/domain-contract-examples.md
   - source: testing/gherkin-feature-storage.md
     destination: .ai/core/knowledge/dotnet/testing/gherkin-feature-storage.md
+  - source: testing/mutation-testing.md
+    destination: .ai/core/knowledge/dotnet/testing/mutation-testing.md
   - source: testing/profile-based-testing.md
     destination: .ai/core/knowledge/dotnet/testing/profile-based-testing.md
   - source: testing/reconstruction-and-projector-cases.md
@@ -149,7 +151,7 @@ components:
     destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/templates/provider-selection.template.yaml
 - kind: knowledge
   id: engineering-common
-  version: 0.4.4
+  version: 0.4.5
   source: src/knowledge/engineering-common
   metadata: content-package.yaml
   members:
@@ -227,6 +229,8 @@ components:
     destination: .ai/core/knowledge/engineering-common/references/TECHNOLOGY-SELECTION-POLICY.md
   - source: references/TEST-DESIGN-HANDOFF-CONTRACT.md
     destination: .ai/core/knowledge/engineering-common/references/TEST-DESIGN-HANDOFF-CONTRACT.md
+  - source: references/mutation-testing.md
+    destination: .ai/core/knowledge/engineering-common/references/mutation-testing.md
 - kind: knowledge
   id: problem-frames
   version: 0.1.0
@@ -342,7 +346,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.25
+  version: 0.2.26
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -372,7 +376,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
-  version: 0.1.18
+  version: 0.1.19
 - id: engineering-policy
   source: src/skills/engineering-policy
   metadata: skill-package.yaml
@@ -424,7 +428,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/local-change-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.24
+  version: 0.2.25
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -496,7 +500,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/requirement-author/skill-package.yaml
   kind: skill
-  version: 0.2.9
+  version: 0.2.10
 - id: slice-implementer
   source: src/skills/slice-implementer
   metadata: skill-package.yaml
@@ -520,7 +524,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/slice-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.24
+  version: 0.2.25
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -536,7 +540,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-architect/skill-package.yaml
   kind: skill
-  version: 0.1.17
+  version: 0.1.18
 - id: software-development-orchestrator
   source: src/skills/software-development-orchestrator
   metadata: skill-package.yaml
@@ -580,7 +584,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/spec-author/skill-package.yaml
   kind: skill
-  version: 0.3.11
+  version: 0.3.12
 - id: spec-compliance-validator
   source: src/skills/spec-compliance-validator
   metadata: skill-package.yaml
@@ -614,10 +618,10 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.25
+  version: 0.4.26
 - kind: skill
   id: user-story-author
-  version: 0.2.5
+  version: 0.2.6
   source: src/skills/user-story-author
   metadata: skill-package.yaml
   members:

@@ -172,12 +172,22 @@ reason, the same case passing, then the post-refactor rerun. Already green is
 regression evidence. Missing files, environment failure and zero discovery
 cannot establish Red. Prefer target-native test facilities. Use cross-language
 component wrappers or custom runners only for a specific accepted limitation.
-Use purpose-built browser or load tools for the relevant interaction.
+Launching native tests from a shell is ordinary orchestration. Select browser
+or load tools for their real interaction. Explain what a smaller test misses
+before repeating a partition at a wider boundary.
 Commit one reviewable behavior with its tests or a genuine test-first step.
 When authorized, check the complete planned message and each resulting tree
 under adopted policy. Never rearrange history to imply TDD.
 Preserve mandatory gates, accepted cases, security and release obligations;
 changing accepted requirements needs their owner's decision.
+
+For an authorized mutation experiment, isolate one wrong transition. Compare
+clean and altered runs of the same history. Trace the failed assertion or
+explain survival, strengthen missing protection and repeat the pair. Verify
+restoration and exclude the mutant from delivery. Distinguish a failed check
+from a missing tool or an undiscovered test. Under the applicable binding
+select `member:references/mutation-testing.md` for diagnosis or
+`member:testing/mutation-testing.md` for tool reports.
 
 Large integration, E2E, usability, full installation/upgrade and high-cost AI
 checks need an affected boundary or explicit user/accepted requirement, not a

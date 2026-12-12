@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.2.9`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.2.10`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -30,7 +30,7 @@
 可明選 `problem-frames@0.1.0` 作為非規範方法參考；不會自動安裝，缺少時
 普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見[選配與讀取](../knowledge-packages.md#明選-problem-frames-方法)。
 
-metadata 4 宣告 optional `engineering-common@0.4.4`。`explore` 可選 collaborative-discovery、BDD discovery、DDD domain-discovery；`draft`／`normalize` 可選 BDD discovery/formulation 與 DDD domain-discovery。只讀任務需要的資源，依 references/knowledge.md 驗證 lock、hash、allowlist 與 authority。缺少時揭露 unavailable，不偷讀 source，也不強制先 explore。
+metadata 4 宣告 optional `engineering-common@0.4.5`。`explore` 可選 collaborative-discovery、BDD discovery、DDD domain-discovery；`draft`／`normalize` 可選 BDD discovery/formulation 與 DDD domain-discovery。只讀任務需要的資源，依 references/knowledge.md 驗證 lock、hash、allowlist 與 authority。缺少時揭露 unavailable，不偷讀 source，也不強制先 explore。
 
 ## 開始使用
 
@@ -50,7 +50,7 @@ binding 的 selector 限制。明選 Problem Frames 導引可依該 protocol 使
 
 ### common-requirement-authoring
 
-`engineering-common@0.4.4`；操作：`draft`、`normalize`。
+`engineering-common@0.4.5`；操作：`draft`、`normalize`。
 
 - `member:bdd/discovery.md`
 - `member:bdd/formulation.md`
@@ -58,7 +58,7 @@ binding 的 selector 限制。明選 Problem Frames 導引可依該 protocol 使
 
 ### common-requirement-exploration
 
-`engineering-common@0.4.4`；操作：`explore`。
+`engineering-common@0.4.5`；操作：`explore`。
 
 - `member:bdd/discovery.md`
 - `member:ddd/domain-discovery.md`

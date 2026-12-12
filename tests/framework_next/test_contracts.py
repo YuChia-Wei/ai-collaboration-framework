@@ -312,8 +312,41 @@ class ArchitectureSplitSelectionTests(unittest.TestCase):
                 self.assertEqual(result["binding_observations"], [{"binding": binding,
                                  "status": "available", "semantic_applicability": "target-owned"}])
 
+    def test_mutation_guides_resolve_only_for_selected_knowledge_and_consumer_operation(self):
+        consumers = (
+            ("test-designer", "test-design", "design"),
+            ("test-designer", "test-design", "review"),
+            ("local-change-implementer", "local-change", "implement"),
+            ("slice-implementer", "implementation", "implement"),
+            ("code-reviewer", "review", "review"),
+        )
+        common = "engineering-common"
+        guides = (
+            (common, "member:references/mutation-testing.md", (common,), None),
+            ("dotnet", "member:testing/mutation-testing.md", (common, "dotnet"), "dotnet-backend"),
+        )
+        for owner, capability, operation in consumers:
+            consumer = self.parent_catalog.packages[("skill", owner)]
+            for package, resource, knowledge, profile in guides:
+                with self.subTest(owner=owner, operation=operation, package=package):
+                    consumption = next(row for row in consumer.metadata["knowledge_consumption"]
+                                       if row["package"] == package and operation in row["operations"])
+                    self.assertIn(resource, consumption["resources"])
+                    self.assertEqual(consumption["requirement"], "optional")
+                    selection = self.desired((owner,), knowledge=knowledge[:-1])
+                    omitted = catalog.resolve_selection(self.parent_catalog, selection)
+                    self.assertTrue(any(item.get("consumption") == consumption["id"]
+                                        for item in omitted["unavailable"]))
+                    binding = self.binding(capability, operation, (resource,))
+                    binding["package"] = package
+                    binding["selector"]["technology_profile"] = profile
+                    selection = self.desired((owner,), knowledge=knowledge, bindings=(binding,))
+                    observed = catalog.resolve_selection(self.parent_catalog, selection)
+                    self.assertEqual(observed["binding_observations"][0]["status"], "available")
+
     def test_test_designer_guides_require_selected_package_operation_and_profile(self):
         guides = ("member:testing/gherkin-feature-storage.md",
+                  "member:testing/mutation-testing.md",
                   "member:testing/test-spec-guide.md")
         consumer = self.parent_catalog.packages[("skill", "test-designer")]
         absent = catalog.resolve_selection(self.parent_catalog, self.desired(("test-designer",)))
