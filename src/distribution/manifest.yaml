@@ -373,6 +373,22 @@ components:
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
   version: 0.1.17
+- id: engineering-policy
+  source: src/skills/engineering-policy
+  metadata: skill-package.yaml
+  members:
+  - source: SKILL.md
+    destination: .ai/core/skills/engineering-policy/SKILL.md
+  - source: references/operations.md
+    destination: .ai/core/skills/engineering-policy/references/operations.md
+  - source: skill-package.yaml
+    destination: .ai/core/skills/engineering-policy/skill-package.yaml
+  - source: tools/defaults.json
+    destination: .ai/core/skills/engineering-policy/tools/defaults.json
+  - source: tools/policy.py
+    destination: .ai/core/skills/engineering-policy/tools/policy.py
+  kind: skill
+  version: 0.1.0
 - id: lesson-author
   source: src/skills/lesson-author
   metadata: skill-package.yaml
