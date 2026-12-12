@@ -19,7 +19,7 @@ RC4 的舊目錄、固定版本連結與實測邊界保留於 [RC4 安裝說明]
    如何分開安裝與採用規則，以及不安裝知識時可做什麼。
 3. [各 skill 使用說明](skills/README.md)：來源 catalog 的 skill 選讀表、操作、輸入、
    產出、範例與限制。
-4. [工具型 skills 共通設定](tool-skills.md)：五個 record／CBF 工具的設定、
+4. [工具型 skills 共通設定](tool-skills.md)：四個 record／CBF 工具的設定、
    `explain` request、生命週期與 provider 邊界。
 5. [初始化協作起點](skills/ai-context-init.md)：沿用既有背景與規則，補齊入口、
    可採用的協作基線與第一次任務指引。
@@ -46,6 +46,8 @@ GitHub Issue 流程及執行紀錄，不會因為使用此 framework 就變成�
 | 只要一項能力 | 明確列出該 skill；必要相依項由 selection contract 檢查 |
 | 系統規格、產品情境與驗證設計 | `spec-author` 編寫一般契約與具體歷程；`test-designer` 補驗證設計，正式 Test Spec 按需選用 |
 | 一般需求、設計、實作、審查 | 選需要的 skills；可不安裝工程或 .NET 知識 |
+| 設計或審查桌面與行動瀏覽器的操作流程 | 明選 [ui-ux-designer](skills/ui-ux-designer.md)，規劃使用旅程、互動狀態與驗收方式 |
+| 檢查 Git 提交訊息、檔案與工具能力 | 明選 [engineering-policy](skills/engineering-policy.md)，再由團隊決定採用哪些檢查 |
 | 要共通工程方法、命名／測試／審查等參考 | 另外選 `engineering-common` |
 | 要配套 .NET 後端架構、實作、範例與規範 | 選 `dotnet`，並滿足它對 `engineering-common` 的必要相依 |
 | 要用 Problem Frames 方法釐清世界／機器邊界 | 明選獨立知識包 `problem-frames`，不需要 CBF 工具 |
@@ -66,8 +68,8 @@ Preset 是選擇的起點，名稱不保證包含所有你需要的項目。
   寫入、發 PR、合併或發布。已給出的明確授權應沿用，不必逐步重問。
 - **知識與規則採用分開。** 知識檔存在可以提供參考；要宣稱套用規範，還需要
   專案選定的 binding、適用條件與 authority。未安裝的專業覆蓋應明確標示。
-- **查自己的安裝。** 此來源庫自己只安裝 17 個 skills、沒有知識套件，
-  不代表發行 catalog 只有 17 個，也不代表你的專案應採相同選擇。
+- **查自己的安裝。** [來源庫的安裝選擇](../.ai/project/installation.json)僅供參考。
+  請依專案需求選配，並用安裝 lock 核對實際版本。
 - **保留專案資料。** `.ai/core/` 與 runtime entries 由 installer 管理；
   `.ai/project/` 與專案工作紀錄由專案擁有。更新前先閱讀 plan 中的增刪內容。
 

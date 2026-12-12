@@ -100,7 +100,7 @@ $ExplainRequest = @{
 
 若 `explain` 回報選定目錄不存在，先依專案授權建立實際需要的目錄，再重新讀取。
 特別是 CBF 的 store、write roots 與所有 ancestors 必須已存在；不要假設工具會補齊。
-以上五份 JSON 是最小設定讀取範例，沒有包含建立 record 所需的完整業務內容。
+以上四份 JSON 是最小設定讀取範例，沒有包含建立 record 所需的完整業務內容。
 
 ## 自訂設定範例
 

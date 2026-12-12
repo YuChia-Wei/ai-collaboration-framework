@@ -1,14 +1,14 @@
-# 工程政策與跨入口重構的候選發行說明
+# 工程政策與跨入口重構升級指南
 
 [安裝手冊](installation.md) · [團隊採用與命令](skills/engineering-policy.md) · [技能目錄](skills/README.md)
 
-本頁說明工程政策與技能交接的候選變更。發行範圍與版號另行規劃。請以手上套件的 catalog、engine pin、來源提交與 lock 判斷實際能力。
+本頁以 v0.25.0 的來源內容說明工程政策與技能交接的變更。請以手上套件的 catalog、engine pin、來源提交與 lock 判斷實際能力。
 
 ## 這一版帶來什麼
 
 團隊可以單獨安裝 `engineering-policy@0.1.2`，查看 Git 預設、在提交前檢查完整訊息、逐筆找出缺失的專案和測試入口，或依當次工作區證據判斷可用操作。預設不改任何現有規則、hook 或帳戶設定。
 
-十項技能補強從初始化到驗收的交接。`dotnet@0.3.10` 補充 Rider、Roslyn、索引與 SDK 的選用邊界。未選知識包時，仍可依團隊規定核對可用操作、建置與測試。ArchPrecept 只提供已選規則在該次分析輸入上的結果。
+十項技能補強從初始化到驗收的交接。`dotnet@0.3.11` 說明 Rider、Roslyn、索引與 SDK 的選用邊界，並提供選用的 [Stryker.NET 變異測試實例](../src/knowledge/dotnet/testing/mutation-testing.md)。未選知識包時，仍可依團隊規定核對可用操作、建置與測試。ArchPrecept 只提供已選規則在該次分析輸入上的結果。
 
 ## 用一次程序集整併理解判斷方式
 
