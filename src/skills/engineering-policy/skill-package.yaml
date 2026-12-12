@@ -1,0 +1,51 @@
+metadata_version: 5
+id: engineering-policy
+version: 0.1.2
+delivery_status: implemented
+entrypoint: SKILL.md
+dependencies:
+  required: []
+  optional: []
+runtime:
+- id: python
+  version: '>=3.11,<4'
+  for_operations: [inspect, check, resolve]
+  on_missing: unavailable
+- id: git
+  requirement: Git CLI for repository history and worktree identity
+  for_operations: [check, resolve]
+  on_missing: unavailable
+configuration: null
+artifact_roles: []
+resources:
+  references: [references/operations.md]
+  schemas: []
+  templates: []
+  tools:
+  - id: policy-cli
+    owner: engineering-policy
+    implementation_status: implemented
+    entrypoint: tools/policy.py
+    operation_contract: references/operations.md
+    operations: [inspect, check, resolve]
+    support_files: [tools/defaults.json]
+operations:
+- id: inspect
+  execution: tool
+  tool: policy-cli
+  inputs: [Optional explicit team decision]
+  outputs: [Defaults and effective policy with provenance]
+  implementation_status: implemented
+- id: check
+  execution: tool
+  tool: policy-cli
+  inputs: [Team decision and Git root and exact subject]
+  outputs: [Per-message and per-tree findings]
+  implementation_status: implemented
+- id: resolve
+  execution: tool
+  tool: policy-cli
+  inputs: [Team decision and operation and current observations]
+  outputs: [Applicable providers or reasons for absence]
+  implementation_status: implemented
+knowledge_consumption: []

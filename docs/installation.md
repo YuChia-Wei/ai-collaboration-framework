@@ -296,7 +296,7 @@ knowledge 或 adapter，改用完整 JSON selection，勿以 preset 名稱猜測
 | --- | --- | --- |
 | `engineering-common` | `0.4.4` | 無 |
 | `problem-frames` | `0.1.0` | 無；明選方法包，沒有 CBF 工具 |
-| `dotnet` | `0.3.9` | 必須同時選 `engineering-common@0.4.4` |
+| `dotnet` | `0.3.10` | 必須同時選 `engineering-common@0.4.4` |
 
 舊 `dotnet-backend` selection 不會自動 alias 到 `dotnet`。升級前請依
 [知識套件遷移說明](knowledge-packages.md#從-dotnet-backend-遷移到-dotnet)
@@ -604,6 +604,12 @@ v0.20.1 修正舊 adapter template 的相容性驗證，保留原始 digest 比�
 原始 SHA-256 執行 `recover finish`，完成路徑改寫和鎖定資料更新。
 
 取消選擇或卸載某個 skill/knowledge 同樣沒有單獨 `uninstall` 命令：建立不含該 component 的新 selection，再用 plan 審閱 `remove` delta。若要撤除 runtime skill entry，任何未知的 discovery 子樹、未受舊 inventory 擁有的檔案或漂移都會造成 conflict，不應以手動遞迴刪除繞過它。`reinstall-framework.py` 是另一條 Git-backed breaking reinstall 路徑，要求完整 quiescence、乾淨 Git baseline、明確 cleanup/preservation pins 與可恢復的 content；它不是一般 upgrade 或 deselect 的替代方案。
+
+### 工程政策與主機切換
+
+若所選 catalog 含 [engineering-policy](skills/engineering-policy.md)，可獨立選配。
+沿用團隊原有決策與拒用設定，另比對版本、摘要與覆寫。每次切換工作樹或主機都要
+重新確認所需能力。參閱[候選發行說明與升級案例](engineering-policy-upgrade.md)。
 
 ### 升級後整合公開需求規則
 
@@ -987,7 +993,7 @@ inspect／plan／apply 流程審閱並移除其 managed core 與 runtime entries
 專案既有 work-item records、客製設定和未知檔案不得因此刪除；套件移除不等於資料遷移。
 保留原 lock、舊 engine 和 recovery 資料，依實際 plan 處理 managed drift。
 
-目前來源的 `software-development-orchestrator@0.5.4` 提供空白／實驗性 issue-control／project
+目前來源的 `software-development-orchestrator@0.5.5` 提供空白／實驗性 issue-control／project
 自有 route 三種[設定](skills/software-development-orchestrator.md)。新的 issue-control
 skill 尚未提供，不會預設安裝；選取不可用 route 會明確停止。需要既有本機 backlog
 工具的專案應在升級前安排其資料及操作承接，不能假設新 skill 已可替代。

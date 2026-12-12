@@ -87,6 +87,12 @@ Leave the subject unchanged. Finish review before a separately authorized
 
 ## Assess the reasoning and selected expression
 
+For each important claim check the specific fault caught, independent expected
+result, actual entry sequence and state after refusal. Identify what the case
+cannot establish. Question an expensive boundary without a required interaction,
+a non-native component harness without a facility gap, or a mock standing in for
+the real subject. Changing runner language alone does not narrow the boundary.
+
 | Criterion | Inspect for |
 | --- | --- |
 | Source authority | Agreed, proposed, observed and unknown behavior stay distinct; no invented approval or requirement |

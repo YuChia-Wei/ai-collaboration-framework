@@ -25,7 +25,7 @@ profiles:
 components:
 - kind: knowledge
   id: dotnet
-  version: 0.3.9
+  version: 0.3.10
   source: src/knowledge/dotnet
   metadata: content-package.yaml
   members:
@@ -297,7 +297,7 @@ components:
   version: 0.1.4
 - kind: skill
   id: ai-context-init
-  version: 0.2.6
+  version: 0.2.7
   source: src/skills/ai-context-init
   metadata: skill-package.yaml
   members:
@@ -342,7 +342,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.24
+  version: 0.2.25
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -354,7 +354,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/diagnostic-analyst/skill-package.yaml
   kind: skill
-  version: 0.1.0
+  version: 0.1.1
 - id: domain-model-designer
   source: src/skills/domain-model-designer
   metadata: skill-package.yaml
@@ -372,7 +372,23 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
-  version: 0.1.17
+  version: 0.1.18
+- id: engineering-policy
+  source: src/skills/engineering-policy
+  metadata: skill-package.yaml
+  members:
+  - source: SKILL.md
+    destination: .ai/core/skills/engineering-policy/SKILL.md
+  - source: references/operations.md
+    destination: .ai/core/skills/engineering-policy/references/operations.md
+  - source: skill-package.yaml
+    destination: .ai/core/skills/engineering-policy/skill-package.yaml
+  - source: tools/defaults.json
+    destination: .ai/core/skills/engineering-policy/tools/defaults.json
+  - source: tools/policy.py
+    destination: .ai/core/skills/engineering-policy/tools/policy.py
+  kind: skill
+  version: 0.1.2
 - id: lesson-author
   source: src/skills/lesson-author
   metadata: skill-package.yaml
@@ -408,7 +424,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/local-change-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.23
+  version: 0.2.24
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -504,7 +520,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/slice-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.23
+  version: 0.2.24
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -520,7 +536,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-architect/skill-package.yaml
   kind: skill
-  version: 0.1.16
+  version: 0.1.17
 - id: software-development-orchestrator
   source: src/skills/software-development-orchestrator
   metadata: skill-package.yaml
@@ -538,7 +554,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-development-orchestrator/skill-package.yaml
   kind: skill
-  version: 0.5.4
+  version: 0.5.5
 - id: spec-author
   source: src/skills/spec-author
   metadata: skill-package.yaml
@@ -582,7 +598,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/spec-compliance-validator/skill-package.yaml
   kind: skill
-  version: 0.1.1
+  version: 0.1.2
 - id: test-designer
   source: src/skills/test-designer
   metadata: skill-package.yaml
@@ -598,7 +614,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.24
+  version: 0.4.25
 - kind: skill
   id: user-story-author
   version: 0.2.5
