@@ -25,8 +25,8 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 | 套件 | 內容與適用範圍 | 相依與限制 |
 | --- | --- | --- |
 | `problem-frames@0.1.0` | Problem Frames 方法、世界／機器／現象與證據界線、原創跨系統非同步案例 | 無相依，可單獨選取；不是 CBF 工具或專案規範 |
-| `engineering-common@0.4.4` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
-| `dotnet@0.3.10` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 59 個檔案 | 必要相依為 `engineering-common@0.4.4`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
+| `engineering-common@0.4.5` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
+| `dotnet@0.3.11` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 60 個檔案 | 必要相依為 `engineering-common@0.4.5`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
 
 `.NET` 套件包含 EF Core、Dapper、PostgreSQL、Wolverine、RabbitMQ、Kafka、
 Outbox、Event Sourcing 等參考，不會因此替專案選定所有技術。
@@ -56,6 +56,22 @@ IDE 與 generation bundle 依操作需要選用。兩個實作 skills 的通用�
 `implementation-guidance.md`。Codex／Claude 可依 `implement` 操作按需讀取該短指引，
 再透過 installed-resource protocol 讀取它指向的 `tooling/development-tools.md` 等資源。
 來源驗證不等於實際任務試行或目標安裝完成。
+
+## 如何驗證測試判別力
+
+先說出一個可能寫錯的條件，以及哪個可觀察結果應該改變。設計者可先指出
+缺口，實作者在獲准的隔離副本比較正確與錯誤的實作，審查者再核對失敗原因。
+即使沒有安裝知識包，仍可依專案規則進行這些判斷。
+
+| 需要回答的問題 | 可以選讀的資源 |
+| --- | --- |
+| 過期改名會清空舊回條，為什麼測試還通過？ | [共通變異驗證方法](../src/knowledge/engineering-common/references/mutation-testing.md)示範如何準備非空歷史，區分測試資料、斷言與預期來源的問題。 |
+| 日期判斷少了等號，哪一個測試抓得到？ | [.NET 限定範圍的 Stryker.NET 實例](../src/knowledge/dotnet/testing/mutation-testing.md)示範如何從 JSON 找到同一個變異，再核對失敗的資料列。 |
+
+例如既有期間從 12 月 28 日開始，前一期結束於 27 日可接受、29 日應拒絕。
+這兩筆都無法區分 `開始日 <= 結束日` 與 `開始日 < 結束日`。加上 28 日當天，
+檢查拒絕及修訂值不變，才能驗證這個邊界。若工具沒有產生該變異，保留
+未驗證的結論。專案自行選用工具、排除範圍與門檻，安裝知識包不會啟動掃描。
 
 ## 從 dotnet-backend 遷移到 dotnet
 
@@ -136,7 +152,7 @@ knowledge 選擇與 binding 的 `package` 欄位，保留 `technology_profile: d
 allowlist 不能單獨授權採用規則，套件存在也不代表資源適用於所有操作。
 
 以下是 metadata 明確宣告的 optional consumption；版本分別是
-`engineering-common@0.4.4`、`dotnet@0.3.10` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
+`engineering-common@0.4.5`、`dotnet@0.3.11` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
 這不是實際已採用的 target binding 數，也不是執行過的檢查數。
 
 | Skill／操作 | 缺少 `engineering-common` | 缺少 `dotnet` | 缺少 `problem-frames` | 仍可做的工作 |
@@ -150,6 +166,10 @@ allowlist 不能單獨授權採用規則，套件存在也不代表資源適用�
 | [spec-author](skills/spec-author.md) draft/normalize | BDD formulation、DDD discovery/tactical 與 authoring boundary 不可用 | 無直接 .NET binding | `draft`／`normalize` 的明選 Problem Frames 方法不可用 | 依 accepted design 表達系統契約與例子 |
 | [local-change-implementer](skills/local-change-implementer.md) `implement` | 共通工程 catalog 覆蓋不可用 | .NET catalog、aggregate／repository／test／use-case 規範覆蓋不可用 | 無直接 consumption | 依接受的行為與技術，完成局部修改及直接檢查 |
 | [slice-implementer](skills/slice-implementer.md) `implement` | 共通工程 catalog、一般與 GWT 測試交接準則不可用 | .NET catalog、DbC、aggregate／repository／test／交易訊息／use-case 規範覆蓋不可用 | 無直接 consumption | 依已接受架構與情境，實作一個行為 slice |
+
+對 test-designer、code-reviewer 與兩個 implementer 而言，省略共通包會少了
+存活原因分析與回條實例，省略 .NET 包會少了 Stryker.NET 報告判讀實例。
+四者仍可依已確認的規則判斷一個具體錯誤能否被測試發現。
 
 未列於上表的 skills 沒有直接宣告上述三包的 knowledge consumption；這不表示任務無需
 目標專案的領域、規則、事實或其他所選能力。
@@ -307,7 +327,7 @@ skill／sub-agent 分類與外部 AI 回饋方法。入口是
 [原創非同步案例](../src/knowledge/problem-frames/examples/dispatch-confirmation.md)
 區別送出、等待、外部確認／拒絕，並示範外部保證改變時如何回到需求決定。
 
-`requirement-author@0.2.9` 的 explore/draft/normalize 與 `spec-author@0.3.11`
+`requirement-author@0.2.10` 的 explore/draft/normalize 與 `spec-author@0.3.12`
 的 draft/normalize 允許選讀此包。選包後的 `guidance.md` 會配置到各 skill 的
 `references/knowledge/problem-frames/guidance.md`；驗證 index 後，可不新增
 binding 地讀短導引及其指向的空 rule_ids 非規範 method/example。沿用既有

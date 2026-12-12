@@ -12,6 +12,8 @@ its expected-value source. Unknowns and conflicting sources stay explicit.
 Carry the concrete fault caught, state and side effects after refusal and
 what remains unproved. Preserve entry identity and timing. A direct HTTP call
 cannot demonstrate form submission, nor a mocked store an actual transaction.
+When testing preservation, include prior data whose loss would be visible.
+Keep any predicted mutation failure separate from an observed test result.
 A local scenario ID may be created when no source ID exists; do not invent an AC.
 
 Use a shared implementation for equivalent example rows only when stable row

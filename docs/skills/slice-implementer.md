@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.2.24`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.2.25`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -22,7 +22,7 @@
 
 ## 知識
 
-可選 `engineering-common@0.4.4`（3 項）與 `dotnet@0.3.10`（依當前 allowlist 選讀）binding；未裝時 generic/common slice 仍能執行，但不能自稱 .NET 專門設計/交易/測試涵蓋。
+可選 `engineering-common@0.4.5`（依當前 allowlist 選讀）與 `dotnet@0.3.11`（依當前 allowlist 選讀）binding；未裝時 generic/common slice 仍能執行，但不能自稱 .NET 專門設計/交易/測試涵蓋。
 
 將既有驗證計畫視為初步安排，實作期間依實際差異校正條件式檢查，執行前確認必要性。
 修改完成後確認驗收證據齊備；必要 gate 與已接受驗收不得自行取消。
@@ -48,15 +48,16 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### common-implementation
 
-`engineering-common@0.4.4`；操作：`implement`。
+`engineering-common@0.4.5`；操作：`implement`。
 
+- `member:references/mutation-testing.md`
 - `engineering-rule-catalog`
 - `member:references/GWT-TEST-HANDOFF-CONTRACT.md`
 - `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md`
 
 ### dotnet-implementation
 
-`dotnet@0.3.10`；操作：`implement`。
+`dotnet@0.3.11`；操作：`implement`。
 
 - `engineering-rule-catalog`
 - `member:application-types/web-api/controller-standards.md`
@@ -66,6 +67,7 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 - `member:integration/messaging/transactional-messaging-standards.md`
 - `member:integration/persistence/repository-standards.md`
 - `member:references/policy-rationale.md`
+- `member:testing/mutation-testing.md`
 - `member:testing/test-standards.md`
 - `member:tooling/development-tools.md`
 - `member:tooling/generation/README.md`

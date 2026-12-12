@@ -77,9 +77,12 @@ Within the verified task-selected allowlist, select only what the task needs:
   target-selected formal artifact, its product-knowledge boundaries or migration.
 - Gherkin files: use .NET `member:testing/gherkin-feature-storage.md` when
   target `.feature` enablement or storage is in scope.
+- Mutation evidence: select common `member:references/mutation-testing.md`
+  for survivor analysis or .NET `member:testing/mutation-testing.md` for a
+  scoped tool example.
 
 Select each .NET guide independently only when its own saved binding and
-selectors match; neither guide requires the other or the common boundary guide.
+selectors match. The common boundary guide is optional.
 Do not load every BDD topic because a task mentions tests, or require BDD first.
 A technical test request with complete sources can proceed directly without
 reading the BDD index or any BDD resource.
@@ -125,6 +128,10 @@ what meaning was retained, and unresolved gaps; do not claim new execution.
    cases or gaps. Retain source/case IDs; local IDs must not impersonate ACs.
 2. Identify the subject, observable outcomes and concrete failure each case
    detects. Distinct failures, including boundary errors on shared paths, justify cases.
+   For a risky guard, name a plausible wrong change and the assertion that
+   should fail. Check that the data distinguish it: equality at a cutoff, or
+   existing receipts before a refusal that could erase them. Hand off the
+   prediction and limits. A mutation run is optional unless required by the target.
 3. Bind each assertion to an independent source. Missing or conflicting oracles
    stay unresolved. Cover all contract-required fields, not inferred guarantees.
 4. Select sourced partitions, boundaries and failures; reuse adequate checks.
