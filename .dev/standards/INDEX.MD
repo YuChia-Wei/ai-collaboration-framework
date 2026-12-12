@@ -15,6 +15,8 @@ installed content in `.ai/core`. Load only the applicable policy.
   scope, formatting before validation, and optional completion-hook boundaries.
 - [Context boundary](AI-CONTEXT-BOUNDARY.md), [language](AI-CONTEXT-LANGUAGE-POLICY.md)
   and [source ownership](AI-CONTEXT-OWNERSHIP.md).
+- [Downstream feedback](AI-CONTEXT-OWNERSHIP.md#downstream-feedback) and decisions
+  about the scope and maintenance of reusable knowledge.
 - [Source work authority](SOURCE-WORK-MANAGEMENT-AUTHORITY.md) and its
   [configuration](SOURCE-WORK-MANAGEMENT-AUTHORITY.yaml).
 - [GitHub work management](GITHUB-WORK-MANAGEMENT-POLICY.yaml) and

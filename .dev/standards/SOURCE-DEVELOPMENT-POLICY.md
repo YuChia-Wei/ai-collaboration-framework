@@ -184,6 +184,10 @@ rather than repeated status polling.
 
 ## Maintain the effective rule, not a stack of exceptions
 
+When a downstream report prompts a proposed framework change, use the
+[feedback criteria](AI-CONTEXT-OWNERSHIP.md#downstream-feedback) to decide
+whether a source change is warranted and which resource owns it.
+
 For an authorized rule change, delete or replace obsolete, duplicate and
 contradictory instructions at their owner. Keep one coherent effective body;
 do not leave stale operational steps beneath an added priority disclaimer.
