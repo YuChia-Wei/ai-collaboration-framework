@@ -21,10 +21,10 @@
 
 [0.21.0](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.21.0) 已有領域與架構分工，[0.23.0](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.23.0) 加入獨立 .NET 工具，[0.23.1](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.23.1) 調整模型選擇。[0.24.0](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.24.0) 是本庫自用安裝與情境說明基準。[0.24.1](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.24.1) 補領域行為，[0.24.2](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.24.2) 對應 f9fe9f5，含編排與選配 ArchPrecept 0.2.0。main 再有 [PR #681](https://github.com/YuChia-Wei/ai-collaboration-framework/pull/681)、[PR #683](https://github.com/YuChia-Wei/ai-collaboration-framework/pull/683)。自用安裝未因此取得新版領域與審查指引。
 
-## 候選迭代與驗收順序
+## 開發迭代與驗收順序
 
-新增選配能力，建議下一條次版本線 0.25.0。以下為可共同回退的產品候選，未配置正式發行或承諾日期。
+工程政策與技能交接可共同回退。以下依功能相依性安排驗收，發行範圍與版號另行規劃。
 
-1. **0.25.0-rc.1** 先 P01，再平行核對 P02 與 P03，兩者就緒才驗 P04。A 要求離線單代理與明確失敗，B 要求同團隊設定在不同主機不互寫。以舊版升級、拒用、合成提交及能力正反例驗收。
-2. **0.25.0-rc.2** 整合可獨立設計的 P05、P06。以 P02、P04、P06 為 P07 前提，按階段執行 P08。A 用一般模型無提醒案例確認成本與自主行為，B 在不同工作樹、IDE、CI 逐一比對證據。缺失的實機結果不得升格。
-3. **0.25.0 正式候選** 以實際待交付內容重核必要缺口、升級及復原、文件與適用審查，對未取得的 A/B、P08 證據保留限制，另依發行決策處理。計畫與本機候選不能證明正式發行。
+1. **政策與檢查器** 先 P01，再平行核對 P02 與 P03，兩者就緒才驗 P04。A 要求離線單代理與明確失敗，B 要求同團隊設定在不同主機不互寫。以舊版升級、拒用、合成提交及能力正反例驗收。
+2. **跨技能與下游驗收** 整合可獨立設計的 P05、P06。以 P02、P04、P06 為 P07 前提，按階段執行 P08。A 用一般模型無提醒案例確認成本與自主行為，B 在不同工作樹、IDE、CI 逐一比對證據。缺失的實機結果不得升格。
+3. **發行前核對** 以實際待交付內容重核必要缺口、升級及復原、文件與適用審查，對未取得的 A/B、P08 證據保留限制，另依發行決策處理。計畫與本機候選不能證明正式發行。
