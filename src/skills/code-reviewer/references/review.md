@@ -61,6 +61,12 @@ authorizes a destination; no new record family or implicit config write.
 
 ## Establish the subject and authority
 
+For a structural change compare references, project membership and diagnostics
+on both sides. Check the adopted operation, worktree, solution, index coverage
+and permission before relying on provider evidence. Missing mandatory evidence
+stays open. Tool counts, analyzer loading and IDE inspection do not prove a
+build or preserved behavior. Check changed Git references in each relevant tree.
+
 Identify the requested files or diff, its base and reviewed revision when available,
 and any uncommitted content. Record included and excluded scope, intended behavior,
 acceptance criteria and relevant target decisions. When there is no Git revision,
@@ -185,6 +191,14 @@ revision and recheck condition; new revisions keep their own conclusions while
 prior results remain attached to their original subject.
 
 ## Evaluate tests and other evidence
+
+Look for a fault the case would miss. Challenge a live claim supported only by
+a mock, a form claim tested by hand-built HTTP, or an expectation computed by
+the subject. Check state and effects after rejection. Ask which real interaction
+requires an expensive boundary. A native runner can still exercise too much.
+Check a custom component harness has a concrete constraint, while allowing
+purpose-built browser/load tools. Confirm any claimed Red was discovered and
+failed for behavior before the same case went green.
 
 Compare tests with observable behavior and contracts: relevant assertions, failure
 cases, isolation, boundary inputs and gaps. Follow helpers and step definitions into

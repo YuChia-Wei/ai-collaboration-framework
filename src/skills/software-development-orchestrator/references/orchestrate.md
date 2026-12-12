@@ -43,6 +43,21 @@ migrate items, change their provider references or grant permission.
 
 ## Resolve capabilities and sequence stages
 
+For affected operations resolve team requirements first. If adopted, use
+engineering-policy with the team's explicit decision. Required means stop
+dependent work without an eligible match. Prefer a verified preferred route,
+use optional ones only for a concrete need and never run disabled routes.
+Local preferences can order approved alternatives only. Ignore them in CI.
+Probe the current worktree, revision, solution, operation and permissions anew
+after edits, upgrades or host changes. Stale or empty indexes prove no absence.
+For docs alone, avoid IDE setup. Keep required build and test gates independent.
+
+Start with one capable everyday model and bounded context. Reuse verified
+facts until affected. On quota exhaustion, missing models or restricted
+services, continue deterministic work and explicitly allowed alternatives.
+Retain required independent checks. Escalate only for a named unresolved risk
+within approved cost and data boundaries. Retry after a relevant change only.
+
 Plan only the stages needed to reach the accepted outcome. For each, identify
 its goal, inputs, output, owner, dependencies, check and pending decision. Already
 accepted requirements, designs and specs are inputs; do not repeat their authoring
@@ -161,6 +176,14 @@ and acceptance criteria separately from the author's work.
 Delegate when required or when an isolated assignment offers a concrete benefit,
 such as investigating two independent upgrade paths in parallel. For a delegated
 assignment, follow the [worker selection and handoff instructions](delegation.md).
+
+Before splitting, assign one integrator and owners for shared solutions,
+packages, assembly wiring, contracts, acceptance scripts, CI and Git. Isolate
+writers. Agree on handoff checks and integration order. Check each proposed
+commit against its own tree for references, projects and runnable test entries.
+At significant milestones restore cleanly and build or run affected tests.
+Verify the integrated tip against all required gates. Keep worker, commit,
+tip and hosted results distinct even when a later change repairs the tip.
 
 Review the stage result against the stage criteria before
 dependent work. Preserve domain findings and uncertainty; an aggregate summary

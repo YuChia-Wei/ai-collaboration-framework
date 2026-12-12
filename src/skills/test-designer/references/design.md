@@ -156,6 +156,30 @@ leaves required claims blocked/not executable; isolated checks can establish
 only their own claims, not replace required integration. Use the smallest credible
 fixture, and never mock the subject being verified.
 
+For a larger boundary name the necessary real interaction and what the smaller
+one misses. Prefer target-native discovery and assertions for components.
+Justify custom or cross-language harnesses by a concrete facility gap.
+Shell invocation of a native runner and purpose-built browser or load tools
+are ordinary choices for those jobs. Avoid repeating a partition at every layer.
+
+Use short inline examples unless a table, executable Gherkin or separate spec
+earns its upkeep. Pass the fault, actual sequence, independent expectation,
+post-rejection observations and blind spot to implementation. For example:
+
+- Submit the real form and read back via API to detect a misbound field.
+  Hand-built HTTP bypasses the form. Switch from A to B with equal revisions,
+  delay A's response or return 503. Verify identity as well as revision,
+  no write to B and no false success. Read both states after failure.
+- For a per-task limit of 32 pending blockers count a bidirectional link once.
+  At 31 add the 32nd, replay it, reject a distinct 33rd without mutation,
+  resolve one and retry. Another task retains its own capacity.
+- For recovery (FT-X05) restore to a separate physical database with the
+  source still online. Then stop and remove the disposable source, prove old
+  credentials fail and new ones continue writing to the restored database.
+  Concurrent first publication (FT-X06) and interrupted first publication
+  (FT-X07) instead require shared storage and no visible partial data.
+  Exercise the race and interruption separately. Neither proves recovery.
+
 ## State fixtures and operation histories
 
 Prioritize histories sharing mutable data, whose order changes outcomes, or with

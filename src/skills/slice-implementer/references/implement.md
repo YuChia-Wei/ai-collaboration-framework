@@ -128,6 +128,16 @@ not erased by a common-method result.
 
 ## Implement and check
 
+Resolve adopted tool and Git requirements before editing. For broad renames,
+moves or consolidation capture inbound references and diagnostics first.
+Verify actual worktree, solution, SDK, fresh index, permission and exact
+operation. Prefer supported semantic refactoring. Rename alone cannot combine
+projects. Use an allowed equivalent or stop the affected operation. Recheck
+references, project and package wiring, dependency direction, discovery and
+diagnostics afterward. Run required builds and behavior checks separately.
+Preserve shared fact ownership, revision conflicts and independent receipts
+even inside one assembly. Explain any changed enforcement mechanism.
+
 1. Inspect only the paths, contracts and immediate dependencies needed for the
    accepted goal. Trace acceptance to the relevant implementation boundary.
 2. Check that responsibility, domain language, module/aggregate boundaries,
@@ -157,6 +167,15 @@ not erased by a common-method result.
 Revise conditional validation as edits reveal or remove impacts; confirm
 necessity before execution and required evidence afterward. Bug reproduction,
 TDD and incremental checks may run before or during edits for a concrete purpose.
+If TDD adds value, capture the actual discovered case failing for the intended
+reason, the same case passing, then the post-refactor rerun. Already green is
+regression evidence. Missing files, environment failure and zero discovery
+cannot establish Red. Prefer target-native test facilities. Use cross-language
+component wrappers or custom runners only for a specific accepted limitation.
+Use purpose-built browser or load tools for the relevant interaction.
+Commit one reviewable behavior with its tests or a genuine test-first step.
+When authorized, check the complete planned message and each resulting tree
+under adopted policy. Never rearrange history to imply TDD.
 Preserve mandatory gates, accepted cases, security and release obligations;
 changing accepted requirements needs their owner's decision.
 

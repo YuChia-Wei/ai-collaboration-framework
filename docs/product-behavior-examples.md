@@ -238,7 +238,7 @@ optional allowlist，供 design/review 選讀正式 Test Spec、Gherkin 儲存�
 [spec-author metadata](../src/skills/spec-author/skill-package.yaml) 可選 engineering-common@0.4.4
 與獨立的 problem-frames@0.1.0 方法包；
 [test-designer metadata](../src/skills/test-designer/skill-package.yaml) 選用 engineering-common@0.4.4、
-dotnet@0.3.9。實際讀取仍受套件、operation、binding 與 profile 限定，連結不是讀取授權，
+dotnet@0.3.10。實際讀取仍受套件、operation、binding 與 profile 限定，連結不是讀取授權，
 allowlist 也不是必讀清單或規則採用。
 
 現有 GWT／一般交接與 validator 已能承接這類場景，不必增加技能、固定檔名、Gherkin 或

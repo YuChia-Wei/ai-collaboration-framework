@@ -1,6 +1,6 @@
 content_package_version: 1
 id: dotnet
-version: 0.3.9
+version: 0.3.10
 entrypoint: README.md
 members:
 - path: README.md
