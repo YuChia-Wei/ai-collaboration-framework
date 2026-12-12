@@ -32,7 +32,7 @@ knowledge 選 <空清單或明選 engineering-common、dotnet、problem-frames>�
 
 ## 1. 先取得並驗證已發布封存檔
 
-需具備 Python 3.10 以上與既有的 PyYAML 6.x。引擎以 `python -I -B` 執行；`-I` 會隔離目前工作目錄、使用者 site 與 `PYTHONPATH`，`-B` 禁止建立 `.pyc`。請先在要使用的 venv 中確認 `import yaml` 可用且主版本為 6。
+以下以 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0) ZIP 的 README 為準，請準備 Python 3.11 以上及 PyYAML 6.x。引擎以 `python -I -B` 執行；`-I` 會隔離目前工作目錄、使用者 site 與 `PYTHONPATH`，`-B` 禁止建立 `.pyc`。請先在要使用的 venv 中確認 `import yaml` 可用且主版本為 6。
 
 下面完整範例使用 PowerShell 7（Windows）、Python 3.13 與短路徑；不需要 .NET SDK、
 Docker 或本來源庫 checkout。要執行 record 型 skill 工具時，另依其手冊安裝
@@ -40,7 +40,9 @@ Docker 或本來源庫 checkout。要執行 record 型 skill 工具時，另依�
 [公開 Release 頁面](https://github.com/YuChia-Wei/ai-collaboration-framework/releases)
 手動下載相同檔案。
 
-可使用現有相容 Python；若另外建立 venv，先選擇尚未存在、可寫的目錄：
+請在同一個 PowerShell 工作階段依序操作，讓後續步驟沿用已驗證的路徑。
+已有相容環境時，將 `$PythonExe` 設為該環境的 Python 絕對路徑，直接檢查版本。
+若另外建立 venv，先選擇尚未存在、可寫的目錄。
 
 ```powershell
 py -3.13 -m venv C:\aicf\venv
@@ -55,17 +57,26 @@ if ($LASTEXITCODE -ne 0) { throw '隔離 Python 無法載入依賴' }
 以下凡是 `python -I -B`，若使用此 venv，請寫成 `& $PythonExe -I -B`。
 不用啟用 venv 或修改 PowerShell execution policy。
 
+已有 `uv` 管理的環境時，將 `$PythonExe` 指向該環境的 Python，先檢查套件位置。
+如果隔離模式能載入正確版本，就可略過建立環境和安裝套件的步驟。
+
+```powershell
+uv pip show --python $PythonExe PyYAML
+& $PythonExe -I -B -c 'import sys,yaml; print(sys.executable, yaml.__version__, yaml.__file__); sys.exit(yaml.__version__.split(".")[0] != "6")'
+if ($LASTEXITCODE -ne 0) { throw '請先確認這個 Python 環境有 PyYAML 6.x' }
+```
+
 以下以 GitHub CLI 下載已選公開版本的 manifest，再下載其精確檔名。使用新的
 短路徑保留這次產物，不覆蓋舊下載。先確認 Release 的來源、tag 與發布者符合
 你的選擇；checksum 比對證明位元組一致，不代表 target 或 agent 驗收。
 
 ```powershell
-$ReleaseTag = 'v0.21.0' # 使用此公開版本的完整套件；不要與 RC4 舊入口混用。
-$ReleaseRoot = 'C:\aicf\v0210'
-$ReleaseText = gh release view $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework --json tagName,isDraft
+$ReleaseTag = 'v0.25.0'
+$ReleaseRoot = 'C:\aicf\v0250'
+$ReleaseText = gh release view $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework --json tagName,isDraft,isPrerelease
 if ($LASTEXITCODE -ne 0) { throw '所選公開 Release 尚不可用；停止下載與安裝' }
 $Release = $ReleaseText | ConvertFrom-Json
-if ($Release.isDraft -or $Release.tagName -ne $ReleaseTag) { throw 'Release identity 不符' }
+if ($Release.isDraft -or $Release.isPrerelease -or $Release.tagName -cne $ReleaseTag) { throw '請確認正式版本與標籤' }
 New-Item -ItemType Directory -Path $ReleaseRoot -ErrorAction Stop | Out-Null
 gh release download $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework --pattern 'release-manifest.json' --dir $ReleaseRoot
 if ($LASTEXITCODE -ne 0) { throw 'Manifest 下載失敗；保留本次目錄' }
@@ -97,8 +108,8 @@ Local snapshot 的來源 SHA、版本標籤與證據另行核對，不會因本�
 
 ### .NET generation
 
-只有實際包含 `generation/` 的封存檔才提供原生 .NET 範本與 snippet 工具；
-上方舊版下載範例不保證包含此目錄。完成該成品的下載與校驗後，可另行安裝至
+v0.25.0 的 Framework ZIP 在 `generation/` 提供 .NET 範本、SnippetTool 與格式化腳本。
+只安裝協作技能時可直接跳到[目錄規則](#2-目錄與工作目錄規則)。需要 .NET 工具時，可另行安裝至
 既有專案。以下 `$PackageRoot` 是已解壓成品，`$ProjectRoot` 請填入既有專案的
 實體絕對路徑（不可經過 symlink／junction）：
 
@@ -108,7 +119,7 @@ $GenerationInstaller = Join-Path $PackageRoot 'generation/install-generation.py'
 if (!(Test-Path -LiteralPath $GenerationInstaller -PathType Leaf)) {
   throw '此成品沒有 generation 工具；請核對所選版本內容'
 }
-python -I -B $GenerationInstaller --project $ProjectRoot
+& $PythonExe -I -B $GenerationInstaller --project $ProjectRoot
 if ($LASTEXITCODE -ne 0) { throw '生成工具安裝未完成；請依 JSON 診斷處理' }
 ```
 
@@ -172,7 +183,7 @@ C# 語意重構工具 `RefactorTool` 採 Windows x64 framework-dependent 單檔�
 
 所有 CLI 路徑都必須使用既有的絕對直接目錄，且 `project`、`engine`、`candidate`、`scratch`、`staging`、`recovery` 彼此不能重疊或互為父子。`scratch` 與 `staging` 唯一可共用同一個目錄。不可將 output/scratch 放回來源工作樹或 catalog 下。
 
-Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路徑上限，並檢查操作時的暫存與復原路徑；這不只適用於 Windows。`.NET` 知識包的最長檔名會讓深層暫存根目錄超出此限制；建議把封存、candidate、scratch、staging 與 recovery 放在短根目錄，例如 `C:\aicf\v020`，而不是使用很深的使用者暫存資料夾。可從 plan 的 `path_budget` 讀回估算；這是輸入路徑預檢，不是內容相依性錯誤。
+Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路徑上限，並檢查操作時的暫存與復原路徑；這不只適用於 Windows。`.NET` 知識包的最長檔名會讓深層暫存根目錄超出此限制；建議把封存、candidate、scratch、staging 與 recovery 放在短根目錄，例如 `C:\aicf\v0250`，而不是使用很深的使用者暫存資料夾。可從 plan 的 `path_budget` 讀回估算；這是輸入路徑預檢，不是內容相依性錯誤。
 
 各階段責任、根角色與中間布局的計算方式，見[路徑預算與拒絕處理](path-budgets.md)。
 超限診斷指出階段、根角色、實際 UTF-16 計量及下一步；復原仍須保留原 operation
@@ -229,7 +240,8 @@ $Desired = [ordered]@{
   skills = @('ai-context-init'); knowledge = @(); adapters = @('claude','codex')
   bindings = @(); skill_naming = 'original'
 }
-$Selection = 'C:\aicf\v020\selection.json'
+$Selection = Join-Path $ReleaseRoot 'selection.json'
+if (Test-Path -LiteralPath $Selection) { throw '請選擇新的 selection 檔名，保留既有選擇' }
 [IO.File]::WriteAllText($Selection, ($Desired | ConvertTo-Json -Depth 100), [Text.UTF8Encoding]::new($false))
 ```
 
@@ -247,7 +259,7 @@ metadata，應以 selection 與實際 runtime entry 名稱核對，不能只看 
 修改 `skills` 為你要的 canonical IDs；[skill 目錄](skills/README.md)
 可逐一挑選。只用 Claude 時填 `"adapters": ["claude"]`，兩者都用填
 `["claude", "codex"]`；這裡是 JSON 欄位內容，不是 YAML selection 範例。
-只裝一個 skill 並不需要先裝 orchestrator 或其他 skills。
+多數技能可獨立安裝。若技能宣告必要相依，須一併選取，例如 `workflow-board-experimental` 需要 `workflow-records`。
 
 目前來源的 `problem-frame-author` 是 **Experimental，明確選配**；下列所有
 presets 都不預選它，`complete` 也不代表全選實驗性技能。已發行／RC 成品
@@ -351,34 +363,37 @@ consumer `package`、`consumption`、缺少的 resource IDs `missing` 與 `statu
 
 ## 5. 僅組裝候選子集
 
-以下命令只讀取已釘選 catalog、selection 與 engine pin，並把新的 immutable subset 寫入空的 output/scratch 父目錄。它不寫入專案，因此可用來審閱所選 skill、knowledge、runtime entry 與 metadata。`$Selection` 是上一節 JSON；`$OutputRoot` 和 `$ScratchRoot` 須預先建立、絕對且互不重疊。
+沿用第 1 節的 `$PackageRoot`、`$ReleaseRoot` 和 `$PythonExe`。手動選擇時另需第 3 節寫好的 `$Selection`。
+先執行下面的共用設定，再選 **A 或 B 其中一種**。每次組裝都要使用新的空目錄，且不能與專案、引擎或 catalog 重疊。
 
 ```powershell
-$CatalogRoot = "$PackageRoot\catalog"
-$EngineRoot = "$PackageRoot\engine"
-$Selection = 'C:\aicf\v020\selection.json'
-$OutputRoot = 'C:\aicf\v020\candidate-output'
-$ScratchRoot = 'C:\aicf\v020\candidate-scratch'
-New-Item -ItemType Directory -Path $OutputRoot, $ScratchRoot -ErrorAction Stop
-python -I -B "$EngineRoot\src\tools\derive-subset.py" `
-  --catalog-root $CatalogRoot `
-  --catalog-identity $CatalogIdentity `
-  --selection $Selection `
-  --engine-pin "$PackageRoot\engine-pin.json" `
-  --output-root $OutputRoot `
-  --scratch-root $ScratchRoot
+$CatalogRoot = Join-Path $PackageRoot 'catalog'
+$EngineRoot = Join-Path $PackageRoot 'engine'
+$CatalogIdentity = (Get-Content "$CatalogRoot\metadata\build.json" -Raw | ConvertFrom-Json).identity
+$OutputRoot = Join-Path $ReleaseRoot 'candidate-output'
+$ScratchRoot = Join-Path $ReleaseRoot 'candidate-scratch'
+New-Item -ItemType Directory -Path $OutputRoot, $ScratchRoot -ErrorAction Stop | Out-Null
+$DeriveTool = Join-Path $EngineRoot 'src\tools\derive-subset.py'
+$CommonArgs = @(
+  '--catalog-root', $CatalogRoot, '--catalog-identity', $CatalogIdentity,
+  '--engine-pin', "$PackageRoot\engine-pin.json",
+  '--output-root', $OutputRoot, '--scratch-root', $ScratchRoot
+)
 ```
 
-或以 preset 組裝：
-
-兩種命令擇一。每次新組裝使用新的空 output/scratch 根，保留前次結果供比對。
+**A．使用自己的選擇檔**。這會保留檔案指定的技能、轉接器與命名方式。
 
 ```powershell
-python -I -B "$EngineRoot\src\tools\derive-subset.py" `
-  --catalog-root $CatalogRoot --catalog-identity $CatalogIdentity `
-  --preset project-initialization --preset-version 0.1.0 --skill-naming original `
-  --engine-pin "$PackageRoot\engine-pin.json" `
-  --output-root $OutputRoot --scratch-root $ScratchRoot
+& $PythonExe -I -B $DeriveTool @CommonArgs --selection $Selection
+if ($LASTEXITCODE -ne 0) { throw '子集組裝失敗，請先處理診斷' }
+```
+
+**B．使用現成組合**。以下範例只選初始化技能，提供 Codex 及 Claude 入口。
+若要用 Codex 評估與維護既有規範，可將組合改為 `context-maintenance`，在此版同為 `0.1.0`。
+
+```powershell
+& $PythonExe -I -B $DeriveTool @CommonArgs --preset project-initialization --preset-version 0.1.0 --skill-naming original
+if ($LASTEXITCODE -ne 0) { throw '請檢查該版 catalog 中的組合 ID 與版本' }
 ```
 
 組裝成功只表示所選資源已實體產生；`installation` 與 `behavioral_validation`
@@ -438,8 +453,9 @@ rule IDs，`authorities` 必須提供目標採納文件的相對 `path`、實際
 `engine/src/tools/maintain_framework.py` 是固定的 JSON stdin API：沒有命令列選項，只有 `inspect`、`plan`、`apply`、`recover` 四個 operation。呼叫形式如下；request 必須含 `api_version: 2`、`operation`、`project_root`、`engine_root` 與完整 `engine` pin（`engine-pin.json` 的內容）。
 
 ```powershell
-Get-Content -Raw C:\aicf\v020\request.json |
-  python -I -B "$PackageRoot\engine\src\tools\maintain_framework.py"
+# 已有完整 request.json 時才使用此呼叫方式。下方新專案教學會自行建立請求。
+Get-Content -Raw (Join-Path $ReleaseRoot 'request.json') |
+  & $PythonExe -I -B "$PackageRoot\engine\src\tools\maintain_framework.py"
 ```
 
 下列是 PowerShell 7 的完整教學範例。先在**全新且空白**的暫存專案使用它，確認目標擁有者的 selection、candidate 與 maintenance 宣告都正確後，才以相同 `inspect → plan → apply → inspect` 順序處理既有專案。範例從實際 derive 產物的 `metadata/build.json` 讀取 candidate identity，而不是手動抄寫它；`engine-pin.json` 本身就是 `engine` 物件，不能再取 `.engine`。
@@ -447,14 +463,13 @@ Get-Content -Raw C:\aicf\v020\request.json |
 ```powershell
 # 此範例故意使用一個新的空目錄；不要把它指向既有 consumer 專案。
 $TutorialRoot = "C:\aicf\t-" + [guid]::NewGuid().ToString('N').Substring(0,8)
-$PackageRoot = 'C:\aicf\v020\package'                 # 已驗證 SHA-256 的對應 archive 解壓目錄
+# 沿用前面校驗過的 $PackageRoot、$PythonExe 和第 5 節的輸出目錄。
 $EngineRoot = Join-Path $PackageRoot 'engine'
-$CandidateOutputRoot = 'C:\aicf\v020\candidate-output'              # derive-subset 的輸出根目錄
+$CandidateOutputRoot = $OutputRoot
 $ProjectRoot = Join-Path $TutorialRoot 'project'
 $ScratchRoot = Join-Path $TutorialRoot 'scratch'
 $StagingRoot = Join-Path $TutorialRoot 'staging'
 $RecoveryRoot = Join-Path $TutorialRoot 'recovery'
-$PythonExe = 'C:\aicf\venv\Scripts\python.exe'     # 第 1 節建立的 venv
 
 New-Item -ItemType Directory -Path $ProjectRoot,$ScratchRoot,$StagingRoot,$RecoveryRoot -ErrorAction Stop | Out-Null
 if (@($ProjectRoot,$ScratchRoot,$StagingRoot,$RecoveryRoot | ForEach-Object { Get-ChildItem -LiteralPath $_ -Force }).Count -ne 0) {
@@ -503,8 +518,9 @@ $Plan.plan.maintenance_scope  # Review the exact sorted affected capabilities.
 $Plan.plan.delta              # Review adds/changes/removes before writing.
 $Plan.plan.preserved_unknown  # Preserve this result; do not delete unknown files to force an apply.
 
-# The timestamp is evidence of a fresh human maintenance declaration. It is deliberately not an API field:
-# the closed maintenance object accepts exactly the six fields below.
+# 先確認計畫，再由目標負責人確認受影響的工作階段、工具與外部寫入者都已停用。
+$Answer = Read-Host '已審閱計畫並停用上述範圍的所有使用者與工具？輸入 APPLY 才繼續'
+if ($Answer -cne 'APPLY') { throw '已停在規劃階段，尚未套用' }
 $MaintenanceConfirmedUtc = (Get-Date).ToUniversalTime().ToString('o')
 Write-Host "Maintenance declared at UTC $MaintenanceConfirmedUtc for: $($Plan.plan.maintenance_scope -join ', ')"
 $ApplyRequest = [ordered]@{}
@@ -888,6 +904,8 @@ Git clone 的跨平台攜帶、runtime 自動 discovery 和各工具型 skill �
 
 | 情況 | 處理方式 |
 | --- | --- |
+| `layout-migration-pending` | 獨立目錄搬移尚未完成。保留原計畫，先核對原操作的續作條件 |
+| `layout-receipt-conflict` | 先核對[目錄搬移收據](recovery.md#規劃時遇到舊目錄搬移收據)。即使 inspect 顯示受管內容一致，仍須單獨釐清此衝突 |
 | `invalid-json` | selection/request 使用無 BOM 的 UTF-8 JSON；不傳 YAML、重複 key 或未知欄位 |
 | `project-input-omitted` | 成功 plan 的非阻擋提醒：審閱該 path 的舊 pin 是否刻意撤銷；要保留則補入 protected input 或允許的 project edit 後重新 plan |
 | `dependency-closure` | 依下載 catalog 補齊必要依賴；`.NET` 要明列 common |
@@ -929,6 +947,8 @@ skill 名稱是否加 `aicf-` 前綴，不控制能力啟用與否；是否真�
 初始化產出的專案文件不歸 managed skill 所有，更新／移除套件不重設團隊規則。
 
 ## 升版後的協作入口對齊
+
+若要實際檢查與精簡現有規則，請參考[升級後的操作範例](context-maintenance.md)。
 
 已安裝且一致的 `inspect`，以及成功 `apply`（包括 `unchanged`）會在
 `details.context_follow_up` 回報 `status: review-needed` 與

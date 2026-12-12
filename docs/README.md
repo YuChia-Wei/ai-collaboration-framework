@@ -1,43 +1,37 @@
 # AI Collaboration Framework 使用手冊
 
-本手冊說明 Framework 的能力，包括領域建模與軟體架構、協作入口初始化與
-升版後對齊、專案 skill／sub-agent 管理，以及 `engine/src/tools/` 安裝入口。
-請以所選公開 Release、catalog 與安裝 lock 判定可用能力；
-文件更新不會改變已下載的 ZIP 或既有安裝。
+AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與協作角色。
+你可以只安裝一項技能，例如審查程式碼，也可以讓多個技能接續完成需求、設計與驗證。
+本頁以 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0)
+為操作範例。已安裝的專案請先核對自己的版本與選擇。
 
-手冊位於來源庫的 `docs/`，供使用者閱讀，不屬於下游發佈資源。
-ZIP 沒有內附這組文件。安裝命令只需要已下載的 archive，
-不需要 clone 本來源庫。手冊中的相對 `src/` 連結是來源參考，可能隨分支更新；
-RC4 的舊目錄、固定版本連結與實測邊界保留於 [RC4 安裝說明](installation-rc4.md)，
-不能和新入口混用。實際 skill 指令以已安裝副本為準。
+## 從你的任務開始
 
-## 閱讀順序
+| 我想完成的事 | 先看這裡 | 完成時可以確認 |
+| --- | --- | --- |
+| 第一次試用 | [下載與驗證](installation.md#1-先取得並驗證已發布封存檔) → [組裝候選子集](installation.md#5-僅組裝候選子集) → [空專案教學](installation.md#7-檢查計畫套用與復原) | 看到所選技能的入口，且 `inspect` 回報受管內容一致 |
+| 試做一項開發任務 | [用一張訂單設計兩個邊界測試](first-task.md) | 使用 `test-designer`，用可重算的預期值檢查 Agent 的回答 |
+| 升級既有專案 | [更新選擇與保護輸入](installation.md#既有-managed-安裝的調整) → [工程政策升級說明](engineering-policy-upgrade.md) | 保留所需技能、自訂規則與檔案保護，知道哪些項目有變更 |
+| 建立團隊協作入口 | [初始化指南](skills/ai-context-init.md) | Agent 知道可以改什麼、怎麼驗證、哪些動作需要授權 |
+| 換模型後精簡 AGENTS.md | [評估與改寫範例](context-maintenance.md) | 減少無關的必讀文件，維持原有核准條件 |
+| 處理安裝中斷 | [復原指南](recovery.md) | 能辨識原操作、復原方向與停止條件 |
+| 為既有任務挑選技能 | [依成果選擇技能](skills/README.md#常見選擇) | 找到合適的操作、需要提供的資料與可取得的結果 |
 
-1. [安裝說明](installation.md)：下載、選取 skills／知識／adapter、預檢、
-   安裝、驗證，以及日後調整與復原。
-2. [知識套件與缺少知識的影響](knowledge-packages.md)：哪些能力會減少、
-   如何分開安裝與採用規則，以及不安裝知識時可做什麼。
-3. [各 skill 使用說明](skills/README.md)：來源 catalog 的 skill 選讀表、操作、輸入、
-   產出、範例與限制。
-4. [工具型 skills 共通設定](tool-skills.md)：四個 record／CBF 工具的設定、
-   `explain` request、生命週期與 provider 邊界。
-5. [初始化協作起點](skills/ai-context-init.md)：沿用既有背景與規則，補齊入口、
-   可採用的協作基線與第一次任務指引。
-6. [Sub-agents](sub-agents.md)：六個可選角色、安裝位置、依任務選型與成本邊界。
-7. [自建／客製 skill 管理](skill-management.md)：多檔原稿／投影、
-   三方比較、明確路由與恢復；使用前核對實際 engine 版本。
+## 第一次使用
 
-遇到中斷時使用[精確復原指南](recovery.md)；舊布局需要清除重裝時，另讀
-[破壞性重裝指南](breaking-reinstall.md)。開始操作前，先核對
-[平台與檔案系統支援](installation.md#8-平台與常見問題)。
+以 Windows、PowerShell 7 和空專案為例，準備 Python 3.11 以上與 PyYAML 6.x。
+下載正式版的 Framework ZIP、同名的 `.sha256` 及 `release-manifest.json`。
+只試協作技能時，無須安裝 .NET 或複製來源庫。安裝手冊可照著操作，也可把下面的需求交給 Agent。
 
-這些是使用者文件。可重用 skill 的權威指令仍是所安裝套件的 `SKILL.md`、
-operation reference 與 `skill-package.yaml`。本來源庫的 `.dev/` 政策、
-GitHub Issue 流程及執行紀錄，不會因為使用此 framework 就變成使用者專案的規則。
+```text
+請依 v0.25.0 安裝手冊，在我指定的空專案 <絕對路徑> 試用 project-initialization。
+使用 Codex 和 Claude 入口。先驗證下載檔、列出預計安裝的內容與實際寫入位置。
+這次只產生計畫，在 apply 之前停止。
+```
 
-想讓產品、開發與測試一起讀懂跨功能行為，可從
-[編寫產品行為說明書](product-behavior-manual.md)開始：按業務流程連回一般系統契約
-與具體行為情境，可內嵌或獨立維護；再讀[訂單與舊 Test Spec 示例](product-behavior-examples.md)。
+這個組合包含 `ai-context-init`。確認計畫並完成安裝後，再請 Agent 讀取已安裝的技能，
+依專案現況提出第一份協作入口。若只需要一種轉接器，請用[自訂選擇檔](installation.md#3-檢視-catalog-與選擇規格)。
+已有安裝的專案請使用升級流程，避免用初裝範例取代既有選擇。
 
 ## 先決定要安裝什麼
 
@@ -72,6 +66,22 @@ Preset 是選擇的起點，名稱不保證包含所有你需要的項目。
   請依專案需求選配，並用安裝 lock 核對實際版本。
 - **保留專案資料。** `.ai/core/` 與 runtime entries 由 installer 管理；
   `.ai/project/` 與專案工作紀錄由專案擁有。更新前先閱讀 plan 中的增刪內容。
+
+## 專題指南
+
+- **需求與測試**　從[產品行為說明書](product-behavior-manual.md)串起契約與情境，
+  再看[訂單範例](product-behavior-examples.md)及[訂閱範例](product-behavior-subscription-example.md)。
+- **技能與知識**　查閱[技能目錄](skills/README.md)、[知識套件](knowledge-packages.md)、
+  [工具型技能設定](tool-skills.md)或[自訂技能管理](skill-management.md)。
+- **協作與接續**　選擇[子代理角色](sub-agents.md)、[管理團隊角色](sub-agent-management.md)，
+  或從[工作流程紀錄教學](workflow-records-walkthrough.md)了解如何接續中斷的工作。
+- **.NET 工具**　查看[範本、程式片段、格式化與重構](installation.md#net-generation)的下載方式與平台需求。
+- **安裝疑難**　先查[平台與常見問題](installation.md#8-平台與常見問題)和[路徑長度](path-budgets.md)。
+  只有確認需要清除重裝時才使用[破壞性重裝指南](breaking-reinstall.md)。RC4 使用[獨立的舊版指令](installation-rc4.md)。
+
+手冊位於來源庫 `docs/`，未隨 ZIP 配送。連到 `src/` 的文件會隨來源分支變動，
+實際操作請以所選版本及已安裝的 `SKILL.md`、操作說明與 `skill-package.yaml` 為準。
+來源庫的開發規範與 GitHub 工作流程不會自動套用至使用端。
 
 ## 已知版本邊界
 

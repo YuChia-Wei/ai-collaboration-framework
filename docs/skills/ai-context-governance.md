@@ -22,7 +22,7 @@
 
 ## 範例請求
 
-請將發布指南改為準備發布時才讀，保留獨立發布授權，並確認修改後仍能從根入口找到完整規則。
+請將發布指南改為準備發布時才讀，保留獨立發布授權，並確認修改後仍能從根入口找到完整規則。詳見[改寫與讀回範例](../context-maintenance.md#範例二修改入口並檢查兩條路徑)。
 
 使用 `ai-context-governance propose`，針對 `AGENTS.md` 與專案規則的重複職責提出最小改寫，保留自訂段落，先不要寫入。
 
@@ -45,5 +45,6 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 - [Skill 入口](../../src/skills/ai-context-governance/SKILL.md)
 - [版本、操作、依賴與 runtime metadata](../../src/skills/ai-context-governance/skill-package.yaml)
 - [references/maintenance.md](../../src/skills/ai-context-governance/references/maintenance.md)
+- [精簡既有指令的編輯準則](../../src/skills/ai-context-governance/references/simplification.md)
 
 上述連結方便在來源庫核對；實際使用時應讀取已安裝套件中的相同資源。
