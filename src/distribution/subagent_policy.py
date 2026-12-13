@@ -86,6 +86,14 @@ def defaults():
     return policy
 
 
+def _tier_conflicts(adapter, tiers):
+    by_model = {}
+    for tier, choice in tiers.items():
+        by_model.setdefault(choice['model'], []).append(tier)
+    return [{'adapter': adapter, 'model': model, 'tiers': sorted(names)}
+            for model, names in sorted(by_model.items()) if len(names) > 1]
+
+
 def validate(value):
     require(type(value) is dict and set(value) == {
         'schema_version', 'on_unavailable', 'tasks', 'adapters', 'extensions'}, 'policy fields')
@@ -99,7 +107,6 @@ def validate(value):
     for adapter, tiers in adapters.items():
         allowed_tiers = required_tiers | {'visual'} if version == 2 and adapter == 'codex' else required_tiers
         require(type(tiers) is dict and required_tiers <= set(tiers) <= allowed_tiers, 'tier closure')
-        models = []
         for tier, choice in tiers.items():
             require(type(choice) is dict and set(choice) == {'model', 'effort'}, 'choice fields')
             model, effort = choice['model'], choice['effort']
@@ -111,8 +118,7 @@ def validate(value):
                                else {None, 'low', 'medium', 'high', 'max'}), 'unsupported effort')
             # Custom future IDs require owner classification; known premium families cannot be demoted.
             require(tier == 'premium' or not re.search(r'astra|opus', model, re.I), 'premium model in ordinary tier')
-            models.append(model)
-        require(len(set(models)) == len(tiers), 'tiers must use distinct models')
+        require(not _tier_conflicts(adapter, tiers), 'tiers must use distinct models')
     require(type(value['tasks']) is dict and value['tasks'], 'task mapping required')
     for task, binding in value['tasks'].items():
         require(type(task) is str and re.fullmatch(r'[a-z][a-z0-9-]{0,63}', task), 'task name')
@@ -231,6 +237,14 @@ def plan(project, proposed):
     return _plan(project, inspect(project), proposed)
 
 
+def _check_maintenance(project):
+    # Interrupted installs can protect new inputs before publishing their lock.
+    from . import installation_state as state
+    reader = state._Reader()
+    require(all(reader.locate(Path(project), name) is None for name in state.MARKERS),
+            'installation maintenance active; finish recovery before changing policy')
+
+
 def _check_policy_pin(project, path):
     # A project may have explicitly protected this file as an installation
     # input. The policy writer cannot update that pin or authorize its removal.
@@ -242,6 +256,7 @@ def _check_policy_pin(project, path):
 
 
 def _plan(project, current, proposed):
+    _check_maintenance(project)
     validate(proposed)
     document = {'plan_version': 1, 'project_root': str(Path(project)), 'path': current['path'],
                 'before_sha256': current['sha256'], 'after_sha256': digest(encode(proposed)),
@@ -292,11 +307,17 @@ def migration_plan(project, baseline_id=None):
     for adapter, tiers in latest['adapters'].items():
         consider('/adapters/' + adapter, baseline['adapters'][adapter],
                  proposed['adapters'][adapter], tiers)
+    report = {'baseline_id': baseline_id, 'matching_preset': matched, 'differences': differences}
+    conflicts = [row for adapter, tiers in proposed['adapters'].items()
+                 for row in _tier_conflicts(adapter, tiers)]
+    if conflicts:
+        return {**report, 'outcome': 'conflict', 'changed': False, 'conflicts': conflicts,
+                'next_action': 'Review conflicting tiers and submit a complete policy with plan.'}
     # Bind the candidate to the same raw bytes used for the comparison. A
     # second inspect here could accidentally bless a concurrent replacement.
     result = (_plan(project, current, proposed) if proposed != local else
               {'outcome': 'unchanged', 'changed': False})
-    return {**result, 'baseline_id': baseline_id, 'matching_preset': matched, 'differences': differences}
+    return {**result, **report}
 
 
 def apply(project, document, plan_sha256):
@@ -315,6 +336,7 @@ def _apply(project, document, plan_sha256):
     replacement = encode(document['proposed'])
     require(digest(replacement) == document['after_sha256'], 'plan content changed')
     target = location(project)
+    _check_maintenance(project)
     # Validate all existing ancestors before creating only this policy's parent.
     target.parent.mkdir(parents=True, exist_ok=True)
     direct(target.parent, directory=True)

@@ -160,8 +160,12 @@ profile 與 task 的衝突。caller 須提供實際有效設定，工具不讀�
    工具保留客製任務、刻意移除的舊任務、供應商設定及 `extensions`。模型與 effort
    成對保留。共用同一 tier 的自訂任務也會受該 tier 的更新影響。若要調整提案，
    請以選定的 `proposed` 重新 `plan`。`unchanged` 表示沒有可提議的變更。
+   若客製選型和新版預設使兩個 tier 共用同一模型，工具回傳 `conflict`，保留
+   `differences`，並在 `conflicts` 列出模型和衝突的 tier。此時沒有可套用的計畫，
+   請確認各 tier 使用不同模型，將完整政策交給 `plan`。
 4. 明確同意後，將原 `plan` 與 `plan_sha256` 交給管理工具的 `apply`。
-   檔案或目錄位置變動後重新預覽。若 lock 已將政策列為 `project_inputs`，
+   檔案或目錄位置變動後重新預覽。若仍有安裝或設定轉換的維護標記，工具會停止
+   產生及套用計畫。保留標記，先完成該次復原。若 lock 已將政策列為 `project_inputs`，
    先由專案決定如何處理該保護，管理工具不會撤銷它或改寫 lock。
 5. 用 `inspect` 讀回，再以 `resolve` 或 `route-resolve` 確認實際任務、模型與 effort。
    另行合併 native 設定時，保留 hooks、permissions、plugins、MCP 與其他 env。

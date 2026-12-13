@@ -91,6 +91,39 @@ class PolicyTests(unittest.TestCase):
             self.assertEqual(policy.inspect(root)['policy'], expected)
             self.assertEqual(policy.migration_plan(root, 'visual-v2')['outcome'], 'unchanged')
 
+    def test_migration_explains_collisions_without_proposing_a_partial_write(self):
+        for model, tier in [('gpt-6.1-terra', 'visual'), ('gpt-6.2-sol', 'reasoning')]:
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as name:
+                root = Path(name).resolve()
+                path = root / policy.POLICY_PATH
+                path.parent.mkdir(parents=True)
+                local = policy.BASELINES['initial-v1']()
+                local['adapters']['codex']['routine']['model'] = model
+                original = policy.encode(local)
+                path.write_bytes(original)
+                report = policy.migration_plan(root, 'initial-v1')
+                self.assertEqual(report['outcome'], 'conflict')
+                self.assertEqual(report['conflicts'], [{'adapter': 'codex', 'model': model,
+                                                         'tiers': sorted(['routine', tier])}])
+                self.assertIn('/adapters/codex/premium', {r['path'] for r in report['differences']})
+                self.assertNotIn('plan', report)
+                self.assertNotIn('plan_sha256', report)
+                self.assertEqual(path.read_bytes(), original)
+
+    def test_policy_plan_and_apply_stop_for_either_maintenance_marker(self):
+        for marker in state.MARKERS:
+            with self.subTest(marker=marker), tempfile.TemporaryDirectory() as name:
+                root = Path(name).resolve()
+                prepared = policy.plan(root, policy.defaults())
+                (root / '.ai').mkdir()
+                (root / marker).write_bytes(b'incomplete operation')
+                with self.assertRaisesRegex(ValueError, 'maintenance'):
+                    policy.plan(root, policy.defaults())
+                with self.assertRaisesRegex(ValueError, 'maintenance'):
+                    policy.apply(root, prepared['plan'], prepared['plan_sha256'])
+                self.assertFalse((root / '.ai/project').exists())
+                self.assertEqual((root / marker).read_bytes(), b'incomplete operation')
+
     def test_installation_advice_does_not_expose_unreadable_content_or_initialize_policy(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name).resolve()

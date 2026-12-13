@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(HERE), str(ROOT / 'src')]
-from distribution import catalog, installation_state as state, installation_plan as planning, subagent_policy as policy
+from distribution import catalog, installation, installation_state as state, installation_plan as planning, subagent_policy as policy
 from distribution.data import json_bytes
 import test_distribution_contracts as derivation_fixtures
 
@@ -72,15 +72,17 @@ class ProjectInputReportingTests(unittest.TestCase):
         self.assertEqual(run.stderr, b'')
         result = json.loads(run.stdout)
         self.assertEqual(result['outcome'], outcome, result)
-        self.assertEqual(run.returncode, 0 if outcome in {'inspected', 'planned', 'applied', 'unchanged'} else 1, result)
+        self.assertEqual(run.returncode, 0 if outcome in {'inspected', 'planned', 'applied', 'unchanged', 'recovered'} else 1, result)
         return result
 
+    def approved(self, request, preview):
+        return {**request, 'operation': 'apply', 'expected_plan_sha256': preview['plan_sha256'],
+                'maintenance': {'declared_by': 'test', 'declaration_reference': 'public JSON regression',
+                                'affected_capabilities': preview['plan']['maintenance_scope'],
+                                'sessions_stopped': True, 'tools_stopped': True, 'external_writers_stopped': True}}
+
     def apply(self, request, preview):
-        return self.cli({**request, 'operation': 'apply', 'expected_plan_sha256': preview['plan_sha256'],
-                         'maintenance': {'declared_by': 'test', 'declaration_reference': 'public JSON regression',
-                                         'affected_capabilities': preview['plan']['maintenance_scope'],
-                                         'sessions_stopped': True, 'tools_stopped': True,
-                                         'external_writers_stopped': True}},
+        return self.cli(self.approved(request, preview),
                         'unchanged' if preview['plan']['noop'] else 'applied')
 
     def omitted(self, result):
@@ -141,6 +143,34 @@ class ProjectInputReportingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'protected project input'):
             policy.apply(self.project, migration['plan'], migration['plan_sha256'])
         self.assertEqual(path.read_bytes(), original)
+
+    def test_interrupted_upgrade_protects_policy_before_lock_publication_and_can_finish(self):
+        self.install()
+        path = self.project / policy.POLICY_PATH
+        path.parent.mkdir(parents=True, exist_ok=True)
+        original = json_bytes(policy.BASELINES['initial-v1']())
+        path.write_bytes(original)
+        migration = policy.migration_plan(self.project)
+        upgrade = self.request(self.pins([*self.inputs, policy.POLICY_PATH]))
+        accepted = self.approved(upgrade, self.cli(upgrade))
+        # Inject a failure after real marker publication. Only this in-process
+        # fault injection omits the CLI bootstrap. Recovery uses the pinned CLI.
+        with patch.object(state, '_engine'), patch.object(installation, '_transition', side_effect=OSError):
+            interrupted = installation.apply(accepted)
+        self.assertEqual(interrupted['outcome'], 'recovery-needed', interrupted)
+        marker = (self.project / state.MARKERS[0]).read_bytes()
+        self.assertEqual(sha256((self.project / state.LOCK_PATH).read_bytes()).hexdigest(),
+                         upgrade['expected_lock_sha256'])
+        with self.assertRaisesRegex(ValueError, 'maintenance'):
+            policy.apply(self.project, migration['plan'], migration['plan_sha256'])
+        self.assertEqual(path.read_bytes(), original)
+        recover = {k: accepted[k] for k in ('api_version', 'project_root', 'engine_root', 'engine',
+                                             'expected_lock_sha256', 'maintenance')}
+        self.cli({**recover, 'operation': 'recover', 'direction': 'finish',
+                  'operation_root': interrupted['details']['operation_root'],
+                  'operation_sha256': sha256(marker).hexdigest(),
+                  'expected_marker_sha256': sha256(marker).hexdigest()}, 'recovered')
+        self.assertIn(self.pins([policy.POLICY_PATH])[0], state.read_lock(str(self.project)).document['project_inputs'])
 
     def test_partial_and_all_pin_withdrawal_remain_successful_and_preserve_files(self):
         for keep in (['README.md'], []):
