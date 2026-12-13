@@ -4,6 +4,8 @@
     href: index.md
   - name: 安裝與選配
     href: installation.md
+  - name: 0.25.1 發布說明與升級檢查
+    href: upgrade-0-25-1.md
   - name: 第一個開發任務
     href: first-task.md
   - name: 技能總覽

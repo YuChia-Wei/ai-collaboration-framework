@@ -10,6 +10,8 @@
 請使用同一封存檔的 catalog、engine 與獨立選定的 pin。RC4 使用舊目錄，
 不能混用本頁指令；其已發布位元組與[舊版說明](installation-rc4.md)維持原樣。
 
+若已安裝 0.25.0，請先看 [0.25.1 升級指引](upgrade-0-25-1.md#升級前與套用時)。
+下方以 0.25.0 為下載範例，線上說明依 `main` 更新。
 自 v0.20.0 提供的暫時 macOS 安裝路徑見[平台說明](#8-平台與常見問題)。
 請下載對應版本的 ZIP；舊版封存檔不會因本頁更新而取得新行為。
 
@@ -627,7 +629,22 @@ v0.20.1 修正舊 adapter template 的相容性驗證，保留原始 digest 比�
 `recover restore`。目錄已更名後，須用同一個 record 及目前 lock／marker 的
 原始 SHA-256 執行 `recover finish`，完成路徑改寫和鎖定資料更新。
 
-取消選擇或卸載某個 skill/knowledge 同樣沒有單獨 `uninstall` 命令：建立不含該 component 的新 selection，再用 plan 審閱 `remove` delta。若要撤除 runtime skill entry，任何未知的 discovery 子樹、未受舊 inventory 擁有的檔案或漂移都會造成 conflict，不應以手動遞迴刪除繞過它。`reinstall-framework.py` 是另一條 Git-backed breaking reinstall 路徑，要求完整 quiescence、乾淨 Git baseline、明確 cleanup/preservation pins 與可恢復的 content；它不是一般 upgrade 或 deselect 的替代方案。
+取消選配技能或知識時，建立不含該元件的新 selection，再用 `plan` 審閱
+`remove` 和 `preserved_unknown`。沒有單獨的 `uninstall` 命令。
+
+例如，撤除 `.agents/skills/test-designer/SKILL.md` 時，先區分兩種情況。
+
+- 同層若有不屬於舊清單、也不占用新檔位置的一般檔案（如 `owner.md`），
+  安裝器可撤除受管檔案並保留它。撤除前先記下檔案路徑與 SHA-256。
+  撤除後用 `inspect` 核對受管清單，再從原路徑讀回檔案並比對 SHA-256。
+  已取消選配的目錄可能留在原處，卻不再列入 `inspect` 的掃描範圍。
+- 撤除範圍內若有可能被用戶端發現的未知子目錄、額外的 `SKILL.md` 或連結，
+  計畫會阻擋撤除。受管檔案漂移或新檔位置被占用也要先釐清。
+  保留原始內容，勿遞迴刪除目錄以繞過檢查。
+
+`reinstall-framework.py` 是另一條 Git-backed breaking reinstall 路徑，要求完整
+quiescence、乾淨 Git baseline、明確 cleanup/preservation pins 與可恢復的 content。
+一般升級或取消選配請沿用前述流程。
 
 ### 工程政策與主機切換
 

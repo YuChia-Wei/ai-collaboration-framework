@@ -130,7 +130,9 @@ profile 與 task 的衝突。caller 須提供實際有效設定，工具不讀�
 
 ### 升級既有模型政策
 
-安裝檢查、既有安裝的升級預覽及成功套用回傳
+本節的 `migration-plan` 與安裝提示是 [0.25.1 的預備變更](upgrade-0-25-1.md)，
+0.25.0 的引擎尚未提供。使用舊引擎時先用 `inspect` 和 `defaults` 比對內容。
+新引擎在已安裝且無受管漂移的檢查、既有安裝的成功預覽及成功套用時回傳
 [`details.sub_agent_policy`](installation.md#升版後的協作入口對齊)。
 先看 `status`，再用同一套已驗證的 engine 執行上方管理介面。
 

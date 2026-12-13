@@ -16,14 +16,19 @@
 
 `external_work_refs` 只保存參照；新增內部 task 不會自動建立 Issue、修改 Project
 或關閉外部項目。Issue-control 的三種選擇見[orchestrator 設定](skills/software-development-orchestrator.md)。
+每次開始或恢復協調先確認目前設定。交接已提供仍有效的依據，這次也無須讀寫 Issue 時，
+保留已有的外部參照，直接接續工作。需要查證外部狀態或寫入時，才解析選定的操作方式。
 選擇尚未可用的 route 會停止該操作，不能默默換 provider。
 
 ```mermaid
 flowchart LR
   Need[需求與接受準則] --> Author[Requirement / Story authoring]
-  Author --> Route[專案 Issue 操作設定]
+  Author --> Settings[核對目前專案設定]
+  Settings --> Task{需要讀寫 Issue 嗎？}
+  Task -->|不需要| Orch[Development orchestrator]
+  Task -->|需要| Route[確認選定的操作方式與權限]
   Route --> Tracker[選定且授權的 Issue 系統工具]
-  Tracker -. 完整參照 .-> Orch[Development orchestrator]
+  Tracker -. 完整參照 .-> Orch
   Orch --> Formal[正式規格 / ADR / 程式碼的 Git artifacts]
   Orch --> Group[local-group]
   Group --> Authority[唯一選定權威: File 或 SQLite]
