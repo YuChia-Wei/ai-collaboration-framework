@@ -18,10 +18,6 @@ import tempfile
 POLICY_PATH = '.ai/project/sub-agent-policy.json'
 LIMIT = 256 * 1024
 TIERS = ('routine', 'reasoning', 'premium')
-TASKS = {'inventory': 'routine', 'translation': 'routine', 'synthesis': 'routine',
-         'general-reasoning': 'reasoning', 'implementation': 'reasoning',
-         'semantic-review': 'reasoning', 'independent-review': 'reasoning',
-         'visual-recognition': {'codex': 'visual', 'claude': 'reasoning'}}
 
 
 class PolicyError(ValueError):
@@ -53,18 +49,41 @@ def decode(raw):
                       parse_constant=invalid, parse_float=invalid)
 
 
-def defaults():
-    """Explicit initialization proposal; never an implicit fallback for a missing file."""
-    return {'schema_version': 2, 'on_unavailable': 'stop', 'tasks': deepcopy(TASKS),
+def _initial_v1():
+    """Published #487 preset. Keep historical values independent of later model updates."""
+    return {'schema_version': 1, 'on_unavailable': 'stop',
+            'tasks': {'inventory': 'routine', 'translation': 'routine', 'synthesis': 'routine',
+                      'implementation': 'reasoning', 'semantic-review': 'reasoning',
+                      'independent-review': 'reasoning'},
             'adapters': {
                 'codex': {'routine': {'model': 'gpt-6-luna', 'effort': 'medium'},
-                          'reasoning': {'model': 'gpt-6.2-sol', 'effort': 'medium'},
-                          'visual': {'model': 'gpt-6.1-terra', 'effort': 'medium'},
+                          'reasoning': {'model': 'gpt-6.1-sol', 'effort': 'medium'},
                           'premium': {'model': 'gpt-6-astra', 'effort': 'low'}},
                 'claude': {'routine': {'model': 'haiku', 'effort': None},
                            'reasoning': {'model': 'sonnet', 'effort': 'medium'},
                            'premium': {'model': 'opus', 'effort': 'medium'}}},
             'extensions': {}}
+
+
+def _visual_v2():
+    """Published #625 preset, including the one shipped with 0.25.0."""
+    policy = _initial_v1()
+    policy['schema_version'] = 2
+    policy['tasks']['general-reasoning'] = 'reasoning'
+    policy['tasks']['visual-recognition'] = {'codex': 'visual', 'claude': 'reasoning'}
+    policy['adapters']['codex']['reasoning'] = {'model': 'gpt-6.2-sol', 'effort': 'medium'}
+    policy['adapters']['codex']['visual'] = {'model': 'gpt-6.1-terra', 'effort': 'medium'}
+    return policy
+
+
+BASELINES = {'initial-v1': _initial_v1, 'visual-v2': _visual_v2}
+
+
+def defaults():
+    """Explicit initialization proposal; never an implicit fallback for a missing file."""
+    policy = _visual_v2()
+    policy['adapters']['codex']['premium'] = {'model': 'gpt-6.3-astra', 'effort': 'medium'}
+    return policy
 
 
 def validate(value):
@@ -164,11 +183,41 @@ def digest(raw):
 
 
 def inspect(project):
-    raw = raw_read(location(project))
+    target = location(project)
+    raw = raw_read(target)
     return {'outcome': 'missing' if raw is None else 'inspected', 'changed': False,
-            'path': location(project).relative_to(Path(project)).as_posix(), 'sha256': digest(raw),
+            'path': target.relative_to(Path(project)).as_posix(), 'sha256': digest(raw),
             'policy': None if raw is None else validate(decode(raw)),
             'ownership': 'project', 'invocation_observed': False}
+
+
+def _matching_preset(policy):
+    # Equality identifies content only. A schema version or a familiar model ID
+    # says nothing about whether a team intended to adopt a particular preset.
+    return next((name for name, preset in BASELINES.items() if policy == preset()), None)
+
+
+def installation_advice(project):
+    """Bounded, non-authoritative output. Never echo project values or parser errors."""
+    try:
+        local = inspect(project)['policy']
+    except (ValueError, OSError, TypeError, RecursionError, OverflowError):
+        return {'status': 'unavailable',
+                'next_action': 'Check the project policy path and contents with manage-sub-agents.py inspect.'}
+    if local is None:
+        return {'status': 'missing',
+                'next_action': 'Review manage-sub-agents.py defaults before explicitly initializing a policy.'}
+    latest = defaults()
+    versions = {'schema_version': local['schema_version'], 'default_schema_version': latest['schema_version']}
+    if local == latest:
+        return {**versions, 'status': 'aligned',
+                'next_action': 'Verify model availability, authorization and actual dispatch separately.'}
+    preset = _matching_preset(local)
+    return {**versions, 'status': 'different', 'matching_preset': preset,
+            'missing_tasks': sorted(latest['tasks'].keys() - local['tasks'].keys()),
+            'next_action': ('Review manage-sub-agents.py migration-plan before a separate policy apply.'
+                            if preset else 'Review project choices. Use manage-sub-agents.py migration-plan '
+                            'with a verified baseline_id or compare manually.')}
 
 
 def native_defaults(policy):
@@ -179,13 +228,75 @@ def native_defaults(policy):
 
 
 def plan(project, proposed):
+    return _plan(project, inspect(project), proposed)
+
+
+def _check_policy_pin(project, path):
+    # A project may have explicitly protected this file as an installation
+    # input. The policy writer cannot update that pin or authorize its removal.
+    from .installation_state import read_lock
+    lock = read_lock(str(project))
+    if lock:
+        require(all(row['path'] != path for row in lock.document.get('project_inputs', [])),
+                'policy is a protected project input; reconcile its installation pin first')
+
+
+def _plan(project, current, proposed):
     validate(proposed)
-    current = inspect(project)
     document = {'plan_version': 1, 'project_root': str(Path(project)), 'path': current['path'],
                 'before_sha256': current['sha256'], 'after_sha256': digest(encode(proposed)),
                 'proposed': deepcopy(proposed)}
+    if document['before_sha256'] != document['after_sha256']:
+        _check_policy_pin(project, current['path'])
     return {'outcome': 'planned', 'changed': False, 'plan': document,
             'plan_sha256': digest(encode(document)), 'native_settings_proposal': native_defaults(proposed)}
+
+
+def migration_plan(project, baseline_id=None):
+    """Review changes from a known preset, keeping each task and each model/effort pair atomic."""
+    require(baseline_id is None or type(baseline_id) is str and baseline_id in BASELINES,
+            'unknown policy baseline')
+    current = inspect(project)
+    local, latest = current['policy'], defaults()
+    if local is None:
+        return current
+    if local == latest:
+        return {'outcome': 'unchanged', 'changed': False, 'differences': []}
+    matched = _matching_preset(local)
+    if baseline_id is None:
+        if not matched:
+            return {'outcome': 'baseline-unavailable', 'changed': False,
+                    'next_action': 'Verify the prior preset before supplying baseline_id, or compare manually.',
+                    'supported_baselines': list(BASELINES)}
+        baseline_id = matched
+    baseline = BASELINES[baseline_id]()
+    require(baseline['schema_version'] == local['schema_version'], 'policy baseline version mismatch')
+    proposed = deepcopy(local)
+    differences = []
+
+    def consider(path, old, target, new):
+        for key, incoming in sorted(new.items()):
+            before = target.get(key)
+            if before == incoming:
+                continue
+            # A locally removed task stays removed. A locally added task or
+            # tier with the same name as an incoming addition wins as a unit.
+            adopt = before == old.get(key)
+            if adopt:
+                target[key] = incoming
+            differences.append({'path': path + '/' + key, 'local': before, 'default': incoming,
+                                'action': 'propose' if adopt else 'keep-project'})
+
+    consider('', baseline, proposed, {'schema_version': latest['schema_version']})
+    consider('/tasks', baseline['tasks'], proposed['tasks'], latest['tasks'])
+    for adapter, tiers in latest['adapters'].items():
+        consider('/adapters/' + adapter, baseline['adapters'][adapter],
+                 proposed['adapters'][adapter], tiers)
+    # Bind the candidate to the same raw bytes used for the comparison. A
+    # second inspect here could accidentally bless a concurrent replacement.
+    result = (_plan(project, current, proposed) if proposed != local else
+              {'outcome': 'unchanged', 'changed': False})
+    return {**result, 'baseline_id': baseline_id, 'matching_preset': matched, 'differences': differences}
 
 
 def apply(project, document, plan_sha256):
@@ -219,6 +330,7 @@ def _apply(project, document, plan_sha256):
         if current == replacement:
             return {'outcome': 'unchanged', 'changed': False, 'sha256': digest(current)}
         require(digest(current) == document['before_sha256'], 'stale policy plan')
+        _check_policy_pin(project, document['path'])
         fd, name = tempfile.mkstemp(prefix='.sub-agent-policy-', dir=target.parent)
         temporary = Path(name)
         with os.fdopen(fd, 'wb') as stream:
@@ -324,6 +436,7 @@ def execute(request):
         return registry_execute(request)
     common = {'operation', 'engine', 'engine_root'}
     extras = {'defaults': set(), 'inspect': {'project_root'}, 'plan': {'project_root', 'proposed'},
+              'migration-plan': {'project_root', 'baseline_id'},
               'apply': {'project_root', 'plan', 'plan_sha256'},
               'compare': {'baseline', 'local', 'candidate'},
               'resolve': {'project_root', 'adapter', 'task', 'tier', 'authority_ref', 'observations', 'profile'}}
@@ -336,6 +449,8 @@ def execute(request):
         return inspect(request['project_root'])
     if operation == 'plan':
         return plan(request['project_root'], request['proposed'])
+    if operation == 'migration-plan':
+        return migration_plan(request['project_root'], request.get('baseline_id'))
     if operation == 'apply':
         return apply(request['project_root'], request['plan'], request['plan_sha256'])
     if operation == 'compare':

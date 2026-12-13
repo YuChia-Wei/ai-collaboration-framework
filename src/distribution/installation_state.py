@@ -20,6 +20,7 @@ from .data import (DistributionError, Paths, _candidate_identity as _identity_te
                    distribution_version, identifier, json_bytes, json_object, path, version)
 from .git_source import Blob
 from .package import check_references, load_package
+from .subagent_policy import installation_advice
 
 __all__ = ["InstallationError", "Candidate", "InstalledLock", "Observation",
            "read_candidate", "read_lock", "observe_installation", "inspect",
@@ -1076,6 +1077,7 @@ def inspect(request: dict | bytes) -> dict:
                    "mode_policy": lock.document["mode_policy"] if lock else None}
         if lock is not None and not observation.drift:
             details["context_follow_up"] = context_follow_up()
+            details["sub_agent_policy"] = installation_advice(roots["project"])
         return {"api_version": 2, "operation": "inspect", "outcome": "inspected", "changed": False,
                 "details": details, "diagnostics": []}
     except (InstallationError, OSError, UnicodeError, ValueError, TypeError, RecursionError, OverflowError) as exc:

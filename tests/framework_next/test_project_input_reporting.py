@@ -1,4 +1,4 @@
-"""Prior pin withdrawal through the public JSON maintenance entrypoint."""
+"""Project input pins and policy advice through the public JSON maintenance entrypoint."""
 from copy import deepcopy
 from hashlib import sha256
 import codecs
@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.dont_write_bytecode = True
 sys.path[:0] = [str(HERE), str(ROOT / 'src')]
-from distribution import catalog, installation_state as state, installation_plan as planning
+from distribution import catalog, installation_state as state, installation_plan as planning, subagent_policy as policy
 from distribution.data import json_bytes
 import test_distribution_contracts as derivation_fixtures
 
@@ -72,7 +72,7 @@ class ProjectInputReportingTests(unittest.TestCase):
         self.assertEqual(run.stderr, b'')
         result = json.loads(run.stdout)
         self.assertEqual(result['outcome'], outcome, result)
-        self.assertEqual(run.returncode, 0 if outcome in {'planned', 'applied', 'unchanged'} else 1, result)
+        self.assertEqual(run.returncode, 0 if outcome in {'inspected', 'planned', 'applied', 'unchanged'} else 1, result)
         return result
 
     def apply(self, request, preview):
@@ -91,6 +91,56 @@ class ProjectInputReportingTests(unittest.TestCase):
         preview = self.cli(request)
         self.assertEqual(self.omitted(preview), [])
         self.apply(request, preview)
+
+    def test_policy_advice_is_fresh_and_separate_from_upgrade_admission(self):
+        path = self.project / policy.POLICY_PATH
+        path.parent.mkdir(parents=True)
+        original = json_bytes(policy.BASELINES['initial-v1']())
+        path.write_bytes(original)
+        native = self.project / '.codex/config.toml'
+        native.parent.mkdir()
+        native.write_bytes(b'# local settings')
+        request = self.request(self.pins(self.inputs))
+        first = self.cli(request)
+        applied = self.apply(request, first)
+        self.assertEqual(applied['details']['sub_agent_policy']['matching_preset'], 'initial-v1')
+        inspect = {key: request[key] for key in ('api_version', 'engine_root', 'engine', 'project_root')}
+        inspected = self.cli({**inspect, 'operation': 'inspect'}, 'inspected')
+        self.assertEqual(inspected['details']['managed_state'], 'managed-bytes-consistent')
+        self.assertEqual(inspected['details']['sub_agent_policy']['status'], 'different')
+        request = self.request(self.pins(self.inputs))
+        preview = self.cli(request)
+        self.assertTrue(preview['plan']['noop'])
+        self.assertEqual(preview['details']['sub_agent_policy']['missing_tasks'],
+                         ['general-reasoning', 'visual-recognition'])
+        self.assertEqual(path.read_bytes(), original)
+        path.write_bytes(b'private malformed contents')
+        invalid = self.cli(request)
+        self.assertEqual(invalid['plan_sha256'], preview['plan_sha256'])
+        self.assertEqual(invalid['details']['sub_agent_policy']['status'], 'unavailable')
+        unchanged = self.apply(request, preview)
+        self.assertEqual(unchanged['details']['sub_agent_policy']['status'], 'unavailable')
+        self.assertNotIn('private', json.dumps(unchanged))
+        self.assertEqual(path.read_bytes(), b'private malformed contents')
+        self.assertEqual(native.read_bytes(), b'# local settings')
+
+    def test_upgrade_can_protect_policy_between_migration_preview_and_apply(self):
+        self.install()
+        path = self.project / policy.POLICY_PATH
+        path.parent.mkdir(parents=True, exist_ok=True)
+        original = json_bytes(policy.BASELINES['visual-v2']())
+        path.write_bytes(original)
+        migration = policy.migration_plan(self.project)
+        request = self.request(self.pins([*self.inputs, policy.POLICY_PATH]))
+        preview = self.cli(request)
+        self.assertFalse(preview['plan']['noop'])
+        result = self.apply(request, preview)
+        self.assertEqual(result['details']['sub_agent_policy']['matching_preset'], 'visual-v2')
+        with self.assertRaisesRegex(ValueError, 'protected project input'):
+            policy.migration_plan(self.project)
+        with self.assertRaisesRegex(ValueError, 'protected project input'):
+            policy.apply(self.project, migration['plan'], migration['plan_sha256'])
+        self.assertEqual(path.read_bytes(), original)
 
     def test_partial_and_all_pin_withdrawal_remain_successful_and_preserve_files(self):
         for keep in (['README.md'], []):

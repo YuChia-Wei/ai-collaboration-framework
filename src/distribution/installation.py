@@ -19,6 +19,7 @@ from . import installation_state as state, project_layout
 from . import installation_plan as planning
 from .installation_io import Backend, Changes, IO, budget, sibling, platform_diagnostics
 from .maintenance_coordination import WriterLock, declaration
+from .subagent_policy import installation_advice
 
 __all__ = ["inspect", "plan", "apply", "recover", "execute"]
 inspect = state.inspect
@@ -541,6 +542,7 @@ def apply(request: dict | bytes) -> dict:
                 _transition(io, guard, roots["project"], operation, current, operation.after)
                 _finish(io, guard, roots["project"], operation, operation.after, operation.before.raw if operation.before else None)
                 answer = _result("apply", "applied", changes, "managed-bytes-consistent", _mode_note(result["plan"]["delta"]))
+            answer["details"]["sub_agent_policy"] = installation_advice(roots["project"])
         return answer
     except ERRORS as exc:
         return _failed("apply", exc, changes)
