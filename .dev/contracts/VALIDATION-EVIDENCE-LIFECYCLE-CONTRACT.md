@@ -33,6 +33,14 @@ authority change requires affected review again. For identity-only changes,
 compare the reviewed diff and applicable rules with the current subject and
 retain the original reviewer/result; no new review is implied by the SHA.
 
+For example, after a review fix, compare the reviewed head with the new
+head **and** check for changes in the base-to-head diff and governing rules.
+Return the fix, its affected callers and any changed criteria to independent
+review. Keep the earlier review for the unaffected scope. A focused test
+that covers the fix leaves untested criteria open. If a new runner changes
+only native path handling, repeat the affected filesystem checks and keep
+independent parsing results whose inputs and assertions still match.
+
 Keep a selected test's input stable while it runs. Stop or qualify its result
 if a concurrent change affects that input. An unrelated report update does not
 invalidate product evidence. Only actual independent review or a specifically

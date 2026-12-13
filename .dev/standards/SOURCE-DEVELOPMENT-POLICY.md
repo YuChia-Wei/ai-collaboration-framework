@@ -219,6 +219,29 @@ loader/platform tests are local selected checks, not native installation
 acceptance. Documentation, project-policy, tests-only and workflow-only changes
 do not automatically trigger this job under the existing native path filters.
 
+### From draft to integration
+
+Source, formatting, refactoring and .NET knowledge template checks already
+test the exact PR head on open, synchronize and reopen, including drafts.
+Marking it ready leaves an in-flight run alone. Native tools also check
+the event's merge revision for tooling, so keep their Ready trigger.
+
+Before integration, compare the live head, base, applicable paths, effective
+workflow and required checks with the run being used. Check the latest
+attempt for this PR and head. A change of target branch or an advancing
+base can change applicability or tooling without changing the head.
+
+| Observation | Action |
+| --- | --- |
+| Same effective inputs and an applicable success | Keep that run. Wait for a pending run to finish. |
+| Failed, cancelled or timed out | Resolve the cause. For unchanged inputs with a reason to retry, rerun the affected job or run. A rerun uses the original event. |
+| Missing, skipped, stale or newly applicable after a base change | Block integration. Resolve conflicts or provider restrictions. Update the head, or reopen the PR when appropriate, to obtain a fresh event against the current base. Verify the new result. |
+
+Recheck paths even if a prior run was green. A title edit, a Ready toggle
+or a local pass cannot supply a missing hosted result. See GitHub's
+[PR events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)
+and [rerun semantics](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs).
+
 Source checks, package snapshots and Draft Release delivery retain their
 separate roles. No Actions permission, ruleset, credential, release environment
 or publication setting change follows from this policy. Reconcile a provider
