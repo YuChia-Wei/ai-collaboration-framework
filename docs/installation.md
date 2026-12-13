@@ -908,7 +908,7 @@ Git clone 的跨平台攜帶、runtime 自動 discovery 和各工具型 skill �
 | 情況 | 處理方式 |
 | --- | --- |
 | `layout-migration-pending` | 獨立目錄搬移尚未完成。保留原計畫，先核對原操作的續作條件 |
-| `layout-receipt-conflict` | 先核對[目錄搬移收據](recovery.md#規劃時遇到舊目錄搬移收據)。即使 inspect 顯示受管內容一致，仍須單獨釐清此衝突 |
+| `layout-receipt-conflict` | 保留兩份收據、lock 與協調檔，依 `path`、`reason`、`next_action` [查明衝突再重跑 `inspect` 和 `plan`](recovery.md#規劃時遇到舊目錄搬移收據)。搬家後即使雜湊一致，原計畫的根目錄也可能不符。 |
 | `invalid-json` | selection/request 使用無 BOM 的 UTF-8 JSON；不傳 YAML、重複 key 或未知欄位 |
 | `project-input-omitted` | 成功 plan 的非阻擋提醒：審閱該 path 的舊 pin 是否刻意撤銷；要保留則補入 protected input 或允許的 project edit 後重新 plan |
 | `dependency-closure` | 依下載 catalog 補齊必要依賴；`.NET` 要明列 common |

@@ -175,7 +175,81 @@ class LayoutTests(unittest.TestCase):
         (self.root / layout.CANONICAL / 'changed.txt').write_bytes(b'owner edit')
         with self.assertRaises(state.InstallationError) as stale:
             admitted()
-        self.assertEqual(stale.exception.diagnostic['code'], 'layout-receipt-conflict')
+        diagnostic = stale.exception.diagnostic
+        self.assertEqual(diagnostic['code'], 'layout-receipt-conflict')
+        self.assertEqual(diagnostic['path'], layout.CANONICAL)
+        self.assertIn('lockless', diagnostic['reason'])
+        self.assertIn('owner edits', diagnostic['next_action'])
+
+    def test_matching_receipts_do_not_authorize_a_renamed_or_copied_project(self):
+        self.seed()
+        plan = layout.plan(self.project, engine())
+        layout.apply(self.project, plan['plan'], plan['plan_sha256'], engine())
+        moved = self.root / 'private-renamed-checkout'
+        moved.mkdir()
+        (self.root / '.ai').rename(moved / '.ai')
+        for lockless in (True, False):
+            with self.subTest(lockless=lockless):
+                diagnostic = self.receipt_conflict(moved, lockless=lockless)
+                self.assertEqual(diagnostic['path'], layout.STANDALONE_PLAN)
+                self.assertIn('different project root', diagnostic['reason'])
+                self.assertIn('rename', diagnostic['next_action'])
+                self.assertNotIn(self.project, str(diagnostic))
+                self.assertNotIn(moved.name, str(diagnostic))
+
+    def receipt_conflict(self, root, *, lockless=False):
+        def snapshot():
+            return {path: path.read_bytes() for path in root.rglob('*') if path.is_file()}
+
+        before = snapshot()
+        with self.assertRaises(state.InstallationError) as caught:
+            layout.standalone_completion(root, state._Reader(), lockless=lockless)
+        self.assertEqual(snapshot(), before)
+        self.assertEqual(caught.exception.outcome, 'conflict')
+        diagnostic = caught.exception.diagnostic
+        self.assertEqual(diagnostic['code'], 'layout-receipt-conflict')
+        self.assertIn('Preserve', diagnostic['next_action'])
+        self.assertNotIn('private-value', str(diagnostic))
+        return diagnostic
+
+    def test_unverified_receipts_still_block_when_an_installation_lock_exists(self):
+        self.seed()
+        plan = layout.plan(self.project, engine())
+        layout.apply(self.project, plan['plan'], plan['plan_sha256'], engine())
+        (self.root / state.LOCK_PATH).write_bytes(state.read_lock(str(ROOT)).raw)
+        accepted = self.root / layout.STANDALONE_PLAN
+        complete = self.root / layout.STANDALONE_COMPLETE
+        completion = complete.read_bytes()
+        complete.write_bytes(b'private-value')
+        diagnostic = self.receipt_conflict(self.root)
+        self.assertEqual(diagnostic['path'], layout.STANDALONE_COMPLETE)
+        self.assertIn('SHA-256', diagnostic['next_action'])
+        complete.write_bytes(completion)
+        accepted.unlink()
+        self.assertIn('without the accepted', self.receipt_conflict(self.root)['reason'])
+
+        for key, value, reason in (
+                ('plan_version', 0, 'format'),
+                ('engine', {'id': 'private-value'}, 'engine pin'),
+                ('after', [], 'inventory'),
+                ('lock', {'content': 'private-value'}, 'lock transition')):
+            with self.subTest(key=key):
+                raw = p.encode({**plan['plan'], key: value})
+                accepted.write_bytes(raw)
+                complete.write_bytes(p.encode({'plan_sha256': sha256(raw).hexdigest()}))
+                diagnostic = self.receipt_conflict(self.root)
+                self.assertEqual(diagnostic['path'], layout.STANDALONE_PLAN)
+                self.assertIn(reason, diagnostic['reason'])
+
+        accepted.write_bytes(p.encode(plan['plan']))
+        complete.write_bytes(completion)
+        (self.root / layout.LEGACY).mkdir()
+        self.assertIn('current project layout', self.receipt_conflict(self.root)['reason'])
+        complete.unlink()
+        complete.mkdir()
+        diagnostic = self.receipt_conflict(self.root)
+        self.assertEqual(diagnostic['path'], layout.STANDALONE_COMPLETE)
+        self.assertIn('read safely', diagnostic['reason'])
 
     def test_completed_lockless_replay_rejects_restored_preimage(self):
         self.seed()
@@ -251,6 +325,19 @@ class LayoutTests(unittest.TestCase):
             if old['path'].startswith(layout.LEGACY + '/'):
                 self.assertEqual(p.digest((self.root / new['path']).read_bytes()), new['sha256'])
         self.assertEqual(layout.apply(self.project, planned['plan'], planned['plan_sha256'], engine())['outcome'], 'unchanged')
+
+        # Subsequent project work must not turn a verified historical pair into
+        # an instruction to reapply old bytes. The installed lock is observed separately.
+        note = self.root / layout.CANONICAL / 'later.txt'
+        note.write_bytes(b'owner edit')
+        self.assertIsNone(layout.standalone_completion(self.root, state._Reader(), lockless=False))
+        self.assertEqual(note.read_bytes(), b'owner edit')
+        self.assertEqual(state.read_lock(self.project).sha256, after.sha256)
+        note.unlink()
+        (self.root / state.LOCK_PATH).unlink()
+        diagnostic = self.receipt_conflict(self.root, lockless=True)
+        self.assertEqual(diagnostic['path'], state.LOCK_PATH)
+        self.assertIn('installation lock', diagnostic['reason'])
 
         # Completion is not permission to undo a later owner restoration.
         (self.root / state.LOCK_PATH).write_bytes(original.raw)

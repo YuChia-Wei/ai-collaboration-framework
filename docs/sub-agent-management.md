@@ -214,6 +214,9 @@ native entry 不改寫；若它自行引用舊路徑，由該資源的 owner 另
 共用安裝 writer lock；舊版 `.writer` guard 也會阻擋搬移。外部編輯器的並行修改
 仍須由 caller 停止。舊版程式本身不會因搬移取得新路徑支援，後續操作須使用新 engine。
 
+後續安裝的 `plan` 仍會驗證作用位置的收據。若曾重新命名目錄，或是在沒有安裝 lock
+時完成搬移，先核對[收據與目前狀態](recovery.md#規劃時遇到舊目錄搬移收據)，保留原件和後續編輯。
+
 ## 資源登記與標籤
 
 Sub-agents 與 [skills](skill-management.md) 使用獨立 registry，沿用相同的
