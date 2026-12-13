@@ -2,7 +2,7 @@ name: Formatting acceptance
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened]
     paths:
       - 'src/tools/dotnet/formatting/**'
       - 'tests/dotnet-formatting/**'
