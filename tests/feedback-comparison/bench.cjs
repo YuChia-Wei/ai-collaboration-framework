@@ -107,19 +107,24 @@ function valid(result) {
   return !!result?.build && controls.every(name => result.good.includes(name));
 }
 
+function completeGrade(task, result) {
+  return valid(result) && fixtures725[task].mutations.every(name =>
+    result.good.includes(name) || result.bad.includes(name));
+}
+
 function detected(task, result) {
-  return valid(result) ? fixtures725[task].mutations.filter(name => result.good.includes(name)) : [];
+  return completeGrade(task, result) ? fixtures725[task].mutations.filter(name => result.good.includes(name)) : [];
 }
 
 function repair(task, start, after, recheck, gate) {
   const { common, grade, probe } = start;
   const previous = detected(task, grade);
   const current = detected(task, after);
-  const eligible = common.ok && valid(grade) && valid(probe) &&
+  const eligible = common.ok && completeGrade(task, grade) && valid(probe) &&
     probe.survived.includes(seedProbe[task]) && grade.bad.length === 1 && grade.survived.includes(target[task]);
   const removed = current.includes(target[task]);
   const probeClosed = valid(recheck) && recheck.good.includes(seedProbe[task]);
-  const lost = valid(after) ? previous.filter(name => !current.includes(name)) : null;
+  const lost = completeGrade(task, grade) && completeGrade(task, after) ? previous.filter(name => !current.includes(name)) : null;
   const success = eligible && gate && removed && probeClosed && lost?.length === 0 && after.ok;
   return { eligible, removed, probeClosed, lost, success };
 }
@@ -128,7 +133,8 @@ function naturalRepair(before, probe, after, recheck, gate) {
   const name = fixtures725.keys.dev;
   const eligible = valid(probe) && probe.survived.includes(name);
   const probeClosed = valid(recheck) && recheck.good.includes(name);
-  const lost = valid(after) ? detected('keys', before).filter(x => !after.good.includes(x)) : null;
+  const lost = completeGrade('keys', before) && completeGrade('keys', after)
+    ? detected('keys', before).filter(x => !after.good.includes(x)) : null;
   return { eligible, probeClosed, lost, success: eligible && gate && probeClosed && !!after?.ok && lost?.length === 0 };
 }
 

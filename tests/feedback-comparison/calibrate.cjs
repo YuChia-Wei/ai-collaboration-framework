@@ -92,6 +92,11 @@ function calibrate(cwd) {
   const corrected = execute(cwd, 'keys', fix.keys, 'grade');
   assert(naturalRepair(initial, dev, corrected, rechecked, true).success);
   assert(!naturalRepair(initial, dev, corrected, dev, true).success);
+  for (const incomplete of [null, wrong, dev, { ...initial, good: ['Baseline'] }]) {
+    const outcome = naturalRepair(incomplete, dev, corrected, rechecked, true);
+    assert(outcome.eligible && outcome.lost === null && !outcome.success);
+  }
+  assert(!naturalRepair(initial, dev, dev, rechecked, true).success);
   const crash = execute(cwd, 'keys', fix.keys.replace('Assert.Equal("red", Roster.Find(a, user));',
     'Assert.Equal(3, Roster.Find(a, user)!.Length);'), 'probe');
   assert.deepEqual(crash.exceptions, [fixtures725.keys.dev]);
