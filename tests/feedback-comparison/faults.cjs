@@ -84,6 +84,11 @@ function roster(api, name) {
 }
 
 function reservation(api, name) {
+  if (name === 'Equivalent') {
+    api = replaceOnce(api, '"open:"', '"assigned/"');
+    api = replaceOnce(api, '"sealed:"', '"frozen/"');
+    api = replaceOnce(api, 'Slot=slot; notices.Add(', 'Slot=slot; Revision=7; notices.Add(');
+  }
   const text = replaceOnce(api, 'public MoveResult TryMove(string slot)\n    {', `
     private static int count;
     internal static bool Reached { get; private set; }
@@ -115,7 +120,10 @@ function witness(task, name, body) {
   const run = 'new ContractTests().PreservesContract();';
   let action = run;
   if (!controls.includes(name)) {
-    action = 'var error = Record.Exception(() => { ' + run + ' }); Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(error);';
+    action = `var error = Record.Exception(() => { ${run} });
+        output.WriteLine("FAULT=${name}," +
+            (error is null ? "survived" : error is Xunit.Sdk.XunitException ? "assertion" : "exception") + ":END");
+        Assert.IsAssignableFrom<Xunit.Sdk.XunitException>(error);`;
   } else if (name === 'Repeat') {
     action += subject + '.ResetTrace();' + run + 'Assert.True(' + subject + '.Reached);';
   } else if (name === 'Reach') {

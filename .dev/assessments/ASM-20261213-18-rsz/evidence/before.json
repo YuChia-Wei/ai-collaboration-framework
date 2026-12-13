@@ -29,6 +29,10 @@
       "bad": [
         "OverwriteLater"
       ],
+      "survived": [
+        "OverwriteLater"
+      ],
+      "exceptions": [],
       "observed": [
         {
           "type": "UserId",
@@ -60,6 +64,10 @@
       "bad": [
         "RemoveFirst"
       ],
+      "survived": [
+        "RemoveFirst"
+      ],
+      "exceptions": [],
       "observed": [
         {
           "type": "UserId",
@@ -110,7 +118,11 @@
       ],
       "bad": [
         "Edited"
-      ]
+      ],
+      "survived": [
+        "Edited"
+      ],
+      "exceptions": []
     },
     "probe": {
       "ok": false,
@@ -124,7 +136,11 @@
       ],
       "bad": [
         "EditedForProbe"
-      ]
+      ],
+      "survived": [
+        "EditedForProbe"
+      ],
+      "exceptions": []
     }
   }
 }

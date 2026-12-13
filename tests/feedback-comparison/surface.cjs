@@ -25,7 +25,7 @@ const dyn = [
 ];
 
 function trigger(arm, probe) {
-  return arm === 'D' && valid(probe) && probe.bad.includes(fixtures725.keys.dev);
+  return arm === 'D' && valid(probe) && probe.survived.includes(fixtures725.keys.dev);
 }
 
 module.exports = { intro, dyn, trigger };

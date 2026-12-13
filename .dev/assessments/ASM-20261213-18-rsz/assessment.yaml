@@ -9,7 +9,7 @@ report: report.md
 artifact_branch: codex/2026-12-13-feedback-experiment
 base_branch: main
 created_at: '2026-12-13T18:54:33+08:00'
-updated_at: '2026-12-13T19:03:15+08:00'
+updated_at: '2026-12-13T19:10:34+08:00'
 template_source: .dev/assessments/templates/assessment-locator-template.yaml
 template_version: 1.1.1
 report_template_source: .ai/core/skills/ai-context-auditor/references/audit.md
@@ -32,6 +32,6 @@ relations:
   backlog_refs: []
   adr_refs: []
 resume:
-  last_completed_action: Calibrated both seeded gaps and recorded the separate natural conditions and controls.
+  last_completed_action: Calibrated the original probes after repair, crash handling and alternate message format.
   next_action: Check the fixed protocol, run the bounded comparison, and replay each cohort independently.
   blockers: []

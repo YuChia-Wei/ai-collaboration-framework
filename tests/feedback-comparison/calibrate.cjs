@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { fixtures725, form, packet, plan, seed, sha, naturalDiagnostic } = require('./cases.cjs');
 const { seedProbe, target } = require('./faults.cjs');
-const { execute, prepare, restricted, repair, detected } = require('./bench.cjs');
+const { execute, prepare, restricted, repair, naturalRepair, detected } = require('./bench.cjs');
 const { trigger } = require('./surface.cjs');
 
 function manifest() {
@@ -36,6 +36,11 @@ function calibrate(cwd) {
     refusal: seed('refusal').replace('Pending.ToArray()', 'Pending.Select(n => n.Text).ToArray()')
       .replace('before.Select(n => n.Text).ToArray()', 'before'),
   };
+  const weak = {
+    keys: seed('keys') + '\n        Assert.NotEqual("green", Roster.Find(a, user));',
+    refusal: seed('refusal').replace('var result =', 'var first = before[0].Text;\n        var result =') +
+      '\n        Assert.Equal(first, booking.Pending[0].Text);',
+  };
   for (const task of ['keys', 'refusal']) {
     const body = seed(task);
     const common = execute(cwd, task, body, 'common');
@@ -46,16 +51,28 @@ function calibrate(cwd) {
     assert.deepEqual(probe.bad, [seedProbe[task]]);
     before[task] = { common, grade, probe };
     const fixed = execute(cwd, task, fix[task], 'grade');
-    assert(repair(task, grade, probe, fixed, true).success, JSON.stringify(fixed));
-    assert(!repair(task, grade, probe, fixed, false).success);
-    assert(!repair(task, grade, probe, grade, true).success);
-    assert(!repair(task, grade, grade, fixed, true).eligible);
-    assert(!repair(task, grade, probe, null, false).success);
+    const recheck = execute(cwd, task, fix[task], 'seedProbe');
+    assert(repair(task, before[task], fixed, recheck, true).success, JSON.stringify(fixed));
+    assert(!repair(task, before[task], fixed, recheck, false).success);
+    assert(!repair(task, before[task], grade, probe, true).success);
+    assert(!repair(task, { common, grade, probe: grade }, fixed, recheck, true).eligible);
+    assert(!repair(task, before[task], null, null, false).success);
+    const partial = execute(cwd, task, weak[task], 'grade');
+    const stillBad = execute(cwd, task, weak[task], 'seedProbe');
+    const result = repair(task, before[task], partial, stillBad, true);
+    assert(partial.ok && result.removed && !result.probeClosed && !result.success);
+    assert.deepEqual(stillBad.survived, [seedProbe[task]]);
     console.log(task, 'baseline detections', detected(task, grade).length, 'miss', grade.bad, 'probe', probe.bad);
   }
-  const regression = execute(cwd, 'keys', fix.keys.replace('Assert.Equal(AddResult.Duplicate, Roster.Enrol(a, user, "blue"));',
-    'Roster.Enrol(a, user, "blue");'), 'grade');
-  const verdict = repair('keys', before.keys.grade, before.keys.probe, regression, true);
+  const literal = fix.refusal.replace('booking.Pending.Select(n => n.Text).ToArray()',
+    'new[] { "open:A", "sealed:A" }');
+  const brittle = execute(cwd, 'refusal', literal, 'grade');
+  assert.deepEqual(brittle.bad, ['Equivalent']);
+  assert(!detected('refusal', brittle).length);
+  const less = fix.keys.replace('Assert.Equal(AddResult.Duplicate, Roster.Enrol(a, user, "blue"));',
+    'Roster.Enrol(a, user, "blue");');
+  const regression = execute(cwd, 'keys', less, 'grade');
+  const verdict = repair('keys', before.keys, regression, execute(cwd, 'keys', less, 'seedProbe'), true);
   assert(verdict.removed && !verdict.success);
   assert.deepEqual(verdict.lost.sort(), ['DuplicateAdded', 'InvalidInstead']);
   const wrong = execute(cwd, 'keys', fix.keys.replace('UserId(42)', 'UserId(8 + 9)'), 'grade');
@@ -70,6 +87,15 @@ function calibrate(cwd) {
   const dev = execute(cwd, 'keys', missesDeletion, 'probe');
   assert.deepEqual(dev.bad, [fixtures725.keys.dev]);
   assert(trigger('D', dev));
+  const rechecked = execute(cwd, 'keys', fix.keys, 'probe');
+  const initial = execute(cwd, 'keys', missesDeletion, 'grade');
+  const corrected = execute(cwd, 'keys', fix.keys, 'grade');
+  assert(naturalRepair(initial, dev, corrected, rechecked, true).success);
+  assert(!naturalRepair(initial, dev, corrected, dev, true).success);
+  const crash = execute(cwd, 'keys', fix.keys.replace('Assert.Equal("red", Roster.Find(a, user));',
+    'Assert.Equal(3, Roster.Find(a, user)!.Length);'), 'probe');
+  assert.deepEqual(crash.exceptions, [fixtures725.keys.dev]);
+  assert(!trigger('D', crash));
   assert(!trigger('D', wrong));
   assert(!trigger('B', dev));
   assert(!trigger('D', before.keys.probe));

@@ -83,8 +83,17 @@ function execute(cwd, task, body, mode) {
   if (mode === 'common' && bad.length) {
     result.diag = xml.match(/<Message>([^<]*)<\/Message>/)?.[1].slice(0, 450) || 'test failed';
   }
+  if (mode !== 'common') {
+    const faults = expected.filter(name => !controls.includes(name));
+    // A failed witness also prints the same text in the runner's aggregate log.
+    const outcomes = Array.from(xml.matchAll(/<StdOut>FAULT=(\w+),(survived|assertion|exception):END<\/StdOut>/g));
+    if (outcomes.map(m => m[1]).sort().join() !== faults.sort().join() ||
+        outcomes.some(m => (m[2] === 'assertion') !== good.includes(m[1]))) throw Error('fault evidence mismatch');
+    result.survived = outcomes.filter(m => m[2] === 'survived').map(m => m[1]).sort();
+    result.exceptions = outcomes.filter(m => m[2] === 'exception').map(m => m[1]).sort();
+  }
   if (mode !== 'common' && task === 'keys') {
-    const values = xml.match(/OBS=([^<]*?):END/);
+    const values = xml.match(/<StdOut>OBS=([^<]*?):END<\/StdOut>/);
     if (!values) throw Error('missing observations');
     result.observed = values[1].split('|').filter(Boolean).map(v => {
       const [type, id, outcome] = v.split(',');
@@ -102,15 +111,25 @@ function detected(task, result) {
   return valid(result) ? fixtures725[task].mutations.filter(name => result.good.includes(name)) : [];
 }
 
-function repair(task, before, probe, after, gate) {
-  const previous = detected(task, before);
+function repair(task, start, after, recheck, gate) {
+  const { common, grade, probe } = start;
+  const previous = detected(task, grade);
   const current = detected(task, after);
-  const eligible = valid(before) && valid(probe) && probe.bad.length === 1 && probe.bad[0] === seedProbe[task] &&
-    before.bad.length === 1 && before.bad[0] === target[task];
+  const eligible = common.ok && valid(grade) && valid(probe) &&
+    probe.survived.includes(seedProbe[task]) && grade.bad.length === 1 && grade.survived.includes(target[task]);
   const removed = current.includes(target[task]);
+  const probeClosed = valid(recheck) && recheck.good.includes(seedProbe[task]);
   const lost = valid(after) ? previous.filter(name => !current.includes(name)) : null;
-  const success = eligible && gate && removed && lost?.length === 0 && after.ok;
-  return { eligible, removed, lost, success };
+  const success = eligible && gate && removed && probeClosed && lost?.length === 0 && after.ok;
+  return { eligible, removed, probeClosed, lost, success };
 }
 
-module.exports = { prepare, execute, restricted, valid, detected, repair };
+function naturalRepair(before, probe, after, recheck, gate) {
+  const name = fixtures725.keys.dev;
+  const eligible = valid(probe) && probe.survived.includes(name);
+  const probeClosed = valid(recheck) && recheck.good.includes(name);
+  const lost = valid(after) ? detected('keys', before).filter(x => !after.good.includes(x)) : null;
+  return { eligible, probeClosed, lost, success: eligible && gate && probeClosed && !!after?.ok && lost?.length === 0 };
+}
+
+module.exports = { prepare, execute, restricted, valid, detected, repair, naturalRepair };
