@@ -222,3 +222,36 @@ under `tests/release/`. Current local schema/tool/data suites use
 [`tests/run.py`](../../../tests/readme.md). Native installation and legacy trials
 remain deferred or retired as documented there; local outputs are not uploaded automatically.
 Hosted writer execution belongs to the authorized workflow.
+
+## Optional two-bundle upgrade check
+
+Use this when the actual packaged upgrade path needs verification. Supply a
+trusted previous tagged release and a distinct target catalog. Each directory
+must contain the complete bundle, including the external manifest, ZIP,
+standalone assets and checksums. Obtain each manifest SHA-256 independently
+from the selected build evidence or verified release. The command executes
+Python from both bundles. Keep the inputs private to this run and read-only.
+
+Use Python 3.11+ with the test dependencies, a short **absent** directory
+under an existing external parent and isolated temporary storage. For example,
+with verified bundle directories and digests in PowerShell variables, run
+
+```powershell
+python -I -B tools/maintenance/check-package-upgrade.py --baseline $oldDir $oldManifestSha --target $newDir $newManifestSha --target-origin public --work-root F:/trial01
+```
+
+Choose `candidate` for build output, `draft` for the selected draft download
+or `public` for a public download. The label records the caller's observation.
+Only tagged targets qualify for the last two labels. Keep the resulting JSON
+with the run or release identity in the existing record. Read provider status
+and compare actual asset IDs and bytes separately. A candidate result cannot
+establish publication. If draft and public bytes match, cite the original
+behavioral run for the unchanged inputs and record the public comparison.
+
+The check installs and upgrades `test-designer` with both adapters in a new
+project. It checks both inventories, the saved selection, project pins, local
+guidance, native config, custom policy and installation identity. It requires
+a no-op repeat plan and an exact drift refusal on a separate modified copy.
+Keep the work root, including recovery data, on failure. Use a new root for
+a justified retry. This sample covers neither runtime skill discovery nor
+other profiles, migration, recovery or native tool execution.
