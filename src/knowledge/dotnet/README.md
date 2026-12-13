@@ -27,7 +27,7 @@ and embedded rule text uses its semantic owner's link base.
 | Generate editable source | [Generation guide](tooling/generation/README.md) |
 | Diagnose an observed failure | [Troubleshooting](references/troubleshooting.md) |
 
-The `dotnet` package depends on `engineering-common@0.4.5`. Use the
+The `dotnet` package depends on `engineering-common@0.4.6`. Use the
 [rule catalog](engineering-rule-catalog.yaml) and [identity
 bindings](references/engineering-identity-bindings.md) to identify retained rule
 IDs and their conditions. Target owners retain per-domain persistence choices,

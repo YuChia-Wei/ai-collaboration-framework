@@ -5,6 +5,8 @@ spawn Git, create candidates or assert a frozen catalog member count.
 """
 from copy import deepcopy
 from functools import lru_cache
+from hashlib import sha256
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -85,6 +87,48 @@ class SourceDeclarationTests(unittest.TestCase):
         self.assertEqual(len(destinations), len(set(destinations)))
         closure(sorted((descriptor(kind, p) for (kind, _), p in packages.items()), key=lambda row: (row["kind"], row["id"])))
         self.assertEqual(selected_references(packages, contents), [])
+
+    def test_engineering_catalogs_match_current_content_not_historical_provenance(self):
+        _, _, contents = source_inventory()
+        for package in ("engineering-common", "dotnet"):
+            key = ("knowledge", package)
+            data = yaml_object(contents[(*key, "engineering-rule-catalog.yaml")], package)
+            digest = data.pop("catalog_digest")
+            canonical = json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n"
+            self.assertEqual(digest["value"], sha256(canonical.encode()).hexdigest(), package)
+            for rule in data["rules"]:
+                with self.subTest(package=package, rule=rule["rule_id"]):
+                    text = rule["normative_text"]
+                    self.assertEqual(rule["normative_text_sha256"], sha256(text.encode()).hexdigest())
+                    if package == "dotnet":
+                        owner = rule["semantic_owner"]
+                        source = contents[(*key, owner["path"])]
+                        self.assertEqual(rule["source_file_sha256"], sha256(source).hexdigest())
+                        anchor = owner["anchor"]
+                        lines = source.decode().splitlines()
+                        self.assertEqual(lines.count(anchor), 1)
+                        start = lines.index(anchor)
+                        # Include subsections, stopping at the next peer or higher heading.
+                        depth = len(anchor.split()[0])
+                        headings = tuple("#" * level + " " for level in range(1, depth + 1))
+                        end = next((i for i in range(start + 1, len(lines))
+                                    if lines[i].startswith(headings)), len(lines))
+                        self.assertEqual(text, "\n".join(lines[start:end]).rstrip("\n") + "\n")
+            for item in data.get("unpacketized_documents", []):
+                path = item["canonical_source"]["path"]
+                self.assertEqual(item["source_file_sha256"], sha256(contents[(*key, path)]).hexdigest(), path)
+
+    def test_dotnet_runner_opt_out_leaves_a_separate_gwt_invariant(self):
+        _, _, contents = source_inventory()
+        data = yaml_object(contents[("knowledge", "dotnet", "engineering-rule-catalog.yaml")], "dotnet")
+        rules = {rule["rule_id"]: rule for rule in data["rules"]}
+        gwt, runner = rules["TEST-GWT-001"], rules["TEST-BDDFY-001"]
+        self.assertEqual((gwt["strength"], gwt["override_policy"]), ("invariant", "forbidden"))
+        self.assertEqual((runner["strength"], runner["override_policy"]),
+                         ("profile-default", "explicit-target-decision"))
+        self.assertNotEqual(gwt["semantic_owner"], runner["semantic_owner"])
+        self.assertNotIn(runner["semantic_owner"]["anchor"], gwt["normative_text"])
+        self.assertNotIn(gwt["semantic_owner"]["anchor"], runner["normative_text"])
 
     def test_presets_select_declared_components_and_adapters(self):
         manifest, packages, _ = source_inventory()

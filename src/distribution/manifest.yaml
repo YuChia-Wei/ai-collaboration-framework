@@ -25,7 +25,7 @@ profiles:
 components:
 - kind: knowledge
   id: dotnet
-  version: 0.3.11
+  version: 0.3.12
   source: src/knowledge/dotnet
   metadata: content-package.yaml
   members:
@@ -151,7 +151,7 @@ components:
     destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/templates/provider-selection.template.yaml
 - kind: knowledge
   id: engineering-common
-  version: 0.4.5
+  version: 0.4.6
   source: src/knowledge/engineering-common
   metadata: content-package.yaml
   members:
@@ -346,7 +346,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.26
+  version: 0.2.27
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -376,7 +376,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
-  version: 0.1.19
+  version: 0.1.20
 - id: engineering-policy
   source: src/skills/engineering-policy
   metadata: skill-package.yaml
@@ -428,7 +428,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/local-change-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.25
+  version: 0.2.26
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -500,7 +500,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/requirement-author/skill-package.yaml
   kind: skill
-  version: 0.2.10
+  version: 0.2.11
 - id: slice-implementer
   source: src/skills/slice-implementer
   metadata: skill-package.yaml
@@ -524,7 +524,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/slice-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.25
+  version: 0.2.26
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -540,7 +540,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-architect/skill-package.yaml
   kind: skill
-  version: 0.1.18
+  version: 0.1.19
 - id: software-development-orchestrator
   source: src/skills/software-development-orchestrator
   metadata: skill-package.yaml
@@ -584,7 +584,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/spec-author/skill-package.yaml
   kind: skill
-  version: 0.3.12
+  version: 0.3.13
 - id: spec-compliance-validator
   source: src/skills/spec-compliance-validator
   metadata: skill-package.yaml
@@ -618,7 +618,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.26
+  version: 0.4.27
 - id: ui-ux-designer
   source: src/skills/ui-ux-designer
   metadata: skill-package.yaml
@@ -637,7 +637,7 @@ components:
   version: 0.1.0
 - kind: skill
   id: user-story-author
-  version: 0.2.6
+  version: 0.2.7
   source: src/skills/user-story-author
   metadata: skill-package.yaml
   members:

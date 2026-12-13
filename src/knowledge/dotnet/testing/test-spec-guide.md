@@ -12,7 +12,11 @@ This optional guide describes a target-selected formal-test specification. Use t
 target's requested artifact, adopted GWT rules, template and configurable document
 root. Example `.dev/specs` paths are conventions, not required storage bindings.
 
-When the target adopts this GWT profile, preserve Given-When-Then in test designs and C# tests rather than silently substituting 3A. BDDfy is the default tool. If the target team decides not to introduce BDDfy, plain xUnit tests must still preserve an explicit Given, When, and Then structure. `.feature` files are optional; see [Gherkin feature storage](gherkin-feature-storage.md) for enablement conditions and official storage conventions.
+For the adopted profile, follow the [test standards](test-standards.md).
+Keep Given-When-Then semantics in test designs and C# tests with any runner.
+Use Case and integration scenarios default to BDDfy unless the team explicitly
+opts out. See [Gherkin feature storage](gherkin-feature-storage.md) for when
+to use optional `.feature` files.
 
 ## 1. When to Create a Test Spec
 

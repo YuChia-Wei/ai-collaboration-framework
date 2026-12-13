@@ -7,8 +7,10 @@ and the [handoff contract](../../engineering-common/references/GWT-TEST-HANDOFF-
 Follow the selected scenario/data row through the test entry point and actual
 step bodies. Check that material Given values remain visible, When invokes the
 real subject with the designed inputs, asynchronous work completes, and every
-Then maps to an assertion of that operation's observable outcome. Check the
-selected BDDfy/default or explicit opt-out evidence without guessing from syntax.
+Then maps to an assertion of that operation's observable outcome. Judge this
+under `TEST-GWT-001` regardless of runner. For Use Case and integration
+scenarios, check the BDDfy default or explicit opt-out separately under
+`TEST-BDDFY-001` using the target's decision and configuration.
 
 Use these defect probes only when their conditions apply:
 
@@ -18,6 +20,8 @@ Use these defect probes only when their conditions apply:
 | Empty/fabricated `When...` and a default result | The real subject never executes; a zero/false/null assertion can pass on initialization alone. |
 | `Then...` calls the command/query again | The assertion observes another invocation rather than the captured When result; distinguish permitted read-only observation from repeating the trigger. |
 | Assertions only check non-null/success | A required amount, state, exception detail or interaction outcome is missing. |
+| A fixture claims a lifecycle state | The setup never reaches it, or another invalid input can cause the observed failure. |
+| A rejection test checks only the error | Required state or pending events can change undetected. Check for a live collection mistaken for a snapshot or an empty fixture that hides a clear. |
 | Expected value is recalculated with the subject algorithm | The expected outcome lacks an independent source and can repeat the same defect. |
 | Async step is unawaited or blocks | The selected runner does not await completion, or `.Wait()` / `.Result` creates blocking behavior. Do not infer runner behavior from a Task-returning name. |
 | Several theory rows share one identifier | Results cannot be mapped to the selected source cases; shared parameterization itself is valid. |
@@ -26,5 +30,5 @@ Use these defect probes only when their conditions apply:
 Report actionable source-backed findings with the affected test/step and missing
 outcome. Do not demand a specific helper spelling, one assertion per English
 sentence, or separate test methods for equivalent parameterized rows. The
-permitted compact exception-contract form remains valid. Runtime passes and
+permitted compact contract form covers exceptions and failure results. Runtime passes and
 structural checks support review; they do not replace this semantic inspection.
