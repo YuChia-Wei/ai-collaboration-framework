@@ -281,7 +281,7 @@ private static (Product, IDomainEvent[]) GivenDeletedProduct(ProductId id, strin
     product.Delete();
     Assert.Equal((id, name, ProductState.Deleted), (product.Id, product.Name, product.State));
     var pending = product.PendingEvents.ToArray();
-    Assert.NotEmpty(pending);
+    Assert.Contains(pending, e => e is ProductDeleted deleted && id.Equals(deleted.ProductId));
     return (product, pending);
 }
 
@@ -521,7 +521,7 @@ an independent expected outcome and applicable runner and isolation rules.
 - [ ] Covers each precondition from a valid, verified starting state
 - [ ] Checks the specified exception or failure result from the single action
 - [ ] Checks that rejection preserves root and child state and the full pending-event sequence
-- [ ] Uses nonempty pending events where possible to detect accidental clearing
+- [ ] Seeds pending events where possible to detect clearing and verifies the specific event and subject when the scenario depends on them
 
 ### Controller Tests
 - [ ] Uses WebApplicationFactory

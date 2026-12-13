@@ -33,6 +33,7 @@ Use these defect probes only when their conditions apply:
 | Assertions only check non-null/success | A required amount, state, exception detail or interaction outcome is missing. |
 | A fixture claims a lifecycle state | The setup never reaches it, or another invalid input can cause the observed failure. |
 | A rejection test checks only the error | Required state or pending events can change undetected. Check for a live collection mistaken for a snapshot or an empty fixture that hides a clear. |
+| Any pending event satisfies Given | A creation event can hide a missing deletion event. If the example promises to preserve a specific event, verify its type and subject before the action and compare the full snapshot afterwards. |
 | Expected value is recalculated with the subject algorithm | The expected outcome lacks an independent source and can repeat the same defect. |
 | Async step is unawaited or blocks | The selected runner does not await completion, or `.Wait()` / `.Result` creates blocking behavior. Do not infer runner behavior from a Task-returning name. |
 | Several theory rows share one identifier | Results cannot be mapped to the selected source cases; shared parameterization itself is valid. |

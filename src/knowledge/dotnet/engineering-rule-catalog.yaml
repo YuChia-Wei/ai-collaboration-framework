@@ -14,7 +14,7 @@ ordering:
   array_contents: retain declared source order
 catalog_digest:
   algorithm: sha256
-  value: a09850cce0a4bd6f40173fc48afd5543ea6895ac815f3425a9dfeb7c1ae4469d
+  value: 487e1c93cd1b1757c5d80d6abad590635af27c514bedfb9d7a64567d106e2935
   canonicalization: UTF-8 encoding of compact JSON with Unicode preserved, object keys sorted by Unicode code
     point, array order preserved, and exactly one terminal LF; the complete catalog_digest field is excluded
     from the input.
@@ -967,7 +967,7 @@ rules:
   - testing/test-spec-guide.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: b3523999d4c977c4590da52c539152912924ff8e882f511056daa7b0e38753f5
+  source_file_sha256: bc72358f971df8b6ac0a284c454c3cee13899be1ca09fef07214985a6ff2c24d
   normative_text_sha256: 9c6cebd4dda1d4e6f9e0b5b355789f2b5a6df8305c28a5544f10cab847172a19
   normative_text: |
     ### 3.2. BDDfy default and explicit opt-out
@@ -1065,7 +1065,7 @@ rules:
   - testing/test-spec-guide.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: b3523999d4c977c4590da52c539152912924ff8e882f511056daa7b0e38753f5
+  source_file_sha256: bc72358f971df8b6ac0a284c454c3cee13899be1ca09fef07214985a6ff2c24d
   normative_text_sha256: 1ac95addb77ad819ca0552ed462deec6c3882f0fb9ca89a44111e9c992fadd17
   normative_text: |
     ### 3.1. Given-When-Then semantics
@@ -1229,7 +1229,7 @@ rules:
   - testing/profile-based-testing.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: b3523999d4c977c4590da52c539152912924ff8e882f511056daa7b0e38753f5
+  source_file_sha256: bc72358f971df8b6ac0a284c454c3cee13899be1ca09fef07214985a6ff2c24d
   normative_text_sha256: 2c19a84c144f1a39b3cd719a6d9cfc2e9ce7a4ac52124d32e6e50a8bf22d6cd8
   normative_text: |
     ### 6. Mocking Library Selection
@@ -1864,7 +1864,7 @@ unpacketized_documents:
     path: testing/test-standards.md
   migration_provenance:
     legacy_path: .dev/standards/best-practices.md
-  source_file_sha256: b3523999d4c977c4590da52c539152912924ff8e882f511056daa7b0e38753f5
+  source_file_sha256: bc72358f971df8b6ac0a284c454c3cee13899be1ca09fef07214985a6ff2c24d
   packet_state: identity-allocation-required
   resolver_disposition: unpacketized-fail-closed
   reason: Retained guidance has no separately allocated stable rule_id. Moving or consolidating its source
