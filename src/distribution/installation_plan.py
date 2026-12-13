@@ -12,6 +12,7 @@ import stat
 from .data import json_bytes
 from . import installation_state as state, project_layout
 from .installation_io import Backend
+from .subagent_policy import installation_advice
 
 __all__ = ["plan", "member_delta", "is_noop"]
 
@@ -357,7 +358,12 @@ def plan(request: dict | bytes) -> dict:
     """Closed API 2 preview with no allocation, lock acquisition or writes."""
     try:
         request = state._request(request, "plan", PLAN_FIELDS)
-        return _prepare(request, state._Reader())[0]
+        result, _, observation, roots, _ = _prepare(request, state._Reader())
+        if observation.lock is not None:
+            # Advice about an existing project is outside the accepted plan,
+            # including its hash, journal and locked recomputations.
+            result["details"] = {"sub_agent_policy": installation_advice(roots["project"])}
+        return result
     except (state.InstallationError, OSError, UnicodeError, ValueError, TypeError, RecursionError, OverflowError) as exc:
         result = state._failure("plan", exc)
         if isinstance(exc, PlanConflict):

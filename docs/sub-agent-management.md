@@ -31,7 +31,7 @@ Registry 維持 version 1，不加入 framework lock。模型政策與角色內�
 | 步驟清楚且範圍有限的清點、翻譯、彙整（`inventory`、`translation`、`synthesis`） | `gpt-6-luna` / medium | Haiku / 省略 effort |
 | 日常推理、實作和審查（`general-reasoning`、`implementation`、`semantic-review`、`independent-review`） | `gpt-6.2-sol` / medium | Sonnet / medium |
 | 圖像、畫面或版面辨識（`visual-recognition`） | `gpt-6.1-terra` / medium | Sonnet / medium |
-| 明確選取 premium 且另行授權 | Astra / low | Opus / medium |
+| 明確選取 premium 且另行授權 | `gpt-6.3-astra` / medium | Opus / medium |
 
 優先用確定性工具完成可機械化工作。依實際任務分類。當清點、翻譯或彙整需要綜合判斷，
 可選一般推理任務。角色的 `default_task` 提供起始建議。任務對應、模型 ID 與 effort
@@ -93,6 +93,7 @@ python -I -B <engine-root>/src/tools/manage-sub-agents.py < request.json
 | --- | --- | --- |
 | defaults | 無 | version 2 初始政策與 native settings 建議；無寫入 |
 | inspect | project_root | policy、raw SHA、ownership，或 missing |
+| migration-plan | project_root，可選 baseline_id | 比對歷史預設與現況，提供保留客製的政策提案，見[升級既有模型政策](#升級既有模型政策) |
 | plan | project_root、proposed | 綁定前後 bytes 的 plan、plan_sha256；唯讀 |
 | apply | project_root、plan、plan_sha256 | 只原子更新固定 policy 路徑；拒絕 stale plan |
 | resolve | project_root、adapter、task；可選 tier、authority_ref、observations、profile | task-specific dispatch 建議；缺政策時拒絕，不繼承 |
@@ -114,9 +115,7 @@ Policy schema versions 1 和 2 都包含 `on_unavailable: stop`、`tasks`、
 正式 reader/writer 為 engine 中的 `distribution.subagent_policy`，會拒絕未知版本與欄位，
 保留合法 extensions。
 
-若要採用新版選型，先 inspect，保留專案已採納的任務與模型設定，再把選定的變更納入
-proposed 並執行 plan/apply。要採用視覺任務的 adapter 對應時，將該提案改為 version 2。
-`defaults`、`inspect`、`plan` 和 framework 升級皆保留現有 policy。
+`defaults`、`inspect`、`plan`、`migration-plan` 和 framework 升級皆保留現有 policy。
 單檔 atomic replacement 搭配
 exclusive writer guard，配合 raw SHA 檢查；外部編輯器不遵守 guard 的競爭仍須避免。
 遇到遺留 `.json.writer`，確認原 writer 已停止後再由 owner 處理，不自動刪除。
@@ -128,6 +127,52 @@ configured/availability unknown；有匹配資料時為 selected/caller-observed
 profile 與 task 的衝突。caller 須提供實際有效設定，工具不讀私人 credentials。
 
 ## 升級與客製協調
+
+### 升級既有模型政策
+
+安裝檢查、既有安裝的升級預覽及成功套用回傳
+[`details.sub_agent_policy`](installation.md#升版後的協作入口對齊)。
+先看 `status`，再用同一套已驗證的 engine 執行上方管理介面。
+
+| 狀態 | 下一步 |
+| --- | --- |
+| `missing` | 尚未初始化。需要使用時檢視 `defaults`，選定 `proposed` 後另做 `plan` 與 `apply`。 |
+| `unavailable` | 用管理工具的 `inspect` 查路徑、讀取權限與內容格式。保留原檔，先解決問題。 |
+| `different` | 檢視 `matching_preset` 和 `missing_tasks`。有些差異是刻意的專案決定。 |
+| `aligned` | 政策內容與本次 engine 預設相同，仍須另查可用性、授權及實際呼叫。 |
+
+例如，既有專案保留第 1 版政策。先用下列 operation 欄位預覽，並補上
+[`engine_root` 與 `engine`](#管理介面)。路徑請換成實際的專案絕對路徑。
+
+```json
+{"operation":"migration-plan","project_root":"C:\\work\\example"}
+```
+
+1. 完整內容符合歷史預設時，可直接比對。`initial-v1` 會提出升到第 2 版、
+   加入一般推理與視覺任務、更新 Sol 和 premium 選型。0.25.0 的 `visual-v2`
+   同樣是第 2 版，但會提出更新 premium 的模型及 effort。相符只證明內容相同。
+2. 客製政策若回傳 `baseline-unavailable`，不會產生可套用的計畫。能從原提案或版本紀錄
+   確認舊預設時，才加上例如 `"baseline_id":"initial-v1"`。工具只核對支援的 ID 和
+   結構版本。來源不明時用 `inspect`、`defaults` 與 `compare` 人工評估，保留未決選項。
+   `compare` 只分類 `local-only`、`candidate-only`、`same-change`、`conflict`，
+   語意涵蓋、採納與啟用仍為 `unknown`。
+3. 核對 `differences` 的 `propose` 與 `keep-project`，再看完整的 `plan.proposed`。
+   工具保留客製任務、刻意移除的舊任務、供應商設定及 `extensions`。模型與 effort
+   成對保留。共用同一 tier 的自訂任務也會受該 tier 的更新影響。若要調整提案，
+   請以選定的 `proposed` 重新 `plan`。`unchanged` 表示沒有可提議的變更。
+   若客製選型和新版預設使兩個 tier 共用同一模型，工具回傳 `conflict`，保留
+   `differences`，並在 `conflicts` 列出模型和衝突的 tier。此時沒有可套用的計畫，
+   請確認各 tier 使用不同模型，將完整政策交給 `plan`。
+4. 明確同意後，將原 `plan` 與 `plan_sha256` 交給管理工具的 `apply`。
+   檔案或目錄位置變動後重新預覽。若仍有安裝或設定轉換的維護標記，工具會停止
+   產生及套用計畫。保留標記，先完成該次復原。若 lock 已將政策列為 `project_inputs`，
+   先由專案決定如何處理該保護，管理工具不會撤銷它或改寫 lock。
+5. 用 `inspect` 讀回，再以 `resolve` 或 `route-resolve` 確認實際任務、模型與 effort。
+   另行合併 native 設定時，保留 hooks、permissions、plugins、MCP 與其他 env。
+   premium 仍需另行授權，並從新工作階段核對實際呼叫。
+
+0.25.0 的舊工具只支援手動比對。若沒有 `migration-plan`，用原版
+`inspect`、`compare`、`plan`、`apply` 辦理，勿混用不同版本的引擎檔案。
 
 ### 專案目錄更名與舊版相容
 
@@ -168,14 +213,6 @@ native entry 不改寫；若它自行引用舊路徑，由該資源的 owner 另
 接受仍相符的 after-state，不能重新取得使用者後續修改的所有權。參與的新工具
 共用安裝 writer lock；舊版 `.writer` guard 也會阻擋搬移。外部編輯器的並行修改
 仍須由 caller 停止。舊版程式本身不會因搬移取得新路徑支援，後續操作須使用新 engine。
-
-1. 保留原 policy 與 custom entries；未登記仍受安裝器原有保護。
-2. 明確提供舊 baseline、local policy 與新 candidate；無 base 不推論差異來源。
-3. compare 只分類 local-only、candidate-only、same-change、conflict；語意涵蓋、
-   採納與啟用都是 unknown，不因文字相同或可合併而宣稱已採納。
-4. Owner 接受後以選定 proposed 做 plan/apply；native settings proposal 另行檢視
-   並合併，保留 hooks、permissions、plugins、MCP 與其他 env。
-5. 檢查實際 runtime discovery 與呼叫身分；既有 session 可能須重新載入設定。
 
 ## 資源登記與標籤
 

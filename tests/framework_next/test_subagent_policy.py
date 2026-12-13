@@ -18,6 +18,129 @@ from distribution import catalog, installation_state as state
 
 
 class PolicyTests(unittest.TestCase):
+    def test_migration_recognizes_published_presets_including_same_schema_changes(self):
+        # Canonical documents from #487 and the 0.25.0 management CLI.
+        for preset, fingerprint in (
+            ('initial-v1', '6fd712085e48a8a540396b829629c3f5ccf1a954fa4cad154e25674a51ad571e'),
+            ('visual-v2', '5ca06d6643b9b95c563059ba27f6848e3d01f3f5ee77310c27ec31c859c7a96a'),
+        ):
+            with self.subTest(preset=preset), tempfile.TemporaryDirectory() as name:
+                root = Path(name).resolve()
+                path = root / policy.POLICY_PATH
+                path.parent.mkdir(parents=True)
+                old = policy.BASELINES[preset]()
+                self.assertEqual(sha256(policy.encode(old)).hexdigest(), fingerprint)
+                original = json.dumps(old).encode()  # Spacing differs from the preset.
+                path.write_bytes(original)
+                report = policy.installation_advice(root)
+                self.assertEqual((report['status'], report['matching_preset']), ('different', preset))
+                planned = policy.migration_plan(root)
+                changes = {row['path']: row for row in planned['differences']}
+                expected = {'/adapters/codex/premium'}
+                if preset == 'initial-v1':
+                    expected.update({'/schema_version', '/adapters/codex/reasoning', '/adapters/codex/visual',
+                                     '/tasks/general-reasoning', '/tasks/visual-recognition'})
+                self.assertEqual(set(changes), expected)
+                premium = changes['/adapters/codex/premium']
+                self.assertEqual(premium['local'], {'model': 'gpt-6-astra', 'effort': 'low'})
+                self.assertEqual(premium['default'], {'model': 'gpt-6.3-astra', 'effort': 'medium'})
+                self.assertEqual(path.read_bytes(), original)
+                self.assertEqual(planned['plan']['before_sha256'], sha256(original).hexdigest())
+                path.write_bytes(original + b' ')
+                with self.assertRaisesRegex(ValueError, 'stale'):
+                    policy.apply(root, planned['plan'], planned['plan_sha256'])
+                self.assertEqual(path.read_bytes(), original + b' ')
+                fresh = policy.migration_plan(root)
+                for outcome in ('applied', 'unchanged'):
+                    result = policy.apply(root, fresh['plan'], fresh['plan_sha256'])
+                    self.assertEqual(result['outcome'], outcome)
+                self.assertEqual(policy.installation_advice(root)['status'], 'aligned')
+                self.assertEqual(policy.migration_plan(root)['outcome'], 'unchanged')
+                self.assertFalse((root / '.codex/config.toml').exists())
+
+    def test_custom_migration_requires_evidence_preserves_whole_choices_and_local_task_intent(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name).resolve()
+            path = root / policy.POLICY_PATH
+            path.parent.mkdir(parents=True)
+            local = policy.BASELINES['initial-v1']()
+            local['tasks'].pop('translation')
+            local['tasks'].update({'team-review': 'reasoning', 'visual-recognition': 'routine'})
+            local['adapters']['codex']['reasoning']['effort'] = 'high'
+            local['adapters']['codex']['premium']['model'] = 'gpt-team-astra'
+            local['adapters']['claude']['reasoning']['model'] = 'claude-team'
+            local['extensions']['custom'] = {'private': [True, 42]}
+            path.write_bytes(policy.encode(local))
+            report = policy.installation_advice(root)
+            self.assertIsNone(report['matching_preset'])
+            self.assertNotIn('team', json.dumps(report))
+            unavailable = policy.migration_plan(root)
+            self.assertEqual(unavailable['outcome'], 'baseline-unavailable')
+            self.assertNotIn('plan', unavailable)
+            for wrong in ('unknown', 'visual-v2'):
+                with self.assertRaisesRegex(ValueError, 'baseline'):
+                    policy.migration_plan(root, wrong)
+            planned = policy.migration_plan(root, 'initial-v1')
+            expected = deepcopy(local)
+            expected['schema_version'] = 2
+            expected['tasks']['general-reasoning'] = 'reasoning'
+            expected['adapters']['codex']['visual'] = {'model': 'gpt-6.1-terra', 'effort': 'medium'}
+            self.assertEqual(planned['plan']['proposed'], expected)
+            self.assertEqual(policy.inspect(root)['policy'], local)
+            policy.apply(root, planned['plan'], planned['plan_sha256'])
+            self.assertEqual(policy.inspect(root)['policy'], expected)
+            self.assertEqual(policy.migration_plan(root, 'visual-v2')['outcome'], 'unchanged')
+
+    def test_migration_explains_collisions_without_proposing_a_partial_write(self):
+        for model, tier in [('gpt-6.1-terra', 'visual'), ('gpt-6.2-sol', 'reasoning')]:
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as name:
+                root = Path(name).resolve()
+                path = root / policy.POLICY_PATH
+                path.parent.mkdir(parents=True)
+                local = policy.BASELINES['initial-v1']()
+                local['adapters']['codex']['routine']['model'] = model
+                original = policy.encode(local)
+                path.write_bytes(original)
+                report = policy.migration_plan(root, 'initial-v1')
+                self.assertEqual(report['outcome'], 'conflict')
+                self.assertEqual(report['conflicts'], [{'adapter': 'codex', 'model': model,
+                                                         'tiers': sorted(['routine', tier])}])
+                self.assertIn('/adapters/codex/premium', {r['path'] for r in report['differences']})
+                self.assertNotIn('plan', report)
+                self.assertNotIn('plan_sha256', report)
+                self.assertEqual(path.read_bytes(), original)
+
+    def test_policy_plan_and_apply_stop_for_either_maintenance_marker(self):
+        for marker in state.MARKERS:
+            with self.subTest(marker=marker), tempfile.TemporaryDirectory() as name:
+                root = Path(name).resolve()
+                prepared = policy.plan(root, policy.defaults())
+                (root / '.ai').mkdir()
+                (root / marker).write_bytes(b'incomplete operation')
+                with self.assertRaisesRegex(ValueError, 'maintenance'):
+                    policy.plan(root, policy.defaults())
+                with self.assertRaisesRegex(ValueError, 'maintenance'):
+                    policy.apply(root, prepared['plan'], prepared['plan_sha256'])
+                self.assertFalse((root / '.ai/project').exists())
+                self.assertEqual((root / marker).read_bytes(), b'incomplete operation')
+
+    def test_installation_advice_does_not_expose_unreadable_content_or_initialize_policy(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name).resolve()
+            self.assertEqual(policy.installation_advice(root)['status'], 'missing')
+            self.assertEqual(policy.migration_plan(root)['outcome'], 'missing')
+            self.assertFalse(list(root.iterdir()))
+            path = root / policy.POLICY_PATH
+            path.parent.mkdir(parents=True)
+            for raw in (b'private', b'{"private":1,"private":2}', b' ' * (policy.LIMIT + 1)):
+                path.write_bytes(raw)
+                report = policy.installation_advice(root)
+                self.assertEqual(report['status'], 'unavailable')
+                self.assertNotIn('private', json.dumps(report))
+                with self.assertRaises(ValueError):
+                    policy.migration_plan(root)
+                self.assertEqual(path.read_bytes(), raw)
+
     def test_task_choice_is_independent_of_parent_and_premium_needs_authority(self):
         for adapter, routine, reasoning in [('codex', 'gpt-6-luna', 'gpt-6.2-sol'),
                                              ('claude', 'haiku', 'sonnet')]:
@@ -285,10 +408,17 @@ class CompatibilityTests(unittest.TestCase):
                              'haiku')
             project = root / 'consumer'
             project.mkdir()
-            request.update(operation='plan', project_root=str(project), proposed=proposed['policy'])
+            request.update(operation='plan', project_root=str(project), proposed=policy.BASELINES['initial-v1']())
             prepared = json.loads(invoke(request).stdout)
             request.pop('proposed')
             request.update(operation='apply', plan=prepared['plan'], plan_sha256=prepared['plan_sha256'])
+            result = invoke(request)
+            self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
+            migration = invoke({'operation': 'migration-plan', 'project_root': str(project),
+                                'engine_root': str(engine), 'engine': pin})
+            self.assertEqual(migration.returncode, 0, (migration.stdout, migration.stderr))
+            reviewed = json.loads(migration.stdout)
+            request.update(plan=reviewed['plan'], plan_sha256=reviewed['plan_sha256'])
             result = invoke(request)
             self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
             self.assertEqual(policy.inspect(str(project))['policy'], proposed['policy'])

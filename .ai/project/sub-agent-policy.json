@@ -16,28 +16,37 @@
     },
     "codex": {
       "premium": {
-        "effort": "low",
-        "model": "gpt-6-astra"
+        "effort": "medium",
+        "model": "gpt-6.3-astra"
       },
       "reasoning": {
         "effort": "medium",
-        "model": "gpt-6.1-sol"
+        "model": "gpt-6.2-sol"
       },
       "routine": {
         "effort": "medium",
         "model": "gpt-6-luna"
+      },
+      "visual": {
+        "effort": "medium",
+        "model": "gpt-6.1-terra"
       }
     }
   },
   "extensions": {},
   "on_unavailable": "stop",
-  "schema_version": 1,
+  "schema_version": 2,
   "tasks": {
+    "general-reasoning": "reasoning",
     "implementation": "reasoning",
     "independent-review": "reasoning",
     "inventory": "routine",
     "semantic-review": "reasoning",
     "synthesis": "routine",
-    "translation": "routine"
+    "translation": "routine",
+    "visual-recognition": {
+      "claude": "reasoning",
+      "codex": "visual"
+    }
   }
 }
