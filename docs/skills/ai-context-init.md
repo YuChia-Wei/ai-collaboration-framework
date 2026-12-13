@@ -2,8 +2,8 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-本頁對應 `ai-context-init@0.2.7`；實際操作仍以已安裝 metadata 為準。
-RC4 的舊資源不會因來源手冊更新就取得這次入門擴充。
+本頁對應來源版本 `ai-context-init@0.2.8`。請從目標專案核對實際安裝的版本和資源，
+手冊更新不會改變既有安裝或已初始化的文件。
 
 ## 目的與完成點
 
@@ -45,12 +45,50 @@ CI、Git 歷史、安裝選擇或 managed framework 檔案。
 產品或權威決策才交回適合的 owner。只要求 root entry 時，也不會強迫建立
 整組 `.dev` 文件。
 
+## 根入口要留下什麼
+
+每個專案都要能從根入口確認工作範圍、變更與交付權限、機密資料保護、
+必要驗證和回報方式。把專案用途、限制、常用指令和閱讀時機放在事實區。
+新入口預設以英文撰寫，專案已指定正式語言時沿用其選擇。需要繁中譯本時，
+等正式版定稿後再對齊結構與規範。新建的 Claude 入口只匯入正式檔。
+
+| 專案現況 | 根入口怎麼寫 |
+| --- | --- |
+| 小型函式庫，只有 README 說明用途和測試方式 | 連到 README 的實際段落，列出原始碼、測試位置和必要指令。不另建角色登錄、公開工作項目或交接流程。 |
+| 團隊已採用委派、公開需求與工作紀錄 | 在「委派前」「送出 PR 前」「交接時」分別連到團隊的模型與費用政策、公開內容規則和紀錄使用說明。私有紀錄與授權歷程不放進公開文件。 |
+| 只允許寫根入口，且缺少已選用機制的說明 | 在入口內補齊適用的規則與例外。缺少必要決策或權限就指出受影響的操作，不虛構路徑或啟用工具。 |
+
+例如，若 README 明列 Python 3.13 和測試命令，且已確認相對連結，
+事實區可以這樣寫。版本、路徑和命令都要換成專案實際值。
+
+```markdown
+- 修改 `src/` 後，依[測試說明](README.md#tests)在專案根目錄使用
+  Python 3.13 執行 `python -m unittest discover -s tests`。目前只確認
+  文件有列出此命令，尚未執行。
+```
+
+[依任務選讀規則](../../src/skills/ai-context-init/references/initialize.md#add-routes-only-where-applicable)
+供初始化時查找條文。交付前要從根入口逐一確認連結抵達實際文件與段落，
+不要把範本連結當作專案規範。團隊允許委派也不代表已採用角色登錄。
+
+## 如何判斷知識是否可用
+
+1. **選取內容**。看實際 selection 的 `skills`、`knowledge`、`adapters`
+   和 `bindings`。`expanded_from` 只記錄起點。目前 `knowledge` 預設選取
+   ADR 和 Lesson 撰寫技能，和 `complete` 一樣都沒有預選知識套件或 init。
+2. **安裝狀態**。核對目標的 lock、套件版本、實際資源和 runtime 入口。
+   即使從相同 preset 展開，後續調整過的選取內容和安裝結果也可能不同。
+3. **採用範圍**。依使用該知識的操作、適用的綁定、專案決策與例外判斷。
+   例如，只供測試設計參考的資料，不會自動成為每次審查的強制規則。
+   證據不足時標明限制，仍可完成與該知識無關的入口。初始化不更動任何綁定。
+
 ## 提供的入門資源
 
 | 資源 | 如何使用 |
 | --- | --- |
 | 產品背景範本 | 整理目的、使用者、範圍／非目標、系統邊界、限制與目前階段；已有等效 README／PRD 就引用它 |
-| 協作基線範本 | 提供可改寫採用的工作意圖、授權、完成證據、適度審查／紀錄、委派／成本與反思條款 |
+| 協作基線範本 | 補上工作意圖、授權、完成證據、適度審查與反思條款 |
+| 選配協作條文 | 按任務選用委派與費用、角色登錄、公開需求、交接、工程檢查或安裝選擇的相關條文 |
 | 第一次任務指南 | 依真實檔案改寫「只讀理解功能」及「完成已指定的小修改」兩個例子；不自動啟動任務 |
 | 根目錄與導覽範本 | 保留必要的工作邊界，指出何時讀取哪些實際文件；連結存在不代表 runtime 已載入 |
 | 可選技術盤點 | `project-config.template.yaml` 記錄技術事實、命令與文件位置；不重複整份產品背景，也不是 framework 設定契約 |
@@ -110,6 +148,7 @@ starter 新增的模型政策或協作條文差異，交給現有維護 owner／
 - [專案結構與文件分工](../../src/skills/ai-context-init/references/project-structure.md)
 - [產品背景範本](../../src/skills/ai-context-init/templates/project-context.md)
 - [協作基線範本](../../src/skills/ai-context-init/templates/ai-collaboration.md)
+- [選配協作條文](../../src/skills/ai-context-init/templates/collaboration-topics.md)
 - [第一次任務指南範本](../../src/skills/ai-context-init/templates/first-task.md)
 - [AGENTS 範本](../../src/skills/ai-context-init/templates/public-root/AGENTS.md)
 - [技術盤點範本](../../src/skills/ai-context-init/templates/project-config.template.yaml)
