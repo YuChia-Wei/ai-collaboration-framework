@@ -1,10 +1,14 @@
 # Common review method
 
-Use the target's own sources and rules for read-only code review.
-Skip the optional reader unless the caller requests installed knowledge or
-the target requires it. In that case, follow [the knowledge protocol](knowledge.md)
-for capability `review` and operation `review` before reading
-selected resources.
+Start with the target's rules and evidence. For analyzer evidence, see
+[coverage](#select-and-disclose-coverage).
+
+Only for requested or target-required **installed knowledge**, follow the
+[knowledge protocol](knowledge.md) before use (capability `review`,
+operation `review`).
+Verify the exact version, resources, applicable bindings and target authority.
+Selection alone grants no rule authority. Stop only dependent work for gaps.
+Review stays read-only.
 
 ## Establish the subject and authority
 
@@ -38,14 +42,21 @@ or any other architecture choice only where the target has adopted it.
 
 ## Select and disclose coverage
 
-Apply this common method to every reviewed partition. Distinguish the technologies
-and architecture methods present from the specialist checks actually available.
-A file extension, installed framework or successful build does not supply specialist
-review. This package includes no technology extensions, including no .NET extension.
-When requested specialist coverage is unavailable, name it explicitly and preserve
-any target-required acceptance blocker. Do not interpret missing coverage as a clean
-specialist result. Separately supplied target guidance may inform visible-contract
-review; do not present it as an extension shipped by this package.
+Apply common review to each partition. For target analyzer evidence, keep
+project inputs separate from installed knowledge resources.
+
+- **Selected** — Match the version, effective rules, analyzed paths and build
+  to the subject. Use the relevant mapping and limits if the project supplies them.
+  A direct-call check can miss the same operation inside a helper. Trace both.
+- **Unselected** — Review code and contracts directly. Skip that tool's
+  references and do not attribute findings to it.
+- **Unknown or stale** — Check the missing decision, configuration or result.
+  An installed package, build success or silence cannot establish coverage.
+  If unresolved, qualify that claim and continue independent review.
+
+Use supplied guidance only within its scope. Neither a file suffix nor
+a tool supplies specialist review. Report missing coverage, never a clean
+specialist result. Keep required acceptance blocked until satisfied.
 
 ## Trace behavior and credible failure paths
 
@@ -76,8 +87,7 @@ design, unfamiliar library or style preference is not itself a defect.
 
 When the requested subject contains a domain model, inspect these paths against
 accepted target rules; this checklist does not adopt DDD or a .NET profile.
-Use the selected knowledge protocol for specialist rule coverage. A method name
-or analyzer diagnostic alone does not prove semantic enforcement.
+A method name or analyzer diagnostic alone cannot prove semantic enforcement.
 
 - Follow caller-side `Can*`/`Is*`/`Has*` checks into the command. Does the command
   enforce the same precondition on every entry path, including direct/batch calls?
@@ -93,10 +103,12 @@ or analyzer diagnostic alone does not prove semantic enforcement.
 - Follow every failure after the first mutation. Can a later child/input/event
   check leave root/child state or pending events changed? Postcondition exceptions
   and transactions do not automatically roll back the in-memory object.
-- Identify the fact each time value describes. Does the application observe
-  now once at that fact's decision point, share it with its events, and reuse
-  the saved time on replay? Check effective dates/timezones and technical audit
-  stamps against their separate meanings.
+- For one business fact, check that the application captures time once at the
+  decision point, passes that value to the operation and its events, and
+  reuses the saved value on replay. With an advancing test clock, verify
+  one read for that decision. Compare each timestamp to the known first
+  instant. Two defaults can match. Check effective dates, time zones and
+  audit stamps against their own meanings.
 - Compare repeated status lists and predicates. Do names/comments match behavior,
   and do apparently equivalent predicates have one meaning without divergence?
 - Inspect finite transition tables against all supported source states, including
@@ -181,8 +193,11 @@ Preserve failed, skipped, interrupted and unavailable outcomes honestly.
 Return actionable findings ordered by impact, with a stable local label for each
 finding when useful. Every finding should identify:
 
-- A precise file/location or supplied artifact section, and whether it is new or
-  pre-existing relative to the reviewed change.
+- A precise file location or artifact section and whether the reviewed
+  change introduced the issue. For unnumbered source, cite the symbol and
+  expression already in view. Give line numbers only from numbered source
+  or matching diagnostics. Where exact lines are required, verify them
+  or leave the claim open.
 - A feasible trigger, observed or reasoned failure, and user or system impact.
 - The supporting code path, contract or execution evidence; clearly distinguish
   an observed fact from a static inference or unresolved hypothesis.
