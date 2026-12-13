@@ -1,6 +1,7 @@
-"""Selected knowledge contributes managed references; skill entries stay unchanged."""
+"""Standalone skill resources and selected knowledge in projected installations."""
 from copy import deepcopy
 from pathlib import Path
+import re
 import sys
 import unittest
 
@@ -86,6 +87,33 @@ def project(parent, knowledge_ids=(), skills=('reviewer',)):
 
 
 class SkillGuidanceTests(unittest.TestCase):
+    def test_init_only_projection_links_each_optional_topic_from_the_authoring_method(self):
+        from test_contracts import source_inventory
+        _, _, contents = source_inventory()
+        owner = 'ai-context-init'
+        payload = {k: raw for k, raw in contents.items() if k[:2] == ('skill', owner)}
+        parent = replace_payload(tiny_catalog(), payload)
+        _, _, output = project(parent, skills=(owner,))
+        root = f'.ai/core/skills/{owner}/'
+        method = output[root + 'references/initialize.md'].decode()
+
+        # The package checker validates file paths, but a broken fragment can
+        # still leave an author without the rule for a selected capability.
+        def anchors(content):
+            headings = re.findall(r'^## (.+)$', content, re.MULTILINE)
+            return {heading.lower().replace(' ', '-') for heading in headings}
+
+        entry = output[root + 'SKILL.md'].decode()
+        routes = re.findall(r'\]\(references/initialize\.md#([^)]+)\)', entry)
+        self.assertTrue(routes, 'no task route in the installed entry')
+        self.assertLessEqual(set(routes), anchors(method))
+        topics = 'templates/collaboration-topics.md'
+        fragments = re.findall(r'\]\(\.\./' + re.escape(topics) + r'#([^)]+)\)', method)
+        self.assertTrue(fragments, 'no topic links in the installed method')
+        self.assertEqual(set(fragments), anchors(output[root + topics].decode()))
+        self.assertNotIn('AGENTS.md', output)
+        self.assertIn(root + 'templates/public-root/AGENTS.md', output)
+
     def test_standalone_skills_ship_the_same_optional_knowledge_protocol(self):
         from test_contracts import source_inventory
         _, _, contents = source_inventory()

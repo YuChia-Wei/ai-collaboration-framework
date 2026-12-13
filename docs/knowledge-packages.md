@@ -14,8 +14,10 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 `knowledge` preset 選的是 ADR／Lesson 撰寫能力。要知識套件，請另外編輯
 安裝 selection 的 `knowledge` 清單，依[安裝說明](installation.md)重新產生 subset。
 
-基本協作入門資源由 `ai-context-init` 提供；只選此 skill 也能建立入口、
-缺少的協作基線與第一個任務指引。這不會自動採用工程知識中的專業規範。
+`knowledge` 和 `complete` 也都沒有預選 `ai-context-init`。單獨選取 init 就能
+建立入口、缺少的協作基線與第一個任務指引。即使專案曾使用相同 preset，
+仍要[分別確認選取內容、安裝狀態與採用範圍](skills/ai-context-init.md#如何判斷知識是否可用)。
+套件可供參考，不代表其中的規則已採用。
 
 [ui-ux-designer](skills/ui-ux-designer.md) 的網站設計與審查方法隨 skill
 提供。兩個操作皆可只依使用者情境或提供的畫面進行，沒有知識包綁定。

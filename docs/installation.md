@@ -637,15 +637,15 @@ v0.20.1 修正舊 adapter template 的相容性驗證，保留原始 digest 比�
 
 ### 升級後整合公開需求規則
 
-公開需求／workflow 邊界由 requirement-author 0.2.6、user-story-author 0.2.4、
-ai-context-init 0.2.6 與 software-development-orchestrator 0.5.1 的來源指引提供。
-版本號描述來源能力，不表示已有對應公開 Release；實際使用須核對所選成品的
-catalog、engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入。
+requirement-author 0.2.6、user-story-author 0.2.4、ai-context-init 0.2.6
+與 software-development-orchestrator 0.5.1 的來源指引已包含公開需求與工作紀錄的界線。
+目前來源版本見 [Skill 目錄](skills/README.md)。實際使用須核對所選成品的 catalog、
+engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入。
 
 | 對象 | 更新與採納方式 |
 | --- | --- |
 | 已選配的受管理 skill 與 native entry | 依 derive／inspect／plan／apply 更新，讀回 lock 與完整資源；有 drift／碰撞時先處理，不手改 managed 檔案。 |
-| 新專案的根入口 | 另行執行初始化，採用新版 AGENTS 基線並調和目標規則；安裝本身不會產生已採納的根文件。 |
+| 新專案的根入口 | 另行執行初始化，[依現有事實與已選機制建立入口](skills/ai-context-init.md#根入口要留下什麼)。安裝本身不會產生根文件或採納新規則。 |
 | 已有 AGENTS／自訂政策的專案 | 套件升級後，由已授權的 context governance 或目標維護流程合併規則；不能把 initialize／refresh 當整份範本更新器。 |
 
 既有專案的整合須檢查：

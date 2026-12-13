@@ -301,7 +301,7 @@ components:
   version: 0.1.4
 - kind: skill
   id: ai-context-init
-  version: 0.2.7
+  version: 0.2.8
   source: src/skills/ai-context-init
   metadata: skill-package.yaml
   members:
@@ -317,6 +317,8 @@ components:
     destination: .ai/core/skills/ai-context-init/templates/ai-collaboration.md
   - source: templates/architecture.md
     destination: .ai/core/skills/ai-context-init/templates/architecture.md
+  - source: templates/collaboration-topics.md
+    destination: .ai/core/skills/ai-context-init/templates/collaboration-topics.md
   - source: templates/first-task.md
     destination: .ai/core/skills/ai-context-init/templates/first-task.md
   - source: templates/project-config.template.yaml
