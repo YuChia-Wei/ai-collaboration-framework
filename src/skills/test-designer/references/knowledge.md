@@ -48,16 +48,18 @@ technology profile and authorities. A binding for `design` alone cannot supply
 non-normative resources it names may guide navigation without a saved binding.
 Named resources must have empty `rule_ids` and cannot be `normative-rule` or
 `rule-catalog`. Apply the same allowlist, operation, task and any saved binding
-constraints to each. Use the managed guidance copy under this skill at
-`references/knowledge/<package>/<resource.path>`, using the resource's relative
-`path`, never the index row's installed `member` as a suffix. No applicable
-guidance means no copy to read. This exception does not apply to design or review.
+constraints to each. This exception does not apply to design or review.
 
-For ordinary resources use the returned `member` verbatim. It already includes
-`.ai/core/knowledge/<package>/`. For every read, including guidance copies,
-bound the direct read, match the returned raw SHA-256 and recheck the lock,
-markers and authority hashes around it. Discard results on drift. A missing
-or changed copy cannot supply its coverage.
+Choose the installed path by the resource's own kind.
+
+| Kind | Where to read |
+| --- | --- |
+| `skill-guidance` | The managed copy under this skill at `references/knowledge/<package>/<resource.path>`. Only the relative `resource.path` belongs after the package ID. |
+| Any other allowed kind, including a guide named by that copy | The returned `member` verbatim. It already includes `.ai/core/knowledge/<package>/`. These files stay in the knowledge package. |
+
+Use bounded direct reads. Match each returned raw SHA-256 and recheck the
+lock, markers and authority hashes around the read. Discard results on drift.
+A missing or changed copy cannot supply its coverage.
 
 Knowledge explains and examples illustrate. Normative coverage requires an
 adopted binding and the target's existing resolver or gate. Keep conditional

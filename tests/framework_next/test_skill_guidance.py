@@ -195,6 +195,12 @@ class SkillGuidanceTests(unittest.TestCase):
             target = f'.ai/core/skills/{owner}/references/knowledge/dotnet/tooling/implementation-guidance.md'
             self.assertNotIn(target, neutral)
             self.assertEqual(specialized[target], fragment)
+            # A guidance link does not project the linked knowledge into the skill.
+            for path in ('tooling/development-tools.md', 'tooling/generation/README.md'):
+                self.assertIn(('member:' + path).encode(), fragment)
+                self.assertEqual(specialized[f'.ai/core/knowledge/dotnet/{path}'],
+                                 contents[('knowledge', 'dotnet', path)])
+                self.assertNotIn(f'.ai/core/skills/{owner}/references/knowledge/dotnet/{path}', specialized)
 
     def test_real_problem_frames_guidance_requires_selection_and_verified_bytes(self):
         from test_contracts import source_inventory
