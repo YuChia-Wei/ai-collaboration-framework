@@ -279,8 +279,12 @@ def _prepare(request: dict, reader: state._Reader, *, own_guard: bool = False) -
     # Reserved controls may have absent ancestors; locating checks aliases,
     # linked ancestors and parent occupation without creating anything.
     guard = reader.locate(roots["project"], state.GUARD_PATH)
-    state._check(standalone is None or guard is not None, "layout-receipt-conflict",
-                 "The completed lockless migration is missing its writer coordination file.", state.GUARD_PATH, "conflict")
+    if standalone is not None and guard is None:
+        raise state.InstallationError("layout-receipt-conflict",
+                                      "The completed lockless migration is missing its writer coordination file.",
+                                      state.GUARD_PATH, "conflict",
+                                      "Preserve the receipts. Verify the original writer and coordination history "
+                                      "with the owner. Do not create a replacement guard.")
     if guard is not None:
         info = guard.lstat()
         state._check(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size == 0,

@@ -254,11 +254,11 @@ def upgrade_plan(project, engine, installed, edits, protected):
     return document
 
 
-def _validate_document(project, document, engine):
+def _validate_format(document, engine):
     from . import subagent_policy as p, installation_state as s
     s._shape(document, {'plan_version', 'project_root', 'source', 'destination', 'before', 'after', 'writes', 'lock', 'engine'})
     p.require(type(document['plan_version']) is int and document['plan_version'] == 1
-              and document['project_root'] == str(project) and document['source'] == LEGACY
+              and type(document['project_root']) is str and document['source'] == LEGACY
               and document['destination'] == CANONICAL and document['engine'] == engine,
               'retained project layout identity')
     s._engine_shape(engine)
@@ -303,57 +303,100 @@ def _validate_tree(document, managed):
 def validate_upgrade(project, document, installed, engine, protected):
     """Bind the retained move and every write to the closed upgrade plan."""
     from . import subagent_policy as p
-    _validate_document(project, document, engine)
+    _validate_format(document, engine)
+    p.require(document['project_root'] == str(project), 'retained project layout identity')
     _validate_tree(document, installed.members)
     p.require(document['lock'] == _lock_transition(installed, document['before'], document['writes'], engine),
               'retained layout lock transition')
     _check_protected_rewrites(document, protected)
 
 
-def standalone_completion(project, reader, *, lockless):
-    """Reject pending standalone writers and recognize a verified lockless guard."""
-    from . import subagent_policy as p, installation_state as s
+def _receipt_conflict(reason, action, path=STANDALONE_PLAN):
+    from .installation_state import InstallationError
+    return InstallationError('layout-receipt-conflict', reason, path, 'conflict',
+                             'Preserve the receipts. ' + action)
 
-    def control(name):
-        target = reader.locate(project, name)
-        return None if target is None else reader.read(target, name, s.LIMITS['document_bytes'])
 
+@contextmanager
+def _receipt_check(reason, action, path=STANDALONE_PLAN):
+    """Keep the failure stage public and the underlying paths and data private."""
     try:
-        accepted = control(STANDALONE_PLAN)
-        completed = control(STANDALONE_COMPLETE)
-        if accepted is None and completed is None:
-            return None
-        p.require(accepted is not None, 'missing standalone layout plan')
+        yield
+    except (ValueError, OSError, TypeError, KeyError, AttributeError) as exc:
+        raise _receipt_conflict(reason, action, path) from exc
+
+
+def _standalone_plan(project, accepted):
+    from . import subagent_policy as p, installation_state as s
+    with _receipt_check('The layout plan format, migration identity or engine pin cannot be verified.',
+                        'Check the original bytes, plan version, source, destination and engine pin.'):
         document = s._document(accepted, STANDALONE_PLAN)
-        _validate_document(project, document, document.get('engine'))
+        _validate_format(document, document.get('engine'))
+    if document['project_root'] != str(project):
+        raise _receipt_conflict('The standalone layout plan is bound to a different project root.',
+                                'Check for a rename, relocation or copied checkout. Verify the original root '
+                                'and migration history with the owner before proceeding.')
+    with _receipt_check('The retained layout inventory or rewrite evidence is inconsistent.',
+                        'Compare the original inventory and registered rewrites with the accepted plan.'):
         _validate_tree(document, ())
-        lock = document['lock']
-        if lock is not None:
+    lock = document['lock']
+    if lock is not None:
+        with _receipt_check('The retained installation lock transition cannot be verified.',
+                            'Check the original lock transition and engine against the migration records.'):
             s._shape(lock, {'path', 'before_sha256', 'after_sha256', 'content'})
             s._digest(lock['before_sha256'])
             p.require(lock['path'] == s.LOCK_PATH
                       and s._lock_bytes(lock['content'].encode('utf-8')).sha256 == lock['after_sha256'],
                       'invalid standalone layout lock transition')
-        expected = p.digest(accepted)
-        canonical = resolve(str(project)) == CANONICAL and (project / CANONICAL).is_dir()
-        if completed is not None:
-            p.require(completed == p.encode({'plan_sha256': expected}) and canonical,
-                      'stale standalone layout completion')
-            if lockless:
-                p.require(lock is None, 'standalone layout did not complete without an installation lock')
-                verify_upgrade_state(project, document, complete=True)
-    except (ValueError, OSError, TypeError, KeyError, AttributeError) as exc:
-        raise s.InstallationError('layout-receipt-conflict',
-                                  'Standalone project layout receipts or their bound state are invalid or stale.',
-                                  STANDALONE_PLAN, 'conflict',
-                                  'Preserve the receipts and have the project owner reconcile the standalone migration.') from exc
+    return document
 
+
+def standalone_completion(project, reader, *, lockless):
+    """Validate retained history. Only a lockless install relies on its exact after-state."""
+    from . import subagent_policy as p, installation_state as s
+
+    def control(name):
+        with _receipt_check('A standalone layout receipt cannot be read safely.',
+                            'Check file type, path aliases, permissions and read limits with the owner.', name):
+            target = reader.locate(project, name)
+            return None if target is None else reader.read(target, name, s.LIMITS['document_bytes'])
+
+    accepted = control(STANDALONE_PLAN)
+    completed = control(STANDALONE_COMPLETE)
+    if accepted is None and completed is None:
+        return None
+    if accepted is None:
+        raise _receipt_conflict('Standalone completion exists without the accepted layout plan.',
+                                'Locate the original accepted plan and verify its provenance with the owner.')
+    expected = p.digest(accepted)
+    if completed is not None and completed != p.encode({'plan_sha256': expected}):
+        raise _receipt_conflict('The completion receipt does not match the exact accepted plan bytes.',
+                                'Compare the original pair and plan SHA-256. Do not regenerate either file.',
+                                STANDALONE_COMPLETE)
+
+    document = _standalone_plan(project, accepted)
+    with _receipt_check('The current project layout conflicts with the standalone migration.',
+                        'Inspect both project directories and any interrupted migration before retrying.',
+                        CANONICAL):
+        canonical = resolve(str(project)) == CANONICAL and (project / CANONICAL).is_dir()
+        p.require(completed is None or canonical, 'standalone destination missing')
     if completed is None:
         raise s.InstallationError('layout-migration-pending',
                                   'An accepted standalone project layout migration is incomplete.',
                                   STANDALONE_PLAN, 'blocked',
-                                  'Resume the exact retained plan through manage-sub-agents layout-apply before installation.')
-    return expected if lockless else None
+                                  'Verify the original engine and resume the exact retained plan through '
+                                  'manage-sub-agents layout-apply before installation.')
+    if not lockless:
+        return None
+    if document['lock'] is not None:
+        raise _receipt_conflict('The plan records an installation lock but the current project has none.',
+                                'Reconcile the original installation and lock history before a clean install.',
+                                s.LOCK_PATH)
+    with _receipt_check('The lockless project no longer proves the completed layout and registered rewrites.',
+                        'Compare current files with the recorded after-state and retain later owner edits.',
+                        CANONICAL):
+        verify_upgrade_state(project, document, complete=True)
+    return expected
 
 
 def verify_upgrade_state(project, document, *, complete):
