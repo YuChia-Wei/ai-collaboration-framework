@@ -9,6 +9,7 @@ owns its identity, current lifecycle state, subject revision, and relationships.
 
 | Assessment | Title | Type | Owner | Status | Subject Commit | Updated | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`ASM-20261213-18-rsz`](ASM-20261213-18-rsz/assessment.yaml) | Initial answers, invalid example values and diagnostic-assisted repair | `ai-context-comparison` | `ai-context-auditor` | `draft` | `c1cd2313ac5bda4abf80e1955895ea87b9aee5a1` | `2026-12-13T19:03:15+08:00` | [report](ASM-20261213-18-rsz/report.md) |
 
 ## Final Assessments
 
