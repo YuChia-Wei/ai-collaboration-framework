@@ -31,7 +31,7 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 | --- | --- | --- |
 | `problem-frames@0.1.0` | Problem Frames 方法、世界／機器／現象與證據界線、原創跨系統非同步案例 | 無相依，可單獨選取；不是 CBF 工具或專案規範 |
 | `engineering-common@0.4.6` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
-| `dotnet@0.3.12` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 60 個檔案 | 必要相依為 `engineering-common@0.4.6`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
+| `dotnet@0.3.13` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 60 個檔案 | 必要相依為 `engineering-common@0.4.6`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
 
 ## 怎麼判讀規則與範例
 
@@ -42,6 +42,23 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 | 只要求評估，或還要保存報告 | 對話內分析無須建立檔案。需要保留時，依專案規則選擇位置。保存報告本身不授權修改受評內容。見[共通規則目錄](../src/knowledge/engineering-common/engineering-rule-catalog.yaml)的 `ASSESSMENT-ARTIFACT-001`。 |
 | .NET 團隊已明確選擇不使用 BDDfy | 採用測試規範後，`TEST-GWT-001` 要求情境具備前提、動作與可觀察的斷言。`TEST-BDDFY-001` 則規定使用案例及整合測試的預設工具。明確退出後仍可用純 xUnit 表達相同行為。 |
 | 測試已刪除的產品不能改名 | 先讓產品進入已刪除狀態，再用合法名稱嘗試改名。依專案契約核對例外或失敗結果，並確認原狀態和待處理事件都保留。識別碼沿用專案型別，共用儲存空間時要隔離測試資料。見 [.NET 測試範例](../src/knowledge/dotnet/testing/test-standards.md)。 |
+
+### 同樣是 7 除以 6，何時用 GWT，何時用 3A？
+
+先看測試要保護的決定。假設出貨人員要把訂單一次出完，並且盡量少用箱子。
+每箱最多裝 6 件，7 件就需要 2 箱。只出 1 箱會少裝，出 3 箱則浪費包材。
+這些數字和理由都只用於示範，實際案例要回到需求或驗收條件確認。
+
+| 要驗證的行為 | 採用本套 .NET 測試規範後的寫法 |
+| --- | --- |
+| 出貨時要備幾箱 | 用 Given／When／Then（GWT）保留業務情境。即使只有一行算式，也要從具名步驟或等效的流暢式呼叫看出訂單、出貨動作與預期箱數。 |
+| 通用整數除法遇到餘數時向上取整 | 若只需驗證這個數學性質，且沒有指定情境或步驟要求，可以用 Arrange／Act／Assert（3A）直接檢查結果。 |
+
+兩種測試都可能得到 2。只驗除法，抓不到出貨流程傳錯容量。只在程式碼加上
+GWT 註解，仍缺少情境步驟。即使用了具名步驟，單驗箱數非負也會放過 1 箱與 3 箱。
+審查時要分開看情境表達和斷言能抓到的錯誤。參閱[兩種 xUnit 寫法與拒絕案例](../src/knowledge/dotnet/testing/test-standards.md)。
+
+### 搭配 ArchPrecept
 
 要在建置時檢查 .NET 領域模型，請看[搭配 ArchPrecept](archprecept.md)。
 專章示範如何選用 Analyzer 或 Contracts，從兩筆診斷找出直接寫入訂單數量的位置，
@@ -171,7 +188,7 @@ knowledge 選擇與 binding 的 `package` 欄位，保留 `technology_profile: d
 allowlist 不能單獨授權採用規則，套件存在也不代表資源適用於所有操作。
 
 以下是 metadata 明確宣告的 optional consumption；版本分別是
-`engineering-common@0.4.6`、`dotnet@0.3.12` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
+`engineering-common@0.4.6`、`dotnet@0.3.13` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
 這不是實際已採用的 target binding 數，也不是執行過的檢查數。
 
 | Skill／操作 | 缺少 `engineering-common` | 缺少 `dotnet` | 缺少 `problem-frames` | 仍可做的工作 |

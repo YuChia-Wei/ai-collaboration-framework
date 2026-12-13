@@ -53,6 +53,12 @@ case IDs and facilities are never review criteria.
 | Handoff | IDs, oracle, setup, boundaries and unresolved decisions survive implementation; no invented results |
 | Cost and conventions | Protection justifies false failures/upkeep; refactors preserve contracts; target authority, not examples or runner defaults, supplies rules |
 
+For a business rule, could the calculation pass while the decision is
+wrong? Check whether the example preserves the stakeholder's situation,
+outcome and reason. For a purely technical property, accept a focused
+Arrange/Act/Assert (3A) design if the target permits it and no scenario
+or step format is required. Leave step implementation to the implementer.
+
 For GWT or Gherkin, check each Then/And, independent scenario setup and meaningful
 primary event or justified sequence. Separate syntax defects from optional
 writing advice. For tables, inspect partition meaning, row identity, unknown

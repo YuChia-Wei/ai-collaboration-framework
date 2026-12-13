@@ -127,6 +127,14 @@ Use an explicit target template or adopted format when provided. Otherwise,
 choose concise notes or the form that best exposes the rule and uncertainty.
 Do not translate a complete supplied design solely to impose BDD or GWT.
 
+Choose a consequential example a stakeholder can confirm. What changes
+the outcome, and why does it matter? In Specification by Example (SbE)
+or BDD, prefer Given/When/Then to show that decision. Even a one-line
+calculation can decide whether an order ships in full. Preserve that
+scenario when adding a technical check. Where the target permits it,
+Arrange/Act/Assert (3A) alone can cover a purely technical property with
+no scenario obligation. Check the source and leave unknown reasons open.
+
 | Form | Preserve |
 | --- | --- |
 | Concrete examples or GWT | Initial state, primary event or justified sequence, every observable outcome and source |
