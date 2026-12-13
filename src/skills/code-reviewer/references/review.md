@@ -193,8 +193,11 @@ Preserve failed, skipped, interrupted and unavailable outcomes honestly.
 Return actionable findings ordered by impact, with a stable local label for each
 finding when useful. Every finding should identify:
 
-- A precise file/location or supplied artifact section, and whether it is new or
-  pre-existing relative to the reviewed change.
+- A precise file location or artifact section and whether the reviewed
+  change introduced the issue. For unnumbered source, cite the symbol and
+  expression already in view. Give line numbers only from numbered source
+  or matching diagnostics. Where exact lines are required, verify them
+  or leave the claim open.
 - A feasible trigger, observed or reasoned failure, and user or system impact.
 - The supporting code path, contract or execution evidence; clearly distinguish
   an observed fact from a static inference or unresolved hypothesis.
