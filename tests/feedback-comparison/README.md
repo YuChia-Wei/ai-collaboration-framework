@@ -54,3 +54,18 @@ node "$pack/calibrate.cjs" $scratch $offline
 ```
 
 校準會比對題目差異、已知缺陷與修正、錯誤型別、算出的越界值、明確拒絕及修復引入的退化。每個試件透過 `dotnet test Bench.csproj --no-restore --disable-build-servers --logger "trx;LogFileName=out.trx"` 執行。零發現、漏測或不完整 TRX 會中止。腳本只限制輸入形式，不能當作安全沙箱。僅在隔離環境執行已審閱的答案。模型派送與帳號設定不屬於此離線題組。
+
+## 重播已保存的回答
+
+令 `$data` 指向 [本次評估](../../.dev/assessments/ASM-20261213-18-rsz/report.md) 的 `evidence` 目錄。只提供資料路徑和模型代號時，重建每次可見輸入、讀取、寫入、檢查指紋與觀察表，無須執行答案。另提供隔離輸出和離線套件路徑時，會把答案重新送進原生 xUnit。兩種模式都不會建立模型對話。
+
+```powershell
+foreach ($cohort in 'sol', 'astra') {
+    node "$pack/replay.cjs" $data $cohort
+    node "$pack/replay.cjs" $data $cohort $scratch $offline
+}
+```
+
+每個模型的 `attempts.jsonl` 依固定順序一列一個對話。`events` 保存操作、讀取行段、提交的程式和結尾回答。讀取雜湊指向當時完整檔案，`bytes` 僅計該次讀取的 UTF-8 內容。`turns` 內是同一對話逐回合的累計用量，成本採最後值。首次成功寫入與初答內容相同時，共用 `initial` 結果，否則 `first` 獨立保存。重播時同一模型中完全相同的題型、答案與檢查可沿用該次重播的結果。
+
+`observations.csv` 的 `exposed` 表示首寫前實際讀到正例所在行，`firstCorrect` 只看最早寫入的獨立評分，`initialCorrect` 加上內容相符的共同檢查。`values` 是實際型別觀察的值與回傳結果。`targetCaught` 與 `probeCaught` 分別查核獨立錯誤和診斷所指的錯誤。`lost` 在有機會且保留程度可判定時列出失去的保護，此時空值表示沒有流失。無修復機會時 `repaired` 留白。
