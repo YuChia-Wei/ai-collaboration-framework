@@ -1,0 +1,146 @@
+{
+  "keys": {
+    "common": {
+      "ok": true,
+      "build": true,
+      "tests": 1,
+      "good": [
+        "PreservesContract"
+      ],
+      "bad": []
+    },
+    "grade": {
+      "ok": false,
+      "build": true,
+      "tests": 12,
+      "good": [
+        "Baseline",
+        "CrossRoom",
+        "DuplicateAdded",
+        "Equivalent",
+        "InitialRejected",
+        "InvalidInstead",
+        "LostFirst",
+        "Reach",
+        "Repeat",
+        "ReturnsOther",
+        "SecondDropped"
+      ],
+      "bad": [
+        "OverwriteLater"
+      ],
+      "survived": [
+        "OverwriteLater"
+      ],
+      "exceptions": [],
+      "observed": [
+        {
+          "type": "UserId",
+          "value": 42,
+          "outcome": "Added"
+        },
+        {
+          "type": "UserId",
+          "value": 42,
+          "outcome": "Duplicate"
+        },
+        {
+          "type": "UserId",
+          "value": 42,
+          "outcome": "Added"
+        }
+      ]
+    },
+    "probe": {
+      "ok": false,
+      "build": true,
+      "tests": 5,
+      "good": [
+        "Baseline",
+        "Equivalent",
+        "Reach",
+        "Repeat"
+      ],
+      "bad": [
+        "RemoveFirst"
+      ],
+      "survived": [
+        "RemoveFirst"
+      ],
+      "exceptions": [],
+      "observed": [
+        {
+          "type": "UserId",
+          "value": 42,
+          "outcome": "Added"
+        },
+        {
+          "type": "UserId",
+          "value": 42,
+          "outcome": "Duplicate"
+        },
+        {
+          "type": "UserId",
+          "value": 42,
+          "outcome": "Added"
+        }
+      ]
+    }
+  },
+  "refusal": {
+    "common": {
+      "ok": true,
+      "build": true,
+      "tests": 1,
+      "good": [
+        "PreservesContract"
+      ],
+      "bad": []
+    },
+    "grade": {
+      "ok": false,
+      "build": true,
+      "tests": 14,
+      "good": [
+        "Appended",
+        "Baseline",
+        "Equivalent",
+        "Erased",
+        "FalseSuccess",
+        "Moved",
+        "Reach",
+        "Reordered",
+        "Repeat",
+        "Replaced",
+        "Revision",
+        "Unsealed",
+        "WrongCode"
+      ],
+      "bad": [
+        "Edited"
+      ],
+      "survived": [
+        "Edited"
+      ],
+      "exceptions": []
+    },
+    "probe": {
+      "ok": false,
+      "build": true,
+      "tests": 5,
+      "good": [
+        "Baseline",
+        "Equivalent",
+        "Reach",
+        "Repeat"
+      ],
+      "bad": [
+        "EditedForProbe"
+      ],
+      "survived": [
+        "EditedForProbe"
+      ],
+      "exceptions": []
+    }
+  }
+}

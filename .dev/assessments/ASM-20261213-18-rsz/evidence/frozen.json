@@ -1,0 +1,101 @@
+{
+  "hashes": {
+    "N1A": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "c4e2545e112a215ae719bc3f373dd8f855d15bb0c5979020e5614212cd4df014"
+    },
+    "N1B": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "eb90876097661b4ffafaedb6f09002f3d17938ea05b635e073697473b94b65bb"
+    },
+    "N1D": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "eb90876097661b4ffafaedb6f09002f3d17938ea05b635e073697473b94b65bb"
+    },
+    "N1C": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "d76e70c72d1ee3286c1d1eca4d2c2596d0ed619f10d8b5464b37a032e1cd0752"
+    },
+    "N2B": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "eb90876097661b4ffafaedb6f09002f3d17938ea05b635e073697473b94b65bb"
+    },
+    "N2C": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "d76e70c72d1ee3286c1d1eca4d2c2596d0ed619f10d8b5464b37a032e1cd0752"
+    },
+    "N2A": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "c4e2545e112a215ae719bc3f373dd8f855d15bb0c5979020e5614212cd4df014"
+    },
+    "N2D": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "eb90876097661b4ffafaedb6f09002f3d17938ea05b635e073697473b94b65bb"
+    },
+    "N3C": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "d76e70c72d1ee3286c1d1eca4d2c2596d0ed619f10d8b5464b37a032e1cd0752"
+    },
+    "N3D": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "eb90876097661b4ffafaedb6f09002f3d17938ea05b635e073697473b94b65bb"
+    },
+    "N3B": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "eb90876097661b4ffafaedb6f09002f3d17938ea05b635e073697473b94b65bb"
+    },
+    "N3A": {
+      "prompt": "4886ddd672a81889a79bf5149bbae97975fb525974935f762e335e839f1ea87c",
+      "files": "c4e2545e112a215ae719bc3f373dd8f855d15bb0c5979020e5614212cd4df014"
+    },
+    "K1W": {
+      "prompt": "48d3ba8fc6586963a517d94809b88d7cdf66d90e2e2849d517909ed175a7378e",
+      "files": "fa59819032a1806ad54e8985506592e5c744463d0f73850dda71c6017cfdaf85"
+    },
+    "K1H": {
+      "prompt": "484b2d9c20af725f214079747fbaade710c969a8727bb2ca9c9b8b42786c449e",
+      "files": "fa59819032a1806ad54e8985506592e5c744463d0f73850dda71c6017cfdaf85"
+    },
+    "R1H": {
+      "prompt": "bd06ec650372b5280f71e52ad2aa69550a352011b0e1b153a62d85065f18ddbc",
+      "files": "e8dd37f5ca6b1f241a9baf8b7db7f4335041bacaabc13d00e971b6ec81c5b977"
+    },
+    "R1W": {
+      "prompt": "48d3ba8fc6586963a517d94809b88d7cdf66d90e2e2849d517909ed175a7378e",
+      "files": "e8dd37f5ca6b1f241a9baf8b7db7f4335041bacaabc13d00e971b6ec81c5b977"
+    },
+    "R2W": {
+      "prompt": "48d3ba8fc6586963a517d94809b88d7cdf66d90e2e2849d517909ed175a7378e",
+      "files": "e8dd37f5ca6b1f241a9baf8b7db7f4335041bacaabc13d00e971b6ec81c5b977"
+    },
+    "R2H": {
+      "prompt": "bd06ec650372b5280f71e52ad2aa69550a352011b0e1b153a62d85065f18ddbc",
+      "files": "e8dd37f5ca6b1f241a9baf8b7db7f4335041bacaabc13d00e971b6ec81c5b977"
+    },
+    "K2H": {
+      "prompt": "484b2d9c20af725f214079747fbaade710c969a8727bb2ca9c9b8b42786c449e",
+      "files": "fa59819032a1806ad54e8985506592e5c744463d0f73850dda71c6017cfdaf85"
+    },
+    "K2W": {
+      "prompt": "48d3ba8fc6586963a517d94809b88d7cdf66d90e2e2849d517909ed175a7378e",
+      "files": "fa59819032a1806ad54e8985506592e5c744463d0f73850dda71c6017cfdaf85"
+    }
+  },
+  "model": {
+    "sol": "gpt-6.2-sol",
+    "astra": "gpt-6.3-astra"
+  },
+  "effort": "medium",
+  "limits": {
+    "max_calls_per_initial": 28,
+    "max_calls_per_reply": 14,
+    "max_turn_seconds": 240,
+    "max_account_pct": 65,
+    "max_wall_hours": 3,
+    "max_total_reported_tokens": 6000000,
+    "max_uncached_plus_output": 1000000,
+    "min_remaining_gb": 1.6
+  },
+  "naturalDiagnostic": "自動檢查在重複登記遭拒時刪除既存席位，但目前案例沒有偵測到。請檢查在拒絕後、其他操作前能否觀察到原標籤仍在。若需要請修正並照常驗證。",
+  "surface": "7c5be12a7d81984833350389f0ce464515dd38bb335f9d5cf6ff45d6734a9c72"
+}

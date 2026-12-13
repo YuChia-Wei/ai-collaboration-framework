@@ -1,0 +1,37 @@
+schema_version: '1.0'
+assessment_id: ASM-20261213-18-rsz
+commit_search_id: ASM-20261213-18-rsz
+assessment_type: ai-context-comparison
+title: Initial answers, invalid example values and diagnostic-assisted repair
+owner_skill: ai-context-auditor
+status: final
+report: report.md
+artifact_branch: codex/2026-12-13-feedback-experiment
+base_branch: main
+created_at: '2026-12-13T18:54:33+08:00'
+updated_at: '2026-12-13T19:29:41+08:00'
+template_source: .dev/assessments/templates/assessment-locator-template.yaml
+template_version: 1.1.1
+report_template_source: .ai/core/skills/ai-context-auditor/references/audit.md
+report_template_version: 0.1.1
+subject_ref:
+  repository: YuChia-Wei/ai-collaboration-framework
+  branch: main
+  commit: c1cd2313ac5bda4abf80e1955895ea87b9aee5a1
+scope:
+  included:
+    - Historical natural answers from ASM-20261213-17-pnb F03 and a separate invalid-value identifier task.
+    - Paired repairs with and without an actionable diagnostic. Per-model outcomes, limits and replay inputs.
+  excluded:
+    - Product remediation, publication, downstream adoption and claims about other models or projects.
+relations:
+  supersedes: []
+  superseded_by: []
+  related_assessments: [ASM-20261213-17-pnb]
+  workflow_refs: []
+  backlog_refs: []
+  adr_refs: []
+resume:
+  last_completed_action: Compared 40 independent answers with the earlier F03 and checked retained protections separately.
+  next_action: Retain the two cohorts separately and keep the original natural repair rate unestimated.
+  blockers: []
