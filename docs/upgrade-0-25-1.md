@@ -38,7 +38,8 @@ Given／When／Then 步驟。若只驗證通用整數除法的向上取整，且
    用新 preset 取代原選擇可能移除仍需要的技能。
 3. **看完變更清單。** 沿用現有 lock 的實際 SHA-256，逐項核對舊 `project_inputs`、
    受保護檔案與明確編輯。要移除元件時，從選擇檔取消該項、重新產生子集並審查 `remove`。
-   遇到未知檔案或非預期移除就先停下。詳見[既有安裝的調整](installation.md#既有-managed-安裝的調整)。
+   比對 `preserved_unknown`，確認自訂檔案會保留。遇到衝突或非預期移除就停下。
+   詳見[安裝寫入邊界](installation.md#安裝寫入邊界)與[既有安裝的調整](installation.md#既有-managed-安裝的調整)。
 4. **確認寫入範圍。** 停止受影響的工作階段、工具與外部寫入者，僅套用已確認的計畫。
    若出現 `layout-migration-pending` 或 `layout-receipt-conflict`，保留原件並依
    [搬移收據診斷](recovery.md#規劃時遇到舊目錄搬移收據)分流。專案更名後，即使兩份收據雜湊相符，原計畫也可能綁定不同根目錄。
