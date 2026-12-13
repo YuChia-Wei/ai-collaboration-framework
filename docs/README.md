@@ -3,7 +3,8 @@
 AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與協作角色。
 你可以只安裝一項技能，例如審查程式碼，也可以讓多個技能接續完成需求、設計與驗證。
 本頁以 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0)
-為操作範例。已安裝的專案請先核對自己的版本與選擇。
+為操作範例。線上手冊隨 `main` 更新，可能包含已下載版本尚未提供的功能。
+從 0.25.0 升級前，請先看 [0.25.1 發布說明與升級檢查](upgrade-0-25-1.md)。
 
 ## 從你的任務開始
 
