@@ -28,8 +28,18 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 | 套件 | 內容與適用範圍 | 相依與限制 |
 | --- | --- | --- |
 | `problem-frames@0.1.0` | Problem Frames 方法、世界／機器／現象與證據界線、原創跨系統非同步案例 | 無相依，可單獨選取；不是 CBF 工具或專案規範 |
-| `engineering-common@0.4.5` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
-| `dotnet@0.3.11` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 60 個檔案 | 必要相依為 `engineering-common@0.4.5`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
+| `engineering-common@0.4.6` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
+| `dotnet@0.3.12` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 60 個檔案 | 必要相依為 `engineering-common@0.4.6`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
+
+## 怎麼判讀規則與範例
+
+先確認專案採用了哪些規則，再看規則的適用條件。以下用目前來源的三種情境說明。
+
+| 情境 | 如何判斷 |
+| --- | --- |
+| 只要求評估，或還要保存報告 | 對話內分析無須建立檔案。需要保留時，依專案規則選擇位置。保存報告本身不授權修改受評內容。見[共通規則目錄](../src/knowledge/engineering-common/engineering-rule-catalog.yaml)的 `ASSESSMENT-ARTIFACT-001`。 |
+| .NET 團隊已明確選擇不使用 BDDfy | 採用測試規範後，`TEST-GWT-001` 要求情境具備前提、動作與可觀察的斷言。`TEST-BDDFY-001` 則規定使用案例及整合測試的預設工具。明確退出後仍可用純 xUnit 表達相同行為。 |
+| 測試已刪除的產品不能改名 | 先讓產品進入已刪除狀態，再用合法名稱嘗試改名。依專案契約核對例外或失敗結果，並確認原狀態和待處理事件都保留。識別碼沿用專案型別，共用儲存空間時要隔離測試資料。見 [.NET 測試範例](../src/knowledge/dotnet/testing/test-standards.md)。 |
 
 要在建置時檢查 .NET 領域模型，請看[搭配 ArchPrecept](archprecept.md)。
 專章示範如何選用 Analyzer 或 Contracts，從兩筆診斷找出直接寫入訂單數量的位置，
@@ -159,7 +169,7 @@ knowledge 選擇與 binding 的 `package` 欄位，保留 `technology_profile: d
 allowlist 不能單獨授權採用規則，套件存在也不代表資源適用於所有操作。
 
 以下是 metadata 明確宣告的 optional consumption；版本分別是
-`engineering-common@0.4.5`、`dotnet@0.3.11` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
+`engineering-common@0.4.6`、`dotnet@0.3.12` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
 這不是實際已採用的 target binding 數，也不是執行過的檢查數。
 
 | Skill／操作 | 缺少 `engineering-common` | 缺少 `dotnet` | 缺少 `problem-frames` | 仍可做的工作 |
@@ -334,7 +344,7 @@ skill／sub-agent 分類與外部 AI 回饋方法。入口是
 [原創非同步案例](../src/knowledge/problem-frames/examples/dispatch-confirmation.md)
 區別送出、等待、外部確認／拒絕，並示範外部保證改變時如何回到需求決定。
 
-`requirement-author@0.2.10` 的 explore/draft/normalize 與 `spec-author@0.3.12`
+`requirement-author@0.2.11` 的 explore/draft/normalize 與 `spec-author@0.3.13`
 的 draft/normalize 允許選讀此包。選包後的 `guidance.md` 會配置到各 skill 的
 `references/knowledge/problem-frames/guidance.md`；驗證 index 後，可不新增
 binding 地讀短導引及其指向的空 rule_ids 非規範 method/example。沿用既有

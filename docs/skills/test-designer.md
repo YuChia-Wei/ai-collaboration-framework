@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.4.26`。操作名稱以實際安裝的 metadata 為準。
+套件版本：`0.4.27`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -36,7 +36,7 @@
 
 ## 知識
 
-可選兩個 binding：`engineering-common@0.4.5`（`design`,`review`，依當前 allowlist 選讀）與 `dotnet@0.3.11`（依當前 allowlist 選讀）。缺失只會使這些專門準則不可用，通用情境設計仍可完成。
+可選兩個 binding：`engineering-common@0.4.6`（`design`,`review`，依當前 allowlist 選讀）與 `dotnet@0.3.12`（依當前 allowlist 選讀）。缺失只會使這些專門準則不可用，通用情境設計仍可完成。
 
 需要釐清規則、例子與未決問題時，選讀 BDD 方法；明確要求 Gherkin 輸出或
 審查時，才選讀 Gherkin 表述指引。只探索需求可先交付問題與暫定例子，
@@ -62,7 +62,7 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### common-test-design
 
-`engineering-common@0.4.5`；操作：`design`、`review`。
+`engineering-common@0.4.6`；操作：`design`、`review`。
 
 - `member:references/mutation-testing.md`
 - `engineering-rule-catalog`
@@ -78,7 +78,7 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### dotnet-test-design
 
-`dotnet@0.3.11`；操作：`design`、`review`。
+`dotnet@0.3.12`；操作：`design`、`review`。
 
 - `engineering-rule-catalog`
 - `member:references/policy-rationale.md`
