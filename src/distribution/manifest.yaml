@@ -350,7 +350,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.29
+  version: 0.2.30
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -436,7 +436,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/local-change-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.28
+  version: 0.2.29
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -536,7 +536,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/slice-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.28
+  version: 0.2.29
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -570,7 +570,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-development-orchestrator/skill-package.yaml
   kind: skill
-  version: 0.5.7
+  version: 0.5.8
 - id: spec-author
   source: src/skills/spec-author
   metadata: skill-package.yaml

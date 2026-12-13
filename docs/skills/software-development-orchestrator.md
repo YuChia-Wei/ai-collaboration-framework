@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本為 `0.5.7`。操作名稱以實際安裝的 metadata 為準。
+來源套件版本為 `0.5.8`。操作名稱以實際安裝的 metadata 為準。
 
 實驗性 `problem-frame-author` 需明確選配安裝；已安裝時，既有專案決策或本次
 problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱或選用確認。
@@ -36,6 +36,15 @@ problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱�
 
 無套件綁定。
 
+## 接續已核定的工作
+
+假設交接已附上匯入格式與通過的解析測試，現在只需調整匯出內容。
+先核對解析邏輯、輸入與環境是否仍相同。可以沿用的結果註明原始出處，
+本次另驗證匯出內容。若共用欄位也有變更，就補驗受影響的解析案例。
+
+交接提到 Issue 編號時，保留原本的提供者與編號。先看下一步是否需要讀取或變更 Issue，
+也要考慮專案有沒有要求查核線上狀態。單純沿用交接決定時，可以略過提供者操作指引。
+
 ## Issue 操作設定
 
 在專案明確選定的 `config_version: 2` 設定檔，以
@@ -51,10 +60,12 @@ problem frame／CBF 目的即可直接沿用，無須逐次重問 skill 名稱�
 | `{"mode":"experimental","route":"issue-control"}` | 明確選擇未來實驗性 skill；目前尚未提供，因此所需操作 unavailable，不退回其他工具 |
 | `{"mode":"project","route":"team-issue-skill"}` | 使用專案指定的實際 skill 或 MCP entry；可指向團隊自有 Azure DevOps 等工具，名稱須換成真實 route |
 
-每次 operation 重新讀設定並依套件 schema 驗證。缺少明確選定的設定檔、格式錯誤
-或 route 不可用都會停止依賴它的操作。設定不授權外部寫入、不安裝工具，也不提供
-自動 provider fallback。Resume 保留已存在 work item 的完整 provider references；
-改設定不會搬移資料或重新建立既有 Issue。
+每次 `orchestrate` 或 `resume` 都要重新確認專案選擇。未指定設定檔時採用套件預設，
+無須自行搜尋。已指定就重新讀取並驗證，即使這一步不用操作 Issue 也一樣。
+檔案失效或明確指定的工具不可用時，停止相依操作，不會自動改用另一個工具。
+
+需要查詢或寫入時，先按設定核對實際工具、項目歸屬與操作權限。
+變更設定不會授權寫入、安裝工具或遷移舊項目。若與原提供者衝突，先釐清再寫入。
 
 獨立 `local-backlog` 已從來源 catalog 與 presets 移除；既有 project records 保留。
 新的 issue-control skill 尚在規劃，預計以 GitHub Issue／Project 及明確選用的本機

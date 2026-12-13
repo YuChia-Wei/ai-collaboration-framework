@@ -1,10 +1,14 @@
 # Implement one bounded slice
 
-Use the target's own sources and rules for slice work.
-Skip the optional reader unless the caller requests installed knowledge or
-the target requires it. In that case, follow [the knowledge protocol](knowledge.md)
-for capability `implementation` and operation `implement` before reading
-selected resources.
+Use the project's rules. For a selected analyzer, match its configuration
+and diagnostics to the affected paths. Resolve uncertain or stale scope
+before relying on it. If unselected, use the project's other checks.
+
+For requested or required installed knowledge, use the
+[knowledge protocol](knowledge.md) first (capability `implementation`,
+operation `implement`). Verify the exact version, resources, applicable
+bindings and target authority. Report gaps and stop only dependent work.
+Selection alone grants no adoption or permission.
 
 ## Intake and source layers
 
@@ -85,11 +89,12 @@ even inside one assembly. Explain any changed enforcement mechanism.
 
 ## Decide what to verify
 
-Match each earlier result to its claim. Compare the tested subject, inputs,
-fixtures, assertions, dependencies and relevant environment against the
-current diff. Cite each applicable result with its original context and why
-it still holds. Changing stages or commit identity alone needs no rerun.
-Never describe reused evidence as a new execution.
+Compare the diff with each result's subject, inputs, fixtures, assertions,
+dependencies and environment. Reuse current inputs already in hand.
+Read back the edit as needed. Reopen other files only for a specific gap,
+possible drift or required freshness check. Cite reused results with their
+original scope and why they still apply. A stage or commit ID change alone
+needs no rerun and never turns an earlier result into a fresh one.
 
 For a changed input, identify which claim it affects and why. Recheck that
 part and retain independent results. Investigate uncertain impact and leave
@@ -103,12 +108,12 @@ changes in prose or whitespace. Use authorized target commands, working
 directory, prerequisites and output scope. Do not invent runners, acquire
 credentials or weaken safeguards.
 
-Use the smallest credible check of the real subject. Never mock it or
-copy its calculation into the expectation. For test selection, TDD or
-authorized mutation, consult the relevant [testing guidance](testing.md)
-when that choice arises. Larger checks require an affected boundary or
-an explicit requirement. Explain omissions in the existing result without
-a new ledger, hash inventory or skill.
+Run settled checks directly when they still cover the change. Consult
+[testing guidance](testing.md) only to choose a check, follow TDD or perform
+authorized mutation testing. Use the smallest credible check of the real
+subject. Never mock it or copy its calculation into the expectation. Larger
+checks need an affected boundary or explicit requirement. Explain omissions
+in the existing result without a new ledger, inventory or skill.
 
 A missing editor blocks implementation. Missing tools, environment or
 permission leave the affected check blocked or not run. Continue independent

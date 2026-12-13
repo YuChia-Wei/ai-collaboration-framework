@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本為 `0.2.28`。操作名稱以實際安裝的 metadata 為準。
+套件版本為 `0.2.29`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -42,7 +42,11 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ## 宣告的知識資源
 
-一般任務可直接依專案規則進行。只有本次指定或專案要求使用下列知識時，才依[知識讀取程序](../../src/skills/slice-implementer/references/knowledge.md)核對安裝版本、操作與適用範圍。缺少必要條件時，指出哪些判斷無法完成，繼續可獨立進行的工作。
+同一切片跨專案時，分別確認各專案實際生效的檢查。
+沿用已核對且仍有效的輸入。已選定的必要檢查可直接執行，需要選擇測試方法時再看測試指引。
+分析器的判斷範圍可參考 [ArchPrecept 的例子](../archprecept.md#接手既有專案時先看哪裡)。
+只有任務指定或專案要求使用下列知識時，才依[知識讀取程序](../../src/skills/slice-implementer/references/knowledge.md)核對安裝版本、資源、操作與適用範圍。
+缺少必要依據時，說明受影響的判斷，繼續可獨立進行的工作。
 
 ### common-implementation
 

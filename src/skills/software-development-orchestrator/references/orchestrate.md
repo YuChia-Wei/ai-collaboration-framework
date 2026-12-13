@@ -9,24 +9,20 @@ selection and bounded single-stage request with its owner. AI-context audits,
 context maintenance, installation and release administration retain their own
 owners; their presence does not turn them into product development stages.
 
-Choose direct work or a durable workflow from the project's actual policy and
-handoff needs. Use its existing record format, templates, location and supported
-writer when selected. Do not create a second store, convert old records or impose
-one workflow, branch, Issue or approval per skill invocation. If no project record
-format is selected, a concise plan and progress in the conversation suffice
-unless durable handoff is required. Resolve that handoff format before depending
-on persistence; do not invent a schema or claim a conversation is durable state.
+Use the project's workflow policy and handoff needs. Do not impose a workflow,
+branch, Issue or approval per skill. Preserve existing formats, templates,
+locations and writers. Never create a second store. Without a selected format,
+keep the plan and progress in conversation unless durable handoff is needed.
+Resolve that format first. Never invent a schema, convert old records or treat
+chat as durable storage.
 
-When the project explicitly selects a workflow-record entry, obtain bounded
-context through that entry and retain its complete provider/store/workflow
-reference. Read required documents at their returned revisions; keep missing or
-truncated context visible. Submit a checkpoint only with the expected input
-revision, source identity and a stable operation ID. Reconcile an uncertain
-write through the same provider's operation result before retrying. An unavailable
-provider never authorizes a fallback write or a new writable copy. These are
-conditional consumer instructions, not a requirement to install a store or a
-claim that this instruction package supplies one. Existing project writers and
-formats remain valid when no common entry is selected.
+Only when the project selects a workflow-record entry, use it for bounded
+context. Keep the full provider/store/workflow reference. Read required
+documents at the returned revisions and disclose missing or truncated content.
+Checkpoint with the expected revision, source identity and stable operation ID.
+Resolve uncertain writes through the same provider's operation result before
+retrying. An unavailable provider cannot authorize a fallback write or a
+second writable copy.
 
 Group work that shares one outcome, authorization, review and integration
 boundary. Sequence dependencies; parallelize only independent work with suitable
@@ -35,11 +31,24 @@ the project's writer and review isolation rules.
 
 ## Resolve issue operations
 
-For both `orchestrate` and `resume`, read and validate the current optional
-[issue-operation settings](issue-control.md) before selecting issue tools. Missing
-or empty settings choose no framework route. An explicit experimental or project
-route must be available; never silently fall back. Configuration changes do not
-migrate items, change their provider references or grant permission.
+For each `orchestrate` or `resume`, use only the configuration explicitly
+selected by the caller or target. No selection means package defaults.
+Never search for or create a file. Reread any selected file each time.
+
+- For a selected file, require a JSON object with integer `config_version: 2`
+  and only optional `skills` and `constraints` objects. Reject duplicate keys,
+  nonfinite values, invalid Unicode and non-object namespaces. Validate only
+  `skills.software-development-orchestrator` (absent means `{}`) against its
+  [schema](../schemas/issue-control-settings.schema.json). Ignore other
+  namespaces and local or invocation overrides. Block issue work if the
+  selected file is missing, unreadable or invalid. Never default on error.
+- **No issue read or write needed** — Keep any item references. Skip the
+  routing guide and provider calls. A reference alone requires neither.
+- **Issue work needed**, including a lookup required by project policy —
+  Apply [issue routing](issue-control.md) before selecting tools, even with
+  default settings. Settings select a route and grant no permissions.
+  Verify authority and availability separately. Never substitute an
+  unavailable explicit route. Continue independent authorized work.
 
 ## Resolve capabilities and sequence stages
 
@@ -71,9 +80,9 @@ as the actual impact becomes clear.
 
 ## Choose the next work from the unresolved question
 
-Honor the user's explicit selection first, then the project's selected route.
-Otherwise, match the needed output to an available skill's description and
-operation contract. The defaults below apply when installed.
+Keep the user's selection first, then the project's route. Skip the table for
+a settled handoff. For an unresolved owner, match the output to the available
+skill's description and operation. These defaults apply only when installed.
 
 | Unresolved question | Needed output | Default candidate skill |
 | --- | --- | --- |
@@ -138,16 +147,13 @@ record family or per-skill task/agent is required.
 
 ## Public requirements and workflow records
 
-Public Issues, Epics, Features and Stories MUST contain understandable requirements,
-functional discussion, dependencies and feature completion summaries. Execution authorization
-and its approval/revision history, agent handoff and resume checkpoints MUST use the selected
-workflow mechanism; never publish them in an Issue body or comment. If the workflow
-is unavailable, report the missing persistence or blocked handoff instead of falling
-back to the Issue system. Do not force a particular provider or storage product.
-Product decisions, supported requirement revisions/status and product
-permission/approval behavior remain valid requirement content. Before
-any public work-item update, check this semantic boundary and keep execution
-context separate; a requirement link does not itself authorize execution.
+Public Issues, Epics, Features and Stories must explain requirements,
+functional decisions, revisions, status, dependencies and completion.
+Product permissions belong there too. Before each public update, exclude
+execution approval and its history, agent handoffs and resume checkpoints.
+Those must use the selected workflow. If unavailable, report the gap.
+Never use an Issue body or comment as a fallback, impose a provider or
+treat a requirement link as authorization.
 
 ## Execute and hand off
 
@@ -218,8 +224,11 @@ Do not manufacture an unavailable external execution route.
 For `resume`, read the checkpoint and current artifacts, repository identity,
 uncommitted changes, permissions and selected capabilities. Reconcile completed
 work, dependencies, evidence freshness, outstanding approvals and next actions.
-Apply [the same reuse decision](#reuse-evidence-by-claim) to completed work.
-Preserve stable IDs and history through the selected record owner.
+Keep IDs and history with the selected record owner. Check
+[issue needs](#resolve-issue-operations) and [reuse by claim](#reuse-evidence-by-claim).
+For example, a verified parser fixture can still cover unchanged parsing
+after an export change. Check the new output separately. Revisit parsing
+if its inputs change.
 Unknown authority or conflicting state blocks only the affected continuation.
 
 Before closeout, compare the actual results with acceptance and retain every

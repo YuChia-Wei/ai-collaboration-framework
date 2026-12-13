@@ -29,7 +29,5 @@ selected coverage rather than silently selecting another technology.
 The source being implemented means these instructions exist. Actual target
 edits, tests, review, acceptance and external delivery are separate observations.
 
-Continue common work without knowledge setup. For requested or target-required
-knowledge, follow the chosen operation's [verification steps](references/knowledge.md)
-before use. Selection alone grants no rule authority. Report missing coverage
-and stop only work that depends on it.
+Choosing an analyzer alone does not request installed knowledge. Before
+using installed knowledge, apply the implementation method's checks.
