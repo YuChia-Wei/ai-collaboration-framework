@@ -105,9 +105,10 @@ A method name or analyzer diagnostic alone cannot prove semantic enforcement.
   and transactions do not automatically roll back the in-memory object.
 - For one business fact, check that the application captures time once at the
   decision point, passes that value to the operation and its events, and
-  reuses the saved value on replay. A test clock advancing on each read
-  exposes a second observation. Check effective dates, time zones and audit
-  stamps against their own meanings.
+  reuses the saved value on replay. With an advancing test clock, verify
+  one read for that decision. Compare each timestamp to the known first
+  instant. Two defaults can match. Check effective dates, time zones and
+  audit stamps against their own meanings.
 - Compare repeated status lists and predicates. Do names/comments match behavior,
   and do apparently equivalent predicates have one meaning without divergence?
 - Inspect finite transition tables against all supported source states, including

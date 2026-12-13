@@ -4,6 +4,11 @@ Use the project's rules. For a selected analyzer, match its configuration
 and diagnostics to the affected paths. Resolve uncertain or stale scope
 before relying on it. If unselected, use the project's other checks.
 
+For example, if two records must share one decision time, pass the same
+instant from the application to both. A direct-call rule can miss a second
+clock read in a helper. With an advancing test clock, verify one read and
+compare both timestamps to the clock's known first instant.
+
 For requested or required installed knowledge, use the
 [knowledge protocol](knowledge.md) first (capability `local-change`,
 operation `implement`). Verify the exact version, resources, applicable
