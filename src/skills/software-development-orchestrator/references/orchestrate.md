@@ -58,21 +58,16 @@ services, continue deterministic work and explicitly allowed alternatives.
 Retain required independent checks. Escalate only for a named unresolved risk
 within approved cost and data boundaries. Retry after a relevant change only.
 
-Plan only the stages needed to reach the accepted outcome. For each, identify
-its goal, inputs, output, owner, dependencies, check and pending decision. Already
-accepted requirements, designs and specs are inputs; do not repeat their authoring
-merely to fill a pipeline. Route an unexplained failure to diagnosis before
-assuming a repair. Implementation may follow an already settled technical design
-without another architecture pass.
+Choose stages for the remaining decisions. Use accepted requirements, designs
+and specs directly, retaining their source, scope and status. Reopen only a
+gap or conflict that affects the outcome. Diagnose an unexplained failure
+before choosing a repair.
 
-During task planning, identify each validation's purpose, expected evidence,
-owner, trigger and execution point. Distinguish mandatory target gates and
-accepted acceptance requirements from checks conditional on an anticipated
-impact. Schedule shared cross-task validation at the appropriate integration
-point instead of repeating it for every task, unless changed inputs or required
-gates justify another run. Keep this in the existing plan, not a new test ledger.
-The plan is provisional where impact is not yet known: implementers reconcile
-it with actual changes and return wider impacts or scheduling changes here.
+In the existing plan, identify the owner, inputs, output and dependencies of
+each needed stage. For each check, state the claim, expected evidence, owner
+and trigger. Preserve required gates and accepted cases. Plan shared checks
+once where their inputs come together. Implementers refine conditional checks
+as the actual impact becomes clear.
 
 ## Choose the next work from the unresolved question
 
@@ -123,10 +118,9 @@ required capability, permission or evidence is unavailable, mark that stage
 blocked and continue independent authorized work. A similarly named skill is not
 proof of equivalent scope, availability or output.
 
-Select one observable increment and solve only its blocking unknowns. Existing
-requirements/models/designs/specs can be reused without a fresh authoring pass.
-An experiment reports actual observations and limitations; a prototype does not
-become production and an AI-generated hypothesis is not stakeholder agreement.
+Resolve the blocking unknowns of one increment at a time. Keep experimental
+observations and limitations separate from production acceptance and
+stakeholder decisions.
 
 Use feedback to select the next work: an example contradicting a rule returns
 to requirements; unclear invariant ownership to domain modeling; an infeasible
@@ -157,12 +151,13 @@ context separate; a requirement link does not itself authorize execution.
 
 ## Execute and hand off
 
-Carry existing approval and the user's constraints into every stage. Resolve a
-pending requirement, design or specification decision before dependent
-implementation. Do not ask again when current authorization already covers the
-action. A plan, diagnosis, review or installed capability supplies no additional
-permission. Push, PR, merge, release, provider writes, credentials and adoption
-use their actual owners and separately applicable authorization.
+Carry forward the accepted sources, resolved decisions, constraints,
+authorization and relevant results. Give the next owner the remaining
+question and affected scope. A stage change alone needs no fresh approval,
+specification or test run. Analysis and review grant no new authority.
+Resolve a new conflict before dependent work.
+Push, PR, merge, release, provider writes, credentials and adoption each
+require applicable authority.
 
 Apply the selected specialist skill in the current session when it can complete
 the stage with the context and authority already available. Prefer deterministic
@@ -182,52 +177,49 @@ Before splitting, assign one integrator and owners for shared solutions,
 packages, assembly wiring, contracts, acceptance scripts, CI and Git. Isolate
 writers. Agree on handoff checks and integration order. Check each proposed
 commit against its own tree for references, projects and runnable test entries.
-At significant milestones restore cleanly and build or run affected tests.
-Verify the integrated tip against all required gates. Keep worker, commit,
-tip and hosted results distinct even when a later change repairs the tip.
+Review each stage against its criteria before dependent work. Resolve
+conflicting results with their owners and retain their original evidence.
+At milestones, perform required clean restores, builds and affected tests.
+Verify the integrated tip against its own gates. A worker's result alone
+cannot establish a commit, integrated build or hosted check.
 
-Review the stage result against the stage criteria before
-dependent work. Preserve domain findings and uncertainty; an aggregate summary
-must not replace the specialist's evidence with the orchestrator's assertion.
-Reconcile conflicting outputs with their owner rather than silently choosing
-one or widening the change.
+## Reuse evidence by claim
 
-During implementation, reconcile the planned checks with the actual diff,
-semantics and direct dependencies; confirm necessity before each selected test
-execution. Add or narrow conditional checks as actual impact becomes known,
-without silently dropping mandatory target gates or accepted acceptance
-requirements. Resolve a change to those requirements with their owner. After
-implementation, confirm that the required acceptance evidence is complete.
-Bug reproduction, TDD and incremental checks may run before or during edits
-when they have a concrete purpose; this is not a wait-until-the-end rule. Ordinary prose or whitespace without parsing, schema,
-output or behavior effects needs no test solely because an edit, file extension
-or path exists. Whitespace affecting those contracts needs relevant checks;
-investigate unclear impact before selecting a check. Use the affected existing
-cases and supported project commands, preserving mandatory target gates,
-security and release obligations.
+Compare each conclusion with the original subject, check, inputs and
+dependencies. Use the actual diff and relevant environment. Retain failures
+and observe any mandatory freshness rule before accepting earlier results.
 
-Large integration, E2E, usability, full installation/upgrade and high-cost AI checks
-require a clearly affected behavior/boundary or an explicit user request or accepted
-acceptance criterion. Do not expand to full model, installation, upgrade or
-E2E matrices by default. A report, handoff, changed SHA or historical example
-alone does not select a test. A concise reason in the existing result is enough;
-add no reuse receipt, ledger, complete hash inventory or classification platform.
+| What changed? | Action |
+| --- | --- |
+| Only the stage, executor or commit identity | Verify relevant content and rules are equivalent. Cite the original result and why it applies. Never relabel it as a new run. |
+| Behavior, data, fixtures, assertions, dependency or relevant environment | Identify which claim lost support and why. Recheck that part and keep independent results. |
+| Impact or original evidence is unclear | Inspect the specific gap. Leave the claim unverified until supported. |
+| The user or target requires a fresh check or independent review | Obtain it on the required subject, even if local results still apply. Read live provider state when the decision depends on it. |
+
+Confirm necessity before execution and coverage afterward. Preserve security,
+release and acceptance obligations. Only their owner may change requirements.
+Use the target's supported checks, including reproduction, TDD or incremental
+runs when useful. Prose or whitespace needs testing when it affects parsing,
+schema, output or behavior. Large integrations, end-to-end, usability,
+installation, upgrade or costly AI checks need an affected boundary or an
+explicit request or accepted criterion. Explain reuse and omissions briefly
+in the existing result. No separate receipt or exhaustive inventory is needed.
 
 Record prerequisites, environment and actual outcomes. Unit,
 fixture or static evidence cannot satisfy a criterion requiring integration,
 native, hosted or product execution. Keep failed attempts and distinguish
 `passed`, `failed`, `blocked-by-environment`, `not-run`, `not-applicable` and
 owner-authorized deferrals. Never turn an environment blocker or deferral into a
-pass. Use the target's long-running validation and retry contract when applicable;
-do not manufacture an unavailable external execution route.
+pass. Follow the target's long-running validation and retry contract when applicable.
+Do not manufacture an unavailable external execution route.
 
 ## Resume and close out
 
 For `resume`, read the checkpoint and current artifacts, repository identity,
 uncommitted changes, permissions and selected capabilities. Reconcile completed
 work, dependencies, evidence freshness, outstanding approvals and next actions.
-Do not restart completed stages or reuse stale evidence without the project's
-required proof. Preserve stable IDs/history through the selected record owner.
+Apply [the same reuse decision](#reuse-evidence-by-claim) to completed work.
+Preserve stable IDs and history through the selected record owner.
 Unknown authority or conflicting state blocks only the affected continuation.
 
 Before closeout, compare the actual results with acceptance and retain every

@@ -1,6 +1,6 @@
 metadata_version: 4
 id: code-reviewer
-version: 0.2.27
+version: 0.2.28
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:
@@ -16,6 +16,7 @@ configuration: null
 artifact_roles: []
 resources:
   references:
+  - references/knowledge.md
   - references/review.md
   schemas: []
   templates: []

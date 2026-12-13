@@ -24,6 +24,7 @@ store. It needs a permitted target editor for implementation and target-selected
 tools only for requested checks. Source presence is not execution. Missing
 selected specialist coverage and skipped/blocked checks remain explicit.
 
-Optional selected knowledge follows the metadata-4 allowlist and each operation's
-installed-resource protocol. Selection does not adopt target rules or prove
-specialist coverage; common work remains available when knowledge is absent.
+Continue common work without knowledge setup. For requested or target-required
+knowledge, follow the chosen operation's [verification steps](references/knowledge.md)
+before use. Selection alone grants no rule authority. Report missing coverage
+and stop only work that depends on it.

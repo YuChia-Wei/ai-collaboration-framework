@@ -341,12 +341,14 @@ components:
   members:
   - source: SKILL.md
     destination: .ai/core/skills/code-reviewer/SKILL.md
+  - source: references/knowledge.md
+    destination: .ai/core/skills/code-reviewer/references/knowledge.md
   - source: references/review.md
     destination: .ai/core/skills/code-reviewer/references/review.md
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.27
+  version: 0.2.28
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -425,10 +427,14 @@ components:
     destination: .ai/core/skills/local-change-implementer/SKILL.md
   - source: references/implement.md
     destination: .ai/core/skills/local-change-implementer/references/implement.md
+  - source: references/knowledge.md
+    destination: .ai/core/skills/local-change-implementer/references/knowledge.md
+  - source: references/testing.md
+    destination: .ai/core/skills/local-change-implementer/references/testing.md
   - source: skill-package.yaml
     destination: .ai/core/skills/local-change-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.26
+  version: 0.2.27
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -509,6 +515,8 @@ components:
     destination: .ai/core/skills/slice-implementer/SKILL.md
   - source: references/implement.md
     destination: .ai/core/skills/slice-implementer/references/implement.md
+  - source: references/knowledge.md
+    destination: .ai/core/skills/slice-implementer/references/knowledge.md
   - source: references/modes/command.md
     destination: .ai/core/skills/slice-implementer/references/modes/command.md
   - source: references/modes/generic.md
@@ -521,10 +529,12 @@ components:
     destination: .ai/core/skills/slice-implementer/references/remediation.md
   - source: references/test-handoff.md
     destination: .ai/core/skills/slice-implementer/references/test-handoff.md
+  - source: references/testing.md
+    destination: .ai/core/skills/slice-implementer/references/testing.md
   - source: skill-package.yaml
     destination: .ai/core/skills/slice-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.26
+  version: 0.2.27
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -558,7 +568,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-development-orchestrator/skill-package.yaml
   kind: skill
-  version: 0.5.6
+  version: 0.5.7
 - id: spec-author
   source: src/skills/spec-author
   metadata: skill-package.yaml
@@ -611,14 +621,22 @@ components:
     destination: .ai/core/skills/test-designer/SKILL.md
   - source: references/design.md
     destination: .ai/core/skills/test-designer/references/design.md
+  - source: references/examples.md
+    destination: .ai/core/skills/test-designer/references/examples.md
   - source: references/formal-test-template.md
     destination: .ai/core/skills/test-designer/references/formal-test-template.md
+  - source: references/history.md
+    destination: .ai/core/skills/test-designer/references/history.md
+  - source: references/knowledge-topics.md
+    destination: .ai/core/skills/test-designer/references/knowledge-topics.md
+  - source: references/knowledge.md
+    destination: .ai/core/skills/test-designer/references/knowledge.md
   - source: references/review.md
     destination: .ai/core/skills/test-designer/references/review.md
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.27
+  version: 0.4.28
 - id: ui-ux-designer
   source: src/skills/ui-ux-designer
   metadata: skill-package.yaml
