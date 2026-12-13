@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本為 `0.4.28`。操作名稱以實際安裝的 metadata 為準。
+套件版本為 `0.4.29`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -17,6 +17,17 @@
 產品閱讀用的系統規格與行為情境（含獨立歷程）由 `spec-author` 編寫；
 本 skill 負責工程驗證的風險、方法及獨立預期值，正式 Test Spec 依具體交接需要選用。
 只驗一個拒絕條件時不強加成功案例。正式測試規格與一般測試設計由本 skill 統一負責，包含 fixture、oracle、層級與 automation handoff。需求、Story、模型與 spec 的行為例子仍由各作者負責，不因使用 GWT 就轉交。本 skill 不實作或執行測試，也不因產生 `.feature` 而選擇 runner。
+
+## 用具體例子保留業務理由
+
+以實例規格化（Specification by Example，SbE）或行為驅動開發（BDD）設計測試時，
+挑一個業務人員能確認、做錯會造成實際影響的例子。保留情境的前提、動作、
+可觀察結果及其理由。若只知道結果，先核對需求，別從程式反推業務規則。
+
+例如「七件貨要出幾箱」和「整數除法如何進位」可能用到同一個算式。
+前者要呈現出貨決定，後者只需檢查數學性質時可以採用 3A，仍須遵循專案既有要求。
+參閱[.NET 的 GWT 與 3A 對照](../knowledge-packages.md)。設計交付給實作者時，
+保留案例來源和每個結果的驗證依據，具名步驟由實作者撰寫。
 
 ## 歷程與既有測試規格
 
@@ -36,7 +47,7 @@
 
 ## 知識
 
-可選兩個 binding：`engineering-common@0.4.6`（`design`,`review`，依當前 allowlist 選讀）與 `dotnet@0.3.12`（依當前 allowlist 選讀）。缺失只會使這些專門準則不可用，通用情境設計仍可完成。
+可選兩個 binding：`engineering-common@0.4.6`（`design`,`review`，依當前 allowlist 選讀）與 `dotnet@0.3.13`（依當前 allowlist 選讀）。缺失只會使這些專門準則不可用，通用情境設計仍可完成。
 
 需要釐清規則、例子與未決問題時，選讀 BDD 方法；明確要求 Gherkin 輸出或
 審查時，才選讀 Gherkin 表述指引。只探索需求可先交付問題與暫定例子，
@@ -78,7 +89,7 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### dotnet-test-design
 
-`dotnet@0.3.12`；操作：`design`、`review`。
+`dotnet@0.3.13`；操作：`design`、`review`。
 
 - `engineering-rule-catalog`
 - `member:references/policy-rationale.md`

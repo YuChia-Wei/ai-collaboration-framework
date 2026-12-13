@@ -9,6 +9,7 @@ selectors. Read only the topic needed for the question.
 | --- | --- |
 | Which BDD topic is relevant? | Common BDD index if needed. Use discovery for rules and unknowns, formulation for examples and oracles, automation for execution mapping, Gherkin for requested syntax. The library renewal story is illustrative. |
 | What can a domain, application or delivery example prove? | Common `member:bdd/architecture-boundaries.md` |
+| Does an adopted .NET rule require a business scenario or permit a technical 3A check? | .NET `member:testing/test-standards.md` section 3.1 contrasts dispatch with integer division. For review probes, see `member:testing/test-scenario-review.md`. |
 | How should a selected formal Test Spec preserve design and product boundaries during authoring or migration? | .NET `member:testing/test-spec-guide.md` |
 | When and where should a target use a `.feature` file? | .NET `member:testing/gherkin-feature-storage.md` |
 | Why did a mutation survive, or how is the selected tool used? | Common `member:references/mutation-testing.md` for diagnosis or .NET `member:testing/mutation-testing.md` for the tool example |

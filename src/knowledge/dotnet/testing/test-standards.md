@@ -13,10 +13,9 @@ use the target's runner, contracts and observable evidence requirements.
 
 ## 📌 Overview
 
-Check behavior and tool selection separately. Section 3.1 defines the
-Given-When-Then (GWT) invariant. Section 3.2 covers the BDDfy default and
-section 6 covers the mocking library. Only the latter two are replaceable
-through the target decisions described there.
+Choose the form from the behavior being verified (section 3.1). Resolve the
+BDDfy default (section 3.2) and mocking library (section 6) separately.
+Neither tool choice changes which scenarios require Given-When-Then (GWT).
 
 ---
 
@@ -48,7 +47,7 @@ Pattern (forbidden, ignore-comment): BaseTestClass|BaseUseCaseTest
 
 | Test Type | Framework | Description |
 |---------|------|------|
-| Unit test | xUnit | Keep GWT semantics, including compact contract tests |
+| Unit test | xUnit | Apply section 3.1 even for a one-line calculation |
 | Use Case and integration tests | xUnit | Apply the runner decision in section 3.2 |
 | ASP.NET Core host tests | WebApplicationFactory | Exercise the actual HTTP boundary |
 | Mocking | NSubstitute by default | Use the explicit target `testing.mocking` selection when present |
@@ -91,24 +90,78 @@ public class CreateProductUseCaseTests
 
 ### 3.1. Given-When-Then semantics
 
-`TEST-GWT-001` applies to every test in the adopted profile. Preserve
-Given-When-Then semantics and recognizable steps with any runner.
-Arrange-Act-Assert (3A) alone does not satisfy the rule.
+Under `TEST-GWT-001`, start with the requirement, acceptance example or
+contract. What decision would a wrong result change, and for whom?
+
+- **Business behavior requires GWT.** For Specification by Example (SbE)
+  and BDD, choose a concrete case that explains why the rule matters.
+  Show the relevant party and circumstances, the action and the observable
+  result in domain language. Keep the reason in the example or its source.
+  This includes refusals, calculations and mixed business/technical cases,
+  regardless of test level, method length or a "contract test" label.
+- **A purely technical check may use Arrange-Act-Assert (3A)** when it
+  verifies only a mechanism or mathematical property and no supplied
+  scenario or target rule requires GWT. Inline setup, one operation and
+  direct assertions can suffice for a compact technical contract. Keep
+  independent expectations, source traceability and all required effects.
+  A helper check cannot replace the business example it supports.
+- Preserve existing scenario and step obligations. If intent is unclear,
+  inspect the linked examples and callers before choosing. Surface a
+  missing decision or reason instead of inventing one or assuming the
+  technical exception.
+
+#### Same numbers, different questions
+
+In this example the warehouse must ship the entire order in the fewest
+boxes, each holding at most six items. Seven items need two boxes. One
+would leave an item behind and three would waste a box. Use the target's
+actual rule, values and API. A single observed result cannot establish capacity.
+
+```csharp
+[Fact]
+public void Should_reserve_two_boxes_when_seven_items_exceed_one_box()
+{
+    var shipment = GivenShipment(items: 7, capacityPerBox: 6);
+    var boxes = WhenPlanningDispatch(shipment);
+    ThenBoxesRequired(boxes, expected: 2);
+}
+
+private static Shipment GivenShipment(int items, int capacityPerBox) =>
+    new Shipment(items, capacityPerBox);
+private static int WhenPlanningDispatch(Shipment shipment) => shipment.BoxCount();
+private static void ThenBoxesRequired(int actual, int expected) => Assert.Equal(expected, actual);
+```
+
+The generic helper must return the smallest integer greater than or equal
+to the quotient. A technical 3A test can check it directly.
+
+```csharp
+[Fact]
+public void Should_round_up_when_positive_division_has_a_remainder()
+{
+    const int dividend = 7, divisor = 6;
+    var quotient = IntegerMath.DivideRoundingUp(dividend, divisor);
+    Assert.Equal(2, quotient);
+}
+```
+
+The helper can pass while dispatch uses the wrong capacity. Conversely,
+`boxes >= 0` accepts both one and three even inside a named Then step.
+Check scenario readability and the ability to detect a wrong answer separately.
+
+#### Scenario expression
 
 Create or maintain a `.feature` file when supplied by requirements, explicitly
 requested or required by the target's Gherkin runner profile. Follow the
 [Gherkin Feature Storage Guide](gherkin-feature-storage.md) in those cases.
-Otherwise express the scenario directly as a GWT-style C# test.
+Otherwise express the selected GWT scenario directly in C#.
 
 #### Step Methods And Scenario Readability
 
-For scenario-style unit, Use Case and integration tests, the test method must
-read as Given/When/Then step calls, directly or through the selected fluent
-runner. Give methods behavior-specific names such as `GivenMonthlyBudget`,
-`WhenQueryingBudget` and `ThenAmountShouldBe`; comments or generic `Setup`,
-`Execute` and `Check` methods alone do not satisfy this form. Compact contract
-tests (section 5) may show the setup, one call and direct assertions inline.
-They still need observable outcomes and source traceability.
+For business and other GWT scenarios, the test method must read as
+behavior-specific Given/When/Then step calls, directly or through the
+selected fluent runner. Comments alone or generic `Setup`, `Execute` and
+`Check` calls cannot express those steps. A plain xUnit choice retains them.
 
 | Step | Responsibility | Must not substitute for |
 | --- | --- | --- |
@@ -146,7 +199,8 @@ scenario was implemented faithfully.
 `TEST-BDDFY-001` defaults to BDDfy for Use Case and integration scenarios
 in the adopted profile. Use plain xUnit for those scenarios only when the
 team explicitly opts out. Check the target's decision and test configuration.
-Either choice retains `TEST-GWT-001`. Inspect the actual assertions even
+Choosing 3A does not opt out of a runner requirement. Either runner retains
+the applicable `TEST-GWT-001` steps. Inspect the actual assertions even
 when the test calls `.BDDfy()`.
 
 These alternative excerpts query a period without a budget. Supply the
@@ -205,45 +259,61 @@ construction, transitions or restoration. Keep other inputs valid so the
 test distinguishes the specified refusal from another guard firing.
 Follow the [target's failure contract](../core/design-by-contract.md).
 
-In this example a deleted product rejects a valid new name. Its entire
-state is the ID, name and lifecycle state. Deletion leaves an immutable
-event pending. Copy the sequence before the call so a faulty clear, append
-or replacement is observable. Include child state and snapshot mutable
-event values when the target has them.
+In this illustrative catalog, deletion freezes the listing. A later rename
+must fail without changing the product or losing the pending deletion event.
+This is a business scenario even in a contract test. Here the full state is
+ID, name and lifecycle state, and pending events are immutable. Snapshot
+child state and mutable event values too when the target has them.
 
 ```csharp
 [Fact]
 public void Should_reject_rename_when_product_is_deleted()
 {
-    // Given
-    var product = new Product(new ProductId(17), "Before");
+    var (product, pending) = GivenDeletedProduct(new ProductId(17), "Before");
+    var error = WhenRenaming(product, "After");
+    ThenRenameIsRefusedBecauseDeleted(error);
+    ThenDeletionIsPreserved(product, new ProductId(17), "Before", pending);
+}
+
+private static (Product, IDomainEvent[]) GivenDeletedProduct(ProductId id, string name)
+{
+    var product = new Product(id, name);
     product.Delete();
-    var before = (product.Id, product.Name, product.State);
-    Assert.Equal((new ProductId(17), "Before", ProductState.Deleted), before);
+    Assert.Equal((id, name, ProductState.Deleted), (product.Id, product.Name, product.State));
     var pending = product.PendingEvents.ToArray();
     Assert.NotEmpty(pending);
+    return (product, pending);
+}
 
-    // When
-    var error = Record.Exception(() => product.Rename("After"));
+private static Exception? WhenRenaming(Product product, string name) =>
+    Record.Exception(() => product.Rename(name));
 
-    // Then
+private static void ThenRenameIsRefusedBecauseDeleted(Exception? error) =>
     Assert.IsType<ProductDeletedException>(error);
-    Assert.Equal(before, (product.Id, product.Name, product.State));
+
+private static void ThenDeletionIsPreserved(
+    Product product, ProductId id, string name, IDomainEvent[] pending)
+{
+    Assert.Equal((id, name, ProductState.Deleted), (product.Id, product.Name, product.State));
     Assert.Equal(pending, product.PendingEvents.ToArray());
 }
 ```
 
-For a result-based API, replace the call and exception assertion with
-the following lines. Keep the same Given and state/event checks. Use the
-contract's error identity, without matching incidental message text.
+For a result-based API, replace the two middle calls with
+`var result = WhenRenaming(product, "After");` and
+`ThenRenameIsRefusedBecauseDeleted(result);`. Replace their step bodies
+and signatures as follows. Keep the Given and state/event checks. Use
+the contract's error identity, independent of incidental message text.
 
 ```csharp
-// When
-var result = product.TryRename("After");
+private static RenameResult WhenRenaming(Product product, string name) =>
+    product.TryRename(name);
 
-// Then
-Assert.False(result.IsSuccess);
-Assert.Equal(RenameError.ProductDeleted, result.Error);
+private static void ThenRenameIsRefusedBecauseDeleted(RenameResult result)
+{
+    Assert.False(result.IsSuccess);
+    Assert.Equal(RenameError.ProductDeleted, result.Error);
+}
 ```
 
 ---
@@ -380,19 +450,9 @@ CreateProductTest()  // Does not describe the expected result
 
 ### GWT Step Naming
 
-```csharp
-// ✅ Good step names
-private void GivenAValidProductCreationInput() { }
-private void GivenAnExistingProduct() { }
-private async Task WhenTheUseCaseIsExecuted() { }
-private void ThenTheProductShouldBeCreated() { }
-private void ThenTheResultShouldBeSuccess() { }
-
-// ❌ Poor step names
-private void Setup() { }
-private void DoTest() { }
-private void Check() { }
-```
+Use the language of the decision. For example, `WhenRenaming` and
+`ThenRenameIsRefusedBecauseDeleted` (section 5) identify both the action
+and the reason a generic `WhenExecuted` and `ThenFailed` would hide.
 
 ---
 
@@ -438,8 +498,12 @@ product.Delete();
 
 ## 🔍 Checklist
 
+Apply section 3.1 first. Business scenarios and selected GWT cases keep
+their named steps. A technical 3A check still needs the real operation,
+an independent expected outcome and applicable runner and isolation rules.
+
 ### Use Case Tests
-- [ ] Uses behavior-specific GWT steps and assertions
+- [ ] Preserves behavior-specific steps and assertions for scenarios
 - [ ] Uses BDDfy by default; when the target team explicitly opts out, plain xUnit still retains Given / When / Then structure
 - [ ] Uses the resolved `testing.mocking` selection; defaults to NSubstitute
 - [ ] Does not mix mocking libraries without an explicit migration decision
@@ -455,7 +519,7 @@ product.Delete();
 
 ### Contract Tests
 - [ ] Covers each precondition from a valid, verified starting state
-- [ ] Shows Given, one When and the specified exception or failure result in Then
+- [ ] Checks the specified exception or failure result from the single action
 - [ ] Checks that rejection preserves root and child state and the full pending-event sequence
 - [ ] Uses nonempty pending events where possible to detect accidental clearing
 

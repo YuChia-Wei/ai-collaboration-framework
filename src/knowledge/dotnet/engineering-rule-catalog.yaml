@@ -14,7 +14,7 @@ ordering:
   array_contents: retain declared source order
 catalog_digest:
   algorithm: sha256
-  value: 785e114433bc65f909e2ac9b7509d2e35f3de7103fb21d504271c43cf3f4834a
+  value: a09850cce0a4bd6f40173fc48afd5543ea6895ac815f3425a9dfeb7c1ae4469d
   canonicalization: UTF-8 encoding of compact JSON with Unicode preserved, object keys sorted by Unicode code
     point, array order preserved, and exactly one terminal LF; the complete catalog_digest field is excluded
     from the input.
@@ -967,15 +967,16 @@ rules:
   - testing/test-spec-guide.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: 9bc20bedccc9aaa83b06020dde485f4ef62bb6648fef15ecdf524876ec651dd7
-  normative_text_sha256: 6e12aaa36f67ad48429b48aa6541930cb7b2684bb5c374ff94027558cb7ff8ec
+  source_file_sha256: b3523999d4c977c4590da52c539152912924ff8e882f511056daa7b0e38753f5
+  normative_text_sha256: 9c6cebd4dda1d4e6f9e0b5b355789f2b5a6df8305c28a5544f10cab847172a19
   normative_text: |
     ### 3.2. BDDfy default and explicit opt-out
 
     `TEST-BDDFY-001` defaults to BDDfy for Use Case and integration scenarios
     in the adopted profile. Use plain xUnit for those scenarios only when the
     team explicitly opts out. Check the target's decision and test configuration.
-    Either choice retains `TEST-GWT-001`. Inspect the actual assertions even
+    Choosing 3A does not opt out of a runner requirement. Either runner retains
+    the applicable `TEST-GWT-001` steps. Inspect the actual assertions even
     when the test calls `.BDDfy()`.
 
     These alternative excerpts query a period without a budget. Supply the
@@ -1035,7 +1036,7 @@ rules:
   strength: invariant
   scope: dotnet-backend
   applicability:
-    text: always
+    text: adopted .NET test profile for business decisions and other required GWT scenarios
     selectors:
       capability:
         state: unconstrained-by-source
@@ -1064,29 +1065,83 @@ rules:
   - testing/test-spec-guide.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: 9bc20bedccc9aaa83b06020dde485f4ef62bb6648fef15ecdf524876ec651dd7
-  normative_text_sha256: fa28a2810dc511a1264e5992789681614a9bcc6b57a625c69ed1d88f59d2fe7d
+  source_file_sha256: b3523999d4c977c4590da52c539152912924ff8e882f511056daa7b0e38753f5
+  normative_text_sha256: 1ac95addb77ad819ca0552ed462deec6c3882f0fb9ca89a44111e9c992fadd17
   normative_text: |
     ### 3.1. Given-When-Then semantics
 
-    `TEST-GWT-001` applies to every test in the adopted profile. Preserve
-    Given-When-Then semantics and recognizable steps with any runner.
-    Arrange-Act-Assert (3A) alone does not satisfy the rule.
+    Under `TEST-GWT-001`, start with the requirement, acceptance example or
+    contract. What decision would a wrong result change, and for whom?
+
+    - **Business behavior requires GWT.** For Specification by Example (SbE)
+      and BDD, choose a concrete case that explains why the rule matters.
+      Show the relevant party and circumstances, the action and the observable
+      result in domain language. Keep the reason in the example or its source.
+      This includes refusals, calculations and mixed business/technical cases,
+      regardless of test level, method length or a "contract test" label.
+    - **A purely technical check may use Arrange-Act-Assert (3A)** when it
+      verifies only a mechanism or mathematical property and no supplied
+      scenario or target rule requires GWT. Inline setup, one operation and
+      direct assertions can suffice for a compact technical contract. Keep
+      independent expectations, source traceability and all required effects.
+      A helper check cannot replace the business example it supports.
+    - Preserve existing scenario and step obligations. If intent is unclear,
+      inspect the linked examples and callers before choosing. Surface a
+      missing decision or reason instead of inventing one or assuming the
+      technical exception.
+
+    #### Same numbers, different questions
+
+    In this example the warehouse must ship the entire order in the fewest
+    boxes, each holding at most six items. Seven items need two boxes. One
+    would leave an item behind and three would waste a box. Use the target's
+    actual rule, values and API. A single observed result cannot establish capacity.
+
+    ```csharp
+    [Fact]
+    public void Should_reserve_two_boxes_when_seven_items_exceed_one_box()
+    {
+        var shipment = GivenShipment(items: 7, capacityPerBox: 6);
+        var boxes = WhenPlanningDispatch(shipment);
+        ThenBoxesRequired(boxes, expected: 2);
+    }
+
+    private static Shipment GivenShipment(int items, int capacityPerBox) =>
+        new Shipment(items, capacityPerBox);
+    private static int WhenPlanningDispatch(Shipment shipment) => shipment.BoxCount();
+    private static void ThenBoxesRequired(int actual, int expected) => Assert.Equal(expected, actual);
+    ```
+
+    The generic helper must return the smallest integer greater than or equal
+    to the quotient. A technical 3A test can check it directly.
+
+    ```csharp
+    [Fact]
+    public void Should_round_up_when_positive_division_has_a_remainder()
+    {
+        const int dividend = 7, divisor = 6;
+        var quotient = IntegerMath.DivideRoundingUp(dividend, divisor);
+        Assert.Equal(2, quotient);
+    }
+    ```
+
+    The helper can pass while dispatch uses the wrong capacity. Conversely,
+    `boxes >= 0` accepts both one and three even inside a named Then step.
+    Check scenario readability and the ability to detect a wrong answer separately.
+
+    #### Scenario expression
 
     Create or maintain a `.feature` file when supplied by requirements, explicitly
     requested or required by the target's Gherkin runner profile. Follow the
     [Gherkin Feature Storage Guide](gherkin-feature-storage.md) in those cases.
-    Otherwise express the scenario directly as a GWT-style C# test.
+    Otherwise express the selected GWT scenario directly in C#.
 
     #### Step Methods And Scenario Readability
 
-    For scenario-style unit, Use Case and integration tests, the test method must
-    read as Given/When/Then step calls, directly or through the selected fluent
-    runner. Give methods behavior-specific names such as `GivenMonthlyBudget`,
-    `WhenQueryingBudget` and `ThenAmountShouldBe`; comments or generic `Setup`,
-    `Execute` and `Check` methods alone do not satisfy this form. Compact contract
-    tests (section 5) may show the setup, one call and direct assertions inline.
-    They still need observable outcomes and source traceability.
+    For business and other GWT scenarios, the test method must read as
+    behavior-specific Given/When/Then step calls, directly or through the
+    selected fluent runner. Comments alone or generic `Setup`, `Execute` and
+    `Check` calls cannot express those steps. A plain xUnit choice retains them.
 
     | Step | Responsibility | Must not substitute for |
     | --- | --- | --- |
@@ -1174,7 +1229,7 @@ rules:
   - testing/profile-based-testing.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: 9bc20bedccc9aaa83b06020dde485f4ef62bb6648fef15ecdf524876ec651dd7
+  source_file_sha256: b3523999d4c977c4590da52c539152912924ff8e882f511056daa7b0e38753f5
   normative_text_sha256: 2c19a84c144f1a39b3cd719a6d9cfc2e9ce7a4ac52124d32e6e50a8bf22d6cd8
   normative_text: |
     ### 6. Mocking Library Selection
@@ -1223,7 +1278,7 @@ unpacketized_documents:
     path: README.md
   migration_provenance:
     legacy_path: .dev/standards/coding-standards.md
-  source_file_sha256: fd243684c6ec36abebcf61fbf9df60fb7d4fcd5f4dc48c3d11de927dc7f07f6b
+  source_file_sha256: 55fd7324039c2894c38154fcdd41c920a94f751e78712c04e565aa4e471c8421
   packet_state: identity-allocation-required
   resolver_disposition: unpacketized-fail-closed
   reason: Retained guidance has no separately allocated stable rule_id. Moving or consolidating its source
@@ -1809,7 +1864,7 @@ unpacketized_documents:
     path: testing/test-standards.md
   migration_provenance:
     legacy_path: .dev/standards/best-practices.md
-  source_file_sha256: 9bc20bedccc9aaa83b06020dde485f4ef62bb6648fef15ecdf524876ec651dd7
+  source_file_sha256: b3523999d4c977c4590da52c539152912924ff8e882f511056daa7b0e38753f5
   packet_state: identity-allocation-required
   resolver_disposition: unpacketized-fail-closed
   reason: Retained guidance has no separately allocated stable rule_id. Moving or consolidating its source
