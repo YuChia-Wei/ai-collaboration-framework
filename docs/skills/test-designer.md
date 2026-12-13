@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本：`0.4.27`。操作名稱以實際安裝的 metadata 為準。
+套件版本為 `0.4.28`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -26,9 +26,9 @@
 重複規則可引用既有權威來源。實作後才連到真實 test ID、呼叫、斷言與執行狀態。
 參閱[同一訂單的設計比較與舊規格遷移](../product-behavior-examples.md)。
 
-多份紀錄的歷程可用writer/reader pairing：盤點每步留下的值（含暫存／缺值）及
-後步讀取假設，優先驗違反假設的配對，沿用step／record IDs；預期取自獨立契約。
-參閱[虛構訂閱示例](../product-behavior-subscription-example.md)，設計不代表已執行。
+如果要驗證取消後能再次預約，直接填入「可預約」的資料會跳過取消時釋放名額的行為。應從同一筆預約走過建立、取消與再次申請，依契約分別核對每步結果。涉及多份紀錄時，可按[歷程分析](../../src/skills/test-designer/references/history.md)追蹤前一步寫入的值與後一步的讀取假設。參閱[虛構訂閱示例](../product-behavior-subscription-example.md)。
+
+依風險選讀[邊界與拒絕後的狀態](../../src/skills/test-designer/references/examples.md#boundary-and-replay)、[真實表單與延遲回應](../../src/skills/test-designer/references/examples.md#form-and-delayed-response)或[隔離復原、競爭與中斷](../../src/skills/test-designer/references/examples.md#isolated-recovery)。案例中的上限、編號與資料庫只適用於該例。採用範例不會取得執行測試或操作環境的權限。
 
 ## 範例請求
 
@@ -58,7 +58,7 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ## 宣告的知識資源
 
-以下宣告皆為 optional allowlist；不是每次必讀清單。未選、缺少或無法驗證時，揭露 coverage unavailable。
+一般任務可直接依專案規則進行。只有本次指定或專案要求使用下列知識時，才依[知識讀取程序](../../src/skills/test-designer/references/knowledge.md)核對安裝版本、操作與適用範圍。缺少必要條件時，指出哪些判斷無法完成，繼續可獨立進行的工作。
 
 ### common-test-design
 
@@ -101,8 +101,8 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 - [版本、操作、依賴與 runtime metadata](../../src/skills/test-designer/skill-package.yaml)
 - [references/design.md](../../src/skills/test-designer/references/design.md)
 - [references/review.md](../../src/skills/test-designer/references/review.md)
-- [Design installed-resource protocol](../../src/skills/test-designer/references/design.md#selected-installed-knowledge-for-design)
-- [Review installed-resource protocol](../../src/skills/test-designer/references/review.md#selected-installed-knowledge-for-review)
+- [依問題選讀測試知識](../../src/skills/test-designer/references/knowledge-topics.md)
+- [測試案例與可驗證的範圍](../../src/skills/test-designer/references/examples.md)
 - [Formal Test Spec outline](../../src/skills/test-designer/references/formal-test-template.md)
 
 上述連結方便在來源庫核對；實際使用時應讀取已安裝套件中的相同資源。

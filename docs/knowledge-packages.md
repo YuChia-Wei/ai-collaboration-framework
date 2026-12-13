@@ -207,6 +207,8 @@ allowlist 不能單獨授權採用規則，套件存在也不代表資源適用�
    capability、operation、execution mode、path、technology、file type 下適用。
    安裝檔案或在 prompt 寫「遵守 .NET 規範」不會自動完成所有規範採用。
 
+局部與切片實作、程式碼審查及測試設計與審查都可單獨使用。只依專案規則工作時，直接進入該操作即可。當任務或專案要求使用套件知識時，才查閱該技能內的 `references/knowledge.md`。例如，只允許 `design` 的綁定無法用於測試審查，須確認綁定也涵蓋 `review`。兩個實作技能的[導覽例外](#依選擇配置-skill-參考)只提供查找指引，不能據此宣稱已採用規範。
+
 若只是需要參考範例，可以明確要求「作為 guidance，保留專案既有決策」。
 若要宣稱符合配套規範，先選定採用規則、authority 的路徑／digest／selector
 與實際範圍，再儲存對應 binding；**不要複製另一個專案的雜湊或採用清單**。

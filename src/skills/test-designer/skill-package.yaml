@@ -1,6 +1,6 @@
 metadata_version: 4
 id: test-designer
-version: 0.4.27
+version: 0.4.28
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:
@@ -18,8 +18,12 @@ artifact_roles: []
 resources:
   references:
   - references/design.md
-  - references/review.md
+  - references/examples.md
   - references/formal-test-template.md
+  - references/history.md
+  - references/knowledge-topics.md
+  - references/knowledge.md
+  - references/review.md
   schemas: []
   templates: []
   tools: []

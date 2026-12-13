@@ -1,6 +1,6 @@
 metadata_version: 4
 id: slice-implementer
-version: 0.2.26
+version: 0.2.27
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:
@@ -22,12 +22,14 @@ artifact_roles: []
 resources:
   references:
   - references/implement.md
+  - references/knowledge.md
   - references/modes/command.md
   - references/modes/query.md
   - references/modes/reactor.md
   - references/modes/generic.md
   - references/test-handoff.md
   - references/remediation.md
+  - references/testing.md
   schemas: []
   templates: []
   tools: []

@@ -86,6 +86,29 @@ def project(parent, knowledge_ids=(), skills=('reviewer',)):
 
 
 class SkillGuidanceTests(unittest.TestCase):
+    def test_standalone_skills_ship_the_same_optional_knowledge_protocol(self):
+        from test_contracts import source_inventory
+        _, _, contents = source_inventory()
+        owners = ('local-change-implementer', 'slice-implementer', 'code-reviewer', 'test-designer')
+        payload = {key: raw for key, raw in contents.items() if key[0] == 'skill' and key[1] in owners}
+        parent = replace_payload(tiny_catalog(), payload)
+        # Maintain shared references in local-change-implementer. Ship identical
+        # copies because a package may only reference its own installed files.
+        member = 'references/knowledge.md'
+        for owner in owners:
+            with self.subTest(owner=owner):
+                selected, _, output = project(parent, skills=(owner,))
+                self.assertEqual([(c['kind'], c['id']) for c in selected['components']], [('skill', owner)])
+                root = f'.ai/core/skills/{owner}/'
+                for op in parent.packages[('skill', owner)].metadata['operations']:
+                    method = output[root + op['instructions']]
+                    self.assertNotIn(b'distribution.catalog.read_installed_resources(', method, op['id'])
+                    self.assertIn(b'](knowledge.md)', method, op['id'])
+                self.assertEqual(output[root + member], contents[('skill', 'local-change-implementer', member)])
+                if owner in ('local-change-implementer', 'slice-implementer'):
+                    self.assertEqual(output[root + 'references/testing.md'],
+                                     contents[('skill', 'local-change-implementer', 'references/testing.md')])
+
     def test_selected_unselected_other_and_deselected_references_preserve_entries(self):
         parent = guidance_catalog()
         empty = project(parent)
