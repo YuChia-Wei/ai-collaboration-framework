@@ -1,0 +1,39 @@
+schema_version: '1.0'
+assessment_id: ASM-20261213-17-pnb
+commit_search_id: ASM-20261213-17-pnb
+assessment_type: ai-context-comparison
+title: Phase 4 AI behavior comparison across guidance versions and A/B/C/D support
+owner_skill: ai-context-auditor
+status: final
+report: report.md
+artifact_branch: codex/assessment/asm-20261213-17-pnb
+base_branch: main
+created_at: '2026-12-13T17:07:00+08:00'
+updated_at: '2026-12-13T17:12:05+08:00'
+template_source: .dev/assessments/templates/assessment-locator-template.yaml
+template_version: 1.1.1
+report_template_source: .ai/core/skills/ai-context-auditor/references/audit.md
+report_template_version: 0.1.1
+subject_ref:
+  repository: YuChia-Wei/ai-collaboration-framework
+  branch: main
+  commit: a19029df2e4349bd52526381a530552fb1d5385e
+scope:
+  included:
+    - Comparison of ten tasks with the original b2758130a602b3e5ce2c7394a0ff9ac0fd29cc9e and adjusted product guidance.
+    - Separate Sol 6.2 and Astra 6.3 observations for rules, positive examples, counterexamples and automatic checks.
+    - Primary scoring, alternate interpretations, selected inputs and anonymous responses.
+  excluded:
+    - Superseded Sol 6.1 pilot, automatic skill activation, full downstream execution and cost extrapolation.
+    - Product changes, normative decisions, release acceptance and unobserved feedback effects.
+relations:
+  supersedes: []
+  superseded_by: []
+  related_assessments: []
+  workflow_refs: []
+  backlog_refs: []
+  adr_refs: []
+resume:
+  last_completed_action: Reconciled the two 64-case cohorts with the original archive and preserved findings F01 through F03.
+  next_action: Use the stable assessment and finding IDs when considering separate product changes.
+  blockers: []
