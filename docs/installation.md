@@ -1025,6 +1025,146 @@ Legacy v0.18／早期 RC 的移轉、跨電腦復原、全專案清除都不是�
 [本版 breaking reinstall 手冊](breaking-reinstall.md)，
 選定精確 cleanup／preservation 與 Git baseline 後才執行。
 
+### 唯讀核對升級摘要
+
+將下列程式另存為 `summary.py`，在專案外另備一個證據目錄，放入同一次升級的原始
+`before.lock`、`plan.json`（成功的完整回應）、`apply-request.json`、`apply.json`
+與 `after.lock`。lock 必須按原始位元組複製，勿重新序列化。初裝沒有 before.lock。
+使用已裝 PyYAML 的 Python 執行 `python -I -B summary.py <證據目錄>`。程式只讀取保存資料，
+不重跑 apply。先以原引擎 inspect 核對受管內容並另存原始回應。
+
+- `planned` 按 delta 的 action 列出預計路徑，另列專案編輯。僅在成功結果、計畫、
+  根路徑及兩側 lock 能對上時，才從 `verified_pair` 讀出兩份 inventory 的內容差異、
+  編輯後釘選及 lock 是否改變。它不能證明每筆系統呼叫或用戶端載入。
+  刪除的專案檔沒有 after pin，須核對原 intent、實檔與操作紀錄。
+  受管檔內容變更 95 筆加 1 筆專案改寫，可以解釋 `reported_counts.changed` 的 96；
+  lock 另計，mode-only、僅描述變更及同內容編輯不能直接累加。若結果為 `unchanged`，
+  應核對相同 lock。中斷、資料不符或目錄搬移未能配對時結果為 null，保留診斷與計數，
+  依復原步驟處理。報告不驗證來源真偽，也不能代替正式驗收。
+- `skills` 是選取的 ID。依 binding 分列各 adapter 入口、知識參照、角色與未知類別。
+  同一技能可有兩個入口，另有參照檔。請按群組逐一核對目的地。
+- 比較某選配時，另存兩側該技能的原始 skill-package.yaml 為 `before.yaml`、`after.yaml`，
+  以及各自成功的 derive 回應 `before.derive.json`、`after.derive.json`。執行
+  `python -I -B summary.py <證據目錄> requirement-author problem-frames-method`。
+  `capability` 依前後順序列出狀態。`undeclared` → `not-selected` 是新宣告但未選，
+  前後皆 `not-selected` 是持續未選，`available-at-derive` → `unavailable` 表示組裝時
+  可用的資源現在缺少。需再比對同名宣告的 package、版本和 resources。資訊不足為
+  `unknown`，必要相依失敗仍依原組裝診斷停止。程式不補裝、不推定執行期可用。
+
+```python
+import hashlib, json, sys
+from pathlib import Path
+import yaml
+
+folder = Path(sys.argv[1])
+def load(name):
+    path = folder / name
+    return json.loads(path.read_bytes()) if path.is_file() else {}
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def snapshot(side):
+    path = folder / (side + ".lock")
+    if not path.is_file():
+        return {}, None
+    raw = path.read_bytes()
+    return json.loads(raw), digest(raw)
+
+def projections(lock):
+    if "desired" not in lock.get("selection", {}) or "files" not in lock.get("inventory", {}):
+        return None
+    groups = {}
+    for row in lock["inventory"]["files"]:
+        if row["kind"] != "runtime":
+            continue
+        binding = row.get("binding") or {}
+        kind = "unknown"
+        if {"skill", "adapter", "entry_name", "core_entrypoint", "template_sha256"} == set(binding):
+            kind = "entry/" + binding["adapter"]
+        elif set(binding) == {"skill", "knowledge", "member"}:
+            kind = "knowledge-reference"
+        elif "sub_agent" in binding:
+            kind = "role"
+        groups.setdefault(kind, []).append(row["destination"])
+    return {"skills": lock["selection"]["desired"]["skills"], "runtime": groups}
+
+def capability(side, lock, skill, use_id):
+    if skill is None or "desired" not in lock.get("selection", {}):
+        return "unknown"
+    desired = lock["selection"]["desired"]
+    if skill not in desired["skills"]:
+        return "skill-not-selected"
+    meta = folder / (side + ".yaml")
+    target = ".ai/core/skills/" + skill + "/skill-package.yaml"
+    hashes = {r["destination"]: r["sha256"] for r in lock["inventory"]["files"]}
+    if not meta.is_file():
+        return "unknown"
+    raw = meta.read_bytes()
+    if digest(raw) != hashes.get(target):
+        return "unknown"
+    uses = yaml.safe_load(raw).get("knowledge_consumption", [])
+    use = next((r for r in uses if r["id"] == use_id), None)
+    if use is None:
+        return "undeclared"
+    if use["requirement"] != "optional":
+        return "required"
+    if use["package"] not in desired["knowledge"]:
+        return "not-selected"
+    result = load(side + ".derive.json")
+    if (result.get("identity") != lock["candidate_identity"] or
+            result.get("outcome") != "assembled" or "unavailable" not in result):
+        return "unknown"
+    missing = any(r.get("package") == skill and r.get("consumption") == use_id
+                  for r in result["unavailable"])
+    return "unavailable" if missing else "available-at-derive"
+
+before, old_hash = snapshot("before")
+after, new_hash = snapshot("after")
+preview, applied = load("plan.json"), load("apply.json")
+plan = preview["plan"]
+details = applied.get("details") or {}
+outcome = applied.get("outcome")
+canonical = (json.dumps(plan, sort_keys=True, ensure_ascii=False, indent=2) + "\n").encode()
+if preview["outcome"] != "planned" or preview["plan_sha256"] != digest(canonical):
+    raise ValueError("check the saved plan")
+approval = load("apply-request.json")
+complete = (approval.get("operation") == "apply" and approval.get("expected_plan_sha256") == preview["plan_sha256"]
+            and approval.get("project_root") == plan["project_root"]
+            and applied.get("operation") == "apply" and outcome in {"applied", "unchanged"}
+            and details.get("managed_state") == "managed-bytes-consistent"
+            and old_hash == plan["expected_lock_sha256"] and new_hash is not None
+            and new_hash == details.get("lock_sha256")
+            and after["candidate_identity"] == plan["candidate_identity"]
+            and after.get("project_inputs") == plan["project_inputs"]
+            and after.get("operation_only", []) == plan.get("operation_only", [])
+            and (outcome == "unchanged") == plan["noop"]
+            and (not plan["noop"] or old_hash == new_hash))
+changes = {}
+for row in plan["delta"]:
+    changes.setdefault(row["action"], []).append(row["destination"])
+edits = [r["intent"] for r in plan["project_edits"]]
+observed = None
+if complete:
+    def members(lock):
+        return {r["destination"]: r["sha256"] for r in lock.get("inventory", {}).get("files", [])}
+    left, right = members(before), members(after)
+    pins = {r["path"]: r["sha256"] for r in after["project_inputs"]}
+    edited = [e["path"] for e in edits if e["before_sha256"] != e["after_sha256"]
+              and e["after_sha256"] is not None and pins.get(e["path"]) == e["after_sha256"]]
+    observed = {"edited_and_pinned": edited, "added": sorted(right.keys() - left.keys()), "removed": sorted(left.keys() - right.keys()),
+                "changed": sorted(k for k in left.keys() & right.keys() if left[k] != right[k]),
+                "project_inputs": after["project_inputs"], "lock_changed": old_hash != new_hash}
+skill, use_id = sys.argv[2:] or (None, None)
+print(json.dumps({"planned": {"managed": changes, "project_edits": edits, "noop": plan["noop"]},
+    "apply_outcome": outcome, "reported_counts": details.get("counts"), "verified_pair": observed,
+    "diagnostics": applied.get("diagnostics", []), "before": projections(before),
+    "after": projections(after) if complete else None,
+    "capability": [capability("before", before, skill, use_id),
+                   capability("after", after, skill, use_id) if complete else "unknown"]},
+    ensure_ascii=False, indent=2))
+```
+
 ### 發生失敗時
 
 保留 operation/recovery 目錄、原 engine pin、request／response 與目前 lock；

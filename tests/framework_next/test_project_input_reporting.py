@@ -171,7 +171,75 @@ class ProjectInputReportingTests(unittest.TestCase):
         output.mkdir()
         with patch.object(catalog, 'execution_sources'):
             built = catalog.derive_subset(parent, desired, output, self.roots['scratch'])
+        self.derived = built
         return dict(request, candidate_root=built['artifact_root'], candidate_identity=built['identity'])
+
+    def test_upgrade_summary_matches_saved_cli_evidence(self):
+        self.install()
+        source = (ROOT / 'docs/installation.md').read_text(encoding='utf-8')
+        script = self.base / 'summary.py'
+        script.write_text(source.split('### 唯讀核對升級摘要')[1].split('```python\n')[1].split('```')[0],
+                          encoding='utf-8')
+        lock = self.project / state.LOCK_PATH
+        meta = self.project / '.ai/core/skills/reviewer/skill-package.yaml'
+
+        def report():
+            return json.loads(subprocess.check_output([sys.executable, '-I', '-B', str(script),
+                                                       str(self.base), 'reviewer', 'common']))
+
+        def save(name, value):
+            (self.base / name).write_bytes(json_bytes(value))
+
+        for add in (False, True):
+            request = self.request(self.pins(self.inputs))
+            if add:
+                request = self.with_knowledge(request)
+                save('after.derive.json', self.derived)
+            (self.base / 'before.lock').write_bytes(lock.read_bytes())
+            (self.base / 'before.yaml').write_bytes(meta.read_bytes())
+            preview = self.cli(request)
+            save('plan.json', preview)
+            save('apply-request.json', self.approved(request, preview))
+            result = self.apply(request, preview)
+            save('apply.json', result)
+            raw = lock.read_bytes()
+            (self.base / 'after.lock').write_bytes(raw)
+            (self.base / 'after.yaml').write_bytes(meta.read_bytes())
+            summary = report()
+            self.assertEqual(summary['planned']['noop'], not add)
+            self.assertEqual(summary['capability'], ['not-selected', 'available-at-derive' if add else 'not-selected'])
+            self.assertEqual(summary['after']['skills'], ['reviewer'])
+            self.assertEqual(summary['verified_pair']['lock_changed'], add)
+            self.assertEqual(bool(summary['verified_pair']['added']), add)
+            self.assertEqual(lock.read_bytes(), raw)
+        # Synthetic report-only snapshots exercise both adapters and the
+        # reference category independently of the tiny catalog's empty adapters.
+        snap = json.loads(raw)
+        entries = [dict(kind='runtime', destination=adapter, binding=dict(
+            adapter=adapter, skill='reviewer', entry_name='reviewer',
+            core_entrypoint='SKILL.md', template_sha256='1' * 64))
+            for adapter in ('claude', 'codex')]
+        entries.append(dict(kind='runtime', destination='ref', binding=dict(
+            skill='reviewer', knowledge='common', member='guide.md')))
+        for entry in entries:
+            entry['sha256'] = '2' * 64
+        snap['inventory']['files'].extend(entries)
+        save('before.lock', snap)
+        save('before.derive.json', dict(self.derived, unavailable=[
+            dict(package='reviewer', consumption='common', missing=['index'], status='unavailable')]))
+        sample = report()
+        self.assertIsNone(sample['verified_pair'])
+        self.assertEqual(sample['capability'], ['unavailable', 'unknown'])
+        self.assertEqual(sample['before']['runtime'], {
+            'entry/claude': ['claude'], 'entry/codex': ['codex'], 'knowledge-reference': ['ref']})
+        (self.base / 'before.yaml').unlink()
+        save('after.derive.json', {})
+        self.assertEqual(report()['capability'], ['unknown', 'unknown'])
+        save('apply.json', dict(result, outcome='recovery-needed'))
+        self.assertIsNone(report()['verified_pair'])
+        save('apply.json', result)
+        (self.base / 'before.lock').unlink()
+        self.assertIsNone(report()['verified_pair'])
 
     def test_operation_scope_retains_old_pins_and_rejects_stale_plans(self):
         self.install()
