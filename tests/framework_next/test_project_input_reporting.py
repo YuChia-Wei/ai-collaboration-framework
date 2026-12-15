@@ -94,6 +94,66 @@ class ProjectInputReportingTests(unittest.TestCase):
         self.assertEqual(self.omitted(preview), [])
         self.apply(request, preview)
 
+    def test_empty_unknown_preview_does_not_inventory_custom_sibling_packages(self):
+        # The manual's custom-file baseline is independent of the bounded
+        # preview. Cleanup can report sibling packages that preview never saw.
+        self.install()
+        custom = {'.ai/core/skills/custom/SKILL.md': b'project skill\r\n',
+                  '.agents/skills/custom/SKILL.md': b'project entry\r\n',
+                  '.codex/agents/custom.toml': b'# project role\r\n'}
+        for name, raw in custom.items():
+            target = self.project / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+        # Add a project pin to require a real transition using the same
+        # candidate. This is not a cross-version upgrade trial.
+        (self.project / 'CLAUDE.md').write_bytes(b'project instructions\r\n')
+        request = self.request(self.pins([*self.inputs, 'CLAUDE.md']))
+        inspect = {key: request[key] for key in ('api_version', 'engine_root', 'engine',
+                                                'project_root', 'candidate_root')}
+        inspected = self.cli({**inspect, 'operation': 'inspect'}, 'inspected')
+        self.assertEqual(inspected['details']['unknown'], [])
+        preview = self.cli(request)
+        self.assertEqual(preview['plan']['preserved_unknown'], [])
+        applied = self.apply(request, preview)
+        retained = {row['path'] for row in applied['diagnostics']
+                    if row['code'] == 'preserved-unmanaged-path'}
+        self.assertTrue(set(custom).issubset(retained), applied)
+        for name, raw in custom.items():
+            self.assertEqual((self.project / name).read_bytes(), raw)
+
+    def test_reviewed_project_bytes_can_replace_old_pin_but_stale_inputs_stop(self):
+        self.install()
+        lock_path = self.project / state.LOCK_PATH
+        old_lock = lock_path.read_bytes()
+        old_pins = json.loads(old_lock)['project_inputs']
+        reviewed = b'project rules after a reviewed project commit\r\n'
+        (self.project / 'AGENTS.md').write_bytes(reviewed)
+        stale = self.cli(self.request(old_pins), 'conflict')
+        self.assertEqual(stale['diagnostics'][0]['code'], 'protected-input-conflict')
+        self.assertEqual(lock_path.read_bytes(), old_lock)
+        request = self.request(self.pins(self.inputs))
+        preview = self.cli(request)
+        self.assertEqual(preview['plan']['project_inputs'], request['protected_inputs'])
+        self.assertEqual(self.omitted(preview), [])
+        # An additional edit after review cannot be overwritten by the plan.
+        later = reviewed + b'new unreviewed edit\r\n'
+        (self.project / 'AGENTS.md').write_bytes(later)
+        stale = self.cli(self.approved(request, preview), 'conflict')
+        self.assertEqual(stale['diagnostics'][0]['code'], 'protected-input-conflict')
+        self.assertEqual((self.project / 'AGENTS.md').read_bytes(), later)
+        self.assertEqual(lock_path.read_bytes(), old_lock)
+        # The owner restores the already reviewed bytes, then plans again.
+        (self.project / 'AGENTS.md').write_bytes(reviewed)
+        request = self.request(self.pins(self.inputs))
+        self.apply(request, self.cli(request))
+        final = json.loads(lock_path.read_bytes())
+        self.assertEqual(final['project_inputs'], request['protected_inputs'])
+        for row in final['project_inputs']:
+            self.assertEqual(row['sha256'], sha256((self.project / row['path']).read_bytes()).hexdigest())
+        self.assertEqual((self.project / 'AGENTS.md').read_bytes(), reviewed)
+        self.assertEqual((self.project / 'README.md').read_bytes(), self.inputs['README.md'])
+
     def test_policy_advice_is_fresh_and_separate_from_upgrade_admission(self):
         path = self.project / policy.POLICY_PATH
         path.parent.mkdir(parents=True)
@@ -243,6 +303,107 @@ class ProjectInputReportingTests(unittest.TestCase):
                 self.assertEqual(rows, [{'path': authority, 'sha256': sha256(b'authority').hexdigest()}])
                 old = SimpleNamespace(document={'project_inputs': rows})
                 self.assertEqual(planning._project_input_notes(old, rows), [])
+
+
+class UpgradeGuideExampleTests(unittest.TestCase):
+    def example(self, heading, root):
+        handbook = (ROOT / 'docs/installation.md').read_text(encoding='utf-8')
+        section = handbook.split('#### ' + heading, 1)[1]
+        script = root / 'example.py'
+        script.write_text(section.split('```python\n', 1)[1].split('```', 1)[0], encoding='utf-8')
+        return script
+
+    def test_custom_baseline_example_detects_changed_missing_and_unlisted_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            script = self.example('空預覽與自訂檔案基準', root)
+            project = root / 'project'; project.mkdir()
+            paths = ['.agents/skills/custom/SKILL.md', '.codex/agents/custom.toml']
+            originals = [b'project skill\r\n', b'# project role\r\n']
+            for name, raw in zip(paths, originals):
+                path = project / name; path.parent.mkdir(parents=True); path.write_bytes(raw)
+            names = root / 'paths.json'; names.write_bytes(json_bytes(paths))
+            baseline = root / 'baseline.json'
+            def run(mode):
+                return subprocess.run([sys.executable, '-I', '-B', str(script), mode,
+                    str(project), str(names), str(baseline)], capture_output=True)
+            self.assertEqual(run('capture').returncode, 0)
+            self.assertEqual(run('verify').returncode, 0)
+            self.assertNotEqual(run('capture').returncode, 0)  # cannot replace the baseline
+            saved = baseline.read_bytes()
+            target = project / paths[0]; target.write_bytes(b'changed')
+            self.assertNotEqual(run('verify').returncode, 0)
+            target.unlink()
+            self.assertNotEqual(run('verify').returncode, 0)
+            target.write_bytes(originals[0])
+            names.write_bytes(json_bytes(paths[1:]))
+            self.assertNotEqual(run('verify').returncode, 0)  # cannot silently drop a path
+            for invalid in ('../outside', 'C:relative', 'folder\\file', '.'):
+                names.write_bytes(json_bytes([invalid]))
+                self.assertNotEqual(run('verify').returncode, 0)
+            names.write_bytes(json_bytes(['.agents']))  # directories are not files
+            self.assertNotEqual(run('verify').returncode, 0)
+            self.assertEqual(baseline.read_bytes(), saved)
+            for name, raw in zip(paths, originals):
+                self.assertEqual((project / name).read_bytes(), raw)
+
+    def test_reviewed_pin_example_changes_request_only_and_rejects_unreviewed_bytes(self):
+        # A minimal JSON helper fixture, not a valid installed lock. The public
+        # maintenance-entry tests above own actual lock-publication evidence.
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            script = self.example('已提交的專案檔與舊 pin 不同', root)
+            project = root / 'project'; (project / '.ai').mkdir(parents=True)
+            before = b'old rules\r\n'; reviewed = b'reviewed project rules\r\n'
+            readme = b'unchanged project readme\r\n'
+            (project / 'AGENTS.md').write_bytes(reviewed)
+            (project / 'README.md').write_bytes(readme)
+            pins = [{'path': 'AGENTS.md', 'sha256': sha256(before).hexdigest()},
+                    {'path': 'README.md', 'sha256': sha256(readme).hexdigest()}]
+            old_raw = json_bytes({'project_inputs': pins})
+            lock = project / '.ai/framework.lock'; lock.write_bytes(old_raw)
+            old = root / 'old-lock.json'; old.write_bytes(old_raw)
+            request = {'operation': 'plan', 'project_root': str(project), 'project_edits': [], 'protected_inputs': pins}
+            source = root / 'request.json'; source.write_bytes(json_bytes(request))
+            output = root / 'new-request.json'
+            def run():
+                return subprocess.run([sys.executable, '-I', '-B', str(script), str(project),
+                    str(old), str(source), str(output), sha256(reviewed).hexdigest()], capture_output=True)
+            self.assertEqual(run().returncode, 0)
+            result = json.loads(output.read_bytes())
+            self.assertEqual(result['protected_inputs'], [
+                {'path': 'AGENTS.md', 'sha256': sha256(reviewed).hexdigest()}, pins[1]])
+            self.assertEqual(result['expected_lock_sha256'], sha256(old_raw).hexdigest())
+            output.unlink()
+            source.write_bytes(json_bytes({**request, 'project_root': str(root)}))
+            self.assertNotEqual(run().returncode, 0)
+            self.assertFalse(output.exists())
+            source.write_bytes(json_bytes(request))
+            target = project / 'AGENTS.md'
+            target.unlink()
+            target.mkdir()
+            self.assertNotEqual(run().returncode, 0)
+            target.rmdir()
+            if os.name == 'posix':
+                other = root / 'other'
+                other.write_bytes(reviewed)
+                target.symlink_to(other)
+                self.assertNotEqual(run().returncode, 0)
+                target.unlink()
+                target.hardlink_to(other)
+                self.assertNotEqual(run().returncode, 0)
+                target.unlink()
+            self.assertFalse(output.exists())
+            target.write_bytes(reviewed)
+            for name in ('AGENTS.md', 'README.md'):
+                target = project / name; raw = target.read_bytes(); target.write_bytes(raw + b'unreviewed')
+                self.assertNotEqual(run().returncode, 0)
+                self.assertFalse(output.exists())
+                target.write_bytes(raw)
+            self.assertEqual(lock.read_bytes(), old_raw)
+            self.assertEqual(source.read_bytes(), json_bytes(request))
+            self.assertEqual((project / 'AGENTS.md').read_bytes(), reviewed)
+            self.assertEqual((project / 'README.md').read_bytes(), readme)
 
 
 class SavedSelectionExampleTests(unittest.TestCase):

@@ -727,6 +727,8 @@ engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入
    `project-input-omitted` 逐一列出不再進入下一份 lock 的舊 path；部分或全部
    撤銷都會列出。它是成功 `planned` 回應中的非阻擋提醒，不代替 owner 的決定，
    也不改寫精確 plan hash；舊 archive 不會因本文件更新而新增提醒。
+   空的 `preserved_unknown` 仍須另比對[自訂檔案基準](#空預覽與自訂檔案基準)。
+   舊 pin 與已提交現況不同時，先依[專案檔範例](#已提交的專案檔與舊-pin-不同)核對。
 7. 確認真實 maintenance scope 已停用後，以新的 `plan_sha256` apply，再 inspect。
    另外讀回 `.ai/framework.lock` 的 `selection.desired` 與 `project_inputs`，
    逐一核對預期 path 集合、每個 hash 與磁碟 raw bytes；如發生 layout migration，
@@ -836,7 +838,162 @@ $PlanRequest.protected_inputs = @($OldLock.project_inputs |
 inputs 時，先調和 expected 集合再 plan。完成後從 lock 和檔案讀回，不以回傳
 exit code 或 managed 檔案數代替 pin／selection 核對。
 
-上面的教學程式刻意在既有安裝時停止；不要只移除其保護判斷就拿去重裝。
+#### 空預覽與自訂檔案基準
+
+帶 candidate 的 `inspect.details.unknown` 和 `plan.plan.preserved_unknown`
+只觀察舊／新受管成員所宣告的套件範圍及父路徑，不是專案清單。例如
+`.ai/core/skills/reviewer/` 受管，不代表同層的 `.ai/core/skills/team-review/`、
+`.agents/skills/team-review/` 或 `.codex/agents/team-review.toml` 已列入預覽；
+原生角色的未知檔案也不由這個預覽盤點。套用時清理空目錄會在七個固定受管根目錄內
+保留未知內容，可能回報更多 `preserved-unmanaged-path`。兩次觀察的範圍不同，
+後者亦非完整盤點，不能由空陣列、診斷數量或成功 exit code 推定自訂內容完整。
+
+先從專案 Git、技能／角色登錄及用戶端設定選出要保留的**明確檔案路徑**，
+包含索引及其引用的自訂入口。用 `git status --short --untracked-files=all -- <選定路徑>`
+核對未提交檔，記下 baseline commit。將清單存為專案外的 `custom-paths.json`，例如：
+
+```json
+[".agents/skills/README.md", ".agents/skills/team-review/SKILL.md", ".codex/agents/team-review.toml"]
+```
+
+以下程式另存為 `custom-baseline.py`。執行
+`python -I -B custom-baseline.py capture <project> <custom-paths.json> <baseline.json>`
+保存原始位元組與摘要；套用後將 `capture` 改為 `verify`，用同一清單和基準逐項核對。
+基準須存於專案外的新檔，另保留舊 lock、選擇與 request／response。
+此例只讀明選的一般檔案，不遞迴探索目錄或追蹤連結；其他路徑先交由 owner 核對。
+
+```python
+import base64, hashlib, json, stat, sys
+from pathlib import Path
+mode, project, names_file, baseline_file = sys.argv[1:]
+if mode not in {"capture", "verify"}:
+    raise ValueError("expected capture or verify")
+root = Path(project).resolve(strict=True)
+baseline = Path(baseline_file).absolute()
+if baseline.parent.resolve(strict=True).is_relative_to(root):
+    raise ValueError("baseline must be outside the project")
+names = json.loads(Path(names_file).read_bytes())
+if not names or len(names) != len(set(names)):
+    raise ValueError("expected unique explicit file paths")
+rows = []
+for name in sorted(names):
+    parts = name.split("/")
+    if (Path(name).is_absolute() or "\\" in name or ":" in name
+            or any(p in {"", ".", ".."} for p in parts)):
+        raise ValueError("expected project-relative path")
+    path = root
+    for part in parts:
+        path = path / part
+        if (path.is_symlink() or path.resolve(strict=True) != path
+                or not path.is_relative_to(root)):
+            raise ValueError("linked or aliased path")
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError("expected a regular file")
+    raw = path.read_bytes()
+    rows.append({"path": name, "sha256": hashlib.sha256(raw).hexdigest(),
+                 "base64": base64.b64encode(raw).decode("ascii")})
+if mode == "capture":
+    with baseline.open("x", encoding="utf-8") as stream:
+        json.dump(rows, stream, ensure_ascii=False, indent=2)
+elif rows != json.loads(baseline.read_bytes()):
+    raise ValueError("custom paths or bytes changed; review the saved baseline")
+print(mode, len(rows))
+```
+
+套用後確認每個預期檔案仍存在、摘要與原始位元組相同；明確授權的修改另比對審閱後內容。
+對照 `preserved-unmanaged-path`，調查基準未包含的項目，並核對索引與角色引用。
+缺檔、來源不明或有非預期差異時，保留操作與基準，停止後續採用並依
+[復原指引](recovery.md)處理，不把刪除未知檔案當作清理方式。
+
+#### 已提交的專案檔與舊 pin 不同
+
+假設專案自有的 `AGENTS.md` 在安裝後已有兩次團隊提交，舊 lock 仍記錄安裝時摘要。
+上方 PowerShell 範例應在差異處停止。`managed-bytes-consistent` 只證明受管內容，
+不能核准這個專案差異。
+
+1. 保存目前 lock 的 raw bytes，讀出舊 `project_inputs` 中該 path／摘要。
+   用 `git log --follow -- AGENTS.md`、`git show <commit> -- AGENTS.md` 及
+   `git diff <安裝基準commit> HEAD -- AGENTS.md` 核對提交來源、差異及採用決定，
+   再確認 working tree 沒有額外修改。可用 Python 的
+   `subprocess.check_output(["git", "cat-file", "blob", "<commit>:AGENTS.md"])`
+   讀歷史 bytes 並算 SHA-256；CRLF／Git filter 可能令 blob 與磁碟不同，
+   不可假設 blob 摘要等於當時磁碟摘要。證據不足就停止，不接受新 hash。
+2. owner 確認目前檔案應原樣保留後，記下舊摘要、提交、差異、採用理由及
+   **審閱當下磁碟 raw bytes 的新摘要**。受管檔案漂移須先處理，不適用此流程。
+3. 以下簡例限**無 `project_edits`、pin 路徑集合不變** 的 plan。
+   先在專案外的 `plan-request.json` 將 `protected_inputs` 設為保存舊 lock 的完整
+   `project_inputs` 陣列，保留原順序；這份尚含舊摘要的離線草稿不可直接送去 apply。
+   另存以下程式為 `reviewed-pins.py`，以
+   `python -I -B reviewed-pins.py <project> <old-lock-copy> <plan-request.json> <new-request.json> <approved-AGENTS-sha256>`
+   輸出新 request；輸入、輸出 request 與舊 lock 副本都放專案外。它保留其他 pin 的拒絕條件，
+   不寫專案或 lock。若另有 saved selection edit，按前節排除該 edit 路徑並調和完整集合，
+   不直接套用此簡例。請先停止寫入者，使用已由 inspect 驗證的 lock 副本與直接絕對根路徑。
+
+```python
+import hashlib, json, os, re, stat, sys
+from pathlib import Path
+project, old_file, request_file, output_file, approved_hash = sys.argv[1:]
+root = Path(project)
+request = json.loads(Path(request_file).read_bytes())
+if (not root.is_absolute() or root.resolve(strict=True) != root
+        or request["project_root"] != str(root) or not root.is_dir()):
+    raise ValueError("confirm the same direct absolute project root")
+def project_bytes(name):
+    path = root
+    for part in name.split("/"):
+        if part in {"", ".", ".."} or "\\" in part or ":" in part:
+            raise ValueError("invalid project path")
+        path = path / part
+        info = path.lstat()
+        if (stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400
+                or path.resolve(strict=True) != path or info.st_dev != root.stat().st_dev):
+            raise ValueError("expected a direct project path")
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ValueError("expected a single regular file")
+    with path.open("rb") as stream:
+        current = os.fstat(stream.fileno())
+        if not os.path.samestat(current, info) or not stat.S_ISREG(current.st_mode):
+            raise ValueError("project input changed")
+        return stream.read()
+digest = lambda raw: hashlib.sha256(raw).hexdigest()
+old_raw = Path(old_file).read_bytes()
+if project_bytes(".ai/framework.lock") != old_raw:
+    raise ValueError("lock changed since review")
+old = json.loads(old_raw)
+if request["operation"] != "plan" or request["project_edits"]:
+    raise ValueError("example requires a plan without project edits")
+pins = {row["path"]: row["sha256"] for row in old["project_inputs"]}
+if "AGENTS.md" not in pins or re.fullmatch(r"[0-9a-f]{64}", approved_hash) is None:
+    raise ValueError("expected existing AGENTS.md pin and reviewed raw SHA-256")
+if request["protected_inputs"] != old["project_inputs"]:
+    raise ValueError("reconcile additional or withdrawn pins separately")
+pins["AGENTS.md"] = approved_hash
+for name, expected in pins.items():
+    if digest(project_bytes(name)) != expected:
+        raise ValueError("project input changed since review: " + name)
+request["expected_lock_sha256"] = digest(old_raw)
+request["protected_inputs"] = [{"path": n, "sha256": pins[n]} for n in sorted(pins)]
+with Path(output_file).open("x", encoding="utf-8") as stream:
+    json.dump(request, stream, ensure_ascii=False, indent=2)
+```
+
+4. 用同一份已驗證 engine／pin 重新 `plan`。核對 `plan.project_inputs` 的完整 path／摘要，
+   沒有意外省略舊 pins，並檢查 candidate 的 `selection.desired.bindings[*].authorities`。
+   若 `AGENTS.md` 也是 authority，只替換 `protected_inputs` 還不夠：須重新審閱採用的規範，
+   明確更新 project-owned selection 的 authority，再 derive candidate、plan。
+   保留 `binding-unresolved`／`saved-selection-binding` 等拒絕，不默默解除 authority。
+5. 審閱新計畫、停止真實 writers，以新的 `plan_sha256` 走正常 `apply`，再 `inspect`。
+   讀回最終 lock：本例 `AGENTS.md` 摘要應等於核准值及當前實檔，其他 pins 仍符合審閱集合；
+   用自訂檔案基準確認內容沒被安裝器改寫。不要直接改 lock、省略全部舊 pins，
+   或盲目重算所有差異以求通過。
+
+若審閱後檔案再變更，request 檢查或引擎的 `protected-input-conflict` 應停止；
+lock／candidate／計畫變更也須處理衝突，重新審閱、plan，不沿用舊 plan hash。
+這是現有引擎下的當次升級流程；最終 `project_inputs` 在安裝後仍被資源讀取器驗證，
+日常修改的保護期間議題另見 [#736](https://github.com/YuChia-Wei/ai-collaboration-framework/issues/736)。
+本文不解除現有保護，也不宣稱未實測的跨版本或跨平台組合已通過。
+
+前面初裝教學的程式刻意在既有安裝時停止；不要只移除其保護判斷就拿去重裝。
 Legacy v0.18／早期 RC 的移轉、跨電腦復原、全專案清除都不是這個更新範例
 已驗證的行為。破壞性重裝必須另外閱讀
 [本版 breaking reinstall 手冊](breaking-reinstall.md)，
