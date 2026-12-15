@@ -154,6 +154,108 @@ class ProjectInputReportingTests(unittest.TestCase):
         self.assertEqual((self.project / 'AGENTS.md').read_bytes(), reviewed)
         self.assertEqual((self.project / 'README.md').read_bytes(), self.inputs['README.md'])
 
+    def with_knowledge(self, request, authority=None):
+        fixture = derivation_fixtures.DerivationDiagnosticsTests()
+        package = derivation_fixtures.knowledge()
+        package['resources'].append(dict(package['resources'][0], id='rules',
+                                         path='content-package.yaml', kind='rule-catalog', rule_ids=['R1']))
+        with patch.object(derivation_fixtures, 'knowledge', return_value=package):
+            parent = fixture.parent_catalog()
+        desired = fixture.desired(parent, ['common'])
+        if authority:
+            desired['bindings'] = [dict(id='team', package='common', resources=['rules'],
+                use_as='normative-rule', required_rule_ids=['R1'], required_for_coverage=True,
+                authorities=[authority], selector=dict(capabilities=['review'], operations=['review'],
+                    path_prefixes=['.'], technology_profile=None, file_types=['python'], execution_modes=['local']))]
+        output = self.base / 'output'
+        output.mkdir()
+        with patch.object(catalog, 'execution_sources'):
+            built = catalog.derive_subset(parent, desired, output, self.roots['scratch'])
+        return dict(request, candidate_root=built['artifact_root'], candidate_identity=built['identity'])
+
+    def test_operation_scope_retains_old_pins_and_rejects_stale_plans(self):
+        self.install()
+        path = self.project / 'AGENTS.md'
+        translation = self.project / 'AGENTS.zh-TW.md'
+        translation.write_bytes(b'typo')
+        request = self.with_knowledge(self.request(self.pins([*self.inputs, translation.name])))
+        preview = self.cli(request)
+        self.assertTrue(preview['details']['input_scope'][0]['review_previous_pin'])
+        self.apply(request, preview)
+        lock = self.project / state.LOCK_PATH
+        digest = sha256(lock.read_bytes()).hexdigest()
+        same = dict(request, expected_lock_sha256=digest, operation_only=[translation.name])
+        self.assertFalse(self.cli(same)['plan']['noop'])
+        path.write_bytes(b'approved')
+        with self.assertRaisesRegex(ValueError, 'installed project-input drift'):
+            catalog.read_installed_resources(self.project, digest, [])
+        request.update(expected_lock_sha256=digest, operation_only=['AGENTS.md', translation.name],
+                       protected_inputs=self.pins(['AGENTS.md', translation.name, 'README.md']))
+        self.cli(dict(request, protected_inputs=request['protected_inputs'][:-1]), 'blocked')
+        preview = self.cli(request)
+        self.assertEqual([r['scope'] for r in preview['details']['input_scope']],
+                         ['operation', 'operation', 'persistent'])
+        self.cli(self.approved(dict(request, operation_only=[]), preview), 'conflict')
+        path.write_bytes(b'later')
+        self.cli(self.approved(request, preview), 'conflict')
+        self.assertEqual(path.read_bytes(), b'later')
+        self.assertEqual(sha256(lock.read_bytes()).hexdigest(), digest)
+        path.write_bytes(b'approved')
+        self.apply(request, self.cli(request))
+        digest = sha256(lock.read_bytes()).hexdigest()
+        path.write_bytes(b'new team edit')
+        translation.write_bytes(b'fixed')
+        self.assertEqual(len(catalog.read_installed_resources(self.project, digest, [])['resources']), 2)
+        self.assertEqual(sha256(lock.read_bytes()).hexdigest(), digest)
+        (self.project / 'README.md').write_bytes(b'unreviewed')
+        with self.assertRaisesRegex(ValueError, 'installed project-input drift'):
+            catalog.read_installed_resources(self.project, digest, [])
+
+    def test_edited_document_remains_checked_until_completion(self):
+        data = b'approved edit'
+        digest = sha256(data).hexdigest()
+        objects = self.roots['staging'] / 'objects'
+        objects.mkdir()
+        (objects / digest).write_bytes(data)
+        edit = dict(path='AGENTS.md', before_sha256=sha256(self.inputs['AGENTS.md']).hexdigest(),
+                    after_sha256=digest, after_content_ref='objects/' + digest)
+        request = self.with_knowledge(self.request(edits=[edit]))
+        request['operation_only'] = ['AGENTS.md']
+        preview = self.cli(request)
+        guide = self.project / 'AGENTS.md'
+        guide.write_bytes(b'newer')
+        self.cli(self.approved(request, preview), 'conflict')
+        self.assertEqual(guide.read_bytes(), b'newer')
+        guide.write_bytes(self.inputs['AGENTS.md'])
+        self.apply(request, self.cli(request))
+        self.assertEqual(guide.read_bytes(), data)
+        lock = state.read_lock(str(self.project))
+        self.assertEqual(lock.document['project_inputs'], self.pins(['AGENTS.md']))
+        guide.write_bytes(b'daily edit')
+        self.assertEqual(len(catalog.read_installed_resources(self.project, lock.sha256, [])['resources']), 2)
+
+    def test_authority_drift_blocks_bound_rule_but_not_an_independent_resource(self):
+        authority = dict(self.pins(['AGENTS.md'])[0], selector='team')
+        request = self.with_knowledge(self.request(), authority)
+        self.cli(dict(request, operation_only=['AGENTS.md']), 'blocked')
+        preview = self.cli(request)
+        self.assertEqual(preview['details']['input_scope'][0]['scope'], 'authority')
+        self.apply(request, preview)
+        digest = sha256((self.project / state.LOCK_PATH).read_bytes()).hexdigest()
+        read = catalog.read_installed_resources
+        self.assertEqual(len(read(self.project, digest, [authority])['resources']), 2)
+        (self.project / 'AGENTS.md').write_bytes(b'new policy')
+        with self.assertRaisesRegex(ValueError, 'AGENTS.md.*team.*R1'):
+            read(self.project, digest, [authority])
+        with self.assertRaisesRegex(ValueError, 'allowlist'):
+            read(self.project, digest, [], resource=('common', 'rules'))
+        result = read(self.project, digest, [], resource=('common', 'index'))
+        self.assertEqual(result['bindings'], [])
+        self.assertEqual([r['resource_id'] for r in result['resources']], ['index'])
+        (self.project / '.ai/core/knowledge/common/README.md').write_bytes(b'drift')
+        with self.assertRaisesRegex(ValueError, 'marker/drift'):
+            read(self.project, digest, [], resource=('common', 'index'))
+
     def test_policy_advice_is_fresh_and_separate_from_upgrade_admission(self):
         path = self.project / policy.POLICY_PATH
         path.parent.mkdir(parents=True)
@@ -212,6 +314,7 @@ class ProjectInputReportingTests(unittest.TestCase):
         path.write_bytes(original)
         migration = policy.migration_plan(self.project)
         upgrade = self.request(self.pins([*self.inputs, policy.POLICY_PATH]))
+        upgrade['operation_only'] = ['AGENTS.md']
         accepted = self.approved(upgrade, self.cli(upgrade))
         # Inject a failure after real marker publication. Only this in-process
         # fault injection omits the CLI bootstrap. Recovery uses the pinned CLI.
@@ -226,10 +329,16 @@ class ProjectInputReportingTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), original)
         recover = {k: accepted[k] for k in ('api_version', 'project_root', 'engine_root', 'engine',
                                              'expected_lock_sha256', 'maintenance')}
-        self.cli({**recover, 'operation': 'recover', 'direction': 'finish',
+        recover = {**recover, 'operation': 'recover', 'direction': 'finish',
                   'operation_root': interrupted['details']['operation_root'],
                   'operation_sha256': sha256(marker).hexdigest(),
-                  'expected_marker_sha256': sha256(marker).hexdigest()}, 'recovered')
+                  'expected_marker_sha256': sha256(marker).hexdigest()}
+        guide = self.project / 'AGENTS.md'
+        guide.write_bytes(b'changed during interruption')
+        self.cli(recover, 'conflict')
+        self.assertEqual(guide.read_bytes(), b'changed during interruption')
+        guide.write_bytes(self.inputs['AGENTS.md'])
+        self.cli(recover, 'recovered')
         self.assertIn(self.pins([policy.POLICY_PATH])[0], state.read_lock(str(self.project)).document['project_inputs'])
 
     def test_partial_and_all_pin_withdrawal_remain_successful_and_preserve_files(self):

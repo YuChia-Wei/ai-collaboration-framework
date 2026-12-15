@@ -300,9 +300,16 @@ def _prepare(request: dict, reader: state._Reader, *, own_guard: bool = False) -
         if row["path"] not in edited_names:
             protected_map[row["path"]] = row
     protected = _protected(reader, roots["project"], [protected_map[n] for n in sorted(protected_map)], names | edited_names)
-    from .catalog import lock_document
+    from .catalog import lock_document, operation_paths
+    temporary = operation_paths(request.get("operation_only", []), project_inputs, candidate.selection["desired"])
+    previous = old.document.get("operation_only", []) if old else []
+    if old and "operation_only" in request:
+        pending = {row["path"] for row in old.document.get("project_inputs", [])} - set(previous)
+        pending -= {row["path"] for row in project_inputs} | edited_names
+        state._check(not pending, "project-input-scope",
+                     "Review legacy pins before changing their scope.", min(pending, default=None))
     prospective_lock = lock_document(candidate, request["engine"], old.document["installation_id"] if old else "0" * 32,
-                                     request["mode_policy"], project_inputs)
+                                     request["mode_policy"], project_inputs, temporary)
     state._check(len(json_bytes(prospective_lock)) <= state.LIMITS["document_bytes"],
                  "lock-limit", "Resulting lock would exceed its reader byte limit.")
     prospective = state._lock_bytes(json_bytes(prospective_lock))
@@ -313,7 +320,7 @@ def _prepare(request: dict, reader: state._Reader, *, own_guard: bool = False) -
         layout = project_layout.upgrade_plan(roots["project"], request["engine"], prospective, edits, protected)
     backend = Backend(roots, durability)
     budget = _path_budget(roots, candidate, old, delta, protected, request["engine"], edits)
-    noop = layout is None and is_noop(observation, candidate, request["mode_policy"], project_inputs, edits)
+    noop = layout is None and temporary == previous and is_noop(observation, candidate, request["mode_policy"], project_inputs, edits)
     capabilities = {item["id"] for item in candidate.selection["components"]}
     if old:
         capabilities.update(item["id"] for item in old.document["selection"]["components"])
@@ -327,6 +334,8 @@ def _prepare(request: dict, reader: state._Reader, *, own_guard: bool = False) -
                 "preserved_unknown": observation.unknown, "path_budget": budget,
                 "prerequisites": _prerequisites(noop, os.name == "nt", any(row["action"] == "mode-only" for row in delta),
                                                 reduced_macos=backend.macos)}
+    if temporary:
+        document["operation_only"] = temporary
     if layout is not None:
         document["project_layout"] = layout
     if standalone is not None:
@@ -361,12 +370,21 @@ def _project_input_notes(old: state.InstalledLock | None, project_inputs: list[d
 def plan(request: dict | bytes) -> dict:
     """Closed API 2 preview with no allocation, lock acquisition or writes."""
     try:
-        request = state._request(request, "plan", PLAN_FIELDS)
-        result, _, observation, roots, _ = _prepare(request, state._Reader())
+        request = state._request(request, "plan", PLAN_FIELDS, {"operation_only"})
+        result, candidate, observation, roots, _ = _prepare(request, state._Reader())
+        authorities = {a["path"] for b in candidate.selection["desired"]["bindings"] for a in b["authorities"]}
+        old = observation.lock.document if observation.lock else {}
+        prior = {r["path"] for r in old.get("project_inputs", [])} - set(old.get("operation_only", []))
+        temporary = result["plan"].get("operation_only", [])
+        result["details"] = {"input_scope": [
+            {"path": name, "scope": "authority" if name in authorities else
+             "operation" if name in temporary else "persistent",
+             "review_previous_pin": name in prior and name not in authorities}
+            for name in (r["path"] for r in result["plan"]["project_inputs"])]}
         if observation.lock is not None:
             # Advice about an existing project is outside the accepted plan,
             # including its hash, journal and locked recomputations.
-            result["details"] = {"sub_agent_policy": installation_advice(roots["project"])}
+            result["details"]["sub_agent_policy"] = installation_advice(roots["project"])
         return result
     except (state.InstallationError, OSError, UnicodeError, ValueError, TypeError, RecursionError, OverflowError) as exc:
         result = state._failure("plan", exc)

@@ -111,7 +111,8 @@ def _bundle(request: dict, prepared: tuple, operation_id: str, reader: state._Re
     installation_id = before.document["installation_id"] if before else operation_id
     from .catalog import lock_document
     after_raw = json_bytes(lock_document(candidate, request["engine"], installation_id,
-                                        request["mode_policy"], result["plan"]["project_inputs"]))
+                                        request["mode_policy"], result["plan"]["project_inputs"],
+                                        result["plan"].get("operation_only", [])))
     after = state._lock_bytes(after_raw)
     objects = {}
 
@@ -219,7 +220,7 @@ def _read_operation(reader: state._Reader, root: Path, expected_hash: str, engin
     state._shape(retained_plan, {"api_version", "operation", "project_root", "candidate_identity", "engine", "expected_lock_sha256", "mode_policy",
                                  "roots", "durability", "project_data_action", "protected_inputs", "project_edits", "project_inputs", "noop",
                                  "maintenance_scope", "delta", "preserved_unknown", "path_budget", "prerequisites"},
-                 {"project_layout", "completed_project_layout_sha256"})
+                 {"project_layout", "completed_project_layout_sha256", "operation_only"})
     state._check(type(retained_plan["api_version"]) is int and retained_plan["api_version"] == 2
                  and retained_plan["operation"] == "plan" and retained_plan["engine"] == engine
                  and retained_plan["project_root"] == doc["project_root"]
@@ -227,6 +228,7 @@ def _read_operation(reader: state._Reader, root: Path, expected_hash: str, engin
                  and retained_plan["expected_lock_sha256"] == doc["before_lock_sha256"]
                  and retained_plan["project_edits"] == doc["project_edits"]
                  and retained_plan["project_inputs"] == after.document["project_inputs"]
+                 and retained_plan.get("operation_only") == after.document.get("operation_only")
                  and retained_plan["protected_inputs"] == doc["protected_inputs"]
                  and retained_plan["durability"] == doc["durability"] and retained_plan["project_data_action"] == "none",
                  "operation-plan-binding", "Retained plan and operation disagree.")
@@ -492,7 +494,7 @@ def apply(request: dict | bytes) -> dict:
     """Recompute accepted plan under native exclusion, capture, then exact publish."""
     changes = Changes()
     try:
-        request = state._request(request, "apply", planning.PLAN_FIELDS | {"expected_plan_sha256", "maintenance"})
+        request = state._request(request, "apply", planning.PLAN_FIELDS | {"expected_plan_sha256", "maintenance"}, {"operation_only"})
         state._digest(request["expected_plan_sha256"])
         reader = state._Reader()
         prepared = planning._prepare(request, reader)

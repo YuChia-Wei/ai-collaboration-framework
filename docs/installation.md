@@ -717,7 +717,7 @@ engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入
    按 path 排序的 `protected_inputs`；`sha256: null` 只表示必須不存在。
    要修改的允許檔案改用精確 `project_edits`，同一路徑不要同時列入兩者。
    binding authority 也會進入下一份 pin 集合；不要把 managed payload 列為
-   project-owned protected input。省略舊 pin 不會刪檔，但會撤銷該檔後續的 drift
+   project-owned protected input。省略持續生效的舊 pin 不會刪檔，但會撤銷該檔後續的 drift
    保護；`managed-bytes-consistent` 本身不能證明專案 pins 已保留。
 5. 更新 saved selection 時，以下節方式同步更新 catalog 的三個欄位及明選 IDs。
    只把舊 saved selection 列為 protected input，不會讓它符合新的 candidate：
@@ -837,6 +837,34 @@ $PlanRequest.protected_inputs = @($OldLock.project_inputs |
 這是保留全部未編輯舊 pins 的起點；明確撤銷、變更 authority 或新增 protected
 inputs 時，先調和 expected 集合再 plan。完成後從 lock 和檔案讀回，不以回傳
 exit code 或 managed 檔案數代替 pin／selection 核對。
+
+#### 保護到何時
+
+支援 `operation_only` 的新引擎可在一般安裝或升級時明確選擇文件的保護期間。
+先用已驗證的同一版引擎與 pin。舊引擎可能拒絕新欄位或新 lock，保留原引擎與復原資料。
+舊 lock 沒有這個欄位時，原有釘選視為持續有效。不可從副檔名推定團隊的採用決定。
+
+- **一般文件**。若團隊只需要在升級期間保護 `AGENTS.md` 及譯本，照常把兩個實檔的
+  原始摘要放進 `protected_inputs`。若有已審閱的改寫，該檔改用 `project_edits`。
+  在 plan request 加入 `"operation_only": ["AGENTS.md", "AGENTS.zh-TW.md"]`，
+  依路徑排序、不重複。這份名單只能包含實際保留的專案檔案，不能包含 binding authority
+  或框架、用戶端的設定目錄。沒有明選的釘選仍會持續驗證。
+- **同一份文件是規範依據**。若 `AGENTS.md` 被選為某條規則的 authority，
+  列入 `operation_only` 會遭拒。變更內容須重新審閱受影響的 binding 與規則，
+  更新 selection 中的 authority hash，重新 derive、plan、apply，再讀取該資源。
+  `read_installed_resources(project, lock_sha256, authorities, resource=("common", "index"))`
+  示範指定一個套件與資源 ID。請換成實際值，提供所有引用該資源的 binding 所需的精確
+  authority 清單。沒有相關 binding 時傳空陣列。全部讀取仍會檢查所有 binding。
+- **升級舊安裝**。先用完整舊 pins 規劃（若遇差異先做下方核對），對照 `details.input_scope` 中的
+  `persistent`、`authority`、`operation` 和 `review_previous_pin`。後者提醒核對原保護目的。
+  無法確認的路徑保留原 pin。若有已核准的歷史差異，用下方範例先產生新 request。
+  確認只需當次保護的路徑後才填入名單，重做 plan，核對其他 pin 無遺漏。
+  舊版撤銷 pin 的流程仍會提醒 `project-input-omitted`，請勿用省略來代替分類。
+
+apply 沿用完全相同的名單和新計畫雜湊。在完成核對或復原前，不要變更檔案。
+讀回 lock 的 `project_inputs` 與 `operation_only`，核對當下 bytes。
+完成後，只有列為當次保護的一般文件可直接由 Git 維護，無須跟著更新 lock。
+下次安裝需重新選擇範圍並核對最新 bytes。空陣列或未傳欄位時，保留的 pins 皆持續驗證。
 
 #### 空預覽與自訂檔案基準
 
@@ -989,9 +1017,7 @@ with Path(output_file).open("x", encoding="utf-8") as stream:
 
 若審閱後檔案再變更，request 檢查或引擎的 `protected-input-conflict` 應停止；
 lock／candidate／計畫變更也須處理衝突，重新審閱、plan，不沿用舊 plan hash。
-這是現有引擎下的當次升級流程；最終 `project_inputs` 在安裝後仍被資源讀取器驗證，
-日常修改的保護期間議題另見 [#736](https://github.com/YuChia-Wei/ai-collaboration-framework/issues/736)。
-本文不解除現有保護，也不宣稱未實測的跨版本或跨平台組合已通過。
+安裝後的文件維護依[保護期間](#保護到何時)處理。此例未涵蓋所有跨版本或跨平台組合。
 
 前面初裝教學的程式刻意在既有安裝時停止；不要只移除其保護判斷就拿去重裝。
 Legacy v0.18／早期 RC 的移轉、跨電腦復原、全專案清除都不是這個更新範例
