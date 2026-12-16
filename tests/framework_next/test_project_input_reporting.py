@@ -528,7 +528,7 @@ class UpgradeGuideExampleTests(unittest.TestCase):
         # A minimal JSON helper fixture, not a valid installed lock. The public
         # maintenance-entry tests above own actual lock-publication evidence.
         with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
+            root = Path(folder).resolve(strict=True)
             script = self.example('已提交的專案檔與舊 pin 不同', root)
             project = root / 'project'; (project / '.ai').mkdir(parents=True)
             before = b'old rules\r\n'; reviewed = b'reviewed project rules\r\n'
@@ -546,7 +546,8 @@ class UpgradeGuideExampleTests(unittest.TestCase):
             def run():
                 return subprocess.run([sys.executable, '-I', '-B', str(script), str(project),
                     str(old), str(source), str(output), sha256(reviewed).hexdigest()], capture_output=True)
-            self.assertEqual(run().returncode, 0)
+            child = run()
+            self.assertEqual(child.returncode, 0, child.stderr.decode('utf-8', errors='replace'))
             result = json.loads(output.read_bytes())
             self.assertEqual(result['protected_inputs'], [
                 {'path': 'AGENTS.md', 'sha256': sha256(reviewed).hexdigest()}, pins[1]])
