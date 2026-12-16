@@ -344,17 +344,18 @@ class SimulatedBootstrapPaths(unittest.TestCase):
         for defect in ('root-binding', 'reparse', 'access-error'):
             stdout = streams.BytesIO()
             selected = info(mode=stat.S_IFREG, attributes=0x400 if defect == 'reparse' else 0)
-            with self.subTest(defect=defect), bootstrap_simulated(target, selected=selected, error=5 if defect == 'access-error' else 1), \
-                    patch.object(bootstrap, '__file__', str(target)), patch.object(sys, 'argv', [str(target)]), \
-                    patch.object(sys, 'stdin', SimpleNamespace(buffer=streams.BytesIO(json.dumps(request).encode()))), \
-                    patch.object(sys, 'stdout', SimpleNamespace(buffer=stdout)), \
-                    patch.object(bootstrap, '_VerifiedSourceFinder', side_effect=AssertionError('premature loader')) as loader, \
-                    patch.object(builtins, '__import__', side_effect=guarded_import):
-                code = bootstrap.main()
-            result = json.loads(stdout.getvalue())
-            self.assertEqual((code, result['outcome'], result['changed']), (1, 'unsupported', False))
-            self.assertEqual(result['diagnostics'][0]['code'], 'source-bootstrap')
-            loader.assert_not_called()
+            with self.subTest(defect=defect):
+                with bootstrap_simulated(target, selected=selected, error=5 if defect == 'access-error' else 1), \
+                        patch.object(bootstrap, '__file__', str(target)), patch.object(sys, 'argv', [str(target)]), \
+                        patch.object(sys, 'stdin', SimpleNamespace(buffer=streams.BytesIO(json.dumps(request).encode()))), \
+                        patch.object(sys, 'stdout', SimpleNamespace(buffer=stdout)), \
+                        patch.object(bootstrap, '_VerifiedSourceFinder', side_effect=AssertionError('premature loader')) as loader, \
+                        patch.object(builtins, '__import__', side_effect=guarded_import):
+                    code = bootstrap.main()
+                result = json.loads(stdout.getvalue())
+                self.assertEqual((code, result['outcome'], result['changed']), (1, 'unsupported', False))
+                self.assertEqual(result['diagnostics'][0]['code'], 'source-bootstrap')
+                loader.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()
