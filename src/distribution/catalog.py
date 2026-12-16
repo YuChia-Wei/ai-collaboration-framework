@@ -18,7 +18,7 @@ from .git_source import Blob, GitSource
 from .package import load_package, check_references
 from .codex import project_entry_v2 as codex_entry
 from .claude import project_entry_v2 as claude_entry
-from . import installation_state as state
+from . import installation_state as state, project_layout
 
 PARENT_METADATA=('metadata/catalog.json','metadata/catalog-files.json')
 SUBSET_METADATA=(*PARENT_METADATA,'metadata/selection.json','metadata/files.json','metadata/build.json')
@@ -496,12 +496,28 @@ def read_subset(root,reader=None):
     return state.Candidate(root,ident,selection,inventory,build,raw,members,contents)
 
 
-def lock_document(candidate,engine,installation_id,mode_policy,project_inputs):
+def operation_paths(paths, inputs, desired):
+    """Only an explicit decision may shorten protection. Never infer it from a filename."""
+    state._array(paths, state.LIMITS["protected_inputs"])
+    for name in paths:
+        state._relative(name)
+    ordered(paths)
+    authorities = {a['path'] for b in desired['bindings'] for a in b['authorities']}
+    pinned = {r['path'] for r in inputs}
+    for name in paths:
+        state._check(name in pinned and name not in authorities
+                     and not name.startswith(('.ai/', '.codex/', '.claude/', '.agents/')),
+                     'project-input-scope', 'Only pinned project documents outside configuration and authority may expire.', name)
+    return paths
+
+
+def lock_document(candidate,engine,installation_id,mode_policy,project_inputs,operation_only=()):
     raw=candidate.metadata_bytes
     return {'lock_version':2,'installation_id':installation_id,'engine':engine,'mode_policy':mode_policy,
             'candidate_identity':candidate.identity,'catalog_document':state._document(raw[PARENT_METADATA[0]],PARENT_METADATA[0]),
             'catalog_inventory':state._document(raw[PARENT_METADATA[1]],PARENT_METADATA[1]),'selection':candidate.selection,
-            'inventory':candidate.inventory,'project_inputs':project_inputs}
+            'inventory':candidate.inventory,'project_inputs':project_inputs,
+            **({'operation_only':operation_only} if operation_only else {})}
 
 
 def lock_bytes(raw):
@@ -515,6 +531,7 @@ def lock_bytes(raw):
     require(ident==doc['candidate_identity'],'lock identity mismatch')
     state._engine_shape(doc['engine']); require(tuple(r['path'] for r in doc['engine']['files']) in (ENGINE_FILES, state.LAYOUT_ENGINE_FILES, state.REGISTRY_ENGINE_FILES, state.POLICY_ENGINE_FILES, state.LEGACY_ENGINE_FILES),'lock engine closure')
     ordered(doc['project_inputs'],lambda r:r['path']); require(len(doc['project_inputs'])<=128,'project input budget')
+    operation_paths(doc.get('operation_only', []), doc['project_inputs'], doc['selection']['desired'])
     portable(list(members)+[state.LOCK_PATH,state.GUARD_PATH,*state.MARKERS]+[r['path'] for r in doc['project_inputs']])
     return state.InstalledLock(doc,raw,digest(raw),members)
 
@@ -529,12 +546,24 @@ def completion(kind,doc,ident,inputs):
             'installation':'not-performed','behavioral_validation':'not-performed','publication':'not-performed'}
 
 
-def read_installed_resources(project_root,expected_lock_sha256,authorities):
+# These configuration pins apply to the installation even when a binding
+# references the same bytes. Other authority documents can share their directories.
+_GLOBAL_CONFIGURATION = {
+    f'{base}/{member}'
+    for base in (project_layout.CANONICAL, project_layout.LEGACY)
+    for member in ('framework.json', 'installation.json', 'sub-agent-policy.json',
+                   'sub-agent-registry.json', 'skill-registry.json')
+} | {'.codex/config.toml', '.claude/settings.json', '.claude/settings.local.json'}
+
+
+def read_installed_resources(project_root,expected_lock_sha256,authorities, *, resource=None):
     """Read-only S5 seam; explicit authority allowlist, no applicability evaluator.
 
     Returns index rows with verified member bytes, declared resource selectors,
     exact saved bindings and observed raw authorities. Throws on marker/drift,
     stale lock/authority or undeclared authority access. It never saves config.
+    An optional (package, resource_id) restricts both output and bindings.
+    All managed members and unclassified project pins remain mandatory.
     """
     reader=state._Reader(); root=state._root(str(project_root))
     observation=state.observe_installation(str(root),_reader=reader)
@@ -548,14 +577,37 @@ def read_installed_resources(project_root,expected_lock_sha256,authorities):
         validate('Authority',row); portable([row['path']])
         key=(row['path'],row['selector']); require(key not in supplied,'duplicate authority')
         supplied[key]=row
-    for row in lock.document['project_inputs']:
-        require(digest(read_raw(reader,root,row['path'],state.LIMITS['file_bytes']))==row['sha256'],'installed project-input drift')
-    selected=lock.document['selection']; observed=[]
-    required={ (r['path'],r['selector']):r for b in selected['desired']['bindings'] for r in b['authorities'] }
-    require(supplied==required,'binding authority allowlist mismatch')
+    selected = lock.document['selection']
+    bindings = selected['desired']['bindings']
+    authority_paths = {a['path'] for b in bindings for a in b['authorities']}
+    if resource is not None:
+        require(type(resource) is tuple and len(resource) == 2 and all(type(v) is str for v in resource),
+                'expected (package, resource_id)')
+        bindings = [b for b in bindings if b['package'] == resource[0] and resource[1] in b['resources']]
+    required = {(a['path'], a['selector']): a for b in bindings for a in b['authorities']}
+    require(supplied == required, 'binding authority allowlist mismatch')
+    pins = {r['path']: r['sha256'] for r in lock.document['project_inputs']}
+    required_paths = {path for path, selector in required}
+    for name, expected in pins.items():
+        if name in required_paths:
+            # Verify against both the binding and the pin below, with rule diagnostics.
+            continue
+        if name in lock.document.get('operation_only', []):
+            continue
+        if name in authority_paths and name not in _GLOBAL_CONFIGURATION:
+            continue
+        require(digest(read_raw(reader,root,name,state.LIMITS['file_bytes'])) == expected,
+                'installed project-input drift')
+    observed = []
     for row in required.values():
-        raw=read_raw(reader,root,row['path'],state.LIMITS['file_bytes'])
-        require(digest(raw)==row['sha256'],'binding authority drift')
+        name = row['path']
+        try:
+            raw = read_raw(reader, root, name, state.LIMITS['file_bytes'])
+            require(digest(raw) == row['sha256'] == pins[name], 'authority mismatch')
+        except (ValueError, OSError, KeyError) as exc:
+            affected = [(b['id'], b['required_rule_ids']) for b in bindings
+                        if any(a['path'] == name for a in b['authorities'])]
+            raise DistributionError(f'binding authority drift: review {name}, bindings and rules {affected}') from exc
         observed.append({**row,'status':'raw-hash-matched','semantic_applicability':'target-owned'})
     resources=[]
     for component in selected['components']:
@@ -564,15 +616,18 @@ def read_installed_resources(project_root,expected_lock_sha256,authorities):
         name=prefix+component['metadata']; row=lock.members[name]
         raw=reader.member(root,{**row,'path':name},lock.document['mode_policy'])
         package=load_content_package(Blob(row['source']['path'],row['source']['git_blob'],row['mode'],raw))
-        for resource in package.metadata['resources']:
-            member=prefix+resource['path']; bound=lock.members[member]
-            resources.append({'package':component['id'],'version':component['version'],'resource_id':resource['id'],
-                              'member':member,'sha256':bound['sha256'],'resource':resource})
+        for entry in package.metadata['resources']:
+            member=prefix+entry['path']; bound=lock.members[member]
+            resources.append({'package':component['id'],'version':component['version'],'resource_id':entry['id'],
+                              'member':member,'sha256':bound['sha256'],'resource':entry})
+    if resource is not None:
+        resources = [r for r in resources if (r['package'], r['resource_id']) == resource]
+        require(len(resources) == 1, 'installed resource unavailable')
     reader.listings.clear()
     require(all(reader.locate(root,n) is None for n in state.MARKERS),'installed resources changed: maintenance marker')
     require(digest(read_raw(reader,root,state.LOCK_PATH))==lock.sha256,'installed resources changed: lock drift')
     return {'lock_sha256':lock.sha256,'candidate_identity':lock.document['candidate_identity'],
-            'desired_sha256':selected['desired_sha256'],'resources':resources,'bindings':selected['desired']['bindings'],
+            'desired_sha256':selected['desired_sha256'],'resources':resources,'bindings':bindings,
             'authorities':observed,'semantic_applicability':'target-owned'}
 
 

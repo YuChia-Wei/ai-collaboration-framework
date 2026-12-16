@@ -717,7 +717,7 @@ engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入
    按 path 排序的 `protected_inputs`；`sha256: null` 只表示必須不存在。
    要修改的允許檔案改用精確 `project_edits`，同一路徑不要同時列入兩者。
    binding authority 也會進入下一份 pin 集合；不要把 managed payload 列為
-   project-owned protected input。省略舊 pin 不會刪檔，但會撤銷該檔後續的 drift
+   project-owned protected input。省略持續生效的舊 pin 不會刪檔，但會撤銷該檔後續的 drift
    保護；`managed-bytes-consistent` 本身不能證明專案 pins 已保留。
 5. 更新 saved selection 時，以下節方式同步更新 catalog 的三個欄位及明選 IDs。
    只把舊 saved selection 列為 protected input，不會讓它符合新的 candidate：
@@ -727,6 +727,8 @@ engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入
    `project-input-omitted` 逐一列出不再進入下一份 lock 的舊 path；部分或全部
    撤銷都會列出。它是成功 `planned` 回應中的非阻擋提醒，不代替 owner 的決定，
    也不改寫精確 plan hash；舊 archive 不會因本文件更新而新增提醒。
+   空的 `preserved_unknown` 仍須另比對[自訂檔案基準](#空預覽與自訂檔案基準)。
+   舊 pin 與已提交現況不同時，先依[專案檔範例](#已提交的專案檔與舊-pin-不同)核對。
 7. 確認真實 maintenance scope 已停用後，以新的 `plan_sha256` apply，再 inspect。
    另外讀回 `.ai/framework.lock` 的 `selection.desired` 與 `project_inputs`，
    逐一核對預期 path 集合、每個 hash 與磁碟 raw bytes；如發生 layout migration，
@@ -836,11 +838,332 @@ $PlanRequest.protected_inputs = @($OldLock.project_inputs |
 inputs 時，先調和 expected 集合再 plan。完成後從 lock 和檔案讀回，不以回傳
 exit code 或 managed 檔案數代替 pin／selection 核對。
 
-上面的教學程式刻意在既有安裝時停止；不要只移除其保護判斷就拿去重裝。
+#### 保護到何時
+
+支援 `operation_only` 的新引擎可在一般安裝或升級時明確選擇文件的保護期間。
+先用已驗證的同一版引擎與 pin。舊引擎可能拒絕新欄位或新 lock，保留原引擎與復原資料。
+舊 lock 沒有這個欄位時，原有釘選視為持續有效。不可從副檔名推定團隊的採用決定。
+
+- **一般文件**。若團隊只需要在升級期間保護 `AGENTS.md` 及譯本，照常把兩個實檔的
+  原始摘要放進 `protected_inputs`。若有已審閱的改寫，該檔改用 `project_edits`。
+  在 plan request 加入 `"operation_only": ["AGENTS.md", "AGENTS.zh-TW.md"]`，
+  依路徑排序、不重複。這份名單只能包含實際保留的專案檔案，不能包含 binding authority
+  或框架、用戶端的設定目錄。沒有明選的釘選仍會持續驗證。
+- **同一份文件是規範依據**。若 `AGENTS.md` 被選為某條規則的 authority，
+  列入 `operation_only` 會遭拒。變更內容須重新審閱受影響的 binding 與規則，
+  更新 selection 中的 authority hash，重新 derive、plan、apply，再讀取該資源。
+  `read_installed_resources(project, lock_sha256, authorities, resource=("common", "index"))`
+  示範指定一個套件與資源 ID。請換成實際值，提供所有引用該資源的 binding 所需的精確
+  authority 清單。沒有相關 binding 時傳空陣列。全部讀取仍會檢查所有 binding。
+- **升級舊安裝**。先用完整舊 pins 規劃（若遇差異先做下方核對），對照 `details.input_scope` 中的
+  `persistent`、`authority`、`operation` 和 `review_previous_pin`。後者提醒核對原保護目的。
+  無法確認的路徑保留原 pin。若有已核准的歷史差異，用下方範例先產生新 request。
+  確認只需當次保護的路徑後才填入名單，重做 plan，核對其他 pin 無遺漏。
+  舊版撤銷 pin 的流程仍會提醒 `project-input-omitted`，請勿用省略來代替分類。
+
+apply 沿用完全相同的名單和新計畫雜湊。在完成核對或復原前，不要變更檔案。
+讀回 lock 的 `project_inputs` 與 `operation_only`，核對當下 bytes。
+完成後，只有列為當次保護的一般文件可直接由 Git 維護，無須跟著更新 lock。
+下次安裝需重新選擇範圍並核對最新 bytes。空陣列或未傳欄位時，保留的 pins 皆持續驗證。
+
+#### 空預覽與自訂檔案基準
+
+帶 candidate 的 `inspect.details.unknown` 和 `plan.plan.preserved_unknown`
+只觀察舊／新受管成員所宣告的套件範圍及父路徑，不是專案清單。例如
+`.ai/core/skills/reviewer/` 受管，不代表同層的 `.ai/core/skills/team-review/`、
+`.agents/skills/team-review/` 或 `.codex/agents/team-review.toml` 已列入預覽；
+原生角色的未知檔案也不由這個預覽盤點。套用時清理空目錄會在七個固定受管根目錄內
+保留未知內容，可能回報更多 `preserved-unmanaged-path`。兩次觀察的範圍不同，
+後者亦非完整盤點，不能由空陣列、診斷數量或成功 exit code 推定自訂內容完整。
+
+先從專案 Git、技能／角色登錄及用戶端設定選出要保留的**明確檔案路徑**，
+包含索引及其引用的自訂入口。用 `git status --short --untracked-files=all -- <選定路徑>`
+核對未提交檔，記下 baseline commit。將清單存為專案外的 `custom-paths.json`，例如：
+
+```json
+[".agents/skills/README.md", ".agents/skills/team-review/SKILL.md", ".codex/agents/team-review.toml"]
+```
+
+以下程式另存為 `custom-baseline.py`。執行
+`python -I -B custom-baseline.py capture <project> <custom-paths.json> <baseline.json>`
+保存原始位元組與摘要；套用後將 `capture` 改為 `verify`，用同一清單和基準逐項核對。
+基準須存於專案外的新檔，另保留舊 lock、選擇與 request／response。
+此例只讀明選的一般檔案，不遞迴探索目錄或追蹤連結；其他路徑先交由 owner 核對。
+
+```python
+import base64, hashlib, json, stat, sys
+from pathlib import Path
+mode, project, names_file, baseline_file = sys.argv[1:]
+if mode not in {"capture", "verify"}:
+    raise ValueError("expected capture or verify")
+root = Path(project).resolve(strict=True)
+baseline = Path(baseline_file).absolute()
+if baseline.parent.resolve(strict=True).is_relative_to(root):
+    raise ValueError("baseline must be outside the project")
+names = json.loads(Path(names_file).read_bytes())
+if not names or len(names) != len(set(names)):
+    raise ValueError("expected unique explicit file paths")
+rows = []
+for name in sorted(names):
+    parts = name.split("/")
+    if (Path(name).is_absolute() or "\\" in name or ":" in name
+            or any(p in {"", ".", ".."} for p in parts)):
+        raise ValueError("expected project-relative path")
+    path = root
+    for part in parts:
+        path = path / part
+        if (path.is_symlink() or path.resolve(strict=True) != path
+                or not path.is_relative_to(root)):
+            raise ValueError("linked or aliased path")
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError("expected a regular file")
+    raw = path.read_bytes()
+    rows.append({"path": name, "sha256": hashlib.sha256(raw).hexdigest(),
+                 "base64": base64.b64encode(raw).decode("ascii")})
+if mode == "capture":
+    with baseline.open("x", encoding="utf-8") as stream:
+        json.dump(rows, stream, ensure_ascii=False, indent=2)
+elif rows != json.loads(baseline.read_bytes()):
+    raise ValueError("custom paths or bytes changed; review the saved baseline")
+print(mode, len(rows))
+```
+
+套用後確認每個預期檔案仍存在、摘要與原始位元組相同；明確授權的修改另比對審閱後內容。
+對照 `preserved-unmanaged-path`，調查基準未包含的項目，並核對索引與角色引用。
+缺檔、來源不明或有非預期差異時，保留操作與基準，停止後續採用並依
+[復原指引](recovery.md)處理，不把刪除未知檔案當作清理方式。
+
+#### 已提交的專案檔與舊 pin 不同
+
+假設專案自有的 `AGENTS.md` 在安裝後已有兩次團隊提交，舊 lock 仍記錄安裝時摘要。
+上方 PowerShell 範例應在差異處停止。`managed-bytes-consistent` 只證明受管內容，
+不能核准這個專案差異。
+
+1. 保存目前 lock 的 raw bytes，讀出舊 `project_inputs` 中該 path／摘要。
+   用 `git log --follow -- AGENTS.md`、`git show <commit> -- AGENTS.md` 及
+   `git diff <安裝基準commit> HEAD -- AGENTS.md` 核對提交來源、差異及採用決定，
+   再確認 working tree 沒有額外修改。可用 Python 的
+   `subprocess.check_output(["git", "cat-file", "blob", "<commit>:AGENTS.md"])`
+   讀歷史 bytes 並算 SHA-256；CRLF／Git filter 可能令 blob 與磁碟不同，
+   不可假設 blob 摘要等於當時磁碟摘要。證據不足就停止，不接受新 hash。
+2. owner 確認目前檔案應原樣保留後，記下舊摘要、提交、差異、採用理由及
+   **審閱當下磁碟 raw bytes 的新摘要**。受管檔案漂移須先處理，不適用此流程。
+3. 以下簡例限**無 `project_edits`、pin 路徑集合不變** 的 plan。
+   先在專案外的 `plan-request.json` 將 `protected_inputs` 設為保存舊 lock 的完整
+   `project_inputs` 陣列，保留原順序；這份尚含舊摘要的離線草稿不可直接送去 apply。
+   另存以下程式為 `reviewed-pins.py`，以
+   `python -I -B reviewed-pins.py <project> <old-lock-copy> <plan-request.json> <new-request.json> <approved-AGENTS-sha256>`
+   輸出新 request；輸入、輸出 request 與舊 lock 副本都放專案外。它保留其他 pin 的拒絕條件，
+   不寫專案或 lock。若另有 saved selection edit，按前節排除該 edit 路徑並調和完整集合，
+   不直接套用此簡例。請先停止寫入者，使用已由 inspect 驗證的 lock 副本與直接絕對根路徑。
+
+```python
+import hashlib, json, os, re, stat, sys
+from pathlib import Path
+project, old_file, request_file, output_file, approved_hash = sys.argv[1:]
+root = Path(project)
+request = json.loads(Path(request_file).read_bytes())
+if (not root.is_absolute() or root.resolve(strict=True) != root
+        or request["project_root"] != str(root) or not root.is_dir()):
+    raise ValueError("confirm the same direct absolute project root")
+def project_bytes(name):
+    path = root
+    for part in name.split("/"):
+        if part in {"", ".", ".."} or "\\" in part or ":" in part:
+            raise ValueError("invalid project path")
+        path = path / part
+        info = path.lstat()
+        if (stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400
+                or path.resolve(strict=True) != path or info.st_dev != root.stat().st_dev):
+            raise ValueError("expected a direct project path")
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ValueError("expected a single regular file")
+    with path.open("rb") as stream:
+        current = os.fstat(stream.fileno())
+        if not os.path.samestat(current, info) or not stat.S_ISREG(current.st_mode):
+            raise ValueError("project input changed")
+        return stream.read()
+digest = lambda raw: hashlib.sha256(raw).hexdigest()
+old_raw = Path(old_file).read_bytes()
+if project_bytes(".ai/framework.lock") != old_raw:
+    raise ValueError("lock changed since review")
+old = json.loads(old_raw)
+if request["operation"] != "plan" or request["project_edits"]:
+    raise ValueError("example requires a plan without project edits")
+pins = {row["path"]: row["sha256"] for row in old["project_inputs"]}
+if "AGENTS.md" not in pins or re.fullmatch(r"[0-9a-f]{64}", approved_hash) is None:
+    raise ValueError("expected existing AGENTS.md pin and reviewed raw SHA-256")
+if request["protected_inputs"] != old["project_inputs"]:
+    raise ValueError("reconcile additional or withdrawn pins separately")
+pins["AGENTS.md"] = approved_hash
+for name, expected in pins.items():
+    if digest(project_bytes(name)) != expected:
+        raise ValueError("project input changed since review: " + name)
+request["expected_lock_sha256"] = digest(old_raw)
+request["protected_inputs"] = [{"path": n, "sha256": pins[n]} for n in sorted(pins)]
+with Path(output_file).open("x", encoding="utf-8") as stream:
+    json.dump(request, stream, ensure_ascii=False, indent=2)
+```
+
+4. 用同一份已驗證 engine／pin 重新 `plan`。核對 `plan.project_inputs` 的完整 path／摘要，
+   沒有意外省略舊 pins，並檢查 candidate 的 `selection.desired.bindings[*].authorities`。
+   若 `AGENTS.md` 也是 authority，只替換 `protected_inputs` 還不夠：須重新審閱採用的規範，
+   明確更新 project-owned selection 的 authority，再 derive candidate、plan。
+   保留 `binding-unresolved`／`saved-selection-binding` 等拒絕，不默默解除 authority。
+5. 審閱新計畫、停止真實 writers，以新的 `plan_sha256` 走正常 `apply`，再 `inspect`。
+   讀回最終 lock：本例 `AGENTS.md` 摘要應等於核准值及當前實檔，其他 pins 仍符合審閱集合；
+   用自訂檔案基準確認內容沒被安裝器改寫。不要直接改 lock、省略全部舊 pins，
+   或盲目重算所有差異以求通過。
+
+若審閱後檔案再變更，request 檢查或引擎的 `protected-input-conflict` 應停止；
+lock／candidate／計畫變更也須處理衝突，重新審閱、plan，不沿用舊 plan hash。
+安裝後的文件維護依[保護期間](#保護到何時)處理。此例未涵蓋所有跨版本或跨平台組合。
+
+前面初裝教學的程式刻意在既有安裝時停止；不要只移除其保護判斷就拿去重裝。
 Legacy v0.18／早期 RC 的移轉、跨電腦復原、全專案清除都不是這個更新範例
 已驗證的行為。破壞性重裝必須另外閱讀
 [本版 breaking reinstall 手冊](breaking-reinstall.md)，
 選定精確 cleanup／preservation 與 Git baseline 後才執行。
+
+### 唯讀核對升級摘要
+
+將下列程式另存為 `summary.py`，在專案外另備一個證據目錄，放入同一次升級的原始
+`before.lock`、`plan.json`（成功的完整回應）、`apply-request.json`、`apply.json`
+與 `after.lock`。lock 必須按原始位元組複製，勿重新序列化。初裝沒有 before.lock。
+使用已裝 PyYAML 的 Python 執行 `python -I -B summary.py <證據目錄>`。程式只讀取保存資料，
+不重跑 apply。先以原引擎 inspect 核對受管內容並另存原始回應。
+
+- `planned` 按 delta 的 action 列出預計路徑，另列專案編輯。僅在成功結果、計畫、
+  根路徑及兩側 lock 能對上時，才從 `verified_pair` 讀出兩份 inventory 的內容差異、
+  編輯後釘選及 lock 是否改變。它不能證明每筆系統呼叫或用戶端載入。
+  刪除的專案檔沒有 after pin，須核對原 intent、實檔與操作紀錄。
+  受管檔內容變更 95 筆加 1 筆專案改寫，可以解釋 `reported_counts.changed` 的 96；
+  lock 另計，mode-only、僅描述變更及同內容編輯不能直接累加。若結果為 `unchanged`，
+  應核對相同 lock。中斷、資料不符或目錄搬移未能配對時結果為 null，保留診斷與計數，
+  依復原步驟處理。報告不驗證來源真偽，也不能代替正式驗收。
+- `skills` 是選取的 ID。依 binding 分列各 adapter 入口、知識參照、角色與未知類別。
+  同一技能可有兩個入口，另有參照檔。請按群組逐一核對目的地。
+- 比較某選配時，另存兩側該技能的原始 skill-package.yaml 為 `before.yaml`、`after.yaml`，
+  以及各自成功的 derive 回應 `before.derive.json`、`after.derive.json`。執行
+  `python -I -B summary.py <證據目錄> requirement-author problem-frames-method`。
+  `capability` 依前後順序列出狀態。`undeclared` → `not-selected` 是新宣告但未選，
+  前後皆 `not-selected` 是持續未選，`available-at-derive` → `unavailable` 表示組裝時
+  可用的資源現在缺少。需再比對同名宣告的 package、版本和 resources。資訊不足為
+  `unknown`，必要相依失敗仍依原組裝診斷停止。程式不補裝、不推定執行期可用。
+
+```python
+import hashlib, json, sys
+from pathlib import Path
+import yaml
+
+folder = Path(sys.argv[1])
+def load(name):
+    path = folder / name
+    return json.loads(path.read_bytes()) if path.is_file() else {}
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def snapshot(side):
+    path = folder / (side + ".lock")
+    if not path.is_file():
+        return {}, None
+    raw = path.read_bytes()
+    return json.loads(raw), digest(raw)
+
+def projections(lock):
+    if "desired" not in lock.get("selection", {}) or "files" not in lock.get("inventory", {}):
+        return None
+    groups = {}
+    for row in lock["inventory"]["files"]:
+        if row["kind"] != "runtime":
+            continue
+        binding = row.get("binding") or {}
+        kind = "unknown"
+        if {"skill", "adapter", "entry_name", "core_entrypoint", "template_sha256"} == set(binding):
+            kind = "entry/" + binding["adapter"]
+        elif set(binding) == {"skill", "knowledge", "member"}:
+            kind = "knowledge-reference"
+        elif "sub_agent" in binding:
+            kind = "role"
+        groups.setdefault(kind, []).append(row["destination"])
+    return {"skills": lock["selection"]["desired"]["skills"], "runtime": groups}
+
+def capability(side, lock, skill, use_id):
+    if skill is None or "desired" not in lock.get("selection", {}):
+        return "unknown"
+    desired = lock["selection"]["desired"]
+    if skill not in desired["skills"]:
+        return "skill-not-selected"
+    meta = folder / (side + ".yaml")
+    target = ".ai/core/skills/" + skill + "/skill-package.yaml"
+    hashes = {r["destination"]: r["sha256"] for r in lock["inventory"]["files"]}
+    if not meta.is_file():
+        return "unknown"
+    raw = meta.read_bytes()
+    if digest(raw) != hashes.get(target):
+        return "unknown"
+    uses = yaml.safe_load(raw).get("knowledge_consumption", [])
+    use = next((r for r in uses if r["id"] == use_id), None)
+    if use is None:
+        return "undeclared"
+    if use["requirement"] != "optional":
+        return "required"
+    if use["package"] not in desired["knowledge"]:
+        return "not-selected"
+    result = load(side + ".derive.json")
+    if (result.get("identity") != lock["candidate_identity"] or
+            result.get("outcome") != "assembled" or "unavailable" not in result):
+        return "unknown"
+    missing = any(r.get("package") == skill and r.get("consumption") == use_id
+                  for r in result["unavailable"])
+    return "unavailable" if missing else "available-at-derive"
+
+before, old_hash = snapshot("before")
+after, new_hash = snapshot("after")
+preview, applied = load("plan.json"), load("apply.json")
+plan = preview["plan"]
+details = applied.get("details") or {}
+outcome = applied.get("outcome")
+canonical = (json.dumps(plan, sort_keys=True, ensure_ascii=False, indent=2) + "\n").encode()
+if preview["outcome"] != "planned" or preview["plan_sha256"] != digest(canonical):
+    raise ValueError("check the saved plan")
+approval = load("apply-request.json")
+complete = (approval.get("operation") == "apply" and approval.get("expected_plan_sha256") == preview["plan_sha256"]
+            and approval.get("project_root") == plan["project_root"]
+            and applied.get("operation") == "apply" and outcome in {"applied", "unchanged"}
+            and details.get("managed_state") == "managed-bytes-consistent"
+            and old_hash == plan["expected_lock_sha256"] and new_hash is not None
+            and new_hash == details.get("lock_sha256")
+            and after["candidate_identity"] == plan["candidate_identity"]
+            and after.get("project_inputs") == plan["project_inputs"]
+            and after.get("operation_only", []) == plan.get("operation_only", [])
+            and (outcome == "unchanged") == plan["noop"]
+            and (not plan["noop"] or old_hash == new_hash))
+changes = {}
+for row in plan["delta"]:
+    changes.setdefault(row["action"], []).append(row["destination"])
+edits = [r["intent"] for r in plan["project_edits"]]
+observed = None
+if complete:
+    def members(lock):
+        return {r["destination"]: r["sha256"] for r in lock.get("inventory", {}).get("files", [])}
+    left, right = members(before), members(after)
+    pins = {r["path"]: r["sha256"] for r in after["project_inputs"]}
+    edited = [e["path"] for e in edits if e["before_sha256"] != e["after_sha256"]
+              and e["after_sha256"] is not None and pins.get(e["path"]) == e["after_sha256"]]
+    observed = {"edited_and_pinned": edited, "added": sorted(right.keys() - left.keys()), "removed": sorted(left.keys() - right.keys()),
+                "changed": sorted(k for k in left.keys() & right.keys() if left[k] != right[k]),
+                "project_inputs": after["project_inputs"], "lock_changed": old_hash != new_hash}
+skill, use_id = sys.argv[2:] or (None, None)
+print(json.dumps({"planned": {"managed": changes, "project_edits": edits, "noop": plan["noop"]},
+    "apply_outcome": outcome, "reported_counts": details.get("counts"), "verified_pair": observed,
+    "diagnostics": applied.get("diagnostics", []), "before": projections(before),
+    "after": projections(after) if complete else None,
+    "capability": [capability("before", before, skill, use_id),
+                   capability("after", after, skill, use_id) if complete else "unknown"]},
+    ensure_ascii=False, indent=2))
+```
 
 ### 發生失敗時
 

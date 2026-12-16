@@ -62,15 +62,25 @@ def execute(names):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", action="append", choices=tuple(SUITES),
-                        help="repeat to combine suites; default: schemas tools distribution release source")
+                        help="repeat to combine suites; platform requires Windows Python; "
+                             "default: schemas tools distribution release source")
     args = parser.parse_args(argv)
     names = list(dict.fromkeys(args.suite or DEFAULT_SUITES))
-    try:
-        report = execute(names)
-    except (ImportError, OSError, ValueError) as exc:
-        print(str(exc), file=sys.stderr)
-        report = {"interface": "framework-tests/1", "suites": names, "outcome": "failed",
-                  "tests": 0, "failures": 0, "errors": 1, "skipped": 0, "duration_seconds": 0.0}
+    unavailable = ["platform"] if "platform" in names and sys.platform != "win32" else []
+    applicable = [name for name in names if name not in unavailable]
+    if unavailable:
+        print(f"platform requires Windows Python (current sys.platform={sys.platform}); "
+              "suite not loaded.", file=sys.stderr)
+    report = {"interface": "framework-tests/1", "suites": names, "outcome": "failed",
+              "tests": 0, "failures": 0, "errors": 0, "skipped": 0, "duration_seconds": 0.0}
+    if applicable:
+        try:
+            report = execute(applicable)
+        except (ImportError, OSError, ValueError) as exc:
+            print(str(exc), file=sys.stderr)
+            report["errors"] = 1
+    if unavailable:
+        report.update(suites=names, unavailable_suites=unavailable, outcome="failed")
     print(json.dumps({"framework_tests": report}, ensure_ascii=False, sort_keys=True))
     return 0 if report["outcome"] == "passed" else 1
 

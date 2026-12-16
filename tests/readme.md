@@ -60,7 +60,18 @@ python -I -B tests/run.py --suite platform
 
 `loader` checks verified source loading and bytecode-cache refusal with tiny
 synthetic modules. `platform` requires Windows and checks simulated path/API
-responses. See [coverage details](framework_next/README.md). Both remain separate
+responses. The runner checks the current interpreter (`sys.platform == "win32"`)
+before loading that suite. This also distinguishes Linux Python from Windows
+Python launched through WSL. The default selection stays the same on every host.
+
+On non-Windows Python, `--suite loader --suite platform` runs only `loader`.
+Selecting only `platform` runs zero tests. In both cases stderr explains the
+missing prerequisite once, exit status is 1 and `outcome` is `failed`.
+`suites` retains the requested selection and the optional `unavailable_suites`
+lists suites excluded by the platform check. No unittest errors or skips are
+added for that exclusion. Real test results retain their counts.
+
+See [coverage details](framework_next/README.md). Both remain separate
 from native installation/apply/locking/interruption/recovery trials, which were
 removed by owner decision. These tests also do not assess skill instruction
 quality, agent outputs, downstream adoption, hosted CI or release publication.

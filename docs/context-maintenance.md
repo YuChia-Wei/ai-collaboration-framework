@@ -48,7 +48,8 @@ Claude 從 `.claude/skills/ai-context-auditor/SKILL.md` 開始。
 
 ## 範例二　修改入口並檢查兩條路徑
 
-先確認檔案由團隊維護。若入口列在安裝 lock 的 `project_inputs`，請先用 `propose`
+先確認檔案由團隊維護。已完成安裝及核對、列入 [`operation_only`](installation.md#保護到何時)
+的一般文件可直接提交。若入口仍有持續釘選或是 binding authority，請先用 `propose`
 準備內容，交由安裝維護者依[受保護輸入與精確編輯](installation.md#既有-managed-安裝的調整)
 同步更新檔案與雜湊。不要手改 lock。以下範例適用於可直接編輯的團隊文件。
 

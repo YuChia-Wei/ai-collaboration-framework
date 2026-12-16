@@ -33,12 +33,18 @@ Given／When／Then 步驟。若只驗證通用整數除法的向上取整，且
 
 1. **記下基準。** 保留舊版 ZIP、engine pin、選擇檔、`.ai/framework.lock`、復原資料及專案自訂內容。
    先用 `inspect` 檢查現況。受管檔案有漂移或存在中斷操作時，先依[復原指引](recovery.md)處理。
+   套用前依[自訂檔案基準](installation.md#空預覽與自訂檔案基準)另列同層自訂技能、角色和索引，保存原始位元組與摘要。
 2. **從現有選擇出發。** 核對技能、知識、轉接器、命名和 bindings，以同一份目標 ZIP 的 catalog、
    engine 與 pin 重新產生子集。只安裝部分技能的專案可以維持原選擇。
    用新 preset 取代原選擇可能移除仍需要的技能。
 3. **看完變更清單。** 沿用現有 lock 的實際 SHA-256，逐項核對舊 `project_inputs`、
    受保護檔案與明確編輯。要移除元件時，從選擇檔取消該項、重新產生子集並審查 `remove`。
-   比對 `preserved_unknown`，確認自訂檔案會保留。遇到衝突或非預期移除就停下。
+   比對 `preserved_unknown` 與自行保存的自訂檔案基準。帶 candidate 的 `inspect.details.unknown`
+   與 `plan.plan.preserved_unknown` 只觀察舊／新受管成員所宣告的有限套件範圍；空陣列不代表專案沒有自訂檔案，
+   也不能證明同層的自訂技能或原生角色已檢查。套用時的 `preserved-unmanaged-path` 是清理空目錄時的
+   保留觀察，可能比預覽多，亦非完整盤點。遇到衝突或非預期移除就停下。
+   若專案自有 `AGENTS.md` 已提交修改但舊 pin 仍是安裝時摘要，先照
+   [已提交檔案的核對範例](installation.md#已提交的專案檔與舊-pin-不同)確認來源與採用決定，再重做計畫。
    詳見[安裝寫入邊界](installation.md#安裝寫入邊界)與[既有安裝的調整](installation.md#既有-managed-安裝的調整)。
 4. **確認寫入範圍。** 停止受影響的工作階段、工具與外部寫入者，僅套用已確認的計畫。
    若出現 `layout-migration-pending` 或 `layout-receipt-conflict`，保留原件並依
@@ -49,11 +55,15 @@ Given／When／Then 步驟。若只驗證通用整數除法的向上取整，且
 1. **確認安裝。** 再跑 `inspect`，確認 `managed-bytes-consistent`。比對 lock 中的來源與選擇、
    實際安裝的技能版本及 Codex／Claude 入口。另查用戶端是否發現並載入預期入口。
 2. **比對自訂內容。** 核對 `.ai/project/`、專案自訂技能、角色、規範與用戶端設定。
-   保留手寫例外及授權條件，逐項確認非預期差異。
+   逐項比對套用前保存的路徑、原始位元組與摘要，確認預期檔案都存在；即使預覽為空也要核對。
+   對照 `preserved-unmanaged-path`，調查未在基準中的項目；保留手寫例外及授權條件。
 3. **檢視模型政策。** 按下節處理 `details.sub_agent_policy`。若選擇採用遷移，另行審核並套用政策計畫。
 4. **刷新專案入口。** 以實際選擇更新 `AGENTS.md` 的命令、導覽與角色。若 `CLAUDE.md` 引用它，
    確認引入路徑和 Claude 專有補充仍有效。可以用已選的 `ai-context-init refresh` 刷新事實，
    需要改規則時再依[協作入口維護](context-maintenance.md)處理。
+   若入口列入最終 `project_inputs`，修改前先依[既有安裝調整](installation.md#既有-managed-安裝的調整)
+   規劃精確 project edit 並重新核對 lock；若亦為 binding authority，須重新審閱該規範及綁定。
+   不要在完成 pin 核對後直接改字，導致後續資源讀取進入 drift。
 5. **試一個真實任務。** 例如請 Agent 只讀審查一個業務測試，指出情境、預期值來源與適用規則。
    確認所選技能和分析工具確實被使用，並記下尚未驗證的能力。沒有啟用子代理的專案可略過派送檢查。
 

@@ -1405,6 +1405,17 @@
           "minItems": 0,
           "maxItems": 4096,
           "uniqueItems": true
+        },
+        "operation_only": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "minItems": 1,
+          "maxItems": 128,
+          "uniqueItems": true
         }
       }
     },
