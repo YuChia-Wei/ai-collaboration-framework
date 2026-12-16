@@ -154,11 +154,11 @@ class ProjectInputReportingTests(unittest.TestCase):
         self.assertEqual((self.project / 'AGENTS.md').read_bytes(), reviewed)
         self.assertEqual((self.project / 'README.md').read_bytes(), self.inputs['README.md'])
 
-    def with_knowledge(self, request, authority=None):
+    def with_knowledge(self, request, authority=None, second_authority=None):
         fixture = derivation_fixtures.DerivationDiagnosticsTests()
         package = derivation_fixtures.knowledge()
         package['resources'].append(dict(package['resources'][0], id='rules',
-                                         path='content-package.yaml', kind='rule-catalog', rule_ids=['R1']))
+                                         path='content-package.yaml', kind='rule-catalog', rule_ids=['R1', 'R2']))
         with patch.object(derivation_fixtures, 'knowledge', return_value=package):
             parent = fixture.parent_catalog()
         desired = fixture.desired(parent, ['common'])
@@ -167,6 +167,9 @@ class ProjectInputReportingTests(unittest.TestCase):
                 use_as='normative-rule', required_rule_ids=['R1'], required_for_coverage=True,
                 authorities=[authority], selector=dict(capabilities=['review'], operations=['review'],
                     path_prefixes=['.'], technology_profile=None, file_types=['python'], execution_modes=['local']))]
+            if second_authority:
+                desired['bindings'].append(dict(deepcopy(desired['bindings'][0]), id='team2',
+                    required_rule_ids=['R2'], authorities=[second_authority]))
         output = self.base / 'output'
         output.mkdir()
         with patch.object(catalog, 'execution_sources'):
@@ -350,6 +353,24 @@ class ProjectInputReportingTests(unittest.TestCase):
         config.write_bytes(b'changed')
         with self.assertRaisesRegex(ValueError, 'installed project-input drift'):
             read(self.project, digest, [], resource=('common', 'index'))
+
+    def test_authority_drift_reports_all_selectors_for_the_same_file(self):
+        pin = self.pins(['AGENTS.md'])[0]
+        rows = [dict(pin, selector=name) for name in ('first', 'second')]
+        request = self.with_knowledge(self.request(), *rows)
+        self.apply(request, self.cli(request))
+        digest = sha256((self.project / state.LOCK_PATH).read_bytes()).hexdigest()
+        read = catalog.read_installed_resources
+        with self.assertRaisesRegex(ValueError, 'allowlist'):
+            read(self.project, digest, rows[:1], resource=('common', 'rules'))
+        result = read(self.project, digest, rows, resource=('common', 'rules'))
+        self.assertEqual([row['selector'] for row in result['authorities']], ['first', 'second'])
+        (self.project / 'AGENTS.md').write_bytes(b'revised')
+        for resource in (None, ('common', 'rules')):
+            with self.subTest(resource=resource), self.assertRaisesRegex(
+                    ValueError, 'AGENTS.md.*team.*R1.*team2.*R2'):
+                read(self.project, digest, rows, resource=resource)
+        self.assertEqual(read(self.project, digest, [], resource=('common', 'index'))['bindings'], [])
 
     def test_configuration_used_as_authority_still_protects_independent_reads(self):
         name = '.ai/project/framework.json'

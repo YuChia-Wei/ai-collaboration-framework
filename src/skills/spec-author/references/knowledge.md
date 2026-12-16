@@ -80,8 +80,11 @@ this skill's consumption allowlist, matching operations and this task. Read the
 needed managed copy at `references/knowledge/<package>/<resource.path>` under
 this installed skill's root, using the Resource's package-relative `path`, not
 the index's installed `member`. Verify its raw SHA-256 against the index with
-the same lock, marker and authority checks around the read. Resolve named
-resources through that index. Do not preload all references or fall back to source.
+the same lock, marker and authority checks around the read. For each needed resource
+named by the guidance, check its ID against the operation's allowlist and
+repeat the scoped read with that resource's ID, the same lock pin and all
+authorities for its own bindings. Verify the returned member and digest.
+Do not preload all references or fall back to source.
 
 For selected Problem Frames coverage, use `problem-frames@0.1.0` guidance and
 its method/example as a lens on assumptions and interface evidence. Established

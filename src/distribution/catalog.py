@@ -601,11 +601,12 @@ def read_installed_resources(project_root,expected_lock_sha256,authorities, *, r
     observed = []
     for row in required.values():
         name = row['path']
-        affected = [(b['id'], b['required_rule_ids']) for b in bindings if row in b['authorities']]
         try:
             raw = read_raw(reader, root, name, state.LIMITS['file_bytes'])
             require(digest(raw) == row['sha256'] == pins[name], 'authority mismatch')
         except (ValueError, OSError, KeyError) as exc:
+            affected = [(b['id'], b['required_rule_ids']) for b in bindings
+                        if any(a['path'] == name for a in b['authorities'])]
             raise DistributionError(f'binding authority drift: review {name}, bindings and rules {affected}') from exc
         observed.append({**row,'status':'raw-hash-matched','semantic_applicability':'target-owned'})
     resources=[]

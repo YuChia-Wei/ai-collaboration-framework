@@ -261,6 +261,12 @@ class SkillGuidanceTests(unittest.TestCase):
         catalog.verify_subset_contents(parent.document, parent.inventory, selection, inventory, output)
         for owner in owners:
             target = f'.ai/core/skills/{owner}/references/knowledge/problem-frames/guidance.md'
+            protocol = output[f'.ai/core/skills/{owner}/references/knowledge.md'].decode()
+            self.assertNotIn('resources through that index', protocol)
+            self.assertIn('repeat the scoped read', protocol)
+            for member in ('method.md', 'examples/dispatch-confirmation.md'):
+                self.assertIn(('member:' + member).encode(), output[target])
+                self.assertIn('.ai/core/knowledge/problem-frames/' + member, output)
             self.assertNotIn(target, absent)
             self.assertEqual(output[target], contents[('knowledge', 'problem-frames', 'guidance.md')])
             self.assertEqual(output[f'.agents/skills/{owner}/SKILL.md'], absent[f'.agents/skills/{owner}/SKILL.md'])
