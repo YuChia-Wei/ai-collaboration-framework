@@ -324,6 +324,48 @@ class ProjectInputReportingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'marker/drift'):
             read(self.project, digest, [], resource=('common', 'index'))
 
+    def test_project_authority_drift_is_scoped_but_configuration_remains_global(self):
+        folder = self.project / '.ai/project'
+        folder.mkdir(parents=True)
+        policy = folder / 'team-rules.md'
+        config = folder / 'framework.json'
+        policy.write_bytes(b'team rules')
+        config.write_bytes(b'{}')
+        authority = dict(self.pins(['.ai/project/team-rules.md'])[0], selector='team')
+        request = self.with_knowledge(self.request(self.pins(['.ai/project/framework.json'])), authority)
+        self.apply(request, self.cli(request))
+        digest = sha256((self.project / state.LOCK_PATH).read_bytes()).hexdigest()
+        read = catalog.read_installed_resources
+        self.assertEqual(len(read(self.project, digest, [authority])['resources']), 2)
+        policy.write_bytes(b'revised rules')
+        with self.assertRaisesRegex(ValueError, 'team-rules.md.*team.*R1'):
+            read(self.project, digest, [authority])
+        with self.assertRaisesRegex(ValueError, 'team-rules.md.*team.*R1'):
+            read(self.project, digest, [authority], resource=('common', 'rules'))
+        with self.assertRaisesRegex(ValueError, 'allowlist'):
+            read(self.project, digest, [authority], resource=('common', 'index'))
+        result = read(self.project, digest, [], resource=('common', 'index'))
+        self.assertEqual([row['resource_id'] for row in result['resources']], ['index'])
+        self.assertEqual((result['bindings'], result['authorities']), ([], []))
+        config.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'installed project-input drift'):
+            read(self.project, digest, [], resource=('common', 'index'))
+
+    def test_configuration_used_as_authority_still_protects_independent_reads(self):
+        name = '.ai/project/framework.json'
+        config = self.project / name
+        config.parent.mkdir(parents=True)
+        config.write_bytes(b'{}')
+        authority = dict(self.pins([name])[0], selector='team')
+        request = self.with_knowledge(self.request(self.pins([name])), authority)
+        self.apply(request, self.cli(request))
+        digest = sha256((self.project / state.LOCK_PATH).read_bytes()).hexdigest()
+        config.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'installed project-input drift'):
+            catalog.read_installed_resources(self.project, digest, [], resource=('common', 'index'))
+        with self.assertRaisesRegex(ValueError, 'framework.json.*team.*R1'):
+            catalog.read_installed_resources(self.project, digest, [authority], resource=('common', 'rules'))
+
     def test_policy_advice_is_fresh_and_separate_from_upgrade_admission(self):
         path = self.project / policy.POLICY_PATH
         path.parent.mkdir(parents=True)

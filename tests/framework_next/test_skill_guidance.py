@@ -137,6 +137,25 @@ class SkillGuidanceTests(unittest.TestCase):
                     self.assertEqual(output[root + 'references/testing.md'],
                                      contents[('skill', 'local-change-implementer', 'references/testing.md')])
 
+    def test_knowledge_consumers_request_one_resource_before_reading(self):
+        from test_contracts import source_inventory
+        _, packages, contents = source_inventory()
+        owners = [pid for (kind, pid), package in packages.items()
+                  if kind == 'skill' and package.metadata.get('knowledge_consumption')]
+        self.assertIn('code-reviewer', owners)
+        self.assertIn('slice-implementer', owners)
+        for owner in owners:
+            with self.subTest(owner=owner):
+                guide = contents[('skill', owner, 'references/knowledge.md')].decode()
+                call = ('distribution.catalog.read_installed_resources(project_root, '
+                        'expected_lock_sha256, authorities, resource=(package, resource_id))')
+                self.assertIn(call, guide, owner)
+                before = guide.split(call)[0]
+                self.assertIn('knowledge_consumption', before)
+                self.assertIn('all bindings for that package and resource', before)
+                self.assertNotIn('from all saved bindings', before)
+                self.assertIn('full index', guide)
+
     def test_selected_unselected_other_and_deselected_references_preserve_entries(self):
         parent = guidance_catalog()
         empty = project(parent)

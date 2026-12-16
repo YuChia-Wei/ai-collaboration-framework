@@ -18,7 +18,7 @@ from .git_source import Blob, GitSource
 from .package import load_package, check_references
 from .codex import project_entry_v2 as codex_entry
 from .claude import project_entry_v2 as claude_entry
-from . import installation_state as state
+from . import installation_state as state, project_layout
 
 PARENT_METADATA=('metadata/catalog.json','metadata/catalog-files.json')
 SUBSET_METADATA=(*PARENT_METADATA,'metadata/selection.json','metadata/files.json','metadata/build.json')
@@ -546,6 +546,16 @@ def completion(kind,doc,ident,inputs):
             'installation':'not-performed','behavioral_validation':'not-performed','publication':'not-performed'}
 
 
+# These configuration pins apply to the installation even when a binding
+# references the same bytes. Other authority documents can share their directories.
+_GLOBAL_CONFIGURATION = {
+    f'{base}/{member}'
+    for base in (project_layout.CANONICAL, project_layout.LEGACY)
+    for member in ('framework.json', 'installation.json', 'sub-agent-policy.json',
+                   'sub-agent-registry.json', 'skill-registry.json')
+} | {'.codex/config.toml', '.claude/settings.json', '.claude/settings.local.json'}
+
+
 def read_installed_resources(project_root,expected_lock_sha256,authorities, *, resource=None):
     """Read-only S5 seam; explicit authority allowlist, no applicability evaluator.
 
@@ -577,11 +587,17 @@ def read_installed_resources(project_root,expected_lock_sha256,authorities, *, r
     required = {(a['path'], a['selector']): a for b in bindings for a in b['authorities']}
     require(supplied == required, 'binding authority allowlist mismatch')
     pins = {r['path']: r['sha256'] for r in lock.document['project_inputs']}
+    required_paths = {path for path, selector in required}
     for name, expected in pins.items():
-        if name not in lock.document.get('operation_only', []) and (
-                name not in authority_paths or name.startswith(('.ai/', '.codex/', '.claude/', '.agents/'))):
-            require(digest(read_raw(reader,root,name,state.LIMITS['file_bytes'])) == expected,
-                    'installed project-input drift')
+        if name in required_paths:
+            # Verify against both the binding and the pin below, with rule diagnostics.
+            continue
+        if name in lock.document.get('operation_only', []):
+            continue
+        if name in authority_paths and name not in _GLOBAL_CONFIGURATION:
+            continue
+        require(digest(read_raw(reader,root,name,state.LIMITS['file_bytes'])) == expected,
+                'installed project-input drift')
     observed = []
     for row in required.values():
         name = row['path']
