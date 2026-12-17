@@ -23,9 +23,12 @@ selection is explicit; the ZIP is not an initialized project.
 
 ## Upgrade an existing project
 
-Keep the old package, selection, lock and recovery records. Start from the
-project's selection and review every protected input and removal in the new
-plan. Record the paths and hashes of custom skills and roles separately.
+Keep the old package, selection, lock and recovery records. Retain the
+project's choices. Refresh `catalog.identity`, `catalog.catalog_sha256` and
+`catalog.files_sha256` in a staged selection from this same verified ZIP
+before deriving the new subset. On Linux and macOS, preserve the archive's
+Unix file modes when extracting it. Review protected inputs and removals
+in the new plan. Record the paths and hashes of custom skills and roles separately.
 An empty `preserved_unknown` can miss siblings outside the package scope.
 To remove a component, deselect it and review the resulting plan.
 
@@ -68,9 +71,12 @@ build alone does not establish that these downloads are available.
 
 Verify both downloads against their matching `.sha256` files and manifest
 entries. Keep the notices. On Unix grant the verified executable owner
-execute permission with `chmod u+x`. Run the executable with `--version`.
+execute permission with `chmod u+x`. Before the first launch, verify the
+default .NET bundle cache is private or set `DOTNET_BUNDLE_EXTRACT_BASE_DIR`
+to a private, writable absolute directory. Run the executable with `--version`.
 Check `dotnet --version` in the solution directory for a stable .NET 10 SDK
-of the same architecture. Work on a trusted, restored solution. Back up the
+of the same architecture. Extract Interface also requires the same SDK
+directory in each loaded project. Work on a trusted, restored solution. Back up the
 source, pause concurrent writers and review the plan before applying it.
 
 Rename, Extract Interface and Move Namespace all use preview and apply.

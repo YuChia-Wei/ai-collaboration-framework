@@ -20,8 +20,12 @@ RefactorTool 是另外下載的 C# 重構工具，現在也提供 Linux x64 和 
 ## 搬移一個型別
 
 例如，`Store.Total` 和 `Store.Order` 在同一個檔案，另一個專案透過別名使用 `Total`。
-要把 `Total` 改到 `Pricing.Calculators`，先還原可信任的完整方案，再把下列內容存為
-`move.json`。請換成實際的絕對路徑。只載入類別庫專案會漏掉參照它的應用程式。
+要把 `Total` 改到 `Pricing.Calculators`，請先還原可信任的完整方案並確認編譯無誤。
+載入的專案都須是 SDK 樣式的 C# 專案，每個專案只能有一個評估後的目標框架。
+只載入類別庫專案會漏掉參照它的應用程式。[工具支援範圍](../src/tools/dotnet/refactoring/README.md#support-and-coverage)
+
+把下列內容存為 `move.json`，將路徑換成主機上的實際絕對路徑。
+例如，Linux 可將兩處 `C:/work/Shop` 換成 `/home/me/Shop`，macOS 可換成 `/Users/me/Shop`。
 
 ```json
 {
@@ -56,7 +60,9 @@ if ($LASTEXITCODE -ne 0) { throw '請保留計畫和執行結果，核對每個�
 ```
 
 - 首版限同一專案與組件內、明確命名空間中的單一頂層非泛型型別。支援區塊式與檔案範圍命名空間。
-  遇到 partial、巢狀型別、條件編譯、需改寫產生碼、共用範圍有區域匯入或名稱衝突等情況會拒絕。
+  遇到 partial、巢狀型別、條件編譯、需改寫已標為產生碼的檔案、共用範圍有區域匯入或名稱衝突等情況會拒絕。
+- 來源產生器的檢查涵蓋整個已載入的方案。搬移前後只要有產生器輸出、偵測到產生器執行失敗，
+  或 Analyzer 需要較新的 Roslyn API，就算與選定型別沒有直接關聯，預覽也會拒絕。
 - 工具會檢查參照與多種隱式呼叫，例如 `foreach` 是否改用其他擴充方法。完整型別名稱改變仍可能影響
   其他方案、反射、序列化與設定字串。請另行檢查這些相依處，重新建置並執行應用程式測試。
 - 套用時會重新核對輸入及計畫。若輸入已變動，請重新預覽。Linux 和 macOS 的鎖無法阻止所有程式改檔，
@@ -69,7 +75,9 @@ if ($LASTEXITCODE -ne 0) { throw '請保留計畫和執行結果，核對每個�
 
 1. 保存原 ZIP、引擎、pin、選擇檔、lock 和復原資料。用 `inspect` 檢查現況，若有中斷先用原引擎[復原](recovery.md)。
    另存[自訂技能、角色和索引的路徑與摘要](installation.md#空預覽與自訂檔案基準)。
-2. 從同一份已驗證的新 ZIP 取得 catalog、engine 和 pin，依[既有選擇重新組裝子集](installation.md#既有-managed-安裝的調整)。
+2. 從同一份已驗證的新 ZIP 取得 catalog、engine 和 pin。保留原有的技能、轉接器、知識與綁定選擇，
+   依[選擇檔更新步驟](installation.md#精確更新-saved-selection-的-catalog-pins)更新 `catalog.identity`、
+   `catalog.catalog_sha256` 和 `catalog.files_sha256`，再[重新組裝子集](installation.md#既有-managed-安裝的調整)。
    先看 `plan` 的改寫、移除及 `details.input_scope`，核對原釘選。要移除元件時，取消該項選擇再產生子集與計畫。
 3. 停止受影響的工作階段與其他寫入程序，再套用已審閱的計畫。用 `inspect` 確認
    `managed-bytes-consistent`，比對前後 lock、客製檔案與用戶端入口。保留原始請求及回應供[唯讀核對](installation.md#唯讀核對升級摘要)。

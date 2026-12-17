@@ -43,7 +43,7 @@ knowledge 選 <空清單或明選 engineering-common、dotnet、problem-frames>�
 Docker 或本來源庫 checkout。要執行 record 型 skill 工具時，另依其手冊安裝
 `jsonschema` 等 runtime 相依。`gh` 只用來下載公開 asset，也可從
 [公開 Release 頁面](https://github.com/YuChia-Wei/ai-collaboration-framework/releases)
-手動下載相同檔案。
+手動下載相同檔案。若使用 GitHub CLI，請先用 `gh auth status` 確認可用的登入狀態。
 
 請在同一個 PowerShell 工作階段依序操作，讓後續步驟沿用已驗證的路徑。
 已有相容環境時，將 `$PythonExe` 設為該環境的 Python 絕對路徑，直接檢查版本。
@@ -79,7 +79,7 @@ if ($LASTEXITCODE -ne 0) { throw '請先確認這個 Python 環境有 PyYAML 6.x
 $ReleaseTag = 'v0.25.3'
 $ReleaseRoot = 'C:\aicf\v0253'
 $ReleaseText = gh release view $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework --json tagName,isDraft,isPrerelease
-if ($LASTEXITCODE -ne 0) { throw '所選公開 Release 尚不可用；停止下載與安裝' }
+if ($LASTEXITCODE -ne 0) { throw '查詢失敗，請檢查版本、連線和 GitHub CLI 登入狀態' }
 $Release = $ReleaseText | ConvertFrom-Json
 if ($Release.isDraft -or $Release.isPrerelease -or $Release.tagName -cne $ReleaseTag) { throw '請確認正式版本與標籤' }
 New-Item -ItemType Directory -Path $ReleaseRoot -ErrorAction Stop | Out-Null
@@ -110,6 +110,29 @@ if ((Get-FileHash -Algorithm SHA256 "$PackageRoot\engine-pin.json").Hash -ne $Ma
 `README.md`。外部 manifest 保留 source/tag、archive hash 與 build provenance。
 Local snapshot 的來源 SHA、版本標籤與證據另行核對，不會因本頁範例而成為
 正式 Release；已驗證的本機候選可從其實際 `$PackageRoot` 接續第 2 節。
+
+### 在 Linux 或 macOS 解壓
+
+先在僅自己能存取的實體目錄核對同一版 manifest、ZIP 與校驗檔。確認
+`source.tag`、`source.commit` 和 `archive.name` 對應到所選版本與檔案。
+用 Linux 的 `sha256sum -c <ZIP檔名>.sha256` 或 macOS 的 `shasum -a 256 -c <ZIP檔名>.sha256`
+核對下載，並與 `archive.sha256` 比對。**若不一致就停止。** 下例從該目錄執行，
+假設 `$archive` 已設為核對過的 ZIP 檔名，使用能保留 Unix 權限的 `unzip`。
+
+```sh
+( set -eu
+  : "${archive:?請先指定已驗證的 ZIP 檔名}"
+  mkdir -m 700 package
+  umask 022
+  unzip -q "$archive" -d package
+)
+```
+
+解壓成功後，使用 `sha256sum package/engine-pin.json`（Linux）或
+`shasum -a 256 package/engine-pin.json`（macOS）與 manifest 的 `engine_pin_sha256` 比對，
+通過後才使用引擎。若 `mode-drift` 阻擋組裝，請核對 manifest 中各路徑的 `mode`、
+解壓工具與 `umask`。在新目錄保留原始權限重新解壓，避免遞迴變更所有檔案的權限。
+請在目標平台依[平台與常見問題](#8-平台與常見問題)使用 `posix-permissions` 並重新組裝子集。
 
 ### .NET generation
 
@@ -173,7 +196,9 @@ macOS arm64 成品來自限期 Actions 試用；[#637](https://github.com/YuChia
 在 0.25.3，RefactorTool 是獨立下載項目。Framework ZIP 和 `install-generation.py`
 都不會安裝它。只用重構工具時，可以直接從本節開始。請先確認正式版已公開，
 選擇原生平台並安裝**同架構的穩定版 .NET 10 SDK**。在方案目錄執行 `dotnet --version`，
-確認 `global.json` 等設定實際選到 10.x。只有 Runtime 或只在其他目錄檢查版本仍不足以載入工作區。
+確認 `global.json` 等設定實際選到 10.x。只安裝 Runtime 無法載入工作區。
+若 Extract Interface 回報 `sdk_mismatch`，在方案及每個載入專案的目錄分別執行
+`dotnet --info`，核對選用的 SDK 目錄是否相同。子目錄的 `global.json` 可能選到另一套 10.x SDK。
 
 | 平台 | RID | 0.25.3 執行檔 |
 | --- | --- | --- |
@@ -187,7 +212,10 @@ macOS arm64 成品來自限期 Actions 試用；[#637](https://github.com/YuChia
 請按 `standalone_tools` 的檔名取用，清單格式由 `framework-release-assets/6` 升至 `/7`。
 
 以下使用 PowerShell 7 與 GitHub CLI，在私人工作目錄下載並驗證工具。
-把 `$Rid` 換成上表的值。核對失敗請停止，保留檔案供檢查。
+先用 `gh auth status` 核對登入狀態，把 `$Rid` 換成上表的值。若不使用 CLI，也可從
+[公開 Release](https://github.com/YuChia-Wei/ai-collaboration-framework/releases) 手動下載前述檔案。
+下載目錄和 .NET 解壓快取是兩個位置。範例在首次啟動前將本工作階段的
+`DOTNET_BUNDLE_EXTRACT_BASE_DIR` 指到私人目錄下的新子目錄。核對失敗請停止，保留檔案供檢查。
 
 ```powershell
 $Repo = 'YuChia-Wei/ai-collaboration-framework'
@@ -195,7 +223,7 @@ $Tag = 'v0.25.3'
 $Rid = 'win-x64'
 $Version = $Tag.Substring(1)
 $InfoText = gh release view $Tag --repo $Repo --json tagName,isDraft,isPrerelease
-if ($LASTEXITCODE -ne 0) { throw '找不到指定的正式版' }
+if ($LASTEXITCODE -ne 0) { throw '查詢失敗，請檢查版本、連線和 GitHub CLI 登入狀態' }
 $Info = $InfoText | ConvertFrom-Json -ErrorAction Stop
 if ($Info.isDraft -or $Info.isPrerelease -or $Info.tagName -cne $Tag) { throw '請核對正式版本' }
 $Stem = "RefactorTool-$Version-$Rid"
@@ -223,13 +251,16 @@ if (!$IsWindows) {
   chmod u+x "$Tool"
   if ($LASTEXITCODE -ne 0) { throw '無法設定執行權限' }
 }
+$env:DOTNET_BUNDLE_EXTRACT_BASE_DIR = (New-Item -ItemType Directory -Path "$ToolRoot/cache" -ErrorAction Stop).FullName
 & $Tool --version
 if ($LASTEXITCODE -ne 0) { throw '請檢查平台、執行權限與 .NET 安裝' }
 ```
 
 使用其他 shell 時，在下載目錄核對兩份檔案的大小和雜湊與 manifest 相符。
 Linux 可用 `sha256sum -c <校驗檔>`，macOS 可用 `shasum -a 256 -c <校驗檔>`。
-兩份都通過後再執行 `chmod u+x <執行檔>` 與 `./<執行檔> --version`。
+兩份都通過後再執行 `chmod u+x <執行檔>`。首次啟動前，請確認預設快取只有自己能寫入，
+或在私人目錄中執行 `mkdir -m 700 cache`，成功後用 `export DOTNET_BUNDLE_EXTRACT_BASE_DIR="$(pwd -P)/cache"`
+指定快取。接著執行 `./<執行檔> --version`。
 保留授權檔。啟動時 Roslyn 與 BuildHost 會解至 .NET bundle 快取，請使用私人目錄。
 macOS 原生 CI 涵蓋 Apple Silicon 的啟動與重構，未涵蓋 Intel Mac、公證或瀏覽器下載後的 Gatekeeper 流程。
 請使用實體路徑，例如在 macOS 使用 `/private/tmp` 下的私人目錄，避免經過 `/tmp` 符號連結。
@@ -242,7 +273,7 @@ Linux 和 macOS 的檔案鎖只約束配合鎖定的程式。工具會複查路�
 
 ### 忽略可重新取得的工具檔案
 
-工具包包含多平台執行檔與可重新取得的產物；建議由專案自行加入以下 `.gitignore`
+生成工具包包含多平台執行檔與可重新取得的產物。建議由專案自行加入以下 `.gitignore`
 規則，並以版本控制保存自訂來源、所選 release 與 checksum 的重建說明：
 
 ```gitignore
@@ -251,7 +282,7 @@ Linux 和 macOS 的檔案鎖只約束配合鎖定的程式。工具會複查路�
 ```
 
 安裝器不修改 `.gitignore`。Framework 的 `.ai/framework.lock` 與 `inspect`
-不追蹤此獨立工具；請以 `generation.json` 的 `version`、`source_commit` 核對
+不追蹤這份生成工具安裝。請以 `generation.json` 的 `version`、`source_commit` 核對
 所選成品。新 clone 需依重建說明重新安裝，更新時也要另行執行此步驟。
 
 ## 2. 目錄與工作目錄規則
