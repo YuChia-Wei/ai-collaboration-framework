@@ -1,4 +1,4 @@
-# RefactorTool: workspace, C# Rename and Extract Interface
+# RefactorTool for C# workspaces
 
 RefactorTool is an independent command-line application using public Roslyn
 `MSBuildWorkspace`, `SymbolFinder` and `Renamer` APIs. It loads a specific project
@@ -6,9 +6,9 @@ or solution, produces a reviewable plan, and applies that plan only after
 revalidating the workspace and original contents. It requires no IDE. Its NuGet
 dependencies belong to the tool, never to the target application.
 
-This implements the bounded workspace/Rename slice (#573/#574) and the selected
-Extract Interface subset (#575). Namespace moves, Extract Class and generic
-refactoring providers are outside it.
+The supported operations are Rename (#573/#574), Extract Interface (#575)
+and Move Namespace for one type (#576). Check the selected release before use.
+AICF v0.25.2 does not include Move Namespace.
 
 ## Support and coverage
 
@@ -25,8 +25,8 @@ refactoring providers are outside it.
 | Other languages | Non-C# projects and incomplete loads are refused. Razor, XAML, reflection strings, binary consumers, serialization and database contracts are not tracked. |
 | Restore | Restore the target explicitly first. RefactorTool does not request restore or install packages into the target. MSBuild design-time loading may create/update SDK intermediates under `obj`; preview does not edit authored source. |
 | Execution boundary | Use trusted projects. Evaluating MSBuild imports/targets and loading analyzer assemblies executes target-provided build tooling. |
-| Supported symbols | Editable source classes/interfaces, ordinary methods, properties, fields, parameters and local variables. Constructor/accessor/event/operator/type-parameter renames are not included. |
-| File operations | Rename produces `modify` entries only. Extract Interface produces one `modify` and one `create`; no deleted/moved documents or project-graph changes. |
+| Rename symbols | Editable source classes/interfaces, ordinary methods, properties, fields, parameters and local variables. Constructor/accessor/event/operator/type-parameter renames are not included. |
+| File operations | Rename and Move Namespace produce `modify` entries only. Extract Interface produces one `modify` and one `create`; no deleted/moved documents or project-graph changes. |
 
 Missing metadata, workspace failures, ambiguous selections, collisions and
 uneditable related symbols are refusals. A successfully loaded `Solution` alone
@@ -104,6 +104,58 @@ are not rewritten. A changed file whose decoded text cannot round-trip to its
 exact original bytes, or whose new text cannot use that encoding, is refused.
 Keep the plan until the operation has been reviewed and any
 recovery need has ended; it contains copies of your source code.
+
+## Move Namespace
+
+Use `move-namespace` to change the namespace of one top-level type within
+its project and assembly. Restore the full solution and select it as the
+workspace to include callers in other projects. Provide a destination
+`namespace` and either the declaration ID shown here or the same file and
+position selector used for Rename. Omit `newName` and extraction options.
+
+```json
+{
+  "operation": "move-namespace",
+  "workspace": "C:/work/Example/Example.slnx",
+  "project": "C:/work/Example/Library/Library.csproj",
+  "symbol": "T:Example.Service",
+  "namespace": "Example.Services"
+}
+```
+
+```powershell
+RefactorTool.exe preview --request move.json --plan move-plan.json
+# Review the patch, every affected file and the limits before applying.
+RefactorTool.exe apply --plan move-plan.json
+```
+
+On Linux and macOS use the path to `RefactorTool`. The common
+`refactor-plan/1` plan records the original declaration ID in `symbol` and
+the new one in `relatedSymbols`. Apply rechecks inputs and recomputes the
+operation using the same planner. The changes are confined to existing C#
+documents. File paths, project references, assembly names and project files
+stay unchanged.
+
+| Case | Behavior |
+| --- | --- |
+| Declaration | Select one non-generic class, record, struct, interface or enum directly in a named, top-level namespace. Partial, file-local and nested types, delegates and the global namespace are outside the subset. |
+| Destination | Use a different nonempty dotted namespace with unescaped C# identifiers. A type collision or compilation error blocks preview. |
+| Block or file scope | A sole declaration keeps its namespace style. A shared scope is split into blocks in place so siblings stay in their original namespace and order. Shared scopes with local imports or extern aliases require manual preparation. |
+| References | The tool qualifies bound type references, including static imports, type aliases and qualified uses. It retargets namespace imports when the old namespace disappears and retains imports still needed by peers. A peer such as a base interface may need its original namespace made explicit. |
+| Refusals | Conditional source in loaded documents, required edits in generated or read-only files, linked sources and the generator restrictions under Extract Interface block the move. A qualifier containing comments that would be lost also blocks it. |
+
+The planner uses public Roslyn syntax and semantic models. It checks the
+proposed compilation and compares simple-name bindings, including shorthand
+attributes. It also checks implicit method selection in `foreach`, `await`,
+deconstruction, positional patterns, collection initializers and LINQ queries.
+These checks cover specific language constructs and cannot prove that every
+runtime behavior is unchanged. If a checked binding changes,
+review the reported site and resolve the conflict before trying again.
+Review the diff and run the solution's tests even after a successful preview.
+The type's full name changes. External consumers, reflection, serialized
+type names, strings, documentation and other build configurations need
+separate review. Moving all types in a folder and reorganizing files are
+separate operations outside this command.
 
 ## Extract Interface
 

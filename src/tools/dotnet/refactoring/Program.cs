@@ -108,9 +108,16 @@ internal static class Program
         Data.Require(!string.IsNullOrWhiteSpace(request.Workspace), "invalid_input", "workspace is required.");
         if (preview)
         {
-            Data.Require(request.Operation is "rename" or "extract-interface", "unsupported_operation", "Use rename or extract-interface.");
-            Data.Require(!string.IsNullOrWhiteSpace(request.NewName), "invalid_input", "newName is required.");
+            Data.Require(request.Operation is "rename" or "extract-interface" or "move-namespace", "unsupported_operation", "Use rename, extract-interface or move-namespace.");
             Data.Require(request.File is not null || request.Symbol is not null, "invalid_input", "A file or symbol selector is required.");
+            if (request.Operation == "move-namespace")
+            {
+                Data.Require(!string.IsNullOrWhiteSpace(request.Namespace) && request.NewName.Length == 0 &&
+                    request.OutputFile is null && request.Members.Length == 0 && !request.RenameOverloads,
+                    "invalid_input", "Move Namespace requires a destination namespace and no rename or extraction options.");
+                return request;
+            }
+            Data.Require(!string.IsNullOrWhiteSpace(request.NewName), "invalid_input", "newName is required.");
             if (request.Operation == "extract-interface")
                 Data.Require(request.Namespace is not null && !string.IsNullOrWhiteSpace(request.OutputFile) && request.Members.Length > 0 &&
                     request.Members.All(m => !string.IsNullOrWhiteSpace(m)) && !request.RenameOverloads,
@@ -125,8 +132,12 @@ internal static class Program
     private static async Task<Plan> Preview(Request request)
     {
         await CompileInclusion.Register(request);
-        if (request.Operation != "extract-interface") return await RenamePlanner.Preview(request);
-        return await InterfacePlanner.Preview(request);
+        return request.Operation switch
+        {
+            "move-namespace" => await NamespacePlanner.Preview(request),
+            "extract-interface" => await InterfacePlanner.Preview(request),
+            _ => await RenamePlanner.Preview(request)
+        };
     }
 
     private static async Task<InputLocks> PrepareApply(Plan plan)

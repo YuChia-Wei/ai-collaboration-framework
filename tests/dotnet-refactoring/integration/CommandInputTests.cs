@@ -31,6 +31,9 @@ public sealed class CommandInputTests
     [InlineData("""{"workspace":"a"}""")]
     [InlineData("""{"workspace":"a","operation":"extract-interface","newName":"I","symbol":"T:C","namespace":"","outputFile":"I.cs","members":[]}""")]
     [InlineData("""{"workspace":"a","operation":"extract-interface","newName":"I","symbol":"T:C","namespace":"","outputFile":"I.cs","members":["P:C.P"],"renameOverloads":true}""")]
+    [InlineData("""{"workspace":"a","operation":"move-namespace","symbol":"T:C"}""")]
+    [InlineData("""{"workspace":"a","operation":"move-namespace","namespace":"A","symbol":"T:C","newName":"Z"}""")]
+    [InlineData("""{"workspace":"a","operation":"move-namespace","namespace":"A","symbol":"T:C","outputFile":"C.cs"}""")]
     public void InvalidRequestDoesNotWritePlan(string? content)
     {
         using var directory = new TestDirectory();

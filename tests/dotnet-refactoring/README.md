@@ -41,8 +41,9 @@ Each CI runner checks all three TRX reports for exact counts and zero skips.
 | Write and close failure observations | Three unit cases use injected streams | File integration exercises real directory checks, exclusive create, Windows sharing, Unix path replacement and input drift, hard links and controlled create failures |
 | Apply preflight and plan destination | Native integration calls the real command entry with authored plan inputs, independent hashes and real handles, junctions or symbolic links | SDK cases prove that preview captures unedited inputs, retargeted AdditionalFiles can be captured by a new preview, and recomputation rejects stale or forged plans |
 | Rename and Extract Interface semantics | Real Roslyn workspace and planner with authored source bytes. A compiled analyzer PE drives the real generator checks for compatible generators. | SDK cases prove actual Analyzer and generated document discovery, generated references and declarations, and rejection of a newer SDK Roslyn ABI |
+| Move Namespace | Compiled probes check same-file siblings, cross-project consumers, aliases and preserved behavior. Binding checks exercise silent collisions and extension-method changes. | SDK cases reject stale or altered plans before a write. |
 | Workspace and Compile rules | Direct workspace validation rejects configuration injection before SDK selection. The real MSBuild XML parser and custom policy handle raw rule text. | SDK cases evaluate actual Compile globs and imported roots, preserve stable imports, and resolve SDK extension hooks and origin |
-| Extracted executable | Native artifact integration checks host architecture, inventory and apphost startup | The executable loads BuildHost and previews and applies cross-project Rename and Extract Interface |
+| Extracted executable | Native artifact integration checks host architecture, inventory and apphost startup | The executable loads BuildHost and previews and applies cross-project Rename, Move Namespace and Extract Interface |
 
 `Boundary=Preflight` selects native apply and destination validation without
 an SDK restore or RefactorTool child process. Only the Windows link scenarios

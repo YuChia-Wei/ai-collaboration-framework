@@ -40,6 +40,30 @@ public sealed class ApplyIntegrationTests
         }
     }
 
+    /// <summary>A stale or altered move plan cannot redirect the namespace or overwrite a user edit.</summary>
+    [RefactorSdkTheory]
+    [InlineData(true, "plan_drift")]
+    [InlineData(false, "input_drift")]
+    public async Task NamespaceApplyRevalidatesTheWholePlan(bool tamper, string reason)
+    {
+        using var fixture = new SdkFixture();
+        fixture.Write("A/Service.cs", "namespace Demo; public class Service {}");
+        await fixture.Restore();
+        var request = fixture.Rename with
+        {
+            Operation = "move-namespace",
+            NewName = "",
+            Symbol = "T:Demo.Service",
+            Namespace = "Moved"
+        };
+        (await fixture.Preview(request)).Previewed();
+        if (tamper) Tamper(fixture, "modify");
+        else File.AppendAllText(fixture.Source, " // newer edit");
+        var before = fixture.Snapshot();
+        (await fixture.Apply()).Refused(reason);
+        fixture.AssertSnapshot(before);
+    }
+
     /// <summary>Rejects extraction if the output appears or the create edit is forged after preview.</summary>
     [RefactorSdkTheory]
     [InlineData("output-race", "invalid_output")]

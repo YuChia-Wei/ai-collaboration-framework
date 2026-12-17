@@ -150,7 +150,9 @@ jobs:
           $results = "$env:RUNNER_TEMP/native-artifact-results"
           dotnet test "$env:GITHUB_WORKSPACE/tests/dotnet-refactoring/artifact/RefactorTool.ArtifactIntegrationTests.csproj" -c Release --artifacts-path "$env:RUNNER_TEMP/native-refactor-test-build" --results-directory $results --logger 'trx;LogFileName=refactor-published.trx'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & "$env:GITHUB_WORKSPACE/tests/dotnet-test-support/Assert-ExecutedTests.ps1" -Report "$results/refactor-published.trx" -Expected 3
+          # Historical releases have only the original three published cases.
+          $expected = if (Test-Path -LiteralPath "$env:GITHUB_WORKSPACE/src/tools/dotnet/refactoring/NamespacePlanner.cs") { 4 } else { 3 }
+          & "$env:GITHUB_WORKSPACE/tests/dotnet-test-support/Assert-ExecutedTests.ps1" -Report "$results/refactor-published.trx" -Expected $expected
       - name: Run Windows source generation tests and package smoke
         if: github.event_name == 'pull_request' && inputs.tooling-commit == '' && matrix.rid == 'win-x64'
         shell: pwsh

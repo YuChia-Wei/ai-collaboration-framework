@@ -174,7 +174,7 @@ internal static class InterfacePlanner
     private static bool Identifier(string name) => SyntaxFacts.IsValidIdentifier(name) && !name.StartsWith('@') && SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None;
     private static string Escape(string name) => SyntaxFacts.GetKeywordKind(name) != SyntaxKind.None || SyntaxFacts.GetContextualKeywordKind(name) != SyntaxKind.None ? "@" + name : name;
 
-    private static async Task RequireGeneratorScope(Solution solution)
+    internal static async Task RequireGeneratorScope(Solution solution)
     {
         foreach (var project in solution.Projects)
         {
@@ -183,7 +183,7 @@ internal static class InterfacePlanner
             var supported = typeof(Compilation).Assembly.GetName().Version!;
             foreach (var analyzer in project.AnalyzerReferences)
             {
-                Data.Require(analyzer.FullPath is not null, "unsupported_generated_source", "Extraction requires physical analyzer references for compatibility checks.");
+                Data.Require(analyzer.FullPath is not null, "unsupported_generated_source", "This operation requires physical analyzer references for compatibility checks.");
                 using var stream = File.OpenRead(analyzer.FullPath!);
                 using var pe = new PEReader(stream);
                 Data.Require(pe.HasMetadata, "unsupported_generated_source", "Analyzer metadata is unavailable.");
@@ -198,7 +198,7 @@ internal static class InterfacePlanner
             }
             var compilation = (await project.GetCompilationAsync())!;
             var generated = await project.GetSourceGeneratedDocumentsAsync();
-            Data.Require(!generated.Any(), "unsupported_generated_source", "Extract Interface does not support generated consumer documents.");
+            Data.Require(!generated.Any(), "unsupported_generated_source", "This operation does not support generated consumer documents.");
             var generators = project.AnalyzerReferences.SelectMany(a => a.GetGenerators(LanguageNames.CSharp));
             var run = CSharpGeneratorDriver.Create(generators, project.AnalyzerOptions.AdditionalFiles,
                 (CSharpParseOptions?)project.ParseOptions, project.AnalyzerOptions.AnalyzerConfigOptionsProvider)
@@ -206,7 +206,7 @@ internal static class InterfacePlanner
             var unavailable = run.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error || d.Id is "CS8784" or "CS8785")
                 .Select(d => new { d.Id, Message = d.GetMessage(System.Globalization.CultureInfo.InvariantCulture) }).ToArray();
             Data.Require(unavailable.Length == 0 && run.GeneratedTrees.IsEmpty && run.Results.All(r => r.Exception is null), "unsupported_generated_source",
-                "Extract Interface requires no source-generator output and no observed generator execution failures in either snapshot; Rename retains its separate policy.", unavailable);
+                "This operation requires no source-generator output and no observed generator execution failures in either snapshot; Rename retains its separate policy.", unavailable);
         }
     }
 

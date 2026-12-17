@@ -81,18 +81,8 @@ internal static class RenamePlanner
                 var newText = await updated.GetTextAsync();
                 var textChanges = (await updated.GetTextChangesAsync(original)).ToArray();
                 changedTexts[original.FilePath!] = textChanges;
-                var oldBytes = File.ReadAllBytes(original.FilePath!);
-                var encoding = oldText.Encoding ?? new UTF8Encoding(false, true);
-                var preamble = encoding.GetPreamble();
-                var hasPreamble = preamble.Length > 0 && oldBytes.AsSpan().StartsWith(preamble);
-                var originalPayload = encoding.GetBytes(oldText.ToString());
-                var originalRoundTrip = hasPreamble ? preamble.Concat(originalPayload).ToArray() : originalPayload;
-                Data.Require(oldBytes.SequenceEqual(originalRoundTrip), "lossy_encoding", $"Original source cannot round-trip without changing unrelated bytes: {original.FilePath}");
-                var payload = encoding.GetBytes(newText.ToString());
-                Data.Require(encoding.GetString(payload) == newText.ToString(), "lossy_encoding", $"New source cannot be represented by its original encoding: {original.FilePath}");
-                var newBytes = hasPreamble ? preamble.Concat(payload).ToArray() : payload;
-                if (oldBytes.SequenceEqual(newBytes)) continue;
-                edits.Add(new(original.FilePath!, "modify", Convert.ToBase64String(oldBytes), Convert.ToBase64String(newBytes)));
+                if (Modify(original.FilePath!, oldText, newText) is not { } edit) continue;
+                edits.Add(edit);
                 patch.Append(Patch(Path.GetRelativePath(Path.GetDirectoryName(request.Workspace)!, original.FilePath!), oldText, newText, textChanges));
             }
         }
@@ -134,6 +124,22 @@ internal static class RenamePlanner
                 request.RenameOverloads ? "Ordinary overloads declared by the selected method's containing type and their Roslyn-related source interface/override members are renamed; other overloads on related or base types are not automatically included." : "Only the selected overload and Roslyn-related source interface/override members are renamed."
             }).Distinct().ToArray()
         };
+    }
+
+    internal static FileEdit? Modify(string path, SourceText oldText, SourceText newText)
+    {
+        var oldBytes = File.ReadAllBytes(path);
+        var encoding = oldText.Encoding ?? new UTF8Encoding(false, true);
+        var preamble = encoding.GetPreamble();
+        var hasPreamble = preamble.Length > 0 && oldBytes.AsSpan().StartsWith(preamble);
+        var originalPayload = encoding.GetBytes(oldText.ToString());
+        var originalRoundTrip = hasPreamble ? preamble.Concat(originalPayload).ToArray() : originalPayload;
+        Data.Require(oldBytes.SequenceEqual(originalRoundTrip), "lossy_encoding", $"Original source cannot round-trip without changing unrelated bytes: {path}");
+        var payload = encoding.GetBytes(newText.ToString());
+        Data.Require(encoding.GetString(payload) == newText.ToString(), "lossy_encoding", $"New source cannot be represented by its original encoding: {path}");
+        var newBytes = hasPreamble ? preamble.Concat(payload).ToArray() : payload;
+        if (oldBytes.SequenceEqual(newBytes)) return null;
+        return new(path, "modify", Convert.ToBase64String(oldBytes), Convert.ToBase64String(newBytes));
     }
 
     private static int MapBack(int position, IReadOnlyList<TextChange> changes)
@@ -344,7 +350,7 @@ internal static class RenamePlanner
         }
     }
 
-    private static void RequireEditableDocument(Document document, LoadedWorkspace loaded, string code)
+    internal static void RequireEditableDocument(Document document, LoadedWorkspace loaded, string code)
     {
         if (document is SourceGeneratedDocument)
             throw new RefactorFailure(code, $"Required edit is in source-generator output: {document.FilePath}");

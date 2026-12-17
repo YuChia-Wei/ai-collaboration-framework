@@ -139,7 +139,7 @@ public sealed class PublishedArtifactTests
 
     private static string ExecutableName => OperatingSystem.IsWindows() ? "RefactorTool.exe" : "RefactorTool";
 
-    private static string CopyExecutable(SdkFixture fixture)
+    internal static string CopyExecutable(SdkFixture fixture)
     {
         var executable = fixture.PathFor("published/" + ExecutableName);
         Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
