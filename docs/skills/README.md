@@ -5,8 +5,8 @@
 [自建／客製 skill 管理](../skill-management.md)
 
 下表列出[目前來源](../../src/distribution/manifest.yaml)的 23 個技能。
-若使用 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0)
-或其他已下載成品，請以該版 catalog 與專案安裝 lock 為準。
+使用已下載成品時，請以該版 catalog 與專案安裝 lock 為準。
+從 0.25.1 升級前，可先[比對變更的技能與知識版本](../upgrade-0-25-2.md#元件版本)。
 先依要交付的成果選擇；不必為了使用其中
 一個就跑完整開發流程。明確指定的 skill 若在其契約範圍內，應沿用你的選擇。
 

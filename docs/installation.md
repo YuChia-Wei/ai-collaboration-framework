@@ -10,8 +10,9 @@
 請使用同一封存檔的 catalog、engine 與獨立選定的 pin。RC4 使用舊目錄，
 不能混用本頁指令；其已發布位元組與[舊版說明](installation-rc4.md)維持原樣。
 
-若已安裝 0.25.0，請先看 [0.25.1 升級指引](upgrade-0-25-1.md#升級前與套用時)。
-下方以 0.25.0 為下載範例，線上說明依 `main` 更新。
+從 0.25.1 升級時，請先看 [0.25.2 升級指引](upgrade-0-25-2.md)。
+若已安裝 0.25.0，另請核對 [0.25.1 的變更](upgrade-0-25-1.md#升級前與套用時)。
+下方以 0.25.2 為下載範例，線上說明依 `main` 更新。
 自 v0.20.0 提供的暫時 macOS 安裝路徑見[平台說明](#8-平台與常見問題)。
 請下載對應版本的 ZIP；舊版封存檔不會因本頁更新而取得新行為。
 
@@ -34,7 +35,7 @@ knowledge 選 <空清單或明選 engineering-common、dotnet、problem-frames>�
 
 ## 1. 先取得並驗證已發布封存檔
 
-以下以 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0) ZIP 的 README 為準，請準備 Python 3.11 以上及 PyYAML 6.x。引擎以 `python -I -B` 執行；`-I` 會隔離目前工作目錄、使用者 site 與 `PYTHONPATH`，`-B` 禁止建立 `.pyc`。請先在要使用的 venv 中確認 `import yaml` 可用且主版本為 6。
+請先在 [GitHub Releases](https://github.com/YuChia-Wei/ai-collaboration-framework/releases) 核對版本，並依所選 ZIP 的 README 準備 Python 3.11 以上及 PyYAML 6.x。引擎以 `python -I -B` 執行。`-I` 會隔離目前工作目錄、使用者 site 與 `PYTHONPATH`，`-B` 禁止建立 `.pyc`。請先在要使用的 venv 中確認 `import yaml` 可用且主版本為 6。
 
 下面完整範例使用 PowerShell 7（Windows）、Python 3.13 與短路徑；不需要 .NET SDK、
 Docker 或本來源庫 checkout。要執行 record 型 skill 工具時，另依其手冊安裝
@@ -73,8 +74,8 @@ if ($LASTEXITCODE -ne 0) { throw '請先確認這個 Python 環境有 PyYAML 6.x
 你的選擇；checksum 比對證明位元組一致，不代表 target 或 agent 驗收。
 
 ```powershell
-$ReleaseTag = 'v0.25.0'
-$ReleaseRoot = 'C:\aicf\v0250'
+$ReleaseTag = 'v0.25.2'
+$ReleaseRoot = 'C:\aicf\v0252'
 $ReleaseText = gh release view $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework --json tagName,isDraft,isPrerelease
 if ($LASTEXITCODE -ne 0) { throw '所選公開 Release 尚不可用；停止下載與安裝' }
 $Release = $ReleaseText | ConvertFrom-Json
@@ -113,7 +114,7 @@ Local snapshot 的來源 SHA、版本標籤與證據另行核對，不會因本�
 要將 .NET 規範用於建置檢查，請參考[搭配 ArchPrecept](archprecept.md)。
 可以直接在既有專案選用 Analyzer，無須先安裝下列程式碼生成工具。
 
-v0.25.0 的 Framework ZIP 在 `generation/` 提供 .NET 範本、SnippetTool 與格式化腳本。
+本版 Framework ZIP 在 `generation/` 提供 .NET 範本、SnippetTool 與格式化腳本。
 只安裝協作技能時可直接跳到[目錄規則](#2-目錄與工作目錄規則)。需要 .NET 工具時，可另行安裝至
 既有專案。以下 `$PackageRoot` 是已解壓成品，`$ProjectRoot` 請填入既有專案的
 實體絕對路徑（不可經過 symlink／junction）：
@@ -188,7 +189,7 @@ C# 語意重構工具 `RefactorTool` 採 Windows x64 framework-dependent 單檔�
 
 所有 CLI 路徑都必須使用既有的絕對直接目錄，且 `project`、`engine`、`candidate`、`scratch`、`staging`、`recovery` 彼此不能重疊或互為父子。`scratch` 與 `staging` 唯一可共用同一個目錄。不可將 output/scratch 放回來源工作樹或 catalog 下。
 
-Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路徑上限，並檢查操作時的暫存與復原路徑；這不只適用於 Windows。`.NET` 知識包的最長檔名會讓深層暫存根目錄超出此限制；建議把封存、candidate、scratch、staging 與 recovery 放在短根目錄，例如 `C:\aicf\v0250`，而不是使用很深的使用者暫存資料夾。可從 plan 的 `path_budget` 讀回估算；這是輸入路徑預檢，不是內容相依性錯誤。
+Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路徑上限，並檢查操作時的暫存與復原路徑。`.NET` 知識包的最長檔名會讓深層暫存根目錄超出此限制。建議把封存、candidate、scratch、staging 與 recovery 放在短根目錄，例如 `C:\aicf\v0252`。可從 plan 的 `path_budget` 讀回估算。
 
 各階段責任、根角色與中間布局的計算方式，見[路徑預算與拒絕處理](path-budgets.md)。
 超限診斷指出階段、根角色、實際 UTF-16 計量及下一步；復原仍須保留原 operation

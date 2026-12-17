@@ -5,9 +5,8 @@
 從 0.25.0 升級時，先保留目前選擇和專案規則。**更新受管檔案後，再決定是否調整模型政策與協作入口。**
 即使安裝結果為 `unchanged`，模型選擇仍可能需要檢視。
 
-本頁說明 `main` 為 0.25.1 準備的內容。線上手冊跟隨 `main` 更新。
-請在 [GitHub Releases](https://github.com/YuChia-Wei/ai-collaboration-framework/releases)
-確認目標版本已正式發布，再使用該版 ZIP、校驗檔和外部 manifest。
+本頁說明 [0.25.1 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.1)。
+線上手冊跟隨 `main` 更新。0.25.1 的引擎不支援 [0.25.2 的 `operation_only`](upgrade-0-25-2.md#決定哪些檔案需要持續保護)。
 若手上是 [0.25.0](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0)，
 可查[該版手冊](https://github.com/YuChia-Wei/ai-collaboration-framework/tree/v0.25.0/docs)。
 0.25.0 的引擎沒有下述 `details.sub_agent_policy` 或 `migration-plan`，目錄收據衝突也可能只給通用訊息。
@@ -105,7 +104,7 @@ Given／When／Then 步驟。若只驗證通用整數除法的向上取整，且
 沿用 Catalog 1、Engine 2 與安裝 API 2。相較於 0.25.0，以下元件更新了版本。
 轉接器、技能或知識是否安裝，以專案 lock 和實際入口為準。
 
-| 元件 | 0.25.0 | 0.25.1 目標 |
+| 元件 | 0.25.0 | 0.25.1 |
 | --- | --- | --- |
 | `dotnet` | 0.3.11 | 0.3.13 |
 | `engineering-common` | 0.4.5 | 0.4.6 |

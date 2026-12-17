@@ -4,6 +4,8 @@
 
 本頁以 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0) 說明工程政策與技能交接。既有專案請先核對[升級與選擇檔](installation.md#既有-managed-安裝的調整)，再決定是否調整團隊規則。只要整理 AGENTS.md 時，可直接參考[協作入口維護範例](context-maintenance.md)。
 
+本文保留 0.25.0 的範例版本。使用較新套件時，另請核對 [0.25.1 的技能交接與測試指引](upgrade-0-25-1.md) 和 [0.25.2 的檔案保護與 ArchPrecept 變更](upgrade-0-25-2.md)。
+
 ## 這一版帶來什麼
 
 團隊可以單獨安裝 `engineering-policy@0.1.2`，查看 Git 預設、在提交前檢查完整訊息、逐筆找出缺失的專案和測試入口，或依當次工作區證據判斷可用操作。預設不改任何現有規則、hook 或帳戶設定。

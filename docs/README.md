@@ -2,9 +2,9 @@
 
 AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與協作角色。
 你可以只安裝一項技能，例如審查程式碼，也可以讓多個技能接續完成需求、設計與驗證。
-本頁以 [v0.25.0 正式版](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0)
-為操作範例。線上手冊隨 `main` 更新，可能包含已下載版本尚未提供的功能。
-從 0.25.0 升級前，請先看 [0.25.1 發布說明與升級檢查](upgrade-0-25-1.md)。
+線上手冊隨 `main` 更新。下載前請到 [GitHub Releases](https://github.com/YuChia-Wei/ai-collaboration-framework/releases)
+確認所選版本已公開發布。從 0.25.1 升級時，請先看 [0.25.2 的檔案保護與 ArchPrecept 變更](upgrade-0-25-2.md)。
+從 0.25.0 升級時，另請核對 [0.25.1 的模型政策與搬移收據](upgrade-0-25-1.md)。
 
 ## 從你的任務開始
 
@@ -26,7 +26,7 @@ AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與�
 只試協作技能時，無須安裝 .NET 或複製來源庫。安裝手冊可照著操作，也可把下面的需求交給 Agent。
 
 ```text
-請依 v0.25.0 安裝手冊，在我指定的空專案 <絕對路徑> 試用 project-initialization。
+請先確認 v0.25.2 已正式發布，再依該版安裝手冊，在我指定的空專案 <絕對路徑> 試用 project-initialization。
 使用 Codex 和 Claude 入口。先驗證下載檔、列出預計安裝的內容與實際寫入位置。
 這次只產生計畫，在 apply 之前停止。
 ```
