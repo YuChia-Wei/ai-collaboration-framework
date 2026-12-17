@@ -5,9 +5,14 @@
 訂單明細的數量必須大於零。如果呼叫端可以直接寫入 `line.Quantity = 0`，即使團隊有檢查數量的規範，也可能繞過驗證。
 本章示範如何用 AICF 說明規則、用 ArchPrecept 在建置時找出寫入位置，再用測試確認拒絕修改時會發生什麼事。
 
-以下以 AICF 的 `dotnet@0.3.14` 知識包和 ArchPrecept 0.3.0 為例。兩者分開選用和升級。
+以下以 AICF 原始碼中的 `dotnet@0.3.15` 知識包和 ArchPrecept 0.3.0 為例。兩者分開選用和升級。
 若要讓技能參考 AICF 的 .NET 規範，依[安裝說明](installation.md)選取 `dotnet` 和 `engineering-common`。
 安裝知識包不會修改專案的 NuGet 相依或啟用 Analyzer。
+
+單獨使用 ArchPrecept 時，不必填寫 `provider-selection.template.yaml`。
+要解讀建置訊息，請查閱[診斷對照表](../src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml)中的 `optional_provider`。
+若另行評估 [Engineering Guardrails](../src/knowledge/dotnet/tooling/on-demand-mechanical-validation/README.md)，
+請依 `provider-contract.yaml` 定義的狀態，用這份範本記錄選用決定。
 
 ## 先選要使用的能力
 
@@ -33,8 +38,10 @@
 核對安裝版本、資源、操作、適用範圍、採用依據與權限。舊的選用紀錄不能取代這次核對。
 
 例如，關帳與記帳若代表同一業務事實，應由應用層取一次時間，傳給兩個紀錄。
-`APDDD1029` 可以指出直接讀取系統時鐘的位置。另一處若透過輔助方法取時，
-即使沒有第二筆診斷，兩個時間仍可能不同。沿呼叫路徑檢查直接與間接取時的位置。
+`APDDD1029` 只檢查已辨識為 Entity 或 Aggregate 的型別。一般領域事件在
+`OccurredOn` 自行讀取 `DateTime.UtcNow`，或透過輔助方法間接取時，都可能沒有警告。
+審查 [`AGGREGATE-CLOCK-001`](../src/knowledge/dotnet/architecture/ddd-cqrs/aggregate-standards.md#supplied-time-values)
+時，要沿呼叫路徑確認狀態變更與代表同一事實的事件都使用應用層傳入的同一個時間點。
 
 讓測試時鐘從指定的時間開始，每讀一次就往前走。執行一次關帳，確認業務時鐘只被讀取一次，
 且關帳、記帳時間都等於事先指定的起點。只比對兩欄是否相等，會漏掉兩欄都寫入預設值的錯誤。
@@ -176,6 +183,6 @@ APDDD1003 和 APDDD1025～1032。試著在練習最初開放寫入的 `OrderLine
 改用 `schemaVersion=2`。`applicable` 表示規則適用，`observed` 表示該次編譯有對應的檢查證據。
 仍須逐項查看違規和未評估的成員。未提供 XML 時沒有組件設定摘要，仍可能收到違規診斷。
 
-- [診斷與規範對照](../src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml)列出 APDDD1025～1032 能檢查的修改入口、時鐘與 I/O，以及仍需人工審查的情境。
+- [診斷與規範對照](../src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml)列出 APDDD1001 的 Repository 契約、APDDD1015 的 Use Case 入口，以及 APDDD1025～1032 的修改入口、時鐘與 I/O 檢查。各條目的 `semantic_sources` 可回查規範原文，`limit` 說明仍需人工審查的情境。
 - [CT-005 範例](../src/knowledge/dotnet/testing/domain-contract-examples.md#optional-archprecept-030-consumer)示範五個 Contracts 套件的還原、建置與測試。實際資料庫交易與訊息投遞仍需驗證自己的介接程式。
 - [套件與規則對照](../src/knowledge/dotnet/references/policy-rationale.md#archprecept-030-domain-integration)列出各契約的用途。使用其他版本時，請核對 [ArchPrecept 的版本說明](https://github.com/YuChia-Wei/ArchPrecept/releases)。

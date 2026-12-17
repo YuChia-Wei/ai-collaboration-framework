@@ -25,7 +25,7 @@ profiles:
 components:
 - kind: knowledge
   id: dotnet
-  version: 0.3.14
+  version: 0.3.15
   source: src/knowledge/dotnet
   metadata: content-package.yaml
   members:
@@ -350,7 +350,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.31
+  version: 0.2.32
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -380,7 +380,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
-  version: 0.1.22
+  version: 0.1.23
 - id: engineering-policy
   source: src/skills/engineering-policy
   metadata: skill-package.yaml
@@ -436,7 +436,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/local-change-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.30
+  version: 0.2.31
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -536,7 +536,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/slice-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.30
+  version: 0.2.31
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -552,7 +552,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-architect/skill-package.yaml
   kind: skill
-  version: 0.1.21
+  version: 0.1.22
 - id: software-development-orchestrator
   source: src/skills/software-development-orchestrator
   metadata: skill-package.yaml
@@ -638,7 +638,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.30
+  version: 0.4.31
 - id: ui-ux-designer
   source: src/skills/ui-ux-designer
   metadata: skill-package.yaml
