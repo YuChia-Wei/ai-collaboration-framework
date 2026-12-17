@@ -181,7 +181,10 @@ Linux 與 macOS 核對成功後，使用 `chmod u+x <執行檔>`，再執行 `./
 與 BuildHost 會解至 .NET bundle 快取。macOS 原生 CI 涵蓋 Apple silicon 的
 啟動與重構操作，未涵蓋 Intel Mac 或瀏覽器下載後的 Gatekeeper 流程。
 
-套用 Rename 或 Extract Interface 前請先備份、審閱計畫，並暫停其他寫入程序。
+v0.25.2 尚未提供 Move Namespace。使用支援 `move-namespace` 的版本時，建議載入完整
+方案，讓預覽涵蓋其他專案的 C# 參照。每次只調整一個頂層型別的命名空間，檔案和
+資料夾留在原位。套用 Rename、Extract Interface 或 Move Namespace 前，請先備份、
+審閱計畫，並暫停其他寫入程序。
 Linux 和 macOS 的檔案鎖只約束配合鎖定的程式。工具會複查路徑、檔案身分與內容，
 仍無法保證多檔同時完成。遇到 `partial_failure` 請保留計畫和結果，逐檔比對後再復原。
 支援矩陣、安裝／更新、參數及失敗恢復見

@@ -1,6 +1,6 @@
 # RefactorTool integration tests
 
-Verify Rename and Extract Interface with real Roslyn compilations, command
+Verify Rename, Move Namespace and Extract Interface with real Roslyn compilations, command
 input and apply preflight with local files, and project loading and compile
 inclusion with MSBuild. Native SDK cases require a stable .NET 10 SDK on
 Windows x64, Linux x64 (glibc) or macOS arm64. Link fixtures use PowerShell on

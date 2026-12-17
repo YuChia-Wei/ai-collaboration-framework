@@ -100,7 +100,8 @@ project dependencies for the exact package before adopting a new version.
 | Analyzer | `ArchPrecept.Analyzers.Core [0.3.0]`, automatic checks for official contracts, optional AdditionalFiles for custom roles and overrides | Published build-time diagnostics; SDK load, config and severity are separate checks. No runtime Contracts dependency required. |
 | Rename | No ArchPrecept operation contract | Standalone AICF RefactorTool takes a restored workspace, symbol or position and new name. Preview modifies existing files in a plan. Apply requires the reviewed plan and unchanged inputs. |
 | Extract Interface | No ArchPrecept operation contract | Standalone AICF RefactorTool also requires selected members, interface name, namespace and new file. Expect one modification and one creation in the plan. |
-| Other refactorings | No ArchPrecept operation contract for Extract Method, Extract Class or namespace moves | Unavailable here. Never infer them from Analyzer loading or a successful rename. |
+| Move Namespace | No ArchPrecept operation contract | In AICF builds with `move-namespace`, select one supported top-level C# type and a destination namespace. Preview the declaration and loaded references together. Files stay in place. AICF v0.25.2 lacks this operation. |
+| Other refactorings | No ArchPrecept operation contract for Extract Method, Extract Class or folder-wide moves | Unavailable here. Never infer them from Analyzer loading or a successful rename. |
 | Editor interaction | No Rider or VS Code expansion contract in this package | Leave unavailable. A separate client check must cover import, discovery, expansion at the intended cursor, edits and removal for each supported client/version. |
 
 RefactorTool owns its Roslyn dependencies. Select a published native binary for
