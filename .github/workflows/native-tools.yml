@@ -60,7 +60,7 @@ jobs:
           import json, os, sys
           from pathlib import Path
           sys.path.insert(0, str(Path('.github/scripts').resolve()))
-          from release_common import identity, release_version, git, source_snippet_rids
+          from release_common import identity, release_version, git, source_refactor_rids, source_snippet_rids
           source = identity(Path.cwd(), os.environ['SOURCE_COMMIT'] or None, os.environ['RELEASE_TAG'] or None)
           enabled = bool(git(Path.cwd(), 'ls-tree', source['commit'], '--', '.github/scripts/native_tools.py').strip())
           matrix = [
@@ -73,6 +73,9 @@ jobs:
           elif git(Path.cwd(), 'ls-tree', source['commit'], '--',
                    'src/tools/dotnet/formatting/FormatTool.csproj').strip():
               matrix.append({'os': 'macos-26', 'rid': 'osx-arm64'})
+          refactor = source_refactor_rids(Path.cwd(), source['commit'])
+          for row in matrix:
+              row['refactor'] = row['rid'] in refactor
           with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
               output.write(f"commit={source['commit']}\nversion={release_version(source)}\nenabled={str(enabled).lower()}\n")
               output.write(f"matrix={json.dumps({'include': matrix})}\n")
@@ -133,13 +136,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "$env:GITHUB_WORKSPACE/tests/dotnet-test-support/Assert-ExecutedTests.ps1" -Report "$results/snippet-published.trx" -Expected 1
       - name: Test the RefactorTool executable admitted for standalone delivery
-        if: matrix.rid == 'win-x64'
+        if: matrix.refactor
         shell: pwsh
+        env:
+          NATIVE_RID: ${{ matrix.rid }}
         run: |
           if (!(Test-Path -LiteralPath "$env:GITHUB_WORKSPACE/.github/scripts/release_tool_assets.py")) { exit 0 }
           Set-Location "$env:RUNNER_TEMP/native-sdk"
           $env:AICF_TEST_WORK = "$env:RUNNER_TEMP/native-refactor-fixtures"
-          $env:AICF_REFACTOR_TEST_ARTIFACT = "$env:RUNNER_TEMP/native-output/refactoring/win-x64/RefactorTool.exe"
+          $binary = if ($IsWindows) { 'RefactorTool.exe' } else { 'RefactorTool' }
+          $env:AICF_REFACTOR_TEST_ARTIFACT = "$env:RUNNER_TEMP/native-output/refactoring/$env:NATIVE_RID/$binary"
           $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR = Join-Path $env:RUNNER_TEMP 'native-refactor-cache'
           $results = "$env:RUNNER_TEMP/native-artifact-results"
           dotnet test "$env:GITHUB_WORKSPACE/tests/dotnet-refactoring/artifact/RefactorTool.ArtifactIntegrationTests.csproj" -c Release --artifacts-path "$env:RUNNER_TEMP/native-refactor-test-build" --results-directory $results --logger 'trx;LogFileName=refactor-published.trx'

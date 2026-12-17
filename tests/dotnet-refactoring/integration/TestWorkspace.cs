@@ -47,9 +47,15 @@ internal sealed class TestDirectory : IDisposable
 
     internal async Task Junction(string relative, string target)
     {
-        var pwsh = RefactorTestProfile.RequirePwsh();
         var path = PathFor(relative);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        if (!OperatingSystem.IsWindows())
+        {
+            Directory.CreateSymbolicLink(path, target);
+            junctions.Add(path);
+            return;
+        }
+        var pwsh = RefactorTestProfile.RequirePwsh();
         // This command creates the real OS fixture. Assertions remain in xUnit.
         var result = await RunProcess(pwsh, Root,
             ["-NoProfile", "-Command", "$ErrorActionPreference='Stop'; New-Item -ItemType Junction -Path $env:REFACTOR_TEST_LINK -Target $env:REFACTOR_TEST_TARGET | Out-Null"],

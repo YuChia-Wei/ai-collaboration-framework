@@ -76,7 +76,7 @@ public sealed class CommandInputTests
     }
 
     /// <summary>Rejects a missing or malformed apply plan before writing source.</summary>
-    [WindowsTheory]
+    [RefactorHostTheory]
     [InlineData(null)]
     [InlineData("[null]")]
     [InlineData("""[{"path":"x"}]""")]
@@ -107,6 +107,7 @@ public sealed class CommandInputTests
     [Theory]
     [InlineData("A/Injected.cs")]
     [InlineData("global.json")]
+    [InlineData("A/Injected.cs:plan.json")]
     public void SourceAndSdkConfigurationNamesAreRefusedBeforePreview(string destination)
     {
         using var directory = new TestDirectory();

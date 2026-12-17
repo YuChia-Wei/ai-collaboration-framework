@@ -7,7 +7,7 @@ namespace RefactorTool.IntegrationTests;
 public sealed class EngineBoundaryTests
 {
     /// <summary>Rejects a configuration containing an injected MSBuild property.</summary>
-    [WindowsFact]
+    [RefactorHostFact]
     public void ConfigurationCannotInjectAnMsbuildProperty()
     {
         using var directory = new TestDirectory();

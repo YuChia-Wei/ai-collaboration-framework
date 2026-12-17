@@ -15,11 +15,34 @@ internal static class FileApply
 {
     public const string Recovery = "Stop editing. Preserve this result and plan. Inspect every file against plan before/after bytes; restore modified files from before base64 only after checking for subsequent user edits. A create entry had no original file: remove a created file only after verifying its identity, contents and absence of subsequent user edits; never replace it with an empty before payload. Unknown/partial/not-created states require manual inspection; an output conflict may belong to another writer. Create a new preview before retrying.";
 
-    // Handles are opened and all predictable validation is completed by the
-    // caller. This phase reports observations even when a write or read fails.
+    public static ApplyResult Write(InputLocks locks, Func<FileEdit, Stream>? create = null)
+    {
+        // This is the last refusal boundary. Nothing has been created or written.
+        try
+        {
+            locks.VerifyUnchanged();
+            foreach (var (edit, stream) in locks.Writes) VerifyBeforeWrite(edit, stream);
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            throw new RefactorFailure("apply_preflight_failed", "No source writes began: " + error.Message);
+        }
+        return Write(locks.Writes, locks.Creates, locks.All, create, locks.VerifyUnchanged);
+    }
+
+    private static void VerifyBeforeWrite(FileEdit edit, Stream stream)
+    {
+        if (stream is not FileStream file) return;
+        file.Position = 0;
+        Data.Require(Data.Hash(file) == Data.Hash(Convert.FromBase64String(edit.Before)),
+            "input_drift", $"File content changed before writing: {edit.Path}");
+        Paths.VerifyWriteTarget(file, edit.Path);
+    }
+
+    // This phase reports observations even when a write or read fails.
     public static ApplyResult Write(IReadOnlyList<(FileEdit Edit, Stream Stream)> handles,
         IReadOnlyList<FileEdit>? creates = null, List<(string Path, Stream Stream)>? all = null,
-        Func<FileEdit, Stream>? create = null)
+        Func<FileEdit, Stream>? create = null, Action? verifyUnchanged = null)
     {
         creates ??= [];
         var opened = handles.ToList();
@@ -39,13 +62,24 @@ internal static class FileApply
                     : create(edit);
                 opened.Add((edit, stream));
                 all?.Add((edit.Path, stream));
+                if (stream is FileStream file) Paths.VerifyWriteTarget(file, edit.Path);
             }
+            if (creates.Count > 0) verifyUnchanged?.Invoke();
             foreach (var (edit, stream) in opened)
             {
                 var bytes = Convert.FromBase64String(edit.After);
+                VerifyBeforeWrite(edit, stream);
                 stream.Position = 0; stream.Write(bytes, 0, bytes.Length); stream.SetLength(bytes.Length);
-                if (stream is FileStream file) file.Flush(true); else stream.Flush();
+                if (stream is FileStream file)
+                {
+                    file.Flush(true);
+                    file.Position = 0;
+                    Data.Require(Data.Hash(file) == Data.Hash(bytes), "input_drift", $"File changed after writing: {edit.Path}");
+                    Paths.VerifyWriteTarget(file, edit.Path);
+                }
+                else stream.Flush();
             }
+            verifyUnchanged?.Invoke();
         }
         catch (Exception error) { failure = error.Message; }
         var states = new List<FileState>();
@@ -58,6 +92,7 @@ internal static class FileApply
             {
                 stream.Position = 0;
                 using var content = new MemoryStream(); stream.CopyTo(content);
+                if (stream is FileStream file) Paths.VerifyWriteTarget(file, edit.Path);
                 hash = Data.Hash(content.ToArray());
                 state = hash == Data.Hash(Convert.FromBase64String(edit.After)) ? "applied" : edit.Kind == "create"
                     ? (content.Length == 0 ? "created_empty" : "partial")
@@ -91,7 +126,9 @@ internal static class FileApply
         var uncertain = new HashSet<string>(failures.Select(f => f.Path), Paths.Comparer);
         return result with
         {
-            Status = "partial_failure", Recovery = Recovery, CloseFailures = failures,
+            Status = "partial_failure",
+            Recovery = Recovery,
+            CloseFailures = failures,
             Error = result.Error ?? "Closing one or more input files failed.",
             Files = result.Files.Select(f => uncertain.Contains(f.Path)
                 ? f with { State = "unknown", Hash = null, BeforeCloseState = f.State, BeforeCloseHash = f.Hash } : f).ToArray()

@@ -8,11 +8,33 @@ namespace RefactorTool;
 internal static class Paths
 {
     public static StringComparer Comparer => OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
-    public static bool IsWithin(string path, string directory) => Path.GetRelativePath(directory, path) is var relative &&
-        !Path.IsPathRooted(relative) && relative != ".." && !relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal);
+    public static bool PortableName(string name) =>
+        !name.Any(c => c < ' ' || @"<>:""/\|?*".Contains(c)) && name.TrimEnd(' ', '.') == name &&
+        !System.Text.RegularExpressions.Regex.IsMatch(name.Split('.')[0], @"^(CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9¹²³]|LPT[1-9¹²³])$",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    public static bool IsWithin(string path, string directory, bool includeAliases = false)
+    {
+        // GetRelativePath folds case on macOS, including on case-sensitive volumes.
+        // Require exact spelling for source admission. For excluded plan locations
+        // also reject case and Unicode variants on case-insensitive Mac volumes.
+        var parent = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
+        var candidate = Path.GetFullPath(path);
+        if (includeAliases && OperatingSystem.IsMacOS())
+        {
+            parent = parent.Normalize();
+            candidate = candidate.Normalize();
+        }
+        var comparison = OperatingSystem.IsWindows() || (includeAliases && OperatingSystem.IsMacOS())
+            ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+        var prefix = Path.EndsInDirectorySeparator(parent) ? parent : parent + Path.DirectorySeparatorChar;
+        return candidate.Equals(parent, comparison) || candidate.StartsWith(prefix, comparison);
+    }
+
     public static void RegularFile(string path)
     {
         Data.Require(File.Exists(path), "missing_file", $"Required file is missing: {path}");
+        if (!OperatingSystem.IsWindows()) UnixFile.RequireRegular(path);
         var reparse = FirstReparsePoint(path);
         Data.Require(reparse is null, "linked_path", $"Symbolic/reparse paths are unsupported: {reparse}");
     }
@@ -39,11 +61,33 @@ internal static class Paths
         throw new RefactorFailure("output_exists", $"New file path already exists: {path}");
     }
 
+    public static void VerifyWriteTarget(FileStream stream, string path)
+    {
+        RegularFile(path);
+        if (OperatingSystem.IsWindows())
+        {
+            if (!GetFileInformationByHandle(stream.SafeFileHandle, out var info))
+                throw new IOException($"Cannot identify open file: {path}", new Win32Exception(Marshal.GetLastWin32Error()));
+            Data.Require(info.Links == 1, "unwritable_source", $"Refusing to write a multiply linked file: {path}");
+        }
+        else UnixFile.Verify(stream, path, writing: true);
+    }
+
+    [StructLayout(LayoutKind.Explicit, Size = 52)]
+    private struct ByHandleFileInformation
+    {
+        [FieldOffset(40)] public uint Links;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetFileInformationByHandle(SafeFileHandle handle, out ByHandleFileInformation info);
+
     public static string CanonicalFile(FileStream stream)
     {
         // Resolve the object reached by this open, including junctions and
         // file links. Do not resolve a path separately from the handle hashed
         // and retained by apply.
+        if (!OperatingSystem.IsWindows()) return UnixFile.CanonicalFile(stream);
         var path = new StringBuilder(512);
         const uint volumeNameNt = 2;
         uint flags = 0;

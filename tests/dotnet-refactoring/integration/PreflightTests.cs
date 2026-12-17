@@ -7,7 +7,7 @@ namespace RefactorTool.IntegrationTests;
 public sealed class PreflightTests
 {
     /// <summary>Rejects changed extraction input before recomputing or creating output.</summary>
-    [WindowsFact]
+    [RefactorHostFact]
     public void ExtractionApplyRefusesSourceDriftBeforeRecomputing()
     {
         using var fixture = new PreflightFixture();
@@ -43,7 +43,7 @@ public sealed class PreflightTests
     }
 
     /// <summary>Rejects apply while a captured source or project input is held exclusively.</summary>
-    [WindowsTheory]
+    [RefactorHostTheory]
     [InlineData(false)]
     [InlineData(true)]
     public void ExclusiveSourceOrProjectHandleRefusesBeforeWrites(bool project)
@@ -68,7 +68,7 @@ public sealed class PreflightTests
     }
 
     /// <summary>Rejects a missing canonical additional input without recreating or editing files.</summary>
-    [WindowsJunctionFact]
+    [RefactorLinkFact]
     public void MissingCanonicalAdditionalFileRefusesBeforeWrites()
     {
         using var fixture = new PreflightFixture(additionalFile: true);
@@ -103,7 +103,7 @@ public sealed class PreflightTests
     }
 
     /// <summary>Rejects a plan path through a junction before reading the request.</summary>
-    [WindowsJunctionFact]
+    [RefactorLinkFact]
     public void PlanDestinationJunctionIsRefusedBeforeLoadingTheRequest()
     {
         using var fixture = new PreflightFixture();
@@ -136,7 +136,7 @@ public sealed class PreflightTests
     }
 
     /// <summary>Rejects preflight for a read-only consumer before either planned file changes.</summary>
-    [WindowsFact]
+    [RefactorHostFact]
     public void ReadOnlyConsumerRefusesBeforeAnySourceChange()
     {
         using var directory = new TestDirectory();

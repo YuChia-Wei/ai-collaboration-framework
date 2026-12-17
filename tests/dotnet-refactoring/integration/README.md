@@ -2,8 +2,10 @@
 
 Verify Rename and Extract Interface with real Roslyn compilations, command
 input and apply preflight with local files, and project loading and compile
-inclusion with MSBuild. Windows x64 SDK cases run automatically when SDK
-10 is available as a stable release. Junction cases also need PowerShell on PATH.
+inclusion with MSBuild. Native SDK cases require a stable .NET 10 SDK on
+Windows x64, Linux x64 (glibc) or macOS arm64. Link fixtures use PowerShell on
+Windows and symbolic links or `ln` on Unix. The writer tests check actual
+sharing, save-by-rename, deletion, hard links and changes during flush.
 
 Run from the repository root.
 

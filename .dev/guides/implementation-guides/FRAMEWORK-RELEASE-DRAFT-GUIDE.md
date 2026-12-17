@@ -53,8 +53,11 @@ self-referential archive hash. The tool verifies raw ZIP entries, extracts them
 and checks raw hashes again. No MQ/project selection, `.dev` history, target
 installation, scratch files or credentials are packaged.
 
-Current three-RID Native AOT builds emit `framework-release-assets/6`.
-Earlier two-RID standalone bundles use `/5`; the CoreCLR comparison uses `/4`.
+Current builds with all three native RefactorTool hosts emit
+`framework-release-assets/7`. The selected source declares the RIDs in
+`.github/scripts/refactor-native-runtimes.json`. Earlier standalone builds
+with only Windows RefactorTool use `/6` for three SnippetTool RIDs and `/5`
+for two. The CoreCLR comparison uses `/4`.
 The reusable ZIP `README.md`
 comes from the regular UTF-8 Git blob
 `src/distribution/templates/release-readme.md` at the selected **source commit**,
@@ -178,8 +181,11 @@ Linux x64 and macOS arm64 on their native runners. The selected source and
 build route determine required RIDs. Older sources with two-RID SnippetTool
 delivery retain those two RIDs. A historical source with FormatTool retains
 its original macOS arm64 formatter build. The formatting script is copied
-from source on the current route, and standalone RefactorTool stays Windows
-x64. Assembly checks each native artifact's source, version, runtime,
+from source on the current route. The framework-dependent RefactorTool runs
+its published executable tests on each selected host. Check the `/7`
+manifest for one RefactorTool executable, one notices ZIP and a checksum for
+each asset per RID. Historical sources without the RefactorTool contract keep
+their original Windows-only layout. Assembly checks each native artifact's source, version, runtime,
 inventory and hashes. A native build retry needs a complete set
 from the same workflow run attempt; rerun all build jobs when needed. The existing
 draft writer still accepts only `publish-release.yml` provenance and never
@@ -188,7 +194,7 @@ publishes PR comparison artifacts.
 Read the native SnippetTool checks in the selected build workflow and the
 template acceptance from the assembled delivery ZIP. For the three-RID route,
 verify that the macOS arm64 checks ran on macOS 26 and that the
-`framework-release-assets/6` manifest and bundle inventory bind
+`framework-release-assets/6` or `/7` manifest and bundle inventory bind
 `generation/snippets/osx-arm64/SnippetTool`, its adjacent snippet data, and the
 standalone `SnippetTool-<version>-osx-arm64` with its checksum. This CI evidence has a single macOS/architecture scope. Read back
 actual Release assets separately from CI artifacts. #582 records the earlier

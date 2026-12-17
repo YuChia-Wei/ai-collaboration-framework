@@ -5,44 +5,45 @@ namespace RefactorTool.IntegrationTests;
 
 internal static class RefactorTestProfile
 {
-    internal static bool WindowsX64 =>
-        OperatingSystem.IsWindows() && RuntimeInformation.OSArchitecture == Architecture.X64;
+    internal static bool SupportedHost =>
+        RuntimeInformation.ProcessArchitecture == RuntimeInformation.OSArchitecture &&
+        RuntimeInformation.RuntimeIdentifier is "win-x64" or "linux-x64" or "osx-arm64";
 
-    internal static string? SdkSkip => !WindowsX64 ? WindowsSkip : DotnetTestHost.StableDotNet10SdkSkip;
+    internal static string? SdkSkip => !SupportedHost ? HostSkip : DotnetTestHost.StableDotNet10SdkSkip;
 
     private static readonly Lazy<DotnetTestHost.Command> Pwsh = new(() => DotnetTestHost.DiscoverCommand("pwsh.exe"));
 
-    internal static string? JunctionSkip => Pwsh.Value.Skip(JunctionPrerequisite);
+    internal static string? JunctionSkip => OperatingSystem.IsWindows() ? Pwsh.Value.Skip(JunctionPrerequisite) : null;
     internal static string RequirePwsh() => Pwsh.Value.Require(JunctionPrerequisite);
 
-    internal const string WindowsSkip = "This case exercises a Windows x64 RefactorTool boundary.";
+    internal const string HostSkip = "This case requires native Windows x64, Linux x64 (glibc) or macOS arm64.";
     internal const string JunctionPrerequisite = "Windows junction fixtures require pwsh.exe on PATH.";
 }
 
-internal sealed class WindowsFactAttribute : FactAttribute
+internal sealed class RefactorHostFactAttribute : FactAttribute
 {
-    public WindowsFactAttribute()
+    public RefactorHostFactAttribute()
     {
-        if (!RefactorTestProfile.WindowsX64)
-            Skip = RefactorTestProfile.WindowsSkip;
+        if (!RefactorTestProfile.SupportedHost)
+            Skip = RefactorTestProfile.HostSkip;
     }
 }
 
-internal sealed class WindowsTheoryAttribute : TheoryAttribute
+internal sealed class RefactorHostTheoryAttribute : TheoryAttribute
 {
-    public WindowsTheoryAttribute()
+    public RefactorHostTheoryAttribute()
     {
-        if (!RefactorTestProfile.WindowsX64)
-            Skip = RefactorTestProfile.WindowsSkip;
+        if (!RefactorTestProfile.SupportedHost)
+            Skip = RefactorTestProfile.HostSkip;
     }
 }
 
-internal sealed class WindowsJunctionFactAttribute : FactAttribute
+internal sealed class RefactorLinkFactAttribute : FactAttribute
 {
-    public WindowsJunctionFactAttribute()
+    public RefactorLinkFactAttribute()
     {
-        if (!RefactorTestProfile.WindowsX64)
-            Skip = RefactorTestProfile.WindowsSkip;
+        if (!RefactorTestProfile.SupportedHost)
+            Skip = RefactorTestProfile.HostSkip;
         else
             Skip = RefactorTestProfile.JunctionSkip;
     }

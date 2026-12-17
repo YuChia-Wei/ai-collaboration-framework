@@ -193,9 +193,9 @@ public sealed class RefactorCommandIntegrationTests
             var host = Directory.GetParent(sdkPath)!.Parent!.FullName;
             var local = fixture.PathFor("local-sdk");
             localSdk = $"local-sdk/sdk/{fixture.Version}";
-            await fixture.Junction(localSdk, sdkPath);
+            await StageDirectory(localSdk, sdkPath);
             foreach (var dependency in new[] { "shared", "packs", "sdk-manifests" })
-                await fixture.Junction($"local-sdk/{dependency}", Path.Combine(host, dependency));
+                await StageDirectory($"local-sdk/{dependency}", Path.Combine(host, dependency));
             fixture.Write("global.json", Data.Serialize(new
             {
                 sdk = new { version = fixture.Version, rollForward = "disable", paths = new[] { local, "$host$" } }
@@ -204,6 +204,25 @@ public sealed class RefactorCommandIntegrationTests
             Assert.True(inventory.Split('\n').Count(line => line.StartsWith(fixture.Version + " ", StringComparison.Ordinal)) >= 2, inventory);
             Assert.Equal(fixture.PathFor(localSdk), BasePath(await fixture.Dotnet("--info")), ignoreCase: true);
             await fixture.Restore();
+        }
+
+        async Task StageDirectory(string relative, string source)
+        {
+            if (OperatingSystem.IsWindows())
+            {
+                await fixture.Junction(relative, source);
+                return;
+            }
+            // On Unix the host resolves a symlink to the original SDK. Stage
+            // a second physical tree, including imports checked against its root.
+            var destination = fixture.PathFor(relative);
+            Directory.CreateDirectory(destination);
+            foreach (var file in Directory.EnumerateFiles(source, "*", SearchOption.AllDirectories))
+            {
+                var copy = Path.Combine(destination, Path.GetRelativePath(source, file));
+                Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+                File.Copy(file, copy);
+            }
         }
 
         async Task WhenPreviewingExtractionWithTheLocalSdk() => preview = await fixture.Preview(fixture.Extract);

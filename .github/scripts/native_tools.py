@@ -10,7 +10,8 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
-from release_common import LEGACY_SNIPPET_RIDS, source_snippet_rids
+from release_common import LEGACY_SNIPPET_RIDS, source_refactor_rids, source_snippet_rids
+from release_tool_assets import verify_notices_names
 
 RUNTIMES = {'win-x64': ('Windows', 'AMD64', ('snippets',)),
             'linux-x64': ('Linux', 'x86_64', ('snippets',)),
@@ -62,7 +63,7 @@ def build(repository, output, work, version, commit, rid):
                         '-p:CopyOutputSymbolsToPublishDirectory=false',
                         '-p:Version=' + version, '--artifacts-path', str(work / tool),
                         '-o', str(output / tool / rid)], check=True, env=environment)
-    if rid == 'win-x64':
+    if rid in source_refactor_rids(repository, commit):
         publisher = repository / 'src/tools/dotnet/refactoring/Publish-RefactorTool.ps1'
         environment['DOTNET_BUNDLE_EXTRACT_BASE_DIR'] = str(work / 'refactor-extract')
         subprocess.run(['pwsh', '-NoProfile', '-File', str(publisher), '-Version', version,
@@ -75,7 +76,7 @@ def build(repository, output, work, version, commit, rid):
     (output / 'native-tools.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
 
 
-def collect(root, output, version, commit, refactor_output=None, *, runtimes=LEGACY_SNIPPET_RIDS):
+def collect(root, output, version, commit, refactor_output=None, *, runtimes=LEGACY_SNIPPET_RIDS, refactor_rids=()):
     """Require all native runners' exact source/version and hash every input."""
     # The caller's root may use an OS alias such as macOS /tmp -> /private/tmp.
     # Links inside the artifact boundary remain forbidden.
@@ -84,6 +85,8 @@ def collect(root, output, version, commit, refactor_output=None, *, runtimes=LEG
                'rerun all native jobs and the bundle build together')
     if not root.is_dir():
         raise ValueError(missing)
+    if (bool(refactor_rids) != (refactor_output is not None) or not set(refactor_rids) <= set(runtimes)):
+        raise ValueError('Inconsistent RefactorTool output or runtimes')
     seen = set()
     for directory in sorted(root.iterdir()):
         info = directory.lstat()
@@ -114,7 +117,7 @@ def collect(root, output, version, commit, refactor_output=None, *, runtimes=LEG
         seen.add(rid)
         expected = {'native-tools.json'}
         tools = RUNTIMES[rid][2]
-        if rid == 'win-x64' and refactor_output is not None:
+        if rid in refactor_rids:
             tools += ('refactoring',)
         for row in manifest['files']:
             name = row['path']
@@ -130,13 +133,20 @@ def collect(root, output, version, commit, refactor_output=None, *, runtimes=LEG
             raw = path.read_bytes()
             if len(raw) != row['size'] or hashlib.sha256(raw).hexdigest() != row['sha256']:
                 raise ValueError('Native artifact member hash/type mismatch')
-            target = (refactor_output.joinpath(*parts[2:]) if parts[0] == 'refactoring'
+            target = (refactor_output.joinpath(*parts[1:]) if parts[0] == 'refactoring'
                       else output / name)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw)
         actual = {p.relative_to(directory).as_posix() for p in members}
         if actual != expected:
             raise ValueError('Native artifact inventory mismatch')
+        if rid in refactor_rids:
+            prefix = f'refactoring/{rid}/'
+            files = {name[len(prefix):] for name in actual if name.startswith(prefix)}
+            binary = 'RefactorTool.exe' if rid == 'win-x64' else 'RefactorTool'
+            if binary not in files:
+                raise ValueError(f'Missing RefactorTool executable for {rid}')
+            verify_notices_names(files - {binary})
     if seen != set(runtimes):
         raise ValueError(missing)
 

@@ -7,7 +7,7 @@ namespace RefactorTool.IntegrationTests;
 [CollectionDefinition(Name)]
 public sealed class SdkCollection
 {
-    public const string Name = "Windows SDK integration";
+    public const string Name = "Native SDK integration";
 }
 
 internal sealed class SdkFixture : IDisposable
@@ -103,7 +103,7 @@ internal sealed class SdkFixture : IDisposable
     {
         // SDK-backed commands can block inside Roslyn or MSBuild. A child
         // process gives each command its own deadline and a stoppable writer.
-        var tool = artifact ?? Path.Combine(AppContext.BaseDirectory, "RefactorTool.exe");
+        var tool = artifact ?? Path.Combine(AppContext.BaseDirectory, OperatingSystem.IsWindows() ? "RefactorTool.exe" : "RefactorTool");
         Assert.True(File.Exists(tool), $"Missing RefactorTool executable: {tool}");
         var run = await TestDirectory.RunProcess(tool, workingDirectory ?? Root, args, TimeSpan.FromSeconds(180));
         Assert.Equal("", run.Error);

@@ -24,7 +24,7 @@ public sealed class PublishedArtifactTests
 
         async Task GivenTheExtractedToolAndRestoredProject()
         {
-            executable = fixture.Write("published/RefactorTool.exe", File.ReadAllBytes(Artifact()));
+            executable = CopyExecutable(fixture);
             await fixture.Restore();
             original = fixture.Snapshot();
         }
@@ -64,7 +64,7 @@ public sealed class PublishedArtifactTests
 
         async Task GivenTheStandaloneToolAndSolution()
         {
-            executable = fixture.Write("published/RefactorTool.exe", File.ReadAllBytes(Artifact()));
+            executable = CopyExecutable(fixture);
             await fixture.Restore();
         }
 
@@ -98,7 +98,7 @@ public sealed class PublishedArtifactTests
 
         void GivenThePublishedInventory()
         {
-            Assert.Equal(new[] { "README.md", "RefactorTool.exe", "THIRD-PARTY-NOTICES.txt", "licenses" },
+            Assert.Equal(new[] { "README.md", ExecutableName, "THIRD-PARTY-NOTICES.txt", "licenses" },
                 Directory.GetFileSystemEntries(root).Select(Path.GetFileName).Order(StringComparer.Ordinal));
             Assert.NotEmpty(Directory.EnumerateDirectories(Path.Combine(root, "licenses")));
         }
@@ -119,6 +119,8 @@ public sealed class PublishedArtifactTests
             var libraries = dependencies.RootElement.GetProperty("libraries").EnumerateObject().Select(library => library.Name);
             Assert.Contains(extractedFiles, path => Path.GetFileName(path) == "Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll");
             Assert.DoesNotContain(extractedFiles, path => Path.GetFileName(path).ToLowerInvariant() is
+                "libcoreclr.so" or "libhostfxr.so" or "libhostpolicy.so" or
+                "libcoreclr.dylib" or "libhostfxr.dylib" or "libhostpolicy.dylib" or
                 "coreclr.dll" or "hostfxr.dll" or "hostpolicy.dll" or "system.private.corelib.dll");
             Assert.DoesNotContain(libraries, IsTestDependency);
             Assert.DoesNotContain(extractedFiles, path => IsTestDependency(Path.GetFileName(path)));
@@ -135,9 +137,19 @@ public sealed class PublishedArtifactTests
         name.StartsWith("RefactorTool.ArtifactIntegrationTests", StringComparison.OrdinalIgnoreCase) ||
         name.StartsWith("RefactorTool.UnitTests", StringComparison.OrdinalIgnoreCase);
 
+    private static string ExecutableName => OperatingSystem.IsWindows() ? "RefactorTool.exe" : "RefactorTool";
+
+    private static string CopyExecutable(SdkFixture fixture)
+    {
+        var executable = fixture.PathFor("published/" + ExecutableName);
+        Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
+        File.Copy(Artifact(), executable);
+        return executable;
+    }
+
     private static string Artifact()
     {
-        Assert.True(RefactorTestProfile.WindowsX64, "The selected executable requires Windows x64.");
+        Assert.True(RefactorTestProfile.SupportedHost, RefactorTestProfile.HostSkip);
         return PublishedExecutable.Require(Environment.GetEnvironmentVariable("AICF_REFACTOR_TEST_ARTIFACT"), "RefactorTool", "AICF_REFACTOR_TEST_ARTIFACT");
     }
 }
@@ -146,7 +158,7 @@ internal sealed class RefactorArtifactFactAttribute : FactAttribute
 {
     public RefactorArtifactFactAttribute()
     {
-        if (!RefactorTestProfile.WindowsX64)
-            Skip = RefactorTestProfile.WindowsSkip;
+        if (!RefactorTestProfile.SupportedHost)
+            Skip = RefactorTestProfile.HostSkip;
     }
 }

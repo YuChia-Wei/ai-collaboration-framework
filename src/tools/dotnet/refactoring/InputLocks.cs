@@ -2,6 +2,8 @@ namespace RefactorTool;
 
 internal sealed class InputLocks
 {
+    public const string UnixLimit = "Unix file locks are advisory. Keep the workspace idle. Apply rechecks file identity and content, but cannot exclude concurrent writers, lock directory membership or guarantee atomicity.";
+    private readonly List<(InputFile Input, FileStream Stream)> unchanged = [];
     public List<(string Path, Stream Stream)> All { get; } = [];
     public List<(FileEdit Edit, Stream Stream)> Writes { get; } = [];
     public List<FileEdit> Creates { get; } = [];
@@ -18,19 +20,17 @@ internal sealed class InputLocks
                 if (writing)
                     Data.Require(input.CanonicalPath is null && edit!.Kind == "modify" && (File.GetAttributes(input.Path) & FileAttributes.ReadOnly) == 0,
                         "unwritable_source", $"Cannot modify: {input.Path}");
-                // Unchanged inputs stay locked against ordinary write/delete
-                // access as well; a transient hash check would leave a race.
+                // Keep every handle through observation and close. On Unix,
+                // sharing alone cannot prevent edits or save-by-rename.
                 var stream = OpenInput(input, writing);
                 locks.All.Add((input.Path, stream));
-                using var content = new MemoryStream();
-                stream.CopyTo(content);
-                var bytes = content.ToArray();
-                Data.Require(Data.Hash(bytes) == input.Hash, "input_drift", $"Input changed before writes: {input.Path}");
+                Data.Require(Data.Hash(stream) == input.Hash, "input_drift", $"Input changed before writes: {input.Path}");
                 if (writing)
                 {
-                    Data.Require(bytes.SequenceEqual(Convert.FromBase64String(edit!.Before)), "input_drift", $"File changed before apply: {input.Path}");
+                    Data.Require(input.Hash == Data.Hash(Convert.FromBase64String(edit!.Before)), "input_drift", $"File changed before apply: {input.Path}");
                     locks.Writes.Add((edit, stream));
                 }
+                else locks.unchanged.Add((input, stream));
             }
             foreach (var edit in plan.Edits.Where(e => e.Kind == "create"))
             {
@@ -50,18 +50,39 @@ internal sealed class InputLocks
         }
     }
 
+    public void VerifyUnchanged()
+    {
+        if (OperatingSystem.IsWindows()) return; // Retained FileShare.Read denies ordinary writes and deletes.
+        foreach (var (input, stream) in unchanged)
+        {
+            stream.Position = 0;
+            Data.Require(Data.Hash(stream) == input.Hash, "input_drift", $"Input changed during apply: {input.Path}");
+            VerifyInput(input, stream, writing: false);
+        }
+    }
+
+    private static void VerifyInput(InputFile input, FileStream stream, bool writing)
+    {
+        if (input.CanonicalPath is not null)
+            Data.Require(Paths.Comparer.Equals(input.CanonicalPath, Paths.CanonicalFile(stream)),
+                "input_drift", $"Input resolves to a different file path: {input.Path}");
+        else if (writing) Paths.VerifyWriteTarget(stream, input.Path);
+        else
+        {
+            Paths.RegularFile(input.Path);
+            if (!OperatingSystem.IsWindows()) UnixFile.Verify(stream, input.Path, writing: false);
+        }
+    }
+
     internal static FileStream OpenInput(InputFile input, bool writing = false)
     {
         if (input.CanonicalPath is null) Paths.RegularFile(input.Path);
+        else if (!OperatingSystem.IsWindows()) UnixFile.RequireRegular(input.Path);
         var stream = new FileStream(input.Path, FileMode.Open, writing ? FileAccess.ReadWrite : FileAccess.Read,
             writing ? FileShare.None : FileShare.Read, bufferSize: 1);
         try
         {
-            if (input.CanonicalPath is not null)
-                Data.Require(Paths.Comparer.Equals(input.CanonicalPath, Paths.CanonicalFile(stream)),
-                    "input_drift", $"Input resolves to a different file path: {input.Path}");
-            else
-                Paths.RegularFile(input.Path);
+            VerifyInput(input, stream, writing);
             return stream;
         }
         catch { stream.Dispose(); throw; }

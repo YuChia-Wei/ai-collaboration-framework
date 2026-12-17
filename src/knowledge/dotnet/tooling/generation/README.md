@@ -103,9 +103,11 @@ project dependencies for the exact package before adopting a new version.
 | Other refactorings | No ArchPrecept operation contract for Extract Method, Extract Class or namespace moves | Unavailable here. Never infer them from Analyzer loading or a successful rename. |
 | Editor interaction | No Rider or VS Code expansion contract in this package | Leave unavailable. A separate client check must cover import, discovery, expansion at the intended cursor, edits and removal for each supported client/version. |
 
-RefactorTool's Roslyn dependencies belong to that tool. Its supported host is
-Windows x64 with SDK 10. Neither the generated app nor the templates require
-RefactorTool or an IDE.
+RefactorTool owns its Roslyn dependencies. Select a published native binary for
+Windows x64, Linux x64 (glibc) or macOS arm64 with SDK 10. Check the selected
+release manifest for availability. AICF v0.25.2 only ships the Windows binary.
+Pause concurrent writers before applying a plan, especially on Unix where file
+locks are advisory. Neither the generated app nor the templates require RefactorTool or an IDE.
 
 Install the selected published nupkg in an isolated native template hive, using
 SDK 8 `ArchPrecept.Templates::0.3.0` or SDK 10

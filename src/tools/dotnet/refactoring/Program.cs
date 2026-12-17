@@ -42,22 +42,34 @@ internal static class Program
                 Data.Require(options.Count == 2 && options.ContainsKey("--request") && options.ContainsKey("--plan"), "invalid_arguments", "preview requires --request and --plan.");
                 var destination = Path.GetFullPath(options["--plan"]);
                 Data.Require(Path.GetExtension(destination).Equals(".json", StringComparison.OrdinalIgnoreCase) &&
+                    Paths.PortableName(Path.GetFileName(destination)) &&
                     !Path.GetFileName(destination).Equals("global.json", StringComparison.OrdinalIgnoreCase),
                     "unsafe_plan_path", "Use a JSON plan filename that is not global.json, outside all loaded project directories.");
                 Paths.RegularDirectory(Path.GetDirectoryName(destination)!);
                 Data.Require(!File.Exists(destination), "plan_exists", "Choose a new plan path; existing files are never overwritten.");
                 var plan = await Preview(RequireRequest(Data.Read<Request>(options["--request"]), preview: true));
                 Data.Require(!plan.Inputs.Any(i => Paths.Comparer.Equals(i.Path, destination)) &&
-                    !plan.Projects.Any(p => Paths.IsWithin(destination, Path.GetDirectoryName(p.Path)!)),
+                    !plan.Projects.Any(p => Paths.IsWithin(destination, Path.GetDirectoryName(p.Path)!, includeAliases: true)),
                     "unsafe_plan_path", "Store the plan outside all loaded project directories and existing inputs.");
                 using (var stream = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
                     var bytes = Encoding.UTF8.GetBytes(Data.Serialize(plan));
+                    Paths.VerifyWriteTarget(stream, destination);
                     stream.Write(bytes); stream.Flush(true);
+                    Paths.VerifyWriteTarget(stream, destination);
                 }
-                output.WriteLine(Data.Serialize(new { status = "previewed", plan = destination, symbol = plan.Symbol, relatedSymbols = plan.RelatedSymbols,
-                    files = plan.Edits.Select(e => new { e.Path, e.Kind }), baselineErrors = plan.BaselineErrors, newErrors = plan.NewErrors,
-                    patch = "Unified patch is in the plan's patch field; before/after base64 preserve exact bytes.", limits = plan.Limits }));
+                output.WriteLine(Data.Serialize(new
+                {
+                    status = "previewed",
+                    plan = destination,
+                    symbol = plan.Symbol,
+                    relatedSymbols = plan.RelatedSymbols,
+                    files = plan.Edits.Select(e => new { e.Path, e.Kind }),
+                    baselineErrors = plan.BaselineErrors,
+                    newErrors = plan.NewErrors,
+                    patch = "Unified patch is in the plan's patch field; before/after base64 preserve exact bytes.",
+                    limits = plan.Limits
+                }));
                 return 0;
             }
             Data.Require(args[0] == "apply" && options.Count == 1 && options.ContainsKey("--plan"), "invalid_arguments", "apply requires --plan.");
@@ -77,8 +89,14 @@ internal static class Program
         }
         catch (Exception error)
         {
-            output.WriteLine(Data.Serialize(new { status = "failed", code = error.GetType().Name, message = error.Message,
-                sourceWrites = applyStarted ? "unknown" : "none", recovery = applyStarted ? FileApply.Recovery : null }));
+            output.WriteLine(Data.Serialize(new
+            {
+                status = "failed",
+                code = error.GetType().Name,
+                message = error.Message,
+                sourceWrites = applyStarted ? "unknown" : "none",
+                recovery = applyStarted ? FileApply.Recovery : null
+            }));
             return 2;
         }
     }
@@ -136,7 +154,7 @@ internal static class Program
         ApplyResult? result = null;
         try
         {
-            result = FileApply.Write(locks.Writes, locks.Creates, locks.All);
+            result = FileApply.Write(locks);
         }
         finally
         {

@@ -1,8 +1,10 @@
 # RefactorTool delivery acceptance
 
-Check the actual extracted win-x64 ZIP. The inventory case verifies the
-BuildHost, notices, licenses, and absence of test dependencies. The preview
-smoke starts the extracted executable and loads a real restored project.
+Test the actual standalone executable on its native Windows x64, Linux x64
+(glibc) or macOS arm64 host. Verify the apphost architecture, BuildHost,
+notices, licenses and absence of bundled CoreCLR and test dependencies.
+Run preview and apply for Extract Interface and cross-project Rename on real
+restored workspaces.
 
 Follow the [test overview](../README.md) to publish, extract, and select the
 executable. Run from the repository root.

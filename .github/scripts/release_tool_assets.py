@@ -4,13 +4,16 @@ import stat
 import zipfile
 
 
-def tool_asset_sources(version, macos=False):
+def tool_asset_sources(version, macos=False, *, refactor_rids=('win-x64',)):
+    # Keep the original order for manifests /5 and /6.
     assets = {
         f'SnippetTool-{version}-win-x64.exe': 'generation/snippets/win-x64/SnippetTool.exe',
         f'SnippetTool-{version}-linux-x64': 'generation/snippets/linux-x64/SnippetTool',
-        f'RefactorTool-{version}-win-x64.exe': 'RefactorTool.exe',
-        f'RefactorTool-{version}-win-x64-notices.zip': None,
     }
+    for rid in refactor_rids:
+        suffix = '.exe' if rid == 'win-x64' else ''
+        assets[f'RefactorTool-{version}-{rid}{suffix}'] = f'refactoring/{rid}/RefactorTool{suffix}'
+        assets[f'RefactorTool-{version}-{rid}-notices.zip'] = f'refactoring/{rid}/notices.zip'
     if macos:
         assets[f'SnippetTool-{version}-osx-arm64'] = 'generation/snippets/osx-arm64/SnippetTool'
     return assets

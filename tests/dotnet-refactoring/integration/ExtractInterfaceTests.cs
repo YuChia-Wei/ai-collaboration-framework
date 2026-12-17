@@ -188,7 +188,7 @@ public sealed class ExtractInterfaceTests
     public void InvalidOutputPathIsRefused(string relative) => AssertInvalidOutputPath(relative);
 
     /// <summary>Rejects a Windows alternate data stream as an interface output.</summary>
-    [WindowsFact]
+    [RefactorHostFact]
     public void AlternateDataStreamOutputIsRefused() => AssertInvalidOutputPath("payload.cs:stream.cs");
 
     private void AssertInvalidOutputPath(string relative)
