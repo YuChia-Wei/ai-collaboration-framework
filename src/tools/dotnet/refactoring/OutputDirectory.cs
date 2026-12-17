@@ -30,8 +30,8 @@ internal sealed class OutputDirectory : IDisposable
                 foreach (var name in ancestors)
                 {
                     const uint openExisting = 3, backupSemantics = 0x02000000, openReparsePoint = 0x00200000;
-                    const uint listDirectory = 1, readAttributes = 0x80;
-                    var handle = CreateFile(name, listDirectory | readAttributes, FileShare.Read, IntPtr.Zero, openExisting,
+                    const uint traverse = 0x20, readAttributes = 0x80;
+                    var handle = CreateFile(name, traverse | readAttributes, FileShare.Read, IntPtr.Zero, openExisting,
                         backupSemantics | openReparsePoint, IntPtr.Zero);
                     if (handle.IsInvalid) throw new IOException($"Cannot pin directory: {name}", new Win32Exception(Marshal.GetLastPInvokeError()));
                     result.handles.Add(handle);

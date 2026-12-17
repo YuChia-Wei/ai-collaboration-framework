@@ -23,7 +23,7 @@ public sealed class FileApplyTests
         {
             if (OperatingSystem.IsWindows())
             {
-                Assert.ThrowsAny<IOException>(() => WriteFromEditor(unchanged));
+                AssertWindowsDenied(Record.Exception(() => WriteFromEditor(unchanged)));
                 Assert.Equal("applied", FileApply.Write(locks).Status);
             }
             else
@@ -39,6 +39,15 @@ public sealed class FileApplyTests
         Assert.Equal(OperatingSystem.IsWindows() ? "caller" : "editor", File.ReadAllText(unchanged));
         File.WriteAllText(unchanged, "released");
         Assert.Equal("released", File.ReadAllText(unchanged));
+    }
+
+    private static void AssertWindowsDenied(Exception? failure)
+    {
+        // Windows may refuse replacement via ERROR_ACCESS_DENIED (5)
+        // or ERROR_SHARING_VIOLATION (32), depending on the operation.
+        const int accessDenied = unchecked((int)0x80070005), sharingViolation = unchecked((int)0x80070020);
+        Assert.True(failure is (UnauthorizedAccessException or IOException) && failure.HResult is accessDenied or sharingViolation,
+            failure?.ToString() ?? "Writer was allowed.");
     }
 
     private static void WriteFromEditor(string path)
@@ -64,9 +73,12 @@ public sealed class FileApplyTests
         {
             if (OperatingSystem.IsWindows())
             {
-                if (change == "delete") Assert.ThrowsAny<IOException>(() => File.Delete(source));
-                else if (change == "link") Assert.ThrowsAny<IOException>(() => File.Move(source, saved));
-                else Assert.ThrowsAny<IOException>(() => File.Move(copy, source, overwrite: true));
+                AssertWindowsDenied(Record.Exception(() =>
+                {
+                    if (change == "delete") File.Delete(source);
+                    else if (change == "link") File.Move(source, saved);
+                    else File.Move(copy, source, overwrite: true);
+                }));
                 Assert.Equal("applied", FileApply.Write(locks).Status);
             }
             else
@@ -108,26 +120,29 @@ public sealed class FileApplyTests
         });
         ApplyResult result;
         var target = change switch { "source" => source, "output" => output, _ => consumer };
-        void Compete()
+        // Assert outside the callback so the product's I/O recovery catch
+        // cannot turn a failed test assertion into a partial write report.
+        Exception? saveError = null;
+        void Compete() => saveError = Record.Exception(() =>
         {
-            void Save()
-            {
-                if (change == "consumer") WriteFromEditor(consumer);
-                else File.Move(replacement, target, overwrite: true);
-            }
-            if (OperatingSystem.IsWindows()) Assert.ThrowsAny<IOException>(Save);
-            else Save();
-        }
+            if (change == "consumer") WriteFromEditor(consumer);
+            else File.Move(replacement, target, overwrite: true);
+        });
         try { result = FileApply.Write(locks, edit => new EditorOnFlush(edit.Path, Compete)); }
         finally { Assert.Empty(FileApply.Close(locks.All)); }
 
         if (OperatingSystem.IsWindows())
         {
+            AssertWindowsDenied(saveError);
             Assert.Equal("applied", result.Status);
             Assert.Equal("before", File.ReadAllText(consumer));
+            Assert.Equal("AFTER!", File.ReadAllText(source));
+            Assert.Equal("interface I {}", File.ReadAllText(output));
+            Assert.Equal("editor", File.ReadAllText(replacement));
         }
         else
         {
+            Assert.Null(saveError);
             Assert.Equal("editor", File.ReadAllText(target));
             Assert.Equal("partial_failure", result.Status);
             Assert.NotNull(result.Recovery);
@@ -182,7 +197,7 @@ public sealed class FileApplyTests
         var name = link ? "plan.json" : "created.cs";
         if (OperatingSystem.IsWindows())
         {
-            Assert.ThrowsAny<IOException>(() => Directory.Move(path, old));
+            AssertWindowsDenied(Record.Exception(() => Directory.Move(path, old)));
             using var created = parent.Create(name, privateFile: link);
             Assert.True(File.Exists(Path.Combine(path, name)));
         }
