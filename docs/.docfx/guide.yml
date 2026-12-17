@@ -4,6 +4,8 @@
     href: index.md
   - name: 安裝與選配
     href: installation.md
+  - name: 0.25.3 發布說明與升級檢查
+    href: upgrade-0-25-3.md
   - name: 0.25.2 發布說明與升級檢查
     href: upgrade-0-25-2.md
   - name: 0.25.1 發布說明與升級檢查

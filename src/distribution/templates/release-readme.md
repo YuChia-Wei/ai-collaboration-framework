@@ -23,9 +23,12 @@ selection is explicit; the ZIP is not an initialized project.
 
 ## Upgrade an existing project
 
-Keep the old package, selection, lock and recovery records. Start from the
-project's selection and review every protected input and removal in the new
-plan. Record the paths and hashes of custom skills and roles separately.
+Keep the old package, selection, lock and recovery records. Retain the
+project's choices. Refresh `catalog.identity`, `catalog.catalog_sha256` and
+`catalog.files_sha256` in a staged selection from this same verified ZIP
+before deriving the new subset. On Linux and macOS, preserve the archive's
+Unix file modes when extracting it. Review protected inputs and removals
+in the new plan. Record the paths and hashes of custom skills and roles separately.
 An empty `preserved_unknown` can miss siblings outside the package scope.
 To remove a component, deselect it and review the resulting plan.
 
@@ -51,6 +54,37 @@ For a layout receipt conflict, preserve the original plan, completion receipt,
 guard and lock. Check the diagnostic and migration history. A renamed project
 can have matching receipt hashes and a different root. Do not rewrite or
 discard the evidence to make planning succeed.
+
+## Use the standalone C# refactoring tool
+
+Download RefactorTool separately from the generation tools. For a
+published release with manifest schema `framework-release-assets/7`,
+check `standalone_tools` in its external `release-manifest.json`.
+Choose the pair listed for your platform. A snapshot or comparison
+build alone does not establish that these downloads are available.
+
+| Host | Executable | Notices |
+| --- | --- | --- |
+| Windows x64 | `RefactorTool-${release_version}-win-x64.exe` | `RefactorTool-${release_version}-win-x64-notices.zip` |
+| Linux x64 (glibc) | `RefactorTool-${release_version}-linux-x64` | `RefactorTool-${release_version}-linux-x64-notices.zip` |
+| macOS arm64 | `RefactorTool-${release_version}-osx-arm64` | `RefactorTool-${release_version}-osx-arm64-notices.zip` |
+
+Verify both downloads against their matching `.sha256` files and manifest
+entries. Keep the notices. On Unix grant the verified executable owner
+execute permission with `chmod u+x`. Before the first launch, verify the
+default .NET bundle cache is private or set `DOTNET_BUNDLE_EXTRACT_BASE_DIR`
+to a private, writable absolute directory. Run the executable with `--version`.
+Check `dotnet --version` in the solution directory for a stable .NET 10 SDK
+of the same architecture. Extract Interface also requires the same SDK
+directory in each loaded project. Work on a trusted, restored solution. Back up the
+source, pause concurrent writers and review the plan before applying it.
+
+Rename, Extract Interface and Move Namespace all use preview and apply.
+`move-namespace` changes one supported top-level type and loaded C# references.
+Files stay in place. Review external consumers, reflection and serialization
+separately. On partial failure keep the private plan and check each path
+before recovery. See the [tool guide for this source](https://github.com/YuChia-Wei/ai-collaboration-framework/blob/${source_commit}/src/tools/dotnet/refactoring/README.md)
+for examples, restrictions and recovery.
 
 ## Install .NET generation tools
 
