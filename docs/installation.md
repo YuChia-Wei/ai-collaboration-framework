@@ -10,9 +10,11 @@
 請使用同一封存檔的 catalog、engine 與獨立選定的 pin。RC4 使用舊目錄，
 不能混用本頁指令；其已發布位元組與[舊版說明](installation-rc4.md)維持原樣。
 
-從 0.25.1 升級時，請先看 [0.25.2 升級指引](upgrade-0-25-2.md)。
+從 0.25.2 升級時，請先看 [0.25.3 升級指引](upgrade-0-25-3.md)。
+從 0.25.1 升級時，另請看 [0.25.2 升級指引](upgrade-0-25-2.md)。
 若已安裝 0.25.0，另請核對 [0.25.1 的變更](upgrade-0-25-1.md#升級前與套用時)。
-下方以 0.25.2 為下載範例，線上說明依 `main` 更新。
+下方以 0.25.3 為下載範例，線上說明依 `main` 更新。
+若該版尚未公開，請依 [0.25.2 安裝手冊](https://github.com/YuChia-Wei/ai-collaboration-framework/blob/v0.25.2/docs/installation.md)使用舊版。
 自 v0.20.0 提供的暫時 macOS 安裝路徑見[平台說明](#8-平台與常見問題)。
 請下載對應版本的 ZIP；舊版封存檔不會因本頁更新而取得新行為。
 
@@ -74,8 +76,8 @@ if ($LASTEXITCODE -ne 0) { throw '請先確認這個 Python 環境有 PyYAML 6.x
 你的選擇；checksum 比對證明位元組一致，不代表 target 或 agent 驗收。
 
 ```powershell
-$ReleaseTag = 'v0.25.2'
-$ReleaseRoot = 'C:\aicf\v0252'
+$ReleaseTag = 'v0.25.3'
+$ReleaseRoot = 'C:\aicf\v0253'
 $ReleaseText = gh release view $ReleaseTag --repo YuChia-Wei/ai-collaboration-framework --json tagName,isDraft,isPrerelease
 if ($LASTEXITCODE -ne 0) { throw '所選公開 Release 尚不可用；停止下載與安裝' }
 $Release = $ReleaseText | ConvertFrom-Json
@@ -164,31 +166,81 @@ macOS arm64 成品來自限期 Actions 試用；[#637](https://github.com/YuChia
 | --- | --- | --- | --- | --- |
 | SnippetTool | 支援 | 支援 | 三平台成品有 `osx-arm64` 時可用 | 建置產生的專案需要 .NET 10 SDK |
 | Format-Dotnet.ps1 | 需要 PowerShell 7.3+ | 需要 PowerShell 7.3+ | 需要 PowerShell 7.3+ | 依工作區選擇的 SDK 執行 `dotnet format` |
-| RefactorTool | 支援 | 三平台成品支援 glibc x64 | 三平台成品支援 Apple silicon | 原生 .NET 10 SDK，成品驗收使用 10.0.403 |
+| RefactorTool | 支援 | 三平台成品支援 glibc x64 | 三平台成品支援 Apple silicon | 同架構的穩定版 .NET 10 SDK |
 
-v0.25.2 的 `RefactorTool` 僅提供 Windows x64 版。選擇後續版本時，先確認該版
-`release-manifest.json` 的 `standalone_tools`，下載同版、同平台的單檔執行檔、
-`RefactorTool-<version>-<RID>-notices.zip` 與兩份對應的 `.sha256`。
+### 安裝 RefactorTool
 
-| 系統 | 執行檔 | 核對 SHA-256 |
+在 0.25.3，RefactorTool 是獨立下載項目。Framework ZIP 和 `install-generation.py`
+都不會安裝它。只用重構工具時，可以直接從本節開始。請先確認正式版已公開，
+選擇原生平台並安裝**同架構的穩定版 .NET 10 SDK**。在方案目錄執行 `dotnet --version`，
+確認 `global.json` 等設定實際選到 10.x。只有 Runtime 或只在其他目錄檢查版本仍不足以載入工作區。
+
+| 平台 | RID | 0.25.3 執行檔 |
 | --- | --- | --- |
-| Windows x64 | `RefactorTool-<version>-win-x64.exe` | `Get-FileHash -Algorithm SHA256` |
-| Linux x64 | `RefactorTool-<version>-linux-x64` | `sha256sum -c <檔名>.sha256` |
-| macOS arm64 | `RefactorTool-<version>-osx-arm64` | `shasum -a 256 -c <檔名>.sha256` |
+| Windows x64 | `win-x64` | `RefactorTool-0.25.3-win-x64.exe` |
+| Linux x64（glibc） | `linux-x64` | `RefactorTool-0.25.3-linux-x64` |
+| macOS Apple Silicon | `osx-arm64` | `RefactorTool-0.25.3-osx-arm64` |
 
-Linux 與 macOS 核對成功後，使用 `chmod u+x <執行檔>`，再執行 `./<執行檔> --version`。
-工具使用已安裝的 .NET 10 Runtime，評估專案仍需 .NET 10 SDK。啟動時 Roslyn
-與 BuildHost 會解至 .NET bundle 快取。macOS 原生 CI 涵蓋 Apple silicon 的
-啟動與重構操作，未涵蓋 Intel Mac 或瀏覽器下載後的 Gatekeeper 流程。
+從可信任的同一版 Release 取得 `release-manifest.json`、上述執行檔、對應的
+`RefactorTool-0.25.3-<RID>-notices.zip` 與這兩項的 `.sha256`。Windows 的授權檔名不含 `.exe`。
+`v0.25.2` 只提供 Windows x64，且沒有 Move Namespace。若自動化程式會解析 manifest，
+請按 `standalone_tools` 的檔名取用，清單格式由 `framework-release-assets/6` 升至 `/7`。
 
-v0.25.2 尚未提供 Move Namespace。使用支援 `move-namespace` 的版本時，建議載入完整
-方案，讓預覽涵蓋其他專案的 C# 參照。每次只調整一個頂層型別的命名空間，檔案和
-資料夾留在原位。套用 Rename、Extract Interface 或 Move Namespace 前，請先備份、
-審閱計畫，並暫停其他寫入程序。
+以下使用 PowerShell 7 與 GitHub CLI，在私人工作目錄下載並驗證工具。
+把 `$Rid` 換成上表的值。核對失敗請停止，保留檔案供檢查。
+
+```powershell
+$Repo = 'YuChia-Wei/ai-collaboration-framework'
+$Tag = 'v0.25.3'
+$Rid = 'win-x64'
+$Version = $Tag.Substring(1)
+$InfoText = gh release view $Tag --repo $Repo --json tagName,isDraft,isPrerelease
+if ($LASTEXITCODE -ne 0) { throw '找不到指定的正式版' }
+$Info = $InfoText | ConvertFrom-Json -ErrorAction Stop
+if ($Info.isDraft -or $Info.isPrerelease -or $Info.tagName -cne $Tag) { throw '請核對正式版本' }
+$Stem = "RefactorTool-$Version-$Rid"
+$Binary = if ($Rid -eq 'win-x64') { "$Stem.exe" } else { $Stem }
+$Notices = "$Stem-notices.zip"
+$ToolRoot = (New-Item -ItemType Directory -Path "./$Stem-download" -ErrorAction Stop).FullName
+gh release download $Tag --repo $Repo --dir $ToolRoot --pattern release-manifest.json `
+  --pattern $Binary --pattern "$Binary.sha256" --pattern $Notices --pattern "$Notices.sha256"
+if ($LASTEXITCODE -ne 0) { throw '下載失敗' }
+$Index = Get-Content -LiteralPath "$ToolRoot/release-manifest.json" -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
+if ($Index.source.tag -cne $Tag -or $Index.version -cne $Version -or
+    $Index.schema -cne 'framework-release-assets/7') { throw '請核對 manifest 與版本' }
+foreach ($Name in $Binary, $Notices) {
+  $Entry = @($Index.standalone_tools | Where-Object { $_.name -ceq $Name })
+  $File = Get-Item -LiteralPath (Join-Path $ToolRoot $Name) -ErrorAction Stop
+  $Sum = (Get-Content -LiteralPath "$ToolRoot/$Name.sha256" -Raw -ErrorAction Stop).Trim() -split '\s+', 2
+  if ($Entry.Count -ne 1 -or $File.Length -ne $Entry[0].size -or $Sum[1] -cne $Name -or
+      $Sum[0] -notmatch '^[a-fA-F0-9]{64}$' -or $Sum[0] -ne $Entry[0].sha256 -or
+      (Get-FileHash -LiteralPath $File.FullName -Algorithm SHA256 -ErrorAction Stop).Hash -ne $Sum[0]) {
+    throw "驗證失敗 $Name"
+  }
+}
+$Tool = Join-Path $ToolRoot $Binary
+if (!$IsWindows) {
+  chmod u+x "$Tool"
+  if ($LASTEXITCODE -ne 0) { throw '無法設定執行權限' }
+}
+& $Tool --version
+if ($LASTEXITCODE -ne 0) { throw '請檢查平台、執行權限與 .NET 安裝' }
+```
+
+使用其他 shell 時，在下載目錄核對兩份檔案的大小和雜湊與 manifest 相符。
+Linux 可用 `sha256sum -c <校驗檔>`，macOS 可用 `shasum -a 256 -c <校驗檔>`。
+兩份都通過後再執行 `chmod u+x <執行檔>` 與 `./<執行檔> --version`。
+保留授權檔。啟動時 Roslyn 與 BuildHost 會解至 .NET bundle 快取，請使用私人目錄。
+macOS 原生 CI 涵蓋 Apple Silicon 的啟動與重構，未涵蓋 Intel Mac、公證或瀏覽器下載後的 Gatekeeper 流程。
+請使用實體路徑，例如在 macOS 使用 `/private/tmp` 下的私人目錄，避免經過 `/tmp` 符號連結。
+
+[搬移一個型別](upgrade-0-25-3.md#搬移一個型別)示範如何用 `$Tool` 調整命名空間。
+套用 Rename、Extract Interface 或 Move Namespace 前，請備份、審閱計畫，並暫停其他寫入程序。
 Linux 和 macOS 的檔案鎖只約束配合鎖定的程式。工具會複查路徑、檔案身分與內容，
 仍無法保證多檔同時完成。遇到 `partial_failure` 請保留計畫和結果，逐檔比對後再復原。
-支援矩陣、安裝／更新、參數及失敗恢復見
-[RefactorTool 使用說明](../src/tools/dotnet/refactoring/README.md)。
+其他參數及復原細節見 [RefactorTool 使用說明](../src/tools/dotnet/refactoring/README.md)。
+
+### 忽略可重新取得的工具檔案
 
 工具包包含多平台執行檔與可重新取得的產物；建議由專案自行加入以下 `.gitignore`
 規則，並以版本控制保存自訂來源、所選 release 與 checksum 的重建說明：
@@ -206,7 +258,7 @@ Linux 和 macOS 的檔案鎖只約束配合鎖定的程式。工具會複查路�
 
 所有 CLI 路徑都必須使用既有的絕對直接目錄，且 `project`、`engine`、`candidate`、`scratch`、`staging`、`recovery` 彼此不能重疊或互為父子。`scratch` 與 `staging` 唯一可共用同一個目錄。不可將 output/scratch 放回來源工作樹或 catalog 下。
 
-Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路徑上限，並檢查操作時的暫存與復原路徑。`.NET` 知識包的最長檔名會讓深層暫存根目錄超出此限制。建議把封存、candidate、scratch、staging 與 recovery 放在短根目錄，例如 `C:\aicf\v0252`。可從 plan 的 `path_budget` 讀回估算。
+Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路徑上限，並檢查操作時的暫存與復原路徑。`.NET` 知識包的最長檔名會讓深層暫存根目錄超出此限制。建議把封存、candidate、scratch、staging 與 recovery 放在短根目錄，例如 `C:\aicf\v0253`。可從 plan 的 `path_budget` 讀回估算。
 
 各階段責任、根角色與中間布局的計算方式，見[路徑預算與拒絕處理](path-budgets.md)。
 超限診斷指出階段、根角色、實際 UTF-16 計量及下一步；復原仍須保留原 operation

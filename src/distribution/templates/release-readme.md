@@ -52,6 +52,34 @@ guard and lock. Check the diagnostic and migration history. A renamed project
 can have matching receipt hashes and a different root. Do not rewrite or
 discard the evidence to make planning succeed.
 
+## Use the standalone C# refactoring tool
+
+Download RefactorTool separately from the generation tools. For a
+published release with manifest schema `framework-release-assets/7`,
+check `standalone_tools` in its external `release-manifest.json`.
+Choose the pair listed for your platform. A snapshot or comparison
+build alone does not establish that these downloads are available.
+
+| Host | Executable | Notices |
+| --- | --- | --- |
+| Windows x64 | `RefactorTool-${release_version}-win-x64.exe` | `RefactorTool-${release_version}-win-x64-notices.zip` |
+| Linux x64 (glibc) | `RefactorTool-${release_version}-linux-x64` | `RefactorTool-${release_version}-linux-x64-notices.zip` |
+| macOS arm64 | `RefactorTool-${release_version}-osx-arm64` | `RefactorTool-${release_version}-osx-arm64-notices.zip` |
+
+Verify both downloads against their matching `.sha256` files and manifest
+entries. Keep the notices. On Unix grant the verified executable owner
+execute permission with `chmod u+x`. Run the executable with `--version`.
+Check `dotnet --version` in the solution directory for a stable .NET 10 SDK
+of the same architecture. Work on a trusted, restored solution. Back up the
+source, pause concurrent writers and review the plan before applying it.
+
+Rename, Extract Interface and Move Namespace all use preview and apply.
+`move-namespace` changes one supported top-level type and loaded C# references.
+Files stay in place. Review external consumers, reflection and serialization
+separately. On partial failure keep the private plan and check each path
+before recovery. See the [tool guide for this source](https://github.com/YuChia-Wei/ai-collaboration-framework/blob/${source_commit}/src/tools/dotnet/refactoring/README.md)
+for examples, restrictions and recovery.
+
 ## Install .NET generation tools
 
 Run `python generation/install-generation.py --project <project-root>`.

@@ -6,7 +6,8 @@
 例如，團隊可以在驗收後繼續編輯協作指引的譯本，同時要求技能讀取規則前核對英文原文。
 未選用 .NET 的專案也能使用這項變更。已使用 ArchPrecept 的專案另請檢查下方的建置診斷。
 
-線上手冊隨 `main` 更新。請先[下載並驗證已公開的成品](installation.md#1-先取得並驗證已發布封存檔)。
+線上手冊隨 `main` 更新。要取得 0.25.2，請按[該版下載與驗證步驟](https://github.com/YuChia-Wei/ai-collaboration-framework/blob/v0.25.2/docs/installation.md#1-先取得並驗證已發布封存檔)操作。
+0.25.2 僅提供 Windows x64 的 RefactorTool。跨平台支援與 Move Namespace 請見 [0.25.3 升級指引](upgrade-0-25-3.md)。
 從 0.25.0 升級時，另請查看 [0.25.1 的模型政策與搬移收據說明](upgrade-0-25-1.md)。
 
 ## 決定哪些檔案需要持續保護
