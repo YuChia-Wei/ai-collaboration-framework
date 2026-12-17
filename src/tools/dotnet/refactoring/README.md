@@ -83,6 +83,9 @@ RefactorTool.exe preview --request request.json --plan rename-plan.json
 
 The plan path must be a new `.json` file outside every loaded project directory,
 with an existing parent directory and no symbolic/reparse path components.
+Use a regular JSON request file. Unix named pipes and device files are refused.
+Plans contain source bytes, so choose a private directory. On Unix the tool
+requests owner-only access (0600) for a new plan.
 The reserved SDK configuration filename `global.json` is rejected. For a
 single-project workspace, select a plan directory outside that project's root.
 These restrictions keep preview output from becoming a source/configuration
@@ -221,8 +224,12 @@ restore only the affected files from their `before` bytes after checking for
 subsequent user changes. Inspect `partial`/`unknown` files manually. Always create
 a new preview before retrying.
 
-For extraction, all new outputs are opened with exclusive `CreateNew` before
-any existing file is modified. A competing creator is never overwritten.
+For extraction, the tool creates each new output exclusively before modifying
+existing files. Plan and source creation use the verified parent directory.
+Unix opens each directory component without following symlinks and uses
+`openat` relative to the directory handle. Windows keeps directory handles
+open against rename or replacement during creation. A competing creator is
+never overwritten.
 Opening a new file is itself a write: failure can leave a `created_empty` file,
 while an output not attempted is `not_created`. A failed create reports `unknown`
 because the path may belong to another writer. Successful and partial new-file

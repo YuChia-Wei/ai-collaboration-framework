@@ -252,6 +252,11 @@ def verify_standalone_tools(directory, manifest, payload):
             require(raw.startswith(magic), "standalone executable format")
             if source.startswith("generation/"):
                 require(source in payload and raw == payload[source], "standalone SnippetTool differs from bundled bytes")
+            elif schema == REFACTOR_SCHEMA and name.endswith("-win-x64.exe"):
+                # DOS e_lfanew points to PE signature and IMAGE_FILE_MACHINE_AMD64.
+                offset = int.from_bytes(raw[60:64], "little")
+                require(offset >= 64 and raw[offset:offset + 6] == b"PE\0\0\x64\x86",
+                        "standalone Windows x64 architecture")
             elif name.endswith("-linux-x64"):
                 require(raw[4:6] == b"\x02\x01" and raw[18:20] == b"\x3e\x00", "standalone Linux x64 architecture")
 

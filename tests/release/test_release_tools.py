@@ -40,6 +40,7 @@ ADAPTERS = [{"id": name, "version": "0.1.0", "members": ["entry.md.template"], "
 ROOT = SCRIPTS.parents[1]
 CURRENT_ENGINE = common.engine_files(lambda name: (ROOT / name).read_bytes())
 ENGINE_BYTES = {name: (ROOT / name).read_bytes() for name in CURRENT_ENGINE}
+PE_HEADER = b'MZ' + bytes(58) + (64).to_bytes(4, 'little') + b'PE\0\0'
 ARM64_MACHO = b'\xcf\xfa\xed\xfe\x0c\x00\x00\x01'
 
 
@@ -161,7 +162,8 @@ def fixture(directory, *, schema=common.SCHEMA, readme_override=None, catalog_so
                 asset = refactor_notices({"README.md": b"help", "THIRD-PARTY-NOTICES.txt": b"notices",
                                           "licenses/package/LICENSE.txt": b"license"})
             elif source_path.startswith("refactoring/"):
-                asset = {"win-x64": b"MZ refactor", "osx-arm64": ARM64_MACHO + b"refactor",
+                windows = PE_HEADER + b"\x64\x86" if schema == common.REFACTOR_SCHEMA else b"MZ refactor"
+                asset = {"win-x64": windows, "osx-arm64": ARM64_MACHO + b"refactor",
                          "linux-x64": b"\x7fELF\x02\x01" + bytes(12) + b"\x3e\x00"}[source_path.split("/")[1]]
             else:
                 asset = payload[source_path][0]
@@ -309,7 +311,8 @@ class ReleaseContracts(unittest.TestCase):
             common.verify_bundle(self.directory)
 
     def test_wrong_refactor_host_is_rejected_even_with_matching_checksum(self):
-        for rid, raw in [('osx-arm64', b'MZ refactor'), ('linux-x64', b'\x7fELF\x02\x01' + bytes(12) + b'\xb7\x00')]:
+        for rid, raw in [('win-x64.exe', PE_HEADER + b'\x64\xaa'), ('win-x64.exe', b'MZ'),
+                         ('osx-arm64', b'MZ refactor'), ('linux-x64', b'\x7fELF\x02\x01' + bytes(12) + b'\xb7\x00')]:
             with self.subTest(rid=rid):
                 manifest = fixture(self.directory, schema=common.REFACTOR_SCHEMA, generation_mode='native-aot')
                 name = f'RefactorTool-0.19.0-rc.3-{rid}'
@@ -318,7 +321,7 @@ class ReleaseContracts(unittest.TestCase):
                 (self.directory / name).write_bytes(raw)
                 (self.directory / (name + '.sha256')).write_bytes(f"{row['sha256']}  {name}\n".encode())
                 (self.directory / 'release-manifest.json').write_bytes(common.encoded(manifest))
-                with self.assertRaisesRegex(ValueError, 'standalone (executable format|Linux x64 architecture)'):
+                with self.assertRaisesRegex(ValueError, 'standalone (executable format|Linux x64 architecture|Windows x64 architecture)'):
                     common.verify_bundle(self.directory)
 
     def test_macos_bundle_requires_executable_mode_and_complete_catalog(self):

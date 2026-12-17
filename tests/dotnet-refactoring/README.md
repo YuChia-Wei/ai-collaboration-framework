@@ -10,7 +10,7 @@ dotnet test tests/dotnet-refactoring/integration/RefactorTool.IntegrationTests.c
 
 SDK-backed preview and apply run on Windows x64, Linux x64 (glibc) and
 macOS arm64 when a stable .NET 10 SDK is discoverable. Windows link cases
-require `pwsh.exe`. Unix fixtures use symbolic links and `ln` for hard links.
+require `pwsh.exe`. Unix fixtures use symbolic links, `ln` for hard links and `mkfifo` for a request without a writer.
 The duplicate-SDK case stages a second physical SDK tree on Unix because the
 host resolves a symlink back to its original SDK. Allow space for that copy.
 The SDK fixture uses local SDK reference packs and an
@@ -115,4 +115,4 @@ preview plan where applicable.
 | 62 Malformed source encoding | `EngineBoundaryTests.MalformedSourceEncodingIsRefusedWithoutWrites` |
 | 63 Alias and generic nameof syntax | `RenameTests.AliasAndGenericNameofPreserveSyntax` |
 | 64 Unsafe source, project-local and SDK configuration plan paths | `CommandInputTests.SourceAndSdkConfigurationNamesAreRefusedBeforePreview` and `ApplyIntegrationTests.PreviewPlanCannotEnterLoadedProjectDirectory` |
-| I/O runner | `FileApplyTests` covers partial and unknown states, all close attempts and prior observations, unchanged-input sharing, exclusive create race, empty and unattempted outputs, and recovery for a partial new file. |
+| I/O runner | `FileApplyTests` covers partial and unknown states, all close attempts and prior observations, unchanged-input drift, parent replacement, exclusive creation and permissions, empty and unattempted outputs, and recovery for a partial new file. |

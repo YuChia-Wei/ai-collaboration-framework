@@ -51,11 +51,13 @@ internal static class Program
                 Data.Require(!plan.Inputs.Any(i => Paths.Comparer.Equals(i.Path, destination)) &&
                     !plan.Projects.Any(p => Paths.IsWithin(destination, Path.GetDirectoryName(p.Path)!, includeAliases: true)),
                     "unsafe_plan_path", "Store the plan outside all loaded project directories and existing inputs.");
-                using (var stream = new FileStream(destination, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                using (var stream = OutputDirectory.CreateNew(destination, privateFile: true))
                 {
                     var bytes = Encoding.UTF8.GetBytes(Data.Serialize(plan));
                     Paths.VerifyWriteTarget(stream, destination);
                     stream.Write(bytes); stream.Flush(true);
+                    stream.Position = 0;
+                    Data.Require(Data.Hash(stream) == Data.Hash(bytes), "plan_drift", $"Plan changed while writing: {destination}");
                     Paths.VerifyWriteTarget(stream, destination);
                 }
                 output.WriteLine(Data.Serialize(new

@@ -168,6 +168,62 @@ public sealed class FileApplyTests
         Assert.Equal("before", File.ReadAllText(source));
     }
 
+    /// <summary>Replacing the checked parent cannot redirect a new plan or source through another directory.</summary>
+    [RefactorHostTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void CreateStaysBoundToTheCheckedDirectory(bool link)
+    {
+        using var fixture = new TestDirectory();
+        var path = Directory.CreateDirectory(fixture.PathFor("destination")).FullName;
+        var other = Directory.CreateDirectory(fixture.PathFor("outside")).FullName;
+        var old = fixture.PathFor("old");
+        using var parent = OutputDirectory.Open(path);
+        var name = link ? "plan.json" : "created.cs";
+        if (OperatingSystem.IsWindows())
+        {
+            Assert.ThrowsAny<IOException>(() => Directory.Move(path, old));
+            using var created = parent.Create(name, privateFile: link);
+            Assert.True(File.Exists(Path.Combine(path, name)));
+        }
+        else
+        {
+            Directory.Move(path, old);
+            if (link) Directory.CreateSymbolicLink(path, other);
+            else Directory.CreateDirectory(path);
+            var failure = Assert.Throws<RefactorFailure>(() => parent.Create(name, privateFile: link));
+            Assert.Equal(link ? "linked_path" : "input_drift", failure.Code);
+            Assert.Empty(Directory.EnumerateFileSystemEntries(old));
+            Assert.False(File.Exists(Path.Combine(path, name)));
+        }
+        Assert.Empty(Directory.EnumerateFileSystemEntries(other));
+    }
+
+    /// <summary>Creates a private plan and a source that remains writable by its owner on Unix.</summary>
+    [RefactorHostFact]
+    public void NewOutputsAreExclusiveAndRetainOwnerAccess()
+    {
+        using var directory = new TestDirectory();
+        foreach (var plan in new[] { false, true })
+        {
+            var path = directory.PathFor(plan ? "plan.json" : "source.cs");
+            using (var output = OutputDirectory.CreateNew(path, plan))
+            {
+                output.Write("kept"u8);
+                output.Flush(true);
+                Assert.ThrowsAny<IOException>(() => OutputDirectory.CreateNew(path, plan));
+            }
+            Assert.Equal("kept", File.ReadAllText(path));
+            if (!OperatingSystem.IsWindows())
+            {
+                var mode = File.GetUnixFileMode(path);
+                const UnixFileMode owner = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+                Assert.Equal(owner, mode & owner);
+                if (plan) Assert.Equal(owner, mode);
+            }
+        }
+    }
+
     /// <summary>Leaves a competing creator's output and existing source intact after an exclusive create fails.</summary>
     [Fact]
     public void CompetingCreatorOwnsOutputAndExistingSourceStaysOriginal()

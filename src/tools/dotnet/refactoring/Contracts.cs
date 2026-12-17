@@ -77,6 +77,7 @@ internal static class Data
             path = Path.GetFullPath(path);
             Require((File.GetAttributes(path) & FileAttributes.Directory) == 0, "invalid_input", $"Expected a JSON file: {path}");
             if (strictPath) Paths.RegularFile(path);
+            else if (!OperatingSystem.IsWindows()) UnixFile.RequireRegular(path);
             var text = File.ReadAllText(path, new System.Text.UTF8Encoding(false, true));
             return JsonSerializer.Deserialize<T>(text, Json)
                 ?? throw new RefactorFailure("invalid_input", "JSON must not be null.");

@@ -36,6 +36,71 @@ internal static class UnixFile
     [DllImport("libc", EntryPoint = "free")]
     private static extern void Free(IntPtr buffer);
 
+    // openat(2) is variadic. The optional mode is passed in a register on
+    // Linux x64 and on the stack (after x0..x7) on Darwin arm64.
+    [DllImport("libc", EntryPoint = "openat", SetLastError = true)]
+    private static extern int OpenAt(int directory, string name, int flags);
+    [DllImport("libc", EntryPoint = "openat", SetLastError = true)]
+    private static extern int OpenAt(SafeFileHandle directory, string name, int flags);
+    [DllImport("libc", EntryPoint = "openat", SetLastError = true)]
+    private static extern int CreateAtLinux(SafeFileHandle directory, string name, int flags, int mode);
+    [DllImport("libc", EntryPoint = "openat", SetLastError = true)]
+    private static extern int CreateAtDarwin(SafeFileHandle directory, string name, int flags,
+        nint x3, nint x4, nint x5, nint x6, nint x7, int mode);
+    [DllImport("libc", EntryPoint = "flock", SetLastError = true)]
+    private static extern int Lock(SafeFileHandle handle, int operation);
+
+    private static int CurrentDirectory => OperatingSystem.IsMacOS() ? -2 : -100; // AT_FDCWD
+    private static int NoFollow => OperatingSystem.IsMacOS() ? 0x100 : 0x20000;
+    private static int CloseOnExec => OperatingSystem.IsMacOS() ? 0x01000000 : 0x80000;
+
+    private static SafeFileHandle Handle(int descriptor, string path) =>
+        descriptor < 0 ? throw FileError(path) : new SafeFileHandle((IntPtr)descriptor, ownsHandle: true);
+
+    public static SafeFileHandle OpenDirectory(string path)
+    {
+        WorkspaceLoader.RequireSupportedHost();
+        // Request traversal, not directory listing, on search-only parents.
+        const int darwinSearch = 0x40000000 | 0x100000; // O_SEARCH
+        const int linuxDirectory = 0x200000 | 0x10000; // O_PATH | O_DIRECTORY
+        var flags = CloseOnExec | NoFollow | (OperatingSystem.IsMacOS() ? darwinSearch : linuxDirectory);
+        var current = Handle(OpenAt(CurrentDirectory, "/", flags), "/");
+        try
+        {
+            // No component may be followed through a symlink. In particular
+            // a replaced ancestor cannot redirect the last openat into it.
+            foreach (var part in path.Split('/', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var next = Handle(OpenAt(current, part, flags), path);
+                current.Dispose();
+                current = next;
+            }
+            return current;
+        }
+        catch { current.Dispose(); throw; }
+    }
+
+    public static FileStream CreateNew(SafeFileHandle directory, string parent, string name, bool privateFile)
+    {
+        if (FStat(directory, out var opened) != 0 || Stat(parent, out var entry) != 0) throw FileError(parent);
+        Data.Require(opened.Device == entry.Device && opened.Inode == entry.Inode,
+            "input_drift", $"Output directory changed: {parent}");
+        const int readWrite = 2, exclusiveNonBlocking = 2 | 4;
+        var flags = readWrite | CloseOnExec | NoFollow;
+        var mode = privateFile ? 0x180 : 0x1b6; // 0600 for plans, 0666 for source, subject to umask.
+        // O_CREAT | O_EXCL makes absence a condition of this open.
+        var descriptor = OperatingSystem.IsMacOS()
+            ? CreateAtDarwin(directory, name, flags | 0x200 | 0x800, 0, 0, 0, 0, 0, mode)
+            : CreateAtLinux(directory, name, flags | 0x40 | 0x80, mode);
+        var handle = Handle(descriptor, Path.Combine(parent, name));
+        try
+        {
+            if (Lock(handle, exclusiveNonBlocking) != 0) throw FileError(name);
+            return new FileStream(handle, FileAccess.ReadWrite, bufferSize: 1);
+        }
+        catch { handle.Dispose(); throw; }
+    }
+
     private static IOException FileError(string path)
     {
         var error = Marshal.GetLastPInvokeError();

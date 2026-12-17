@@ -58,7 +58,7 @@ internal static class FileApply
                 Paths.RegularDirectory(Path.GetDirectoryName(edit.Path)!);
                 attempted.Add(edit.Path);
                 var stream = create is null
-                    ? new FileStream(edit.Path, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None, bufferSize: 1)
+                    ? OutputDirectory.CreateNew(edit.Path)
                     : create(edit);
                 opened.Add((edit, stream));
                 all?.Add((edit.Path, stream));
