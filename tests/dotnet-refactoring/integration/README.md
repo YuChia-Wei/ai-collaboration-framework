@@ -14,3 +14,28 @@ dotnet test tests/dotnet-refactoring/integration/RefactorTool.IntegrationTests.c
 ```
 
 See the [test overview](../README.md) for fixtures and scenario mapping.
+
+## Debug a Rename across two projects
+
+Open the integration project in your IDE or run this filter at the repository
+root with the .NET 10 SDK.
+
+```powershell
+dotnet test tests/dotnet-refactoring/integration/RefactorTool.IntegrationTests.csproj -c Release --filter "FullyQualifiedName~RenameTests.TypeRenameUpdatesDeclarationAndConsumer"
+```
+
+The two rows in `RenameTests.cs` rename either `Service` or `IService`. Read
+the library and consumer in `SemanticWorkspace.Service` and
+`SemanticWorkspace.Consumer` in `TestWorkspace.cs`. Debug either row and
+break in `ThenUpdateDeclarationAndConsumer`. Inspect
+`SemanticWorkspace.After(plan, workspace.Source)` and
+`SemanticWorkspace.After(plan, workspace.ConsumerPath)`. For the class row,
+expect `class RenamedService : IService` and `new RenamedService()`. For the
+interface row, expect `class Service : IRenamedService` and a consumer variable
+of type `IRenamedService`.
+
+The fixture creates disposable files. Preview leaves the originals untouched.
+For command-line refusal behavior, run
+`RenameRefusesDerivedMethodShadowingWithoutAPlanOrSourceWrites` in the same
+test project. To check a standalone executable against restored projects,
+use the [artifact tests](../artifact/README.md).
