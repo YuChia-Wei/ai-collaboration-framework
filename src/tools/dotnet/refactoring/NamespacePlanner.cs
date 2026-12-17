@@ -206,7 +206,10 @@ internal static class NamespacePlanner
 
         foreach (var name in root.DescendantNodes(descendIntoTrivia: true).OfType<IdentifierNameSyntax>())
         {
-            if (name.Identifier.ValueText != type.Name || model.GetAliasInfo(name) is not null) continue;
+            var spelling = name.Identifier.ValueText;
+            if (spelling != type.Name && !(type.Name.EndsWith("Attribute", StringComparison.Ordinal) &&
+                spelling + "Attribute" == type.Name && name.Ancestors().OfType<AttributeSyntax>().Any())) continue;
+            if (model.GetAliasInfo(name) is not null) continue;
             var symbol = model.GetSymbolInfo(name).Symbol;
             if (symbol is IMethodSymbol { MethodKind: MethodKind.Constructor } ctor) symbol = ctor.ContainingType;
             if (symbol is not INamedTypeSymbol reference || !reference.ContainingAssembly.Identity.Equals(type.ContainingAssembly.Identity)

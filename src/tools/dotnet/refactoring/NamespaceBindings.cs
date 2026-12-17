@@ -1,5 +1,7 @@
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 using Microsoft.CodeAnalysis.Text;
 
 namespace RefactorTool;
@@ -17,7 +19,10 @@ internal static class NamespaceBindings
             var current = (await after.GetDocument(doc.Id)!.GetSemanticModelAsync())!;
             var root = await current.SyntaxTree.GetRootAsync();
             maps.TryGetValue(doc.FilePath!, out var map);
-            var names = (await original.SyntaxTree.GetRootAsync()).DescendantNodes(descendIntoTrivia: true).OfType<SimpleNameSyntax>();
+            var prior = await original.SyntaxTree.GetRootAsync();
+            Data.Require(ImplicitCalls(original, prior, maps).SequenceEqual(ImplicitCalls(current, root, null)),
+                "namespace_binding_changed", $"The move would change an implicit call in {doc.FilePath}.");
+            var names = prior.DescendantNodes(descendIntoTrivia: true).OfType<SimpleNameSyntax>();
             foreach (var name in names)
             {
                 // Rewritten qualifiers and namespace headers have no old binding to preserve.
@@ -33,25 +38,81 @@ internal static class NamespaceBindings
         }
     }
 
-    private static string Identity(SymbolInfo info, Dictionary<string, Offsets>? maps)
+    // Header edits and type qualifiers never change the order of these calls.
+    // Their target methods can change even though no identifier spells them.
+    private static IEnumerable<string> ImplicitCalls(SemanticModel model, SyntaxNode root, Dictionary<string, Offsets>? maps)
     {
-        string Key(ISymbol symbol)
+        string Target(ISymbol? symbol) => symbol is null ? "-" : Key(symbol, maps);
+        IEnumerable<string> Deconstruct(DeconstructionInfo info)
         {
-            if (symbol is IAliasSymbol alias) return Key(alias.Target);
-            if (symbol is INamespaceSymbol ns) return "namespace:" + ns.ToDisplayString();
-            if (symbol is IMethodSymbol { ReducedFrom: { } extension }) symbol = extension;
-            symbol = symbol.OriginalDefinition;
-            // Source declaration IDs change even for unselected methods whose
-            // parameters include the moved type. Compare the declaration sites.
-            var prefix = $"{symbol.Kind}|{symbol.ContainingAssembly?.Identity}|{symbol.MetadataName}|";
-            var location = symbol.Locations.FirstOrDefault(l => l.IsInSource);
-            if (location?.SourceTree is not { } tree) return prefix + (symbol.GetDocumentationCommentId() ?? symbol.ToDisplayString());
-            var position = location.SourceSpan.Start;
-            if (maps is not null && maps.TryGetValue(tree.FilePath, out var map)) position = map.Project(position);
-            return $"{prefix}{tree.FilePath}|{position}";
+            yield return Target(info.Method);
+            if (!info.Nested.IsDefaultOrEmpty)
+                foreach (var child in info.Nested)
+                    foreach (var item in Deconstruct(child)) yield return item;
         }
-        return info.Symbol is { } symbol ? Key(symbol) :
-            info.CandidateReason + ":" + string.Join(";", info.CandidateSymbols.Select(Key).Order(StringComparer.Ordinal));
+
+        foreach (var node in root.DescendantNodes())
+        {
+            switch (node)
+            {
+                case CommonForEachStatementSyntax loop:
+                    var enumerator = model.GetForEachStatementInfo(loop);
+                    yield return Target(enumerator.GetEnumeratorMethod);
+                    yield return Target(enumerator.MoveNextMethod);
+                    yield return Target(enumerator.CurrentProperty);
+                    yield return Target(enumerator.DisposeMethod);
+                    if (loop is ForEachVariableStatementSyntax variables)
+                        foreach (var item in Deconstruct(model.GetDeconstructionInfo(variables))) yield return item;
+                    break;
+                case AwaitExpressionSyntax expression:
+                    var awaiter = model.GetAwaitExpressionInfo(expression);
+                    yield return Target(awaiter.GetAwaiterMethod);
+                    yield return Target(awaiter.GetResultMethod);
+                    yield return Target(awaiter.IsCompletedProperty);
+                    break;
+                case AssignmentExpressionSyntax { Left: TupleExpressionSyntax or DeclarationExpressionSyntax } assignment:
+                    foreach (var item in Deconstruct(model.GetDeconstructionInfo(assignment))) yield return item;
+                    break;
+                case RecursivePatternSyntax { PositionalPatternClause: not null } pattern:
+                    yield return Target((model.GetOperation(pattern) as IRecursivePatternOperation)?.DeconstructSymbol);
+                    break;
+                case InitializerExpressionSyntax initializer when initializer.IsKind(SyntaxKind.CollectionInitializerExpression):
+                    foreach (var element in initializer.Expressions)
+                        yield return Identity(model.GetCollectionInitializerSymbolInfo(element), maps);
+                    break;
+                case QueryClauseSyntax clause:
+                    var query = model.GetQueryClauseInfo(clause);
+                    yield return Identity(query.CastInfo, maps);
+                    yield return Identity(query.OperationInfo, maps);
+                    break;
+                case SelectOrGroupClauseSyntax select:
+                    yield return Identity(model.GetSymbolInfo(select), maps);
+                    break;
+                case OrderingSyntax order:
+                    yield return Identity(model.GetSymbolInfo(order), maps);
+                    break;
+            }
+        }
+    }
+
+    private static string Identity(SymbolInfo info, Dictionary<string, Offsets>? maps) =>
+        info.Symbol is { } symbol ? Key(symbol, maps) :
+            info.CandidateReason + ":" + string.Join(";", info.CandidateSymbols.Select(s => Key(s, maps)).Order(StringComparer.Ordinal));
+
+    private static string Key(ISymbol symbol, Dictionary<string, Offsets>? maps)
+    {
+        if (symbol is IAliasSymbol alias) return Key(alias.Target, maps);
+        if (symbol is INamespaceSymbol ns) return "namespace:" + ns.ToDisplayString();
+        if (symbol is IMethodSymbol { ReducedFrom: { } extension }) symbol = extension;
+        symbol = symbol.OriginalDefinition;
+        // Source declaration IDs change even for unselected methods whose
+        // parameters include the moved type. Compare the declaration sites.
+        var prefix = $"{symbol.Kind}|{symbol.ContainingAssembly?.Identity}|{symbol.MetadataName}|";
+        var location = symbol.Locations.FirstOrDefault(l => l.IsInSource);
+        if (location?.SourceTree is not { } tree) return prefix + (symbol.GetDocumentationCommentId() ?? symbol.ToDisplayString());
+        var position = location.SourceSpan.Start;
+        if (maps is not null && maps.TryGetValue(tree.FilePath, out var map)) position = map.Project(position);
+        return $"{prefix}{tree.FilePath}|{position}";
     }
 
     // Map original token positions through the sorted, non-overlapping edits.

@@ -145,8 +145,11 @@ stay unchanged.
 | Refusals | Conditional source in loaded documents, required edits in generated or read-only files, linked sources and the generator restrictions under Extract Interface block the move. A qualifier containing comments that would be lost also blocks it. |
 
 The planner uses public Roslyn syntax and semantic models. It checks the
-proposed compilation and compares simple-name bindings, including calls
-that could resolve to a different extension method. If a binding changes,
+proposed compilation and compares simple-name bindings, including shorthand
+attributes. It also checks implicit method selection in `foreach`, `await`,
+deconstruction, positional patterns, collection initializers and LINQ queries.
+These checks cover specific language constructs and cannot prove that every
+runtime behavior is unchanged. If a checked binding changes,
 review the reported site and resolve the conflict before trying again.
 Review the diff and run the solution's tests even after a successful preview.
 The type's full name changes. External consumers, reflection, serialized

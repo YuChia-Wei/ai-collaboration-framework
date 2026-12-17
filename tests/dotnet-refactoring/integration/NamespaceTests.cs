@@ -208,6 +208,63 @@ public sealed class NamespaceTests
         await Reject(workspace, Move(workspace), "namespace_binding_changed");
     }
 
+    [Theory]
+    [InlineData("foreach (var item in x) return item; return -1;", "System.Collections.Generic.IEnumerator<int> GetEnumerator(this Shared.Items x)")]
+    [InlineData("return await x;", "System.Runtime.CompilerServices.TaskAwaiter<int> GetAwaiter(this Shared.Items x)")]
+    [InlineData("var (a, b) = x; return a;", "void Deconstruct(this Shared.Items x, out int a, out int b)")]
+    [InlineData("return x is (1, 2) ? 1 : 0;", "void Deconstruct(this Shared.Items x, out int a, out int b)")]
+    [InlineData("var bag = new Shared.Bag { 5 }; return 1;", "void Add(this Shared.Bag x, int item)")]
+    [InlineData("return from n in x select n + 1;", "int Select(this Shared.Items x, System.Func<int, int> selector)")]
+    public async Task RefusesRebindingImplicitExtensionCalls(string body, string signature)
+    {
+        using var workspace = new SemanticWorkspace();
+        workspace.Add("A/Service.cs", $$"""
+            namespace Demo;
+            public class Service {
+                public async System.Threading.Tasks.Task<int> Read(Shared.Items x) { {{body}} }
+            }
+            """);
+        workspace.Add("A/Methods.cs", $$"""
+            namespace Shared {
+                public class Items {}
+                public class Bag : System.Collections.IEnumerable {
+                    public System.Collections.IEnumerator GetEnumerator() => throw new System.Exception();
+                }
+            }
+            namespace Demo { public static class Original { public static {{signature}} => throw new System.Exception("Original"); } }
+            namespace Modern.Api { public static class Different { public static {{signature}} => throw new System.Exception("Different"); } }
+            """);
+        await Reject(workspace, Move(workspace), "namespace_binding_changed");
+    }
+
+    [Fact]
+    public async Task PreservesAttributeShorthand()
+    {
+        using var workspace = new SemanticWorkspace("[Demo.Marker] public class Use {}");
+        workspace.Add("A/Service.cs", "namespace Demo; public class MarkerAttribute : System.Attribute {}");
+        var plan = await NamespacePlanner.BuildPlan(Move(workspace) with { Symbol = "T:Demo.MarkerAttribute" }, workspace.Loaded);
+        Assert.Contains("[global::Modern.Api.Marker]", SemanticWorkspace.After(plan, workspace.ConsumerPath));
+    }
+
+    [Fact]
+    public async Task AllowsStableImplicitCalls()
+    {
+        using var workspace = new SemanticWorkspace();
+        workspace.Add("A/Service.cs", """
+            namespace Demo;
+            public class Service {
+                public async System.Threading.Tasks.Task<int> Read() {
+                    var items = new System.Collections.Generic.List<int> { 1, 2 };
+                    var (a, b) = (1, 2);
+                    foreach (var item in items) await System.Threading.Tasks.Task.Yield();
+                    return a + b;
+                }
+            }
+            """);
+        var plan = await NamespacePlanner.BuildPlan(Move(workspace), workspace.Loaded);
+        Assert.Single(plan.Edits);
+    }
+
     private static async Task Reject(SemanticWorkspace workspace, Request request, string reason)
     {
         var original = File.ReadAllBytes(workspace.Source);
