@@ -19,8 +19,7 @@
 
 ## 確認使用的是哪一版
 
-[v0.25.0](https://github.com/YuChia-Wei/ai-collaboration-framework/releases/tag/v0.25.0)
-的 `context-maintenance` 組合包含 `ai-context-auditor@0.1.1` 和
+本版的 [`context-maintenance` 組合](../src/profiles/context-maintenance.yaml)包含 `ai-context-auditor@0.1.1` 和
 `ai-context-governance@0.1.4`，預設提供 Codex 入口。若也使用 Claude，在
 [自訂選擇檔](installation.md#3-檢視-catalog-與選擇規格)中一併選取兩個轉接器。
 需要 `refresh` 時另選 `ai-context-init`。既有專案應從原選擇檔增減項目，直接換成兩項技能的組合可能移除其他已安裝能力。
