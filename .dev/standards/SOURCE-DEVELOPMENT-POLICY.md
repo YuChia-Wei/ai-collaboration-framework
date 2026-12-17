@@ -12,8 +12,9 @@ independent review, integration, publication or downstream adoption.
 
 This policy owns ordinary development in this framework source repository,
 including skills, schemas, tools, distribution, tests and source governance.
-Product resources remain in `src`; managed installed projections are consumed,
-not hand-edited. Framework changes for downstream rule maintenance are separate
+Use the [source and installation boundary](AI-CONTEXT-BOUNDARY.md#framework-source-repository-exception)
+to identify the subject of a request before choosing an execution tool.
+Framework changes for downstream rule maintenance are separate
 under [#463](https://github.com/YuChia-Wei/ai-collaboration-framework/issues/463);
 this source policy does not implement or adopt that Feature.
 
