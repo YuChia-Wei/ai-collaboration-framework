@@ -113,15 +113,23 @@ internal static class RenamePlanner
         loaded.VerifyInputs();
         return new Plan
         {
-            Request = request, Sdk = loaded.Sdk, Roslyn = typeof(Compilation).Assembly.GetName().Version!.ToString(),
-            Symbol = Display(symbol), RelatedSymbols = definitions.Select(Display).Distinct().Order(StringComparer.Ordinal).ToArray(),
-            Projects = loaded.Projects.ToArray(), Inputs = loaded.Inputs.Values.ToArray(),
-            Edits = edits.OrderBy(e => e.Path, StringComparer.Ordinal).ToArray(), BaselineErrors = baseline.ToArray(), NewErrors = [],
-            Patch = patch.ToString(), Limits = loaded.Limits.Concat(new[] {
+            Request = request,
+            Sdk = loaded.Sdk,
+            Roslyn = typeof(Compilation).Assembly.GetName().Version!.ToString(),
+            Symbol = Display(symbol),
+            RelatedSymbols = definitions.Select(Display).Distinct().Order(StringComparer.Ordinal).ToArray(),
+            Projects = loaded.Projects.ToArray(),
+            Inputs = loaded.Inputs.Values.ToArray(),
+            Edits = edits.OrderBy(e => e.Path, StringComparer.Ordinal).ToArray(),
+            BaselineErrors = baseline.ToArray(),
+            NewErrors = [],
+            Patch = patch.ToString(),
+            Limits = loaded.Limits.Concat(new[] {
                 "Only the selected configuration and its active conditional code are analyzed; other configurations require separate review.",
                 "Only loaded C# source references are covered. External binaries/repos, reflection strings, serialization/database contracts, Razor/XAML and other languages are not updated.",
                 "Public API rename may break external consumers. Compilation diagnostics are not proof of behavioral equivalence.",
-                "Windows file sharing protects captured existing inputs from ordinary writes/deletion during apply. Directory membership is not locked; new directory entries and path aliases are outside that guarantee.",
+                OperatingSystem.IsWindows() ?
+                "Windows file sharing protects captured existing inputs from ordinary writes/deletion during apply. Directory membership is not locked; new directory entries and path aliases are outside that guarantee." : InputLocks.UnixLimit,
                 "Comments, ordinary string literals, filenames, folders, project and assembly names remain unchanged; resolvable cref and nameof are semantic references.",
                 request.RenameOverloads ? "Ordinary overloads declared by the selected method's containing type and their Roslyn-related source interface/override members are renamed; other overloads on related or base types are not automatically included." : "Only the selected overload and Roslyn-related source interface/override members are renamed."
             }).Distinct().ToArray()

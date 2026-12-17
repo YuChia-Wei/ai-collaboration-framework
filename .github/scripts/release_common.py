@@ -18,6 +18,7 @@ WORKFLOW = ".github/workflows/publish-release.yml"
 SCHEMA = "framework-release-assets/4"
 STANDALONE_SCHEMA = "framework-release-assets/5"
 MACOS_SCHEMA = "framework-release-assets/6"
+REFACTOR_SCHEMA = "framework-release-assets/7"
 ADAPTER_SCHEMA = "framework-release-assets/3"
 SOURCE_README_SCHEMA = "framework-release-assets/2"
 LEGACY_SCHEMA = "framework-release-assets/1"
@@ -29,6 +30,9 @@ LIMIT = 256 * 1024 * 1024
 ENGINE_DECLARATIONS = ("src/tools/maintain_framework.py", "src/distribution/installation_state.py")
 LEGACY_SNIPPET_RIDS = ("win-x64", "linux-x64")
 MACOS_SNIPPET_RIDS = (*LEGACY_SNIPPET_RIDS, "osx-arm64")
+LEGACY_REFACTOR_RIDS = ("win-x64",)
+REFACTOR_RIDS = ("win-x64", "linux-x64", "osx-arm64")
+REFACTOR_RUNTIMES_PATH = ".github/scripts/refactor-native-runtimes.json"
 GENERATION_RUNTIMES_PATH = ".github/scripts/generation-native-runtimes.json"
 
 
@@ -213,7 +217,9 @@ def verify_readme_source(record, source, catalog_identity, release_version, rend
 
 
 def verify_standalone_tools(directory, manifest, payload):
-    sources = tool_asset_sources(manifest["version"], macos=manifest["schema"] == MACOS_SCHEMA)
+    schema = manifest["schema"]
+    sources = tool_asset_sources(manifest["version"], macos=schema in (MACOS_SCHEMA, REFACTOR_SCHEMA),
+                                 refactor_rids=REFACTOR_RIDS if schema == REFACTOR_SCHEMA else LEGACY_REFACTOR_RIDS)
     rows = manifest["standalone_tools"]
     require([row["name"] for row in rows] == list(sources), "standalone tool inventory")
     for row in rows:
@@ -227,7 +233,7 @@ def verify_standalone_tools(directory, manifest, payload):
         plain(checksum)
         require(checksum.read_bytes() == f"{row['sha256']}  {name}\n".encode(), "standalone tool checksum")
         source = sources[name]
-        if source is None:
+        if source.endswith("/notices.zip"):
             with zipfile.ZipFile(BytesIO(raw)) as notices:
                 names = notices.namelist()
                 require(names == sorted(set(names)) and len(names) <= 4096 and len({n.casefold() for n in names}) == len(names),
@@ -244,23 +250,36 @@ def verify_standalone_tools(directory, manifest, payload):
             else:
                 magic = b"MZ" if name.endswith(".exe") else b"\x7fELF"
             require(raw.startswith(magic), "standalone executable format")
-            if source in payload:
-                require(raw == payload[source], "standalone SnippetTool differs from bundled bytes")
-            else:
-                require(source == "RefactorTool.exe", "standalone executable source missing")
+            if source.startswith("generation/"):
+                require(source in payload and raw == payload[source], "standalone SnippetTool differs from bundled bytes")
+            elif schema == REFACTOR_SCHEMA and name.endswith("-win-x64.exe"):
+                # DOS e_lfanew points to PE signature and IMAGE_FILE_MACHINE_AMD64.
+                offset = int.from_bytes(raw[60:64], "little")
+                require(offset >= 64 and raw[offset:offset + 6] == b"PE\0\0\x64\x86",
+                        "standalone Windows x64 architecture")
+            elif name.endswith("-linux-x64"):
+                require(raw[4:6] == b"\x02\x01" and raw[18:20] == b"\x3e\x00", "standalone Linux x64 architecture")
+
+
+def _source_rids(repository, commit, path, tool, legacy_rids, current_rids):
+    """Read the optional closed native-delivery contract from exact Git source."""
+    listing = git(repository, "ls-tree", oid(commit), "--", path)
+    if not listing:
+        return legacy_rids
+    expected = rb"100644 blob [0-9a-f]{40}\t" + re.escape(path.encode()) + rb"\n"
+    require(re.fullmatch(expected, listing) is not None, f"native {tool} contract must be a regular Git file")
+    contract = document(git(repository, "show", commit + ":" + path))
+    require(contract == {"schema": f"aicf-{tool}-native-runtimes/1", "runtimes": list(current_rids)},
+            f"unknown native {tool} runtime contract")
+    return current_rids
 
 
 def source_snippet_rids(repository, commit):
-    """Read the optional closed native-delivery contract from exact Git source."""
-    listing = git(repository, "ls-tree", oid(commit), "--", GENERATION_RUNTIMES_PATH)
-    if not listing:
-        return LEGACY_SNIPPET_RIDS
-    expected = rb"100644 blob [0-9a-f]{40}\t" + re.escape(GENERATION_RUNTIMES_PATH.encode()) + rb"\n"
-    require(re.fullmatch(expected, listing) is not None, "native generation contract must be a regular Git file")
-    contract = document(git(repository, "show", commit + ":" + GENERATION_RUNTIMES_PATH))
-    require(contract == {"schema": "aicf-generation-native-runtimes/1", "runtimes": list(MACOS_SNIPPET_RIDS)},
-            "unknown native generation runtime contract")
-    return MACOS_SNIPPET_RIDS
+    return _source_rids(repository, commit, GENERATION_RUNTIMES_PATH, "generation", LEGACY_SNIPPET_RIDS, MACOS_SNIPPET_RIDS)
+
+
+def source_refactor_rids(repository, commit):
+    return _source_rids(repository, commit, REFACTOR_RUNTIMES_PATH, "refactor", LEGACY_REFACTOR_RIDS, REFACTOR_RIDS)
 
 
 def verify_bundle(directory, expected_source=None):
@@ -268,7 +287,7 @@ def verify_bundle(directory, expected_source=None):
     plain(manifest_file)
     manifest = document(manifest_file.read_bytes())
     schema = manifest["schema"]
-    standalone = schema in (STANDALONE_SCHEMA, MACOS_SCHEMA)
+    standalone = schema in (STANDALONE_SCHEMA, MACOS_SCHEMA, REFACTOR_SCHEMA)
     require(schema in (LEGACY_SCHEMA, SOURCE_README_SCHEMA, ADAPTER_SCHEMA, SCHEMA) or standalone, "manifest schema")
     require(("standalone_tools" in manifest) == standalone, "standalone tool schema")
     current = manifest["schema"] != LEGACY_SCHEMA
@@ -352,7 +371,7 @@ def verify_bundle(directory, expected_source=None):
         require(generation["schema"] == "aicf-generation/1"
                 and generation["source_commit"] == source["commit"]
                 and generation["version"] == manifest["version"], "generation source/version")
-        expected_rids = MACOS_SNIPPET_RIDS if schema == MACOS_SCHEMA else LEGACY_SNIPPET_RIDS
+        expected_rids = MACOS_SNIPPET_RIDS if schema in (MACOS_SCHEMA, REFACTOR_SCHEMA) else LEGACY_SNIPPET_RIDS
         require(generation["runtimes"] == list(expected_rids)
                 and generation["mode"] in ("self-contained-coreclr-single-file",
                                            "framework-dependent-coreclr-single-file", "native-aot"), "generation runtime contract")

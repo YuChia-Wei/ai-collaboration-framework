@@ -164,12 +164,26 @@ macOS arm64 成品來自限期 Actions 試用；[#637](https://github.com/YuChia
 | --- | --- | --- | --- | --- |
 | SnippetTool | 支援 | 支援 | 三平台成品有 `osx-arm64` 時可用 | 建置產生的專案需要 .NET 10 SDK |
 | Format-Dotnet.ps1 | 需要 PowerShell 7.3+ | 需要 PowerShell 7.3+ | 需要 PowerShell 7.3+ | 依工作區選擇的 SDK 執行 `dotnet format` |
-| RefactorTool | 支援 | 不支援 | 不支援 | 接受 .NET 10 SDK，驗收使用 10.0.403 |
+| RefactorTool | 支援 | 三平台成品支援 glibc x64 | 三平台成品支援 Apple silicon | 原生 .NET 10 SDK，成品驗收使用 10.0.403 |
 
-C# 語意重構工具 `RefactorTool` 採 Windows x64 framework-dependent 單檔交付。
-下載 `RefactorTool-<version>-win-x64.exe`、對應的 `.sha256` 與授權 ZIP，
-執行前以 `Get-FileHash -Algorithm SHA256` 核對。工具使用已安裝的 .NET 10 Runtime，
-評估專案仍需 .NET 10 SDK。啟動時 Roslyn／BuildHost 依賴會解至 .NET bundle 快取。
+v0.25.2 的 `RefactorTool` 僅提供 Windows x64 版。選擇後續版本時，先確認該版
+`release-manifest.json` 的 `standalone_tools`，下載同版、同平台的單檔執行檔、
+`RefactorTool-<version>-<RID>-notices.zip` 與兩份對應的 `.sha256`。
+
+| 系統 | 執行檔 | 核對 SHA-256 |
+| --- | --- | --- |
+| Windows x64 | `RefactorTool-<version>-win-x64.exe` | `Get-FileHash -Algorithm SHA256` |
+| Linux x64 | `RefactorTool-<version>-linux-x64` | `sha256sum -c <檔名>.sha256` |
+| macOS arm64 | `RefactorTool-<version>-osx-arm64` | `shasum -a 256 -c <檔名>.sha256` |
+
+Linux 與 macOS 核對成功後，使用 `chmod u+x <執行檔>`，再執行 `./<執行檔> --version`。
+工具使用已安裝的 .NET 10 Runtime，評估專案仍需 .NET 10 SDK。啟動時 Roslyn
+與 BuildHost 會解至 .NET bundle 快取。macOS 原生 CI 涵蓋 Apple silicon 的
+啟動與重構操作，未涵蓋 Intel Mac 或瀏覽器下載後的 Gatekeeper 流程。
+
+套用 Rename 或 Extract Interface 前請先備份、審閱計畫，並暫停其他寫入程序。
+Linux 和 macOS 的檔案鎖只約束配合鎖定的程式。工具會複查路徑、檔案身分與內容，
+仍無法保證多檔同時完成。遇到 `partial_failure` 請保留計畫和結果，逐檔比對後再復原。
 支援矩陣、安裝／更新、參數及失敗恢復見
 [RefactorTool 使用說明](../src/tools/dotnet/refactoring/README.md)。
 

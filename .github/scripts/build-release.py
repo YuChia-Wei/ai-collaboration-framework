@@ -14,9 +14,9 @@ import sys
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
-from release_common import (MACOS_SCHEMA, MACOS_SNIPPET_RIDS, SCHEMA, STANDALONE_SCHEMA, README_LIMIT, README_SOURCE_PATH,
+from release_common import (REFACTOR_SCHEMA, REFACTOR_RIDS, MACOS_SCHEMA, MACOS_SNIPPET_RIDS, SCHEMA, STANDALONE_SCHEMA, README_LIMIT, README_SOURCE_PATH,
                             document, encoded, engine_files, entry, git, identity, oid, package_adapters, plain,
-                            release_version, render_readme, require, safe_name, sha, source_snippet_rids, verify_bundle)
+                            release_version, render_readme, require, safe_name, sha, source_refactor_rids, source_snippet_rids, verify_bundle)
 from release_tool_assets import refactor_notices, tool_asset_sources
 
 
@@ -120,6 +120,9 @@ def build(args):
     refactor_root = work / "refactor-delivery"
     standalone = not args.coreclr_tools and (checkout / ".github/scripts/release_tool_assets.py").is_file()
     macos = standalone and source_snippet_rids(checkout, source["commit"]) == MACOS_SNIPPET_RIDS
+    refactor_rids = source_refactor_rids(checkout, source["commit"]) if standalone else ()
+    cross_platform = refactor_rids == REFACTOR_RIDS
+    require(not cross_platform or macos, "RefactorTool requires the complete native runner matrix")
     generation_args = []
     if (checkout / '.github/scripts/native_tools.py').is_file():
         if args.coreclr_tools:
@@ -152,7 +155,7 @@ def build(args):
             info.compress_type = zipfile.ZIP_DEFLATED
             zipped.writestr(info, raw)
     raw = archive.read_bytes()
-    schema = MACOS_SCHEMA if macos else STANDALONE_SCHEMA if standalone else SCHEMA
+    schema = REFACTOR_SCHEMA if cross_platform else MACOS_SCHEMA if macos else STANDALONE_SCHEMA if standalone else SCHEMA
     manifest = {"schema": schema, "source": source, "version": version,
                 "catalog_identity": receipt["identity"], "engine_pin_sha256": sha(pin_raw),
                 "archive": {"name": archive.name, "size": len(raw), "sha256": sha(raw)},
@@ -165,17 +168,18 @@ def build(args):
                 "validation": {"archive_raw_hashes": "verified", "readme_source": "verified", "generated_release_context": "verified",
                     "skill_adapter_inventory": "verified", "tests": "not-run", "runtime": "not-run", "publication": "not-performed"}}
     if standalone:
-        refactor = {name: value[0] for name, value in collect(refactor_root, "").items()}
-        executable = refactor.pop("RefactorTool.exe")
-        notices = refactor_notices(refactor)
+        refactor_assets = {}
+        for rid in refactor_rids:
+            # Historical build-generation.py writes one flat Windows directory.
+            root = refactor_root / rid if cross_platform else refactor_root
+            files = {name: value[0] for name, value in collect(root, "").items()}
+            executable = "RefactorTool.exe" if rid == "win-x64" else "RefactorTool"
+            refactor_assets[f"refactoring/{rid}/{executable}"] = files.pop(executable)
+            refactor_assets[f"refactoring/{rid}/notices.zip"] = refactor_notices(files)
         standalone_rows = []
-        for asset_name, source_path in tool_asset_sources(version, macos=macos).items():
-            if source_path is None:
-                asset = notices
-            elif source_path == "RefactorTool.exe":
-                asset = executable
-            else:
-                asset = payload[source_path][0]
+        sources = tool_asset_sources(version, macos=macos, refactor_rids=refactor_rids)
+        for asset_name, source_path in sources.items():
+            asset = refactor_assets[source_path] if source_path.startswith("refactoring/") else payload[source_path][0]
             asset_hash = sha(asset)
             (output / asset_name).write_bytes(asset)
             (output / (asset_name + ".sha256")).write_bytes(f"{asset_hash}  {asset_name}\n".encode())

@@ -2,6 +2,23 @@ namespace RefactorTool.IntegrationTests;
 
 public sealed class CommandInputTests
 {
+    /// <summary>Rejects non-file requests without waiting for an external FIFO writer.</summary>
+    [RefactorHostFact]
+    public async Task InspectDoesNotBlockOnANonRegularRequest()
+    {
+        using var directory = new TestDirectory();
+        var path = directory.PathFor("request.json");
+        if (OperatingSystem.IsWindows()) Directory.CreateDirectory(path);
+        else
+        {
+            var created = await TestDirectory.RunProcess("mkfifo", directory.Root, [path], TimeSpan.FromSeconds(10));
+            Assert.True(created.ExitCode == 0, created.Error);
+        }
+        var tool = Path.Combine(AppContext.BaseDirectory, OperatingSystem.IsWindows() ? "RefactorTool.exe" : "RefactorTool");
+        var run = await TestDirectory.RunProcess(tool, directory.Root, ["inspect", "--request", path], TimeSpan.FromSeconds(20));
+        CommandResult.Parse(run.ExitCode, run.Output).Refused(OperatingSystem.IsWindows() ? "invalid_input" : "unsupported_file");
+    }
+
     /// <summary>Refuses invalid request JSON or unsupported request fields without creating a plan.</summary>
     [Theory]
     [InlineData(null)]
@@ -76,7 +93,7 @@ public sealed class CommandInputTests
     }
 
     /// <summary>Rejects a missing or malformed apply plan before writing source.</summary>
-    [WindowsTheory]
+    [RefactorHostTheory]
     [InlineData(null)]
     [InlineData("[null]")]
     [InlineData("""[{"path":"x"}]""")]
@@ -107,6 +124,7 @@ public sealed class CommandInputTests
     [Theory]
     [InlineData("A/Injected.cs")]
     [InlineData("global.json")]
+    [InlineData("A/Injected.cs:plan.json")]
     public void SourceAndSdkConfigurationNamesAreRefusedBeforePreview(string destination)
     {
         using var directory = new TestDirectory();

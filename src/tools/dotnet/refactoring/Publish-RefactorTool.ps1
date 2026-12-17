@@ -15,12 +15,18 @@ if ($refactorArchive -and $refactorArchive.StartsWith($refactorDestination.TrimE
   throw 'Archive must be outside the published directory.'
 }
 
+$refactorRid = [System.Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier
+if ($refactorRid -notin @('win-x64', 'linux-x64', 'osx-arm64') -or
+    [System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -ne [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture) {
+  throw "Native Windows x64, Linux x64 (glibc) or macOS arm64 required. Current RID: $refactorRid"
+}
+$refactorBinary = if ($IsWindows) { 'RefactorTool.exe' } else { 'RefactorTool' }
 $refactorProject = Join-Path $PSScriptRoot 'RefactorTool.csproj'
-& dotnet publish $refactorProject -c Release -r win-x64 --self-contained false `
+& dotnet publish $refactorProject -c Release -r $refactorRid --self-contained false `
   "-p:Version=$Version" -p:CopyOutputSymbolsToPublishDirectory=false -o $refactorDestination
 if ($LASTEXITCODE -ne 0) { throw 'Publish failed; preserve the partial destination for diagnosis and choose a new path after repair.' }
 
-$refactorExpected = @('README.md', 'RefactorTool.exe', 'THIRD-PARTY-NOTICES.txt') | Sort-Object
+$refactorExpected = @('README.md', $refactorBinary, 'THIRD-PARTY-NOTICES.txt') | Sort-Object
 $refactorPublished = @(Get-ChildItem -LiteralPath $refactorDestination -Force | Select-Object -ExpandProperty Name | Sort-Object)
 if (($refactorPublished -join ',') -cne ($refactorExpected -join ',')) { throw 'Unexpected single-file publish inventory.' }
 
@@ -44,11 +50,16 @@ foreach ($refactorLibrary in $refactorAssets.libraries.PSObject.Properties) {
     Where-Object { $_.Extension -eq '.nuspec' -or $_.Name -match '^(LICENSE|THIRD.?PARTY.?NOTICES)' } |
     Copy-Item -Destination $refactorNoticeDestination
 }
-& (Join-Path $refactorDestination 'RefactorTool.exe') --version
+$refactorExecutable = Join-Path $refactorDestination $refactorBinary
+if ($IsMacOS) {
+  & codesign --verify --strict $refactorExecutable
+  if ($LASTEXITCODE -ne 0) { throw 'Invalid macOS apphost signature.' }
+}
+& $refactorExecutable --version
 if ($LASTEXITCODE -ne 0) { throw 'Published tool did not start.' }
 if ($refactorArchive) {
   $refactorArchiveParent = [IO.Path]::GetDirectoryName($refactorArchive)
   New-Item -ItemType Directory -Force -Path $refactorArchiveParent | Out-Null
-  Compress-Archive -Path (Join-Path $refactorDestination '*') -DestinationPath $refactorArchive -CompressionLevel Optimal
+  [IO.Compression.ZipFile]::CreateFromDirectory($refactorDestination, $refactorArchive)
   Get-FileHash -Algorithm SHA256 -LiteralPath $refactorArchive
 }

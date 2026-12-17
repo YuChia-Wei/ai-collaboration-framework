@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
@@ -22,6 +23,7 @@ internal sealed class LoadedWorkspace(Workspace workspace, string sdk) : IDispos
     {
         path = Path.GetFullPath(path);
         if (editable) Paths.RegularFile(path);
+        else if (!OperatingSystem.IsWindows()) UnixFile.RequireRegular(path);
         using var stream = File.OpenRead(path);
         var reparse = Paths.FirstReparsePoint(path);
         Data.Require(!editable || reparse is null, "linked_path", $"Symbolic/reparse paths are unsupported: {reparse}");
@@ -219,8 +221,9 @@ internal static class WorkspaceLoader
     }
 
     internal static void RequireSupportedHost() =>
-        Data.Require(OperatingSystem.IsWindows() && System.Runtime.InteropServices.RuntimeInformation.OSArchitecture == System.Runtime.InteropServices.Architecture.X64,
-            "unsupported_host", "This release supports Windows x64. Other hosts require separate acceptance.");
+        Data.Require(RuntimeInformation.ProcessArchitecture == RuntimeInformation.OSArchitecture &&
+            RuntimeInformation.RuntimeIdentifier is "win-x64" or "linux-x64" or "osx-arm64",
+            "unsupported_host", "Use native Windows x64, Linux x64 (glibc) or macOS arm64 with the .NET 10 SDK.");
 
     private static bool InDirectory(string path, string? directory) => directory is not null && Paths.IsWithin(path, directory);
 
@@ -279,7 +282,7 @@ internal static class WorkspaceLoader
         var folder = Path.GetDirectoryName(path)!;
         if (Path.GetExtension(path) == ".csproj") return [path];
         if (Path.GetExtension(path) == ".slnx")
-            return XDocument.Load(path).Descendants("Project").Select(e => Path.GetFullPath(e.Attribute("Path")!.Value, folder)).ToArray();
+            return XDocument.Load(path).Descendants("Project").Select(e => Path.GetFullPath(e.Attribute("Path")!.Value.Replace('\\', Path.DirectorySeparatorChar), folder)).ToArray();
         Data.Require(Path.GetExtension(path) == ".sln", "unsupported_workspace", "Use an explicit .csproj, .sln or .slnx path.");
         return Regex.Matches(File.ReadAllText(path), "^Project\\(\"([^\"]+)\"\\)\\s*=\\s*\"[^\"]*\",\\s*\"([^\"]+)\"", RegexOptions.Multiline)
             .Where(m => !m.Groups[1].Value.Equals("{2150E333-8FDC-42A3-9474-1A3956D46DE8}", StringComparison.OrdinalIgnoreCase) &&

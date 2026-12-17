@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
 from native_tools import collect
-from release_common import LEGACY_SNIPPET_RIDS, source_snippet_rids
+from release_common import LEGACY_SNIPPET_RIDS, source_refactor_rids, source_snippet_rids
 
 
 def build(repository, output, work, version, commit, native_tools=None, coreclr=False, refactor_output=None):
@@ -38,7 +38,8 @@ def build(repository, output, work, version, commit, native_tools=None, coreclr=
                         '-p:DebugType=None',
                         '-p:DebugSymbols=false'], check=True)
     if native_tools is not None:
-        collect(native_tools, output, version, commit, refactor_output, runtimes=runtimes)
+        collect(native_tools, output, version, commit, refactor_output, runtimes=runtimes,
+                refactor_rids=source_refactor_rids(repository, commit))
     shutil.copyfile(repository / 'src/tools/install-generation.py', output / 'install-generation.py')
     shutil.copyfile(guides / 'DELIVERY.md', output / 'README.md')
     shutil.copyfile(guides / 'snippet-tool/README.md', output / 'snippets/README.md')

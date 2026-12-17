@@ -180,7 +180,11 @@ public sealed class ApplyIntegrationTests
             original = fixture.Snapshot();
         }
 
-        async Task WhenPreviewingToThatDestination() => previewingToThatDestinationResult = await fixture.Preview(planPath: fixture.PathFor("B/plan.json"));
+        async Task WhenPreviewingToThatDestination()
+        {
+            var alias = Directory.Exists(fixture.PathFor("b")) ? "b" : "B";
+            previewingToThatDestinationResult = await fixture.Preview(planPath: fixture.PathFor(alias + "/plan.json"));
+        }
 
         void ThenRefuseWithoutWritingThePlan()
         {

@@ -15,8 +15,15 @@ concurrency:
   cancel-in-progress: true
 jobs:
   refactoring:
-    name: RefactorTool (win-x64, stable .NET 10 SDK)
-    runs-on: windows-latest
+    name: RefactorTool (${{ matrix.rid }}, stable .NET 10 SDK)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64, binary: RefactorTool.exe }
+          - { os: ubuntu-22.04, rid: linux-x64, binary: RefactorTool }
+          - { os: macos-26, rid: osx-arm64, binary: RefactorTool }
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     permissions:
       contents: read
@@ -37,6 +44,7 @@ jobs:
           dotnet-quality: ga
       - name: Publish framework-dependent single executable with notices
         run: |
+          if ([System.Runtime.InteropServices.RuntimeInformation]::RuntimeIdentifier -ne '${{ matrix.rid }}') { throw 'Unexpected native test host.' }
           New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/refactor-build" | Out-Null
           @{sdk=@{version='10.0.100';rollForward='latestMinor';allowPrerelease=$false}} | ConvertTo-Json | Set-Content "$env:RUNNER_TEMP/refactor-build/global.json"
           Set-Location "$env:RUNNER_TEMP/refactor-build"
@@ -47,7 +55,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Run unit, integration and single-file artifact tests
         env:
-          AICF_REFACTOR_TEST_ARTIFACT: ${{ runner.temp }}/refactor-publish/RefactorTool.exe
+          AICF_REFACTOR_TEST_ARTIFACT: ${{ runner.temp }}/refactor-publish/${{ matrix.binary }}
         run: |
           Set-Location "$env:RUNNER_TEMP/refactor-build"
           $env:DOTNET_BUNDLE_EXTRACT_BASE_DIR = Join-Path $env:RUNNER_TEMP 'refactor-acceptance-cache'
@@ -60,19 +68,19 @@ jobs:
           & $check -Report "$results/unit.trx" -Expected 3
           dotnet test "$refactoring/integration/RefactorTool.IntegrationTests.csproj" -c Release --results-directory $results --logger 'trx;LogFileName=integration.trx'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $check -Report "$results/integration.trx" -Expected 128
+          & $check -Report "$results/integration.trx" -Expected 140
           dotnet test "$refactoring/artifact/RefactorTool.ArtifactIntegrationTests.csproj" -c Release --results-directory $results --logger 'trx;LogFileName=artifact.trx'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $check -Report "$results/artifact.trx" -Expected 3
       - name: Record executable checksum
         run: |
-          $binary = Get-Item -LiteralPath "$env:RUNNER_TEMP/refactor-publish/RefactorTool.exe"
+          $binary = Get-Item -LiteralPath "$env:RUNNER_TEMP/refactor-publish/${{ matrix.binary }}"
           $checksum = (Get-FileHash -Algorithm SHA256 -LiteralPath $binary.FullName).Hash.ToLowerInvariant()
           "$checksum  $($binary.Name)" | Set-Content -Encoding ascii -LiteralPath "$($binary.FullName).sha256"
           Write-Host "$($binary.Name): $($binary.Length) bytes"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: RefactorTool-win-x64-${{ github.run_id }}-${{ github.run_attempt }}
+          name: RefactorTool-${{ matrix.rid }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/refactor-publish/*
           if-no-files-found: error
           compression-level: 0

@@ -12,9 +12,9 @@ refactoring providers are outside it.
 
 ## Support and coverage
 
-| Input or behavior | First-release contract |
+| Input or behavior | Supported scope |
 | --- | --- |
-| Host | Windows x64 and .NET 10 SDK. The acceptance fixture selects an installed stable .NET 10 SDK. |
+| Host | Native Windows x64, Linux x64 (glibc) or macOS arm64 with a stable .NET 10 SDK. Use the same architecture for the apphost, runtime and SDK. |
 | Workspace | Explicit SDK-style C# `.csproj`, `.sln`, or `.slnx`; all active project references are loaded as source, including cross-project consumers in the selected solution. |
 | Project selection | A project entry loads that project and its dependencies, not unknown reverse consumers. Select the complete solution to include consumers. |
 | Target framework | Exactly one evaluated TFM per project; multi-TFM projects are refused even when `framework` is specified. An optional framework must match every loaded project. |
@@ -83,6 +83,9 @@ RefactorTool.exe preview --request request.json --plan rename-plan.json
 
 The plan path must be a new `.json` file outside every loaded project directory,
 with an existing parent directory and no symbolic/reparse path components.
+Use a regular JSON request file. Unix named pipes and device files are refused.
+Plans contain source bytes, so choose a private directory. On Unix the tool
+requests owner-only access (0600) for a new plan.
 The reserved SDK configuration filename `global.json` is rejected. For a
 single-project workspace, select a plan directory outside that project's root.
 These restrictions keep preview output from becoming a source/configuration
@@ -196,13 +199,19 @@ RefactorTool.exe apply --plan rename-plan.json
 Apply checks recorded inputs and recomputes the full semantic plan, so budget
 for another preview's worth of SDK and Roslyn work. Changes to source,
 project/configuration inputs, referenced metadata, discovered source files or
-the plan itself require a fresh preview. It opens every destination for exclusive
-read/write access and checks its bytes before beginning writes. Read-only/locked
-files and other predictable errors therefore refuse the operation before any
-source write. On Windows, file-sharing modes on the retained handles deny
-ordinary writes and deletion of captured files until the write phase ends.
-That guarantee applies to the opened files. Directory membership and path
-aliases can still change, and new files may appear after workspace enumeration.
+the plan itself require a fresh preview. Keep a clean backup and pause editors,
+formatters and build processes before applying. The tool holds input handles,
+opens existing destinations for exclusive read/write access and checks the
+original bytes again before writing. Read-only files, hard-linked write targets,
+linked source paths and observed input drift fail preflight.
+
+Windows sharing modes deny ordinary writes and deletion of captured files
+while those handles remain open. Unix locks are advisory. On Linux and macOS,
+apply checks that the path still identifies the open file by device and inode.
+It rechecks unedited inputs and verifies the written bytes and paths before
+reporting success. An editor can still write between checks or after the last
+observation. Directory membership and new files cannot be locked. Do not run
+apply concurrently with other writers or treat it as a filesystem transaction.
 
 Existing-file results report `applied`, `original`, `partial` or `unknown`, with their
 observed hash when available. An I/O failure after writing begins reports
@@ -215,8 +224,12 @@ restore only the affected files from their `before` bytes after checking for
 subsequent user changes. Inspect `partial`/`unknown` files manually. Always create
 a new preview before retrying.
 
-For extraction, all new outputs are opened with exclusive `CreateNew` before
-any existing file is modified. A competing creator is never overwritten.
+For extraction, the tool creates each new output exclusively before modifying
+existing files. Plan and source creation use the verified parent directory.
+Unix opens each directory component without following symlinks and uses
+`openat` relative to the directory handle. Windows keeps directory handles
+open against rename or replacement during creation. A competing creator is
+never overwritten.
 Opening a new file is itself a write: failure can leave a `created_empty` file,
 while an output not attempted is `not_created`. A failed create reports `unknown`
 because the path may belong to another writer. Successful and partial new-file
@@ -236,25 +249,56 @@ including unknown or duplicate fields, return `refused` with code `invalid_input
 
 ## Build, distribute and install
 
-Download the versioned Windows x64 `RefactorTool-<version>-win-x64.exe`, its
-SHA-256 file and the companion notices ZIP from the Framework release. Check
-the executable with `Get-FileHash -Algorithm SHA256` before running it. The
-single executable uses the installed .NET 10 runtime and workspace-selected
-.NET 10 SDK. It extracts Roslyn dependencies and BuildHost to the .NET bundle
-cache at launch. The SDK remains required for workspace evaluation.
+Choose an executable listed in the selected release manifest. Releases
+through v0.25.2 provide only the Windows RefactorTool where available.
+The current build supports these native targets.
 
-Maintainers build the standalone artifact from this source directory:
+| Host | Executable | Native CI runner |
+| --- | --- | --- |
+| Windows x64 | `RefactorTool-<version>-win-x64.exe` | `windows-latest` |
+| Linux x64 (glibc) | `RefactorTool-<version>-linux-x64` | `ubuntu-22.04` |
+| Apple Silicon | `RefactorTool-<version>-osx-arm64` | `macos-26` |
 
-```powershell
-./Publish-RefactorTool.ps1 -Destination C:/staging/refactor-win-x64 -Version 0.1.0-dev.1
+Download the matching `RefactorTool-<version>-<rid>-notices.zip` and both
+`.sha256` files. Compare SHA-256 before running the tool. Use
+`Get-FileHash -Algorithm SHA256` on Windows. On Linux and macOS, replace
+`<version>` and select the matching RID in this example.
+
+```sh
+tool='RefactorTool-<version>-linux-x64'
+# Linux
+sha256sum -c "$tool.sha256" && sha256sum -c "$tool-notices.zip.sha256"
+# macOS, with tool set to RefactorTool-<version>-osx-arm64
+shasum -a 256 -c "$tool.sha256" && shasum -a 256 -c "$tool-notices.zip.sha256"
 ```
 
-The destination must be new. The script verifies the single-file layout and
-stages the dependency licenses and notices. An optional `-Archive` path creates
-a local ZIP and prints its SHA-256.
+After successful verification, run `chmod u+x "$tool"` and `"./$tool" --version`.
+Use `"./$tool"` in place of `RefactorTool.exe` in the examples above. Supply
+native absolute paths in JSON. On macOS, use physical directories such as
+`/private/tmp` in place of symlinked `/tmp` for the workspace and plan.
+Use exact path casing. Avoid alternate data streams, reserved Windows names
+and nonportable filename characters when choosing a plan or new source file.
 
-Successful pull request acceptance runs retain the Windows x64 executable,
-checksum and notices for 14 days.
+The framework-dependent executable uses the installed .NET 10 runtime and
+workspace-selected .NET 10 SDK. It extracts Roslyn dependencies and BuildHost
+to the .NET bundle cache at launch. Use a private cache. Native CI validates
+the macOS apphost signature and runs the executable. Developer ID signing,
+notarization, browser quarantine/Gatekeeper behavior, Intel Macs, musl,
+emulation and minimum OS versions are outside this acceptance scope.
+
+From this source directory, build on the selected host using PowerShell 7.
+
+```powershell
+$work = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid().ToString('N'))
+./Publish-RefactorTool.ps1 -Destination "$work/refactor" -Archive "$work/refactor.zip" -Version 0.1.0-dev.1
+```
+
+The destination and optional archive must be new. The script selects the
+native RID, verifies the single-file layout and stages the dependency licenses
+and notices. The optional local ZIP includes the executable and its notices.
+Successful pull request acceptance runs retain the native executable,
+checksum and notices for 14 days. Downloaded Actions artifacts can require
+restoring the Unix execute bit after checksum verification.
 
 Run the downloaded executable from a user-selected location. To update, put
 the new versioned executable beside the previous one, verify its checksum, and

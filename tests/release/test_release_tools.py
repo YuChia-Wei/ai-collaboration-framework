@@ -40,6 +40,7 @@ ADAPTERS = [{"id": name, "version": "0.1.0", "members": ["entry.md.template"], "
 ROOT = SCRIPTS.parents[1]
 CURRENT_ENGINE = common.engine_files(lambda name: (ROOT / name).read_bytes())
 ENGINE_BYTES = {name: (ROOT / name).read_bytes() for name in CURRENT_ENGINE}
+PE_HEADER = b'MZ' + bytes(58) + (64).to_bytes(4, 'little') + b'PE\0\0'
 ARM64_MACHO = b'\xcf\xfa\xed\xfe\x0c\x00\x00\x01'
 
 
@@ -57,8 +58,8 @@ def fixture(directory, *, schema=common.SCHEMA, readme_override=None, catalog_so
             generation_mode="framework-dependent-coreclr-single-file", macos_binary=ARM64_MACHO + b'fixture'):
     engine_names = list(CURRENT_ENGINE if engine_members is None else engine_members)
     engine_bytes = ENGINE_BYTES if engine_bytes is None else engine_bytes
-    macos = schema == common.MACOS_SCHEMA
-    standalone = schema in (common.STANDALONE_SCHEMA, common.MACOS_SCHEMA)
+    macos = schema in (common.MACOS_SCHEMA, common.REFACTOR_SCHEMA)
+    standalone = schema == common.STANDALONE_SCHEMA or macos
     with_generation = schema == common.SCHEMA or standalone
     members = {n: engine_bytes.get(n, b"engine") for n in engine_names}
     pin = {"id": "framework-managed-installation", "version": "2.0.0", "source_commit": SOURCE["commit"],
@@ -155,12 +156,15 @@ def fixture(directory, *, schema=common.SCHEMA, readme_override=None, catalog_so
         manifest["provenance"]["readme_source"] = readme_source(template)
     if standalone:
         manifest["standalone_tools"] = []
-        for name, source_path in tool_asset_sources(manifest["version"], macos=macos).items():
-            if source_path is None:
+        refactor_rids = common.REFACTOR_RIDS if schema == common.REFACTOR_SCHEMA else common.LEGACY_REFACTOR_RIDS
+        for name, source_path in tool_asset_sources(manifest["version"], macos=macos, refactor_rids=refactor_rids).items():
+            if source_path.endswith("/notices.zip"):
                 asset = refactor_notices({"README.md": b"help", "THIRD-PARTY-NOTICES.txt": b"notices",
                                           "licenses/package/LICENSE.txt": b"license"})
-            elif source_path == "RefactorTool.exe":
-                asset = b"MZ refactor"
+            elif source_path.startswith("refactoring/"):
+                windows = PE_HEADER + b"\x64\x86" if schema == common.REFACTOR_SCHEMA else b"MZ refactor"
+                asset = {"win-x64": windows, "osx-arm64": ARM64_MACHO + b"refactor",
+                         "linux-x64": b"\x7fELF\x02\x01" + bytes(12) + b"\x3e\x00"}[source_path.split("/")[1]]
             else:
                 asset = payload[source_path][0]
             digest = common.sha(asset)
@@ -289,6 +293,36 @@ class ReleaseContracts(unittest.TestCase):
         (self.directory / 'release-manifest.json').write_bytes(common.encoded(self.manifest))
         with self.assertRaisesRegex(ValueError, 'differs from bundled bytes'):
             common.verify_bundle(self.directory)
+
+    def test_refactor_downloads_include_per_host_notices_and_checksums(self):
+        self.manifest = fixture(self.directory, schema=common.REFACTOR_SCHEMA, generation_mode='native-aot')
+        self.raw = (self.directory / 'release-manifest.json').read_bytes()
+        self.assertEqual(common.verify_bundle(self.directory, SOURCE), self.manifest)
+        receipt = self.deliver(self.api(existing=False))
+        expected = {f'RefactorTool-0.19.0-rc.3-{rid}{suffix}{checksum}'
+                    for rid in ('win-x64', 'linux-x64', 'osx-arm64')
+                    for suffix in ('.exe' if rid == 'win-x64' else '', '-notices.zip')
+                    for checksum in ('', '.sha256')}
+        self.assertEqual({item['name'] for item in receipt['assets'] if item['name'].startswith('RefactorTool-')}, expected)
+        self.manifest['standalone_tools'] = [row for row in self.manifest['standalone_tools']
+                                             if not row['name'].endswith('linux-x64-notices.zip')]
+        (self.directory / 'release-manifest.json').write_bytes(common.encoded(self.manifest))
+        with self.assertRaisesRegex(ValueError, 'standalone tool inventory'):
+            common.verify_bundle(self.directory)
+
+    def test_wrong_refactor_host_is_rejected_even_with_matching_checksum(self):
+        for rid, raw in [('win-x64.exe', PE_HEADER + b'\x64\xaa'), ('win-x64.exe', b'MZ'),
+                         ('osx-arm64', b'MZ refactor'), ('linux-x64', b'\x7fELF\x02\x01' + bytes(12) + b'\xb7\x00')]:
+            with self.subTest(rid=rid):
+                manifest = fixture(self.directory, schema=common.REFACTOR_SCHEMA, generation_mode='native-aot')
+                name = f'RefactorTool-0.19.0-rc.3-{rid}'
+                row = next(row for row in manifest['standalone_tools'] if row['name'] == name)
+                row.update(size=len(raw), sha256=common.sha(raw))
+                (self.directory / name).write_bytes(raw)
+                (self.directory / (name + '.sha256')).write_bytes(f"{row['sha256']}  {name}\n".encode())
+                (self.directory / 'release-manifest.json').write_bytes(common.encoded(manifest))
+                with self.assertRaisesRegex(ValueError, 'standalone (executable format|Linux x64 architecture|Windows x64 architecture)'):
+                    common.verify_bundle(self.directory)
 
     def test_macos_bundle_requires_executable_mode_and_complete_catalog(self):
         for changes, error in (({'macos_mode': 0o644}, 'osx-arm64 snippet executable mode'),
@@ -796,6 +830,51 @@ class NativeAdmission(unittest.TestCase):
         with patch.object(common, 'git', side_effect=[listing, raw.replace(b'osx-arm64', b'osx-x64')]), \
                 self.assertRaisesRegex(ValueError, 'unknown native generation runtime contract'):
             common.source_snippet_rids(ROOT, commit)
+
+    def test_refactor_contract_does_not_backfill_historical_sources(self):
+        path = common.REFACTOR_RUNTIMES_PATH
+        listing = f"100644 blob {'a' * 40}\t{path}\n".encode()
+        raw = (ROOT / path).read_bytes()
+        with patch.object(common, 'git', return_value=b''):
+            self.assertEqual(common.source_refactor_rids(ROOT, SOURCE['commit']), ('win-x64',))
+        with patch.object(common, 'git', side_effect=[listing, raw]):
+            self.assertEqual(common.source_refactor_rids(ROOT, SOURCE['commit']), ('win-x64', 'linux-x64', 'osx-arm64'))
+        with patch.object(common, 'git', side_effect=[listing, raw.replace(b'linux-x64', b'linux-arm64')]):
+            with self.assertRaisesRegex(ValueError, 'unknown native refactor runtime contract'):
+                common.source_refactor_rids(ROOT, SOURCE['commit'])
+
+    def test_native_refactor_inventory_is_complete_and_isolated_by_runtime(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            inputs = root / 'inputs'
+            for rid in common.REFACTOR_RIDS:
+                part = inputs / rid
+                files = ['README.md', 'THIRD-PARTY-NOTICES.txt', 'licenses/package/LICENSE',
+                         'RefactorTool.exe' if rid == 'win-x64' else 'RefactorTool']
+                rows = []
+                for name in files:
+                    path = part / 'refactoring' / rid / name
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(rid.encode())
+                    rows.append(dict(path=path.relative_to(part).as_posix(), size=path.stat().st_size,
+                                     sha256=native_tools.digest(path)))
+                (part / 'native-tools.json').write_text(json.dumps(dict(schema='aicf-native-tools/1',
+                    source_commit=SOURCE['commit'], version='1.2.3', rid=rid, files=rows)), encoding='utf-8')
+
+            def collect(name):
+                native_tools.collect(inputs, root / 'snippets', '1.2.3', SOURCE['commit'], root / name,
+                                     runtimes=common.MACOS_SNIPPET_RIDS, refactor_rids=common.REFACTOR_RIDS)
+
+            collect('accepted')
+            for rid in common.REFACTOR_RIDS:
+                self.assertEqual((root / 'accepted' / rid / 'README.md').read_bytes(), rid.encode())
+            part = inputs / 'linux-x64'
+            index = part / 'native-tools.json'
+            manifest = json.loads(index.read_text(encoding='utf-8'))
+            (part / manifest['files'].pop()['path']).unlink()
+            index.write_text(json.dumps(manifest), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Missing RefactorTool executable for linux-x64'):
+                collect('incomplete')
 
     def test_root_alias_is_allowed_but_member_links_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -27,10 +27,14 @@ internal static class InterfacePlanner
             "invalid_name", "Interface name and namespace components must be unescaped C# identifiers other than reserved keywords.");
         Data.Require(request.Members.Distinct(StringComparer.Ordinal).Count() == request.Members.Length,
             "invalid_members", "Member declaration IDs must be unique.");
-        return request with { Workspace = Path.GetFullPath(request.Workspace),
+        return request with
+        {
+            Workspace = Path.GetFullPath(request.Workspace),
             File = request.File is null ? null : Path.GetFullPath(request.File),
             Project = request.Project is null ? null : Path.GetFullPath(request.Project),
-            OutputFile = Path.GetFullPath(request.OutputFile!), Members = request.Members.Order(StringComparer.Ordinal).ToArray() };
+            OutputFile = Path.GetFullPath(request.OutputFile!),
+            Members = request.Members.Order(StringComparer.Ordinal).ToArray()
+        };
     }
 
     internal sealed record ExtractionTarget(INamedTypeSymbol Type, ClassDeclarationSyntax Syntax, Microsoft.CodeAnalysis.Document Document);
@@ -56,8 +60,7 @@ internal static class InterfacePlanner
         var relativeOutput = Path.GetRelativePath(folder, output);
         Data.Require(Paths.IsWithin(output, folder) && Path.GetExtension(output).Equals(".cs", StringComparison.OrdinalIgnoreCase) &&
             !output.EndsWith(".g.cs", StringComparison.OrdinalIgnoreCase) && !output.EndsWith(".generated.cs", StringComparison.OrdinalIgnoreCase) &&
-            relativeOutput.Split(Path.DirectorySeparatorChar).All(p => p.IndexOfAny(Path.GetInvalidFileNameChars()) < 0 && p.TrimEnd(' ', '.') == p &&
-                !System.Text.RegularExpressions.Regex.IsMatch(p.Split('.')[0], @"^(CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9¹²³]|LPT[1-9¹²³])$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)) &&
+            relativeOutput.Split(Path.DirectorySeparatorChar).All(Paths.PortableName) &&
             !relativeOutput.Split(Path.DirectorySeparatorChar).Any(p => p.Equals("obj", StringComparison.OrdinalIgnoreCase) || p.Equals("bin", StringComparison.OrdinalIgnoreCase)) &&
             !loaded.Inputs.ContainsKey(output), "invalid_output", "Use a new authored .cs file inside the selected project, outside obj/bin/generated paths.");
         Paths.AbsentFile(output);
@@ -146,16 +149,26 @@ internal static class InterfacePlanner
         var patch = RenamePlanner.Patch(Path.GetRelativePath(rootFolder, document.FilePath!), oldText, changedText, [insertion]);
         patch += RenamePlanner.Patch(Path.GetRelativePath(rootFolder, output), SourceText.From(""), interfaceText,
             [new TextChange(new TextSpan(0, 0), interfaceText.ToString())]).Replace("--- a/" + Path.GetRelativePath(rootFolder, output).Replace('\\', '/'), "--- /dev/null", StringComparison.Ordinal);
-        return new Plan { Request = request, Sdk = loaded.Sdk, Roslyn = typeof(Compilation).Assembly.GetName().Version!.ToString(),
-            Symbol = type.GetDocumentationCommentId()!, RelatedSymbols = request.Members, Projects = loaded.Projects.ToArray(),
-            Inputs = loaded.Inputs.Values.ToArray(), Edits = edits.OrderBy(e => e.Path, StringComparer.Ordinal).ToArray(), Patch = patch,
+        return new Plan
+        {
+            Request = request,
+            Sdk = loaded.Sdk,
+            Roslyn = typeof(Compilation).Assembly.GetName().Version!.ToString(),
+            Symbol = type.GetDocumentationCommentId()!,
+            RelatedSymbols = request.Members,
+            Projects = loaded.Projects.ToArray(),
+            Inputs = loaded.Inputs.Values.ToArray(),
+            Edits = edits.OrderBy(e => e.Path, StringComparer.Ordinal).ToArray(),
+            Patch = patch,
             Limits = loaded.Limits.Concat(new[] {
                 "Extract Interface covers one configuration and stable evaluated Compile globs; no project file, consumer types, DI registrations or method bodies are rewritten.",
                 "Only single-declaration top-level classes with no class inheritance and explicit public instance methods/properties are supported; see README for refused signature shapes.",
                 "Workspaces with source-generator output before or after extraction are refused; generated-consumer rebinding is outside this subset.",
                 "New files are UTF-8 without BOM. Apply creates outputs exclusively before changing existing source; failures can leave empty/partial new files and require the reported manual recovery.",
-                "Existing input handles protect against ordinary writes/deletion. Directory membership/path aliases and noncooperating writers are not locked; no cross-file atomicity is promised."
-            }).Distinct().ToArray() };
+                OperatingSystem.IsWindows() ?
+                "Existing input handles protect against ordinary writes/deletion. Directory membership/path aliases and noncooperating writers are not locked; no cross-file atomicity is promised." : InputLocks.UnixLimit
+            }).Distinct().ToArray()
+        };
     }
 
     private static bool Identifier(string name) => SyntaxFacts.IsValidIdentifier(name) && !name.StartsWith('@') && SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None;
@@ -202,7 +215,8 @@ internal static class InterfacePlanner
     private static string Constraints(IEnumerable<ITypeParameterSymbol> parameters) => string.Join(";", parameters.Select(p =>
         $"{p.Name}:{p.HasReferenceTypeConstraint}:{p.ReferenceTypeConstraintNullableAnnotation}:{p.HasValueTypeConstraint}:{p.HasUnmanagedTypeConstraint}:{p.HasNotNullConstraint}:{p.HasConstructorConstraint}:{p.AllowsRefLikeType}:" +
         string.Join(",", p.ConstraintTypes.Select(Type))));
-    private static string Signature(ISymbol member) => member switch {
+    private static string Signature(ISymbol member) => member switch
+    {
         IMethodSymbol m => $"{Type(m.ReturnType)}:{m.ReturnNullableAnnotation}:{m.RefKind}:" + Constraints(m.TypeParameters) + ":" +
             string.Join(";", m.Parameters.Select(p => $"{p.Name}:{Type(p.Type)}:{p.NullableAnnotation}:{p.RefKind}:{p.IsParams}")),
         IPropertySymbol p => $"{Type(p.Type)}:{p.NullableAnnotation}:{p.RefKind}:{p.GetMethod?.DeclaredAccessibility == Accessibility.Public}:{p.SetMethod?.DeclaredAccessibility == Accessibility.Public}",
@@ -243,7 +257,8 @@ internal static class InterfacePlanner
     private static void RequireMember(ISymbol member)
     {
         var supported = member.DeclaredAccessibility == Accessibility.Public && !member.IsStatic && member.DeclaringSyntaxReferences.Length == 1 && member.GetAttributes().Length == 0;
-        supported &= member switch {
+        supported &= member switch
+        {
             IMethodSymbol m => m.MethodKind == MethodKind.Ordinary && !m.IsOverride && !m.ReturnsByRef && !m.ReturnsByRefReadonly &&
                 m.PartialDefinitionPart is null && m.PartialImplementationPart is null && m.ExplicitInterfaceImplementations.Length == 0 &&
                 m.GetReturnTypeAttributes().Length == 0 && m.TypeParameters.All(p => p.GetAttributes().Length == 0) &&
@@ -265,7 +280,8 @@ internal static class InterfacePlanner
     private static MemberDeclarationSyntax Declaration(SyntaxGenerator generator, ISymbol member)
     {
         var syntax = (MemberDeclarationSyntax)generator.Declaration(member);
-        return syntax switch {
+        return syntax switch
+        {
             MethodDeclarationSyntax method => method.WithModifiers(default).WithBody(null).WithExpressionBody(null)
                 .WithSemicolonToken(SyntaxFactory.Token(SyntaxKind.SemicolonToken)),
             PropertyDeclarationSyntax property => property.WithModifiers(default).WithInitializer(null).WithExpressionBody(null).WithSemicolonToken(default)

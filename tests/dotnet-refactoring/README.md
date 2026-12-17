@@ -8,9 +8,12 @@ dotnet test tests/dotnet-refactoring/unit/RefactorTool.UnitTests.csproj -c Relea
 dotnet test tests/dotnet-refactoring/integration/RefactorTool.IntegrationTests.csproj -c Release
 ```
 
-SDK-backed preview and apply run automatically on Windows x64 when SDK
-10 is discoverable as a stable release. The junction cases
-also require `pwsh`. The SDK fixture uses local SDK reference packs and an
+SDK-backed preview and apply run on Windows x64, Linux x64 (glibc) and
+macOS arm64 when a stable .NET 10 SDK is discoverable. Windows link cases
+require `pwsh.exe`. Unix fixtures use symbolic links, `ln` for hard links and `mkfifo` for a request without a writer.
+The duplicate-SDK case stages a second physical SDK tree on Unix because the
+host resolves a symlink back to its original SDK. Allow space for that copy.
+The SDK fixture uses local SDK reference packs and an
 empty package source. Set `AICF_TEST_WORK` for a disposable fixture root.
 Use a short root on Windows: the duplicate-SDK junction scenario has failed
 inside SDK imports with a 274-character path and passed from the system TEMP
@@ -19,7 +22,8 @@ directory. The default fixture location uses system TEMP.
 To exercise an extracted publication artifact, publish with
 [`Publish-RefactorTool.ps1`](../../src/tools/dotnet/refactoring/Publish-RefactorTool.ps1)
 and extract the ZIP outside the checkout. Set `AICF_REFACTOR_TEST_ARTIFACT` to
-the absolute path to the extracted `RefactorTool.exe`.
+the absolute path to the extracted `RefactorTool.exe` on Windows or
+`RefactorTool` on Linux and macOS. Preserve Unix execute permission when extracting.
 
 ```powershell
 $env:AICF_REFACTOR_TEST_ARTIFACT = 'F:/scratch/refactor-extracted/RefactorTool.exe'
@@ -27,21 +31,21 @@ dotnet test tests/dotnet-refactoring/artifact/RefactorTool.ArtifactIntegrationTe
 ```
 
 Use `Boundary=Sdk` for the SDK-backed subset of the normal integration project.
-The independent artifact project requires the staged win-x64 executable.
-CI checks the required case counts in both native test reports.
+The independent artifact project requires the staged native executable.
+Each CI runner checks all three TRX reports for exact counts and zero skips.
 
 ## Test boundaries
 
 | Behavior | Smallest selected boundary | Additional evidence in selected profiles |
 | --- | --- | --- |
-| Write and close failure observations | Three unit cases use injected streams | File integration exercises real directory checks, exclusive create, Windows sharing and controlled create failures |
-| Apply preflight and plan destination | Windows integration calls the real command entry with authored plan inputs, independent hashes and real handles or junctions | SDK cases prove that preview captures unedited inputs, retargeted AdditionalFiles can be captured by a new preview, and recomputation rejects stale or forged plans |
+| Write and close failure observations | Three unit cases use injected streams | File integration exercises real directory checks, exclusive create, Windows sharing, Unix path replacement and input drift, hard links and controlled create failures |
+| Apply preflight and plan destination | Native integration calls the real command entry with authored plan inputs, independent hashes and real handles, junctions or symbolic links | SDK cases prove that preview captures unedited inputs, retargeted AdditionalFiles can be captured by a new preview, and recomputation rejects stale or forged plans |
 | Rename and Extract Interface semantics | Real Roslyn workspace and planner with authored source bytes. A compiled analyzer PE drives the real generator checks for compatible generators. | SDK cases prove actual Analyzer and generated document discovery, generated references and declarations, and rejection of a newer SDK Roslyn ABI |
 | Workspace and Compile rules | Direct workspace validation rejects configuration injection before SDK selection. The real MSBuild XML parser and custom policy handle raw rule text. | SDK cases evaluate actual Compile globs and imported roots, preserve stable imports, and resolve SDK extension hooks and origin |
-| Extracted executable | Windows artifact integration exercises archive inventory and product CLI execution | One real preview from the extracted ZIP validates apphost startup and BuildHost loading |
+| Extracted executable | Native artifact integration checks host architecture, inventory and apphost startup | The executable loads BuildHost and previews and applies cross-project Rename and Extract Interface |
 
-`Boundary=Preflight` selects Windows apply and destination validation without
-an SDK restore or RefactorTool child process. Only the junction scenarios
+`Boundary=Preflight` selects native apply and destination validation without
+an SDK restore or RefactorTool child process. Only the Windows link scenarios
 require `pwsh.exe` on PATH. Missing prerequisites produce skips, which the
 required CI test counts reject. `Boundary=InProcess` selects the focused planner and MSBuild XML
 cases. The XML cases use the MSBuild installation that built the test assembly
@@ -111,4 +115,4 @@ preview plan where applicable.
 | 62 Malformed source encoding | `EngineBoundaryTests.MalformedSourceEncodingIsRefusedWithoutWrites` |
 | 63 Alias and generic nameof syntax | `RenameTests.AliasAndGenericNameofPreserveSyntax` |
 | 64 Unsafe source, project-local and SDK configuration plan paths | `CommandInputTests.SourceAndSdkConfigurationNamesAreRefusedBeforePreview` and `ApplyIntegrationTests.PreviewPlanCannotEnterLoadedProjectDirectory` |
-| I/O runner | `FileApplyTests` covers partial and unknown states, all close attempts and prior observations, unchanged-input sharing, exclusive create race, empty and unattempted outputs, and recovery for a partial new file. |
+| I/O runner | `FileApplyTests` covers partial and unknown states, all close attempts and prior observations, unchanged-input drift, parent replacement, exclusive creation and permissions, empty and unattempted outputs, and recovery for a partial new file. |
