@@ -5,7 +5,7 @@
 訂單明細的數量必須大於零。如果呼叫端可以直接寫入 `line.Quantity = 0`，即使團隊有檢查數量的規範，也可能繞過驗證。
 本章示範如何用 AICF 說明規則、用 ArchPrecept 在建置時找出寫入位置，再用測試確認拒絕修改時會發生什麼事。
 
-以下以 AICF 0.25.0 的 `dotnet` 知識包和 ArchPrecept 0.2.0 為例。兩者分開選用和升級。
+以下以 AICF 的 `dotnet@0.3.14` 知識包和 ArchPrecept 0.3.0 為例。兩者分開選用和升級。
 若要讓技能參考 AICF 的 .NET 規範，依[安裝說明](installation.md)選取 `dotnet` 和 `engineering-common`。
 安裝知識包不會修改專案的 NuGet 相依或啟用 Analyzer。
 
@@ -13,7 +13,7 @@
 
 | 團隊需求 | 採用方式 |
 | --- | --- |
-| 保留既有領域模型，只想在建置時檢查規則 | 在受檢專案使用 `ArchPrecept.Analyzers.Core`，依[角色映射說明](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.2.0/docs/getting-started.md)指定自有介面或型別。 |
+| 保留既有領域模型，只想在建置時檢查規則 | 在受檢專案使用 `ArchPrecept.Analyzers.Core`，依[角色映射說明](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.3.0/docs/getting-started.md)指定自有介面或型別。 |
 | 需要共用領域事件、重播或發送介面 | 按需引用 Contracts，只引用 Contracts 不會執行 Analyzer。 |
 | 想先看到一個違規如何被找出 | 跟著下方練習，同時使用 Analyzer 和 Domain 契約。 |
 | 暫不新增 NuGet 相依 | 沿用自有模型，依 AICF 的聚合規範審查修改入口，再用領域測試驗證行為。 |
@@ -56,18 +56,13 @@ Set-Location OrderDemo
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="ArchPrecept.Analyzers.Core" Version="[0.2.0]" PrivateAssets="all" />
-  <PackageReference Include="ArchPrecept.Contracts.Domain" Version="[0.2.0]" />
-  <AdditionalFiles Include="archprecept.project.xml" />
+  <PackageReference Include="ArchPrecept.Analyzers.Core" Version="[0.3.0]" PrivateAssets="all" />
+  <PackageReference Include="ArchPrecept.Contracts.Domain" Version="[0.3.0]" />
 </ItemGroup>
 ```
 
-在同一目錄建立 `archprecept.project.xml`，選用 `ddd` 規則。
-若已有設定檔，先核對實際生效的 Profile 與角色映射。單獨調高診斷等級無法啟用未選取的規則。
-
-```xml
-<ArchPrecept version="1" profiles="ddd" namingConventions="false" />
-```
+這個練習不需要 XML。從 0.3.0 起，Analyzer 會對實作或繼承官方契約的型別自動套用對應檢查。
+即使只選 `core` 或關閉命名慣例，以下 `IDomainEntity<int>` 仍會受檢。
 
 將以下內容存為 `OrderLine.cs`。這裡故意開放寫入，讓你確認分析器有檢查到目標程式碼。
 
@@ -95,12 +90,12 @@ dotnet build --no-restore --no-incremental
 
 | 診斷 | 位置 | 建議修改 |
 | --- | --- | --- |
-| [APDDD1025](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.2.0/docs/diagnostics/APDDD1025.md) | `Quantity` 的公開 setter | 將 setter 改成 `private set`，集中管理數量。 |
-| [APDDD1027](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.2.0/docs/diagnostics/APDDD1027.md) | `Cart` 直接修改既有明細 | 呼叫明細的領域操作。若目的是移除明細，交給訂單處理移除規則。 |
+| [APDDD1025](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.3.0/docs/diagnostics/APDDD1025.md) | `Quantity` 的公開 setter | 將 setter 改成 `private set`，集中管理數量。 |
+| [APDDD1027](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.3.0/docs/diagnostics/APDDD1027.md) | `Cart` 直接修改既有明細 | 呼叫明細的領域操作。若目的是移除明細，交給訂單處理移除規則。 |
 
-沒看到預期診斷時，先確認編譯該檔案的專案已載入 Analyzer、XML 已列入 `AdditionalFiles`，
-且型別可被識別為 Entity。檢查 APDDD0001 的設定錯誤，並參考
-[APDDD0002 的檢查範圍](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.2.0/docs/diagnostics/APDDD0002.md)。
+沒看到預期診斷時，先確認編譯該檔案的專案已載入 Analyzer，且型別可被識別為 Entity。
+跨專案寫入時，呼叫端也要載入 Analyzer。若提供設定，請檢查 APDDD0001 的設定錯誤，並參考
+[APDDD0002 的檢查範圍](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.3.0/docs/diagnostics/APDDD0002.md)。
 命令列可能省略資訊等級的診斷。
 
 ## 修正後，驗證業務規則
@@ -153,11 +148,34 @@ public static class Cart
 
 ## 既有專案升級與其他 .NET 規範
 
-用相同的程式碼、SDK 和 Profile 比較升級前後的診斷。原本已採用 `ddd` 的專案升級到
-ArchPrecept 0.2.0 時，Entity 持有 `TimeProvider` 會觸發預設為錯誤的 APDDD1030。
-依 `AGGREGATE-CLOCK-001`，由應用層取得業務事實發生的時間，再將時間值傳入領域操作。
-重播歷史事件時使用事件原本記錄的時間。
+從 0.2.0 升級時，先固定程式碼、SDK 和設定，比較升級前後的診斷。五個 Contracts 的公開 API 延續舊版，
+只引用 Contracts 的專案仍不會執行 Analyzer。已產生的 CT-005 專案可一起調整五個版本，再執行測試。
+
+**確認哪些規則會自動執行。** 安裝 Analyzer 後，官方 Entity 與 Aggregate Root 會自動套用
+APDDD1003 和 APDDD1025～1032。試著在練習最初開放寫入的 `OrderLine` 加入
+`private TimeProvider Clock { get; } = TimeProvider.System;`，即使沒有 XML，
+建置也會因 APDDD1030 失敗。一般方法接收時鐘則是資訊等級的 APDDD1031。
+依 `AGGREGATE-CLOCK-001`，由應用層取得業務時間，再將時間值傳入領域操作。重播時使用事件原本的時間。
+官方值物件、Repository 和事件介接程式也有[各自的預設檢查](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.3.0/docs/product/analyzer-policy.md#目前預設與選用)。
+
+**核對專案例外。** 若專案決定暫停 APDDD1030，在受檢專案的 `<ItemGroup>` 加入
+`<AdditionalFiles Include="archprecept.project.xml" />`，在同目錄建立以下檔案。
+已有設定時，只將 `Rule` 合併到原有根元素。重新建置，確認時鐘錯誤消失，原本的公開寫入仍會報警告。
+
+```xml
+<ArchPrecept version="1" profiles="core" namingConventions="false">
+  <Rule id="APDDD1030" enabled="false" />
+</ArchPrecept>
+```
+
+若只使用自有契約，仍要讓 Analyzer 辨識角色，並用 `ddd` 或個別 `Rule` 啟用所需檢查。
+同一角色可映射多個不同契約。專案設定會整組取代儲存庫中同角色的映射，請列齊要保留的型別與組件。
+重複或無法解析的映射會使設定無效。單獨調高嚴重性無法啟用規則。
+
+**更新 CI 的報告讀取程式。** [評估報告](https://github.com/YuChia-Wei/ArchPrecept/blob/v0.3.0/docs/scope-report.md)
+改用 `schemaVersion=2`。`applicable` 表示規則適用，`observed` 表示該次編譯有對應的檢查證據。
+仍須逐項查看違規和未評估的成員。未提供 XML 時沒有組件設定摘要，仍可能收到違規診斷。
 
 - [診斷與規範對照](../src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml)列出 APDDD1025～1032 能檢查的修改入口、時鐘與 I/O，以及仍需人工審查的情境。
-- [CT-005 範例](../src/knowledge/dotnet/testing/domain-contract-examples.md#optional-archprecept-020-consumer)示範五個 Contracts 套件的還原、建置與測試。實際資料庫交易與訊息投遞仍需驗證自己的介接程式。
-- [套件與規則對照](../src/knowledge/dotnet/references/policy-rationale.md#archprecept-020-domain-integration)列出各契約的用途。使用其他版本時，請核對 [ArchPrecept 的版本說明](https://github.com/YuChia-Wei/ArchPrecept/releases)。
+- [CT-005 範例](../src/knowledge/dotnet/testing/domain-contract-examples.md#optional-archprecept-030-consumer)示範五個 Contracts 套件的還原、建置與測試。實際資料庫交易與訊息投遞仍需驗證自己的介接程式。
+- [套件與規則對照](../src/knowledge/dotnet/references/policy-rationale.md#archprecept-030-domain-integration)列出各契約的用途。使用其他版本時，請核對 [ArchPrecept 的版本說明](https://github.com/YuChia-Wei/ArchPrecept/releases)。
