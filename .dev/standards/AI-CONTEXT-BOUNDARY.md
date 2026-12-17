@@ -7,9 +7,25 @@ review and integration. Target repositories retain their own placement policy.
 
 ## Framework Source Repository Exception
 
-This repository develops the framework and consumes an installed copy. Editable
-product sources and installed projections may therefore contain duplicate files.
-Edit the source owner; duplication does not authorize editing managed outputs.
+This repository develops the framework and uses an installed copy. Follow an
+explicit path and the purpose of the request first. For analysis and changes,
+distinguish who benefits, what should change, which tool runs and which
+version or files will be verified.
+
+- **Product development.** Unqualified references to the Framework, a skill,
+  knowledge or its supporting rules refer to the portable source under `src/`.
+  For example, an installed reviewer can inspect a proposed change to
+  `src/skills/code-reviewer/`. That review leaves the installed version and
+  selection unchanged. Test the proposed version separately.
+- **Source governance.** A rule for developing this repository belongs to
+  its collaboration entry or the relevant `.dev/` policy. An example from
+  this project's installation does not by itself make a downstream requirement.
+- **Self-maintenance.** For installation, upgrade, configuration or repair here,
+  identify the actual target, installed selection and requested operation.
+  If any are unclear, identify the missing facts before writing. Respect the
+  installation owner's controls even when a managed path is named explicitly.
+  Never hand-edit managed projections. Source edits do not update local
+  settings, installed versions or generated entries.
 
 | Path | Owner and purpose |
 | --- | --- |
