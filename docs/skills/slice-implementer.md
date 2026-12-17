@@ -2,7 +2,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本為 `0.2.29`。操作名稱以實際安裝的 metadata 為準。
+套件版本為 `0.2.30`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -22,7 +22,7 @@
 
 ## 知識
 
-可選 `engineering-common@0.4.6`（依當前 allowlist 選讀）與 `dotnet@0.3.13`（依當前 allowlist 選讀）binding；未裝時 generic/common slice 仍能執行，但不能自稱 .NET 專門設計/交易/測試涵蓋。
+可選 `engineering-common@0.4.6`（依當前 allowlist 選讀）與 `dotnet@0.3.14`（依當前 allowlist 選讀）binding；未裝時 generic/common slice 仍能執行，但不能自稱 .NET 專門設計/交易/測試涵蓋。
 
 ## 交接後要驗證什麼
 
@@ -59,7 +59,7 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### dotnet-implementation
 
-`dotnet@0.3.13`；操作：`implement`。
+`dotnet@0.3.14`；操作：`implement`。
 
 - `engineering-rule-catalog`
 - `member:application-types/web-api/controller-standards.md`

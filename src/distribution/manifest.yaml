@@ -25,7 +25,7 @@ profiles:
 components:
 - kind: knowledge
   id: dotnet
-  version: 0.3.13
+  version: 0.3.14
   source: src/knowledge/dotnet
   metadata: content-package.yaml
   members:
@@ -350,7 +350,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.30
+  version: 0.2.31
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -380,7 +380,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
-  version: 0.1.21
+  version: 0.1.22
 - id: engineering-policy
   source: src/skills/engineering-policy
   metadata: skill-package.yaml
@@ -436,7 +436,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/local-change-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.29
+  version: 0.2.30
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -508,7 +508,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/requirement-author/skill-package.yaml
   kind: skill
-  version: 0.2.11
+  version: 0.2.12
 - id: slice-implementer
   source: src/skills/slice-implementer
   metadata: skill-package.yaml
@@ -536,7 +536,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/slice-implementer/skill-package.yaml
   kind: skill
-  version: 0.2.29
+  version: 0.2.30
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -552,7 +552,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-architect/skill-package.yaml
   kind: skill
-  version: 0.1.20
+  version: 0.1.21
 - id: software-development-orchestrator
   source: src/skills/software-development-orchestrator
   metadata: skill-package.yaml
@@ -596,7 +596,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/spec-author/skill-package.yaml
   kind: skill
-  version: 0.3.13
+  version: 0.3.14
 - id: spec-compliance-validator
   source: src/skills/spec-compliance-validator
   metadata: skill-package.yaml
@@ -638,7 +638,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.29
+  version: 0.4.30
 - id: ui-ux-designer
   source: src/skills/ui-ux-designer
   metadata: skill-package.yaml
@@ -657,7 +657,7 @@ components:
   version: 0.1.0
 - kind: skill
   id: user-story-author
-  version: 0.2.7
+  version: 0.2.8
   source: src/skills/user-story-author
   metadata: skill-package.yaml
   members:
