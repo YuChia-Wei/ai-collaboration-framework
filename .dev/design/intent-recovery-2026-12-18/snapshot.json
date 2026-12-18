@@ -1,0 +1,36 @@
+{
+  "source": "1370fe425e88cb5d15d8f25671bd84170a37e85f",
+  "version": "0.25.3",
+  "installed": "0.25.1",
+  "sha256_lf": {
+    "cases.json": "8f4d9b6b2cf4f06ade01aaf48c433b9e4dd7d4fd663c5ab314374cd1aa18356b",
+    "judge.json": "962c76b9dec68c197e806eff6f9f79e75ec192eb219bb7604b2d32b895e822a8",
+    "protocol.md": "8ccf8526dd7af9a793cab8882e82448d74fdee8c95e596c32a590e5913ee2fdb",
+    "prepare.py": "392d4a92bf8efd472b5775d2b6ebf8bc7e11d8f5d5724339d9ae1ef417566138"
+  },
+  "git_blobs": {
+    ".agents/skills/domain-model-designer/SKILL.md": "83ff5500580fc5cf7f1029f8f90e2a606dde40cc",
+    ".agents/skills/requirement-author/SKILL.md": "d4d50b85aa24079cef164202432171a8e1e43c10",
+    ".agents/skills/software-architect/SKILL.md": "1415aca284652ac36e9f1bbc8356839438f504a3",
+    ".ai/core/skills/domain-model-designer/SKILL.md": "db9c7f1d55cf9837c7b9e427d176dd08b986586f",
+    ".ai/core/skills/domain-model-designer/references/design.md": "016c5f15edc63391c3d9f73551c3a0fd44446c27",
+    ".ai/core/skills/domain-model-designer/references/explore.md": "e2676967e3b0882c7aa1350b5efa427a034e8a8a",
+    ".ai/core/skills/domain-model-designer/references/review.md": "e7f3ac1bf7fa5e0c0af95a21b72a8094446728f3",
+    ".ai/core/skills/domain-model-designer/skill-package.yaml": "1dafd6261e2797e67e4139f3426e5209f892ac55",
+    ".ai/core/skills/requirement-author/SKILL.md": "6b167e140202a7f80e71c72a0574663e4f755277",
+    ".ai/core/skills/requirement-author/references/authoring.md": "c84372581f3f36a07bfefd27e6472beb649809e4",
+    ".ai/core/skills/requirement-author/references/explore.md": "fbad656e6152de76d38a77dfd6880bc9ff99425e",
+    ".ai/core/skills/requirement-author/references/requirement-template.md": "e64a56f39b5649a442e899d6f75262550f21a0c3",
+    ".ai/core/skills/requirement-author/skill-package.yaml": "496ae70a61248cecfb7c6d71afed9cba03bed576",
+    ".ai/core/skills/software-architect/SKILL.md": "82685edf96ac44c5fb66a1a5a510e3ec51ce22f1",
+    ".ai/core/skills/software-architect/references/design.md": "50f569faa0972b0cc4ffe941974b69c68d16561a",
+    ".ai/core/skills/software-architect/references/knowledge.md": "54cfecab795694c1916c3b260b388c9dd7f29b6d",
+    ".ai/core/skills/software-architect/references/review.md": "3d1c03d5cf6e5ea76718c1a0759feaaf1c2c7cec",
+    ".ai/core/skills/software-architect/skill-package.yaml": "05776111b26cad412973c0d7fbe701712917d0c5",
+    ".ai/project/installation.json": "d8d6733140e344e145c7cca095a7d204eeb563bc",
+    ".ai/project/sub-agent-policy.json": "765a186eb3f521bb2f93f0124965e8084422148b",
+    ".ai/project/sub-agents/project-bounded-general-worker/runtime/codex.toml": "776b912740b6cad6d0fd6096f72f8c209225c794",
+    ".codex/agents/bounded-general-worker.toml": "776b912740b6cad6d0fd6096f72f8c209225c794",
+    "AGENTS.md": "54f85a4d7e1fe65a48625c9f156c5589d3147850"
+  }
+}

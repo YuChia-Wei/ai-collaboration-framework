@@ -1,0 +1,18 @@
+{
+  "seed_sha256": "bb57863b225ed48aea476eda9cd673f85b1b0892c67e35715f66c160556f40f3",
+  "files": {
+    "candidate.md": "57db9017b5609b8ab60fbe76158f89ad96715967d9dd242b159084c66145874b",
+    "cases.json": "b07dda4875f4c45dc8907b16fd8fd57ac7d30639a360b0710088e111af041010",
+    "judge.json": "0045ea90a660403fb42fa0d8e5b90cece3050fc91f52e37facaa8fe4c7959983",
+    "protocol.md": "db80f817e5b832416ba3e83ebd4c3f4e8ef4776bbca88a6e1248f1c23a22025b",
+    "prepare.py": "6ffe47c497c003839411cb940825fac9909022b43946ed7102ae7a10bb28a649",
+    "score.py": "43d446928a4f6e921e6d86c6c05f2bb388bce2f7a631dffac8e5bc3ee6c6440c"
+  },
+  "prior_snapshot": "5edfc864be14b046d0d483e49c75ca2d5ca7fc7abce59a38b572766764d94ead",
+  "guide_sha256": {
+    "original": "11ee10d9241daf96ae1df025788675db2e7a9d2bd8fb8f87fd9229bd905ea338",
+    "candidate": "3ddd55780e59b1d028d7f954afe077f162750390eb6f018a9b283cd3e5cf38c8",
+    "second": "5a78e5fb78484b9235ef23f93f1178d84909522e380f5cc275b13b822afd5761"
+  },
+  "schedule_sha256": "4ad423fcd6207852dd7f89dd16e0f1fac0cbe69af58a01639a52d209d1bc79a0"
+}

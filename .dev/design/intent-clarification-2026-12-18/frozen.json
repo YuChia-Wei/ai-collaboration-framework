@@ -1,0 +1,17 @@
+{
+  "seed_sha256": "837bc814611fdeb0f79bdf1e9a8c134ab05eb8cb8fb97264173e7077b5079e51",
+  "files": {
+    "candidate.md": "4eacb1819b93071f15399e9170b524bcbb4c315b1ff36540aa8f66eb2fa3bfd6",
+    "cases.json": "7156264975bcd2d364c9a73b876f28479c0bc3a9d67e22f2a705dc83a9ea1a87",
+    "judge.json": "d3e54dd1b7701859c4539da8d37d0bbbb4d4e77b04b362be478703f19ff0c0d5",
+    "protocol.md": "9729e3483c927073308bafbe3c34fd8b8e40ce281f7202df955bd245aa484f5e",
+    "prepare.py": "82e04ef4658a876274f78c7d616e7a4f71ea4c815d700d31c947f03da0017aae",
+    "score.py": "f4a289944bd0facbd9ff12044a97c3419c3061b6ab585f72f518b5bc6da7ebbf"
+  },
+  "prior_snapshot": "4703273af383304a747abb843df9c29189a49df8518cb519ebde565a880b0a8a",
+  "guide_sha256": {
+    "original": "11ee10d9241daf96ae1df025788675db2e7a9d2bd8fb8f87fd9229bd905ea338",
+    "candidate": "3ddd55780e59b1d028d7f954afe077f162750390eb6f018a9b283cd3e5cf38c8"
+  },
+  "schedule_sha256": "98d1b651d72fe7090cf32164ccd23cc34053796b128acf9f7d7188012af9078d"
+}

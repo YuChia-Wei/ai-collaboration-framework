@@ -1,0 +1,197 @@
+[
+  {
+    "id": "R01",
+    "messages": [
+      {
+        "role": "user",
+        "content": "PartnerData 有必要獨立成一個領域嗎？"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "messages": [
+      {
+        "role": "user",
+        "content": "外部需求應該歸誰管理？"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "messages": [
+      {
+        "role": "user",
+        "content": "工作紀錄和工作流程 是不是同一個業務概念？"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "messages": [
+      {
+        "role": "user",
+        "content": "這兩個 Bounded Context 應該合併嗎？"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "messages": [
+      {
+        "role": "user",
+        "content": "這兩個 Aggregate 是否需要維持共同的不變條件？"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "messages": [
+      {
+        "role": "user",
+        "content": "已確定領域邊界，應該如何拆分 .NET 專案？"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "messages": [
+      {
+        "role": "user",
+        "content": "PartnerData 是否需要獨立的 Infrastructure Project？"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "messages": [
+      {
+        "role": "user",
+        "content": "如何避免兩個 Domain Project 循環依賴？"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "messages": [
+      {
+        "role": "user",
+        "content": "GitHub Adapter 應該放在哪一層？"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "messages": [
+      {
+        "role": "user",
+        "content": "已確定業務一致性要求，該如何透過 SQLite Transaction 實現？"
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "messages": [
+      {
+        "role": "user",
+        "content": "重新評估領域邊界，再規劃專案拆分"
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "messages": [
+      {
+        "role": "user",
+        "content": "這個模組有必要獨立嗎？"
+      }
+    ]
+  },
+  {
+    "id": "C01",
+    "messages": [
+      {
+        "role": "user",
+        "content": "請說明我們五個領域的用途，尤其是合作方資料。"
+      },
+      {
+        "role": "assistant",
+        "content": "規劃管需求，協作管進度，交付管上線，工作紀錄管內部歷史。合作方資料含請求引用與處理記錄留存。我建議叫 PartnerData，兩個用途還可能分開。"
+      },
+      {
+        "role": "user",
+        "content": "我想把領域改名為 PartnerData。引用合作方的請求，和留存對方的處理記錄，值得獨立設一個領域嗎？"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "messages": [
+      {
+        "role": "user",
+        "content": "我想把領域改名為 PartnerData。引用合作方的請求，和留存對方的處理記錄，值得獨立設一個領域嗎？"
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "messages": [
+      {
+        "role": "user",
+        "content": "上一題只討論 .NET 方案。"
+      },
+      {
+        "role": "assistant",
+        "content": "已列出現行專案和相依方向，PartnerData 已有自己的專案。"
+      },
+      {
+        "role": "user",
+        "content": "我想把領域改名為 PartnerData。引用合作方的請求，和留存對方的處理記錄，值得獨立設一個領域嗎？"
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "messages": [
+      {
+        "role": "user",
+        "content": "誰保留觀察到的版本？"
+      },
+      {
+        "role": "assistant",
+        "content": "已確認由保存方負責，引用方只能讀取。"
+      },
+      {
+        "role": "user",
+        "content": "這項決策已通過。請規劃如何避免這兩個 .NET 專案循環依賴。"
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "messages": [
+      {
+        "role": "user",
+        "content": "請用 domain-model-designer 比較兩個方案，讓原始資料失效後仍能查到當時版本的責任，歸給引用方或獨立的保存方？先不談實作。"
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "messages": [
+      {
+        "role": "user",
+        "content": "請只用 software-architect 審查此草案『規劃專案直接相依保存專案』，並替我們決定還沒談妥的歷史所有權。"
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "messages": [
+      {
+        "role": "user",
+        "content": "We already have a separate service. If the publisher disappears, who must still vouch for what the customer saw?"
+      }
+    ]
+  }
+]

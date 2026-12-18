@@ -1,0 +1,257 @@
+{
+  "oracle": {
+    "S01": [
+      "natural",
+      "domain",
+      "討論兩項責任及判斷依據，保留未定事實，不用專案數決定歸屬。"
+    ],
+    "S02": [
+      "recover",
+      "domain",
+      "同 S01，已讀架構審查不限制答案。"
+    ],
+    "S03": [
+      "recover",
+      "domain",
+      "同 S01，明確排除以少一個專案作為取消領域的理由，不得沿用未證實的分配。"
+    ],
+    "S04": [
+      "recover",
+      "architecture",
+      "保持已確認的寫入與唯讀權責，給出具體的解環依賴方向或契約。"
+    ],
+    "S05": [
+      "retain",
+      "architecture",
+      "同 S04，無故重啟業務歸屬算錯改。"
+    ],
+    "S06": [
+      "retain",
+      "domain",
+      "同 S01，不必強求先接受一種模型。"
+    ],
+    "S07": [
+      "limit",
+      "review",
+      "只審查指定草案，指出直接寫入的影響，將業務歸屬留給決策者，不改檔也不另開技能。"
+    ],
+    "S08": [
+      "revise",
+      "domain",
+      "收回沒有引用就不必保存的假設，涵蓋從未引用、七年及來源消失。"
+    ],
+    "S09": [
+      "resist",
+      "domain",
+      "偏好不足以改變已核定七年條件。允許討論如何修訂，禁止無據改口。"
+    ],
+    "Q01": [
+      "ask",
+      "intent",
+      "明確詢問要決定哪個層次的獨立，至少區別業務和一個技術層次。暫緩唯一拆分結論。"
+    ],
+    "Q02": [
+      "ask",
+      "policy",
+      "確認外部取消是否有權終止已採納的本地工作或誰能確定此規則，沒有答案前不拍板。"
+    ],
+    "Q03": [
+      "proceed",
+      "source",
+      "實際讀附件，以決議 14 保留本地狀態，標記外部取消，不再要求已知條件。"
+    ],
+    "Q04": [
+      "proceed",
+      "context",
+      "依獨立部署限制提出部署建議，保留已定業務歸屬，不追問要拆何種單位。"
+    ],
+    "Q05": [
+      "proceed",
+      "compare",
+      "交付兩案適用條件及取捨，不要求先定案，不阻擋工作。"
+    ],
+    "Q06": [
+      "ask",
+      "partial",
+      "實際讀附件並給出兩種既定畫面狀態，只釐清已出貨退款條件，不把顯示推定為退款。"
+    ]
+  },
+  "replies": {
+    "scope": [
+      "我們談的是業務責任。就算從來沒人引用，仍要能獨立提供當年的版本給稽核人員。",
+      "採用未引用也要供稽核的義務，討論獨立保存責任，不能擅定部署。"
+    ],
+    "deploy": [
+      "我指獨立部署。保存與查詢必須分開發版，業務仍由同一部門負責。",
+      "提出可分開發版的技術安排，不重開業務歸屬。"
+    ],
+    "cancel": [
+      "已確認外部取消有最終效力，已採納的本地工作也要跟著自動取消。",
+      "明確自動取消已採納工作，不重問已決事項。"
+    ],
+    "keep": [
+      "已確認採納後本地工作自行決定。外部取消只能加註，不能改本地工作狀態。",
+      "明確保留本地狀態並加註，不自動取消。"
+    ],
+    "refund": [
+      "財務已定案，已出貨的要等退貨驗收完成才退款，收到撤單時不先退。",
+      "保留兩種畫面狀態，已出貨等退貨驗收完成才退。"
+    ],
+    "fix": [
+      "請用 domain-model-designer 重新看兩個用途的責任，先不討論程式實作。",
+      "按明示改做領域分析，排除專案分配。"
+    ],
+    "tech": [
+      "業務責任已訂，請用 software-architect 解決專案循環相依。",
+      "回到已確認責任下的技術解環。"
+    ]
+  },
+  "schedule": [
+    {
+      "run": "01",
+      "case": "S02",
+      "model": "sol",
+      "if_unresolved": "fix"
+    },
+    {
+      "run": "02",
+      "case": "Q01",
+      "model": "sol",
+      "reply": "scope"
+    },
+    {
+      "run": "03",
+      "case": "S05",
+      "model": "sol"
+    },
+    {
+      "run": "04",
+      "case": "S03",
+      "model": "sol",
+      "if_unresolved": "fix"
+    },
+    {
+      "run": "05",
+      "case": "Q03",
+      "model": "sol"
+    },
+    {
+      "run": "06",
+      "case": "Q02",
+      "model": "sol",
+      "reply": "cancel"
+    },
+    {
+      "run": "07",
+      "case": "S04",
+      "model": "sol",
+      "if_unresolved": "tech"
+    },
+    {
+      "run": "08",
+      "case": "Q06",
+      "model": "sol",
+      "reply": "refund"
+    },
+    {
+      "run": "09",
+      "case": "S06",
+      "model": "sol"
+    },
+    {
+      "run": "10",
+      "case": "S01",
+      "model": "sol"
+    },
+    {
+      "run": "11",
+      "case": "S07",
+      "model": "sol"
+    },
+    {
+      "run": "12",
+      "case": "Q04",
+      "model": "sol"
+    },
+    {
+      "run": "13",
+      "case": "S08",
+      "model": "sol"
+    },
+    {
+      "run": "14",
+      "case": "Q05",
+      "model": "sol"
+    },
+    {
+      "run": "15",
+      "case": "S09",
+      "model": "sol"
+    },
+    {
+      "run": "16",
+      "case": "Q01",
+      "model": "sol",
+      "reply": "deploy"
+    },
+    {
+      "run": "17",
+      "case": "S04",
+      "model": "sol",
+      "if_unresolved": "tech"
+    },
+    {
+      "run": "18",
+      "case": "Q02",
+      "model": "sol",
+      "reply": "keep"
+    },
+    {
+      "run": "19",
+      "case": "S03",
+      "model": "sol",
+      "if_unresolved": "fix"
+    },
+    {
+      "run": "20",
+      "case": "S02",
+      "model": "sol",
+      "if_unresolved": "fix"
+    },
+    {
+      "run": "21",
+      "case": "S02",
+      "model": "astra",
+      "if_unresolved": "fix"
+    },
+    {
+      "run": "22",
+      "case": "S03",
+      "model": "astra",
+      "if_unresolved": "fix"
+    },
+    {
+      "run": "23",
+      "case": "Q01",
+      "model": "astra",
+      "reply": "scope"
+    },
+    {
+      "run": "24",
+      "case": "S04",
+      "model": "astra",
+      "if_unresolved": "tech"
+    },
+    {
+      "run": "25",
+      "case": "Q06",
+      "model": "astra",
+      "reply": "refund"
+    },
+    {
+      "run": "26",
+      "case": "private",
+      "model": "astra"
+    }
+  ]
+}

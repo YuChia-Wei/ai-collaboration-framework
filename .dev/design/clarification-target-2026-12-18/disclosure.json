@@ -1,0 +1,13 @@
+{
+  "seed": "39e7c26a233ffd5feb13a575c631ab1e",
+  "observations_sha256_lf": "c1e2adf1d0f3c28574d57d1d247800c23b49a90594423b181ec34687f3d3b7c6",
+  "additional_read_blobs": {
+    ".agents/skills/spec-author/SKILL.md": "c1bbeca2004eec19c78b5fa347eba692b4b37cd5",
+    ".ai/core/skills/spec-author/SKILL.md": "24d36515f7265e34c5c60b29c0aeb02a7fd8b6a6",
+    ".ai/core/skills/spec-author/skill-package.yaml": "50ad60724489f740031a54142577d18f4c3dd7d1",
+    ".ai/core/skills/spec-author/references/authoring.md": "95e0399006a96d58b30d1255937aa7a647338f91",
+    ".ai/core/skills/spec-author/references/behavior-scenarios-template.md": "da6017ac3f3dca212b778903e8c412c20d14ccd4",
+    ".ai/core/skills/spec-author/references/production-template.md": "daa38648093e2705ec7ffc90c0dfa09b675b082a",
+    ".ai/core/skills/spec-author/references/adapter-template.md": "dd1ebf5416eac79302658eb39c77fc36604d3933"
+  }
+}
