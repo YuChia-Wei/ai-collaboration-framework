@@ -1,0 +1,4 @@
+- When revising a judgment, distinguish facts supplied by the user and accepted
+  decisions from earlier assistant inferences and unconfirmed assumptions.
+  Retract only affected conclusions, keep valid evidence and constraints, and
+  complete the work they still support.
