@@ -9,6 +9,7 @@ owns its identity, current lifecycle state, subject revision, and relationships.
 
 | Assessment | Title | Type | Owner | Status | Subject Commit | Updated | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`ASM-20261219-17-d6o`](ASM-20261219-17-d6o/assessment.yaml) | Downstream skill and knowledge selection across project targets | `ai-context-audit` | `ai-context-auditor` | `draft` | `9c18e35505aac5beb4c369be0797d175a36e57d9` | `2026-12-19T17:18:56+08:00` | [report](ASM-20261219-17-d6o/report.md) |
 
 ## Final Assessments
 
