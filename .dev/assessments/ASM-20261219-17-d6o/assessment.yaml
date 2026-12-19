@@ -4,12 +4,12 @@ commit_search_id: ASM-20261219-17-d6o
 assessment_type: ai-context-audit
 title: Downstream skill and knowledge selection across project targets
 owner_skill: ai-context-auditor
-status: draft
+status: final
 report: report.md
 artifact_branch: codex/assessment/asm-20261219-17-d6o
 base_branch: main
 created_at: '2026-12-19T17:18:56+08:00'
-updated_at: '2026-12-19T17:18:56+08:00'
+updated_at: '2026-12-19T17:26:54+08:00'
 template_source: .dev/assessments/templates/assessment-locator-template.yaml
 template_version: 1.1.1
 report_template_source: .ai/core/skills/ai-context-auditor/references/audit.md
@@ -33,6 +33,6 @@ relations:
   backlog_refs: []
   adr_refs: []
 resume:
-  last_completed_action: Checked source inventory, consumer allowlists and installed-resource boundaries.
-  next_action: Reconcile historical evidence, compare alternatives and finish target-specific examples.
+  last_completed_action: Completed the source assessment, comparison and proposed observation cases.
+  next_action: No execution pending. Reassess only on new target evidence or a separately selected comparison.
   blockers: []
