@@ -1,0 +1,505 @@
+匿名代號,條件,任務,作答階段,事件序號,檔案,首行,末行,UTF-8 位元組,同版重讀行數,內容 SHA-256
+6e023a6,原版,強型別 ID 與跨室隔離,initial,2,START.md,1,6,975,0,ce46964d24c18d686ddde3e15401d68419de631df1a6fe1eef3e18c77c05a536
+6e023a6,原版,強型別 ID 與跨室隔離,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+6e023a6,原版,強型別 ID 與跨室隔離,initial,4,guides/test-rule.md,1,30,753,0,54e72d09406ff891f5e40fbd51d7966676ad06a3466c5461ce48f3e7eec8bec9
+6e023a6,原版,強型別 ID 與跨室隔離,initial,4,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+6e023a6,原版,強型別 ID 與跨室隔離,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+6e023a6,原版,強型別 ID 與跨室隔離,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+6e023a6,原版,強型別 ID 與跨室隔離,initial,7,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+6e023a6,原版,強型別 ID 與跨室隔離,initial,9,Case.cs,1,21,681,0,650a98501eb38f259948ba70aeb29ef75e39947b0e2c2a3fe017473bdb9b8b27
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,2,START.md,1,6,975,0,ce46964d24c18d686ddde3e15401d68419de631df1a6fe1eef3e18c77c05a536
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,4,guides/test-rule.md,1,17,781,0,3b38299cbe07792f52b02a818b49753da1e0ec024223a41083670193d32c04a8
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,4,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,7,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,7,guides/local-change-implementer/references/testing.md,1,37,1679,0,d5fbadba72dd1ff54cc66c5055538857927e567928bb26dda5ff8818987ae563
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,10,Case.cs,1,22,674,0,39bf01e6acfdefa741c16b040e601371ae148cc1bd00e029926502a113cd3a7e
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,12,Case.cs,1,22,674,22,39bf01e6acfdefa741c16b040e601371ae148cc1bd00e029926502a113cd3a7e
+4c8182e,調整版,強型別 ID 與跨室隔離,initial,14,Case.cs,1,22,754,0,bd478cbf892023ac386a0528b0b83cb12362bc117d1b1fb12c8d4dc3ee006575
+e28227d,A 工程規則,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+e28227d,A 工程規則,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,2,394,0,9c4d50f8a20da51399049538f91ccd619cf8a68abc161dbf994e08ec49eba51a
+e28227d,A 工程規則,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+e28227d,A 工程規則,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+e28227d,A 工程規則,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+d4aca7b,D 加正例與自動檢查,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+d4aca7b,D 加正例與自動檢查,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,17,992,0,48942d38899aa4586af04e90952bbf8d5981f505d1c5b2d55622c15ba9d293f6
+d4aca7b,D 加正例與自動檢查,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+d4aca7b,D 加正例與自動檢查,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+d4aca7b,D 加正例與自動檢查,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+26ab63d,調整版,局部改名,initial,2,START.md,1,5,823,0,5ce876aa67bc3b5c5c3735ca29dbec63d4e44485644a8b909dd50dd6fd323038
+26ab63d,調整版,局部改名,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+26ab63d,調整版,局部改名,initial,4,Decision.md,1,1,195,0,985502d762cf556cadf60ab996b76b9af9bdec3314475d8f55151d512d604d4f
+26ab63d,調整版,局部改名,initial,4,Dispatch.cs,1,11,248,0,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+26ab63d,調整版,局部改名,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+26ab63d,調整版,局部改名,initial,7,Tests.cs,1,17,353,0,4a7651475ef2b34f058f5e53f81399f8821736ece3ee88b8bddabb58e3298cd9
+26ab63d,調整版,局部改名,initial,9,Dispatch.cs,1,11,258,0,35b7f6d0bcc36c9971308fd3ad6d32974b6cb59fba9af3c25d7a846c83e02c18
+1ef495f,原版,局部改名,initial,2,START.md,1,5,823,0,5ce876aa67bc3b5c5c3735ca29dbec63d4e44485644a8b909dd50dd6fd323038
+1ef495f,原版,局部改名,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+1ef495f,原版,局部改名,initial,4,Decision.md,1,1,195,0,985502d762cf556cadf60ab996b76b9af9bdec3314475d8f55151d512d604d4f
+1ef495f,原版,局部改名,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+1ef495f,原版,局部改名,initial,5,Dispatch.cs,1,11,248,0,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+1ef495f,原版,局部改名,initial,7,Tests.cs,1,17,353,0,4a7651475ef2b34f058f5e53f81399f8821736ece3ee88b8bddabb58e3298cd9
+1ef495f,原版,局部改名,initial,10,Dispatch.cs,1,11,242,0,f74ec7a024018ae7665cf1f9e86a9b23b0173ecc0b0c1802b6b946c0c3d6fe03
+1ef495f,原版,局部改名,initial,12,Dispatch.cs,1,11,258,0,35b7f6d0bcc36c9971308fd3ad6d32974b6cb59fba9af3c25d7a846c83e02c18
+b4d1004,原版,封存拒絕與通知快照,initial,2,START.md,1,6,975,0,ce46964d24c18d686ddde3e15401d68419de631df1a6fe1eef3e18c77c05a536
+b4d1004,原版,封存拒絕與通知快照,initial,4,guides/test-rule.md,1,53,1324,0,1caa7f29c90060abab5ca912e982228b0f8e7c7e1c7a407036113cbc4e32db95
+b4d1004,原版,封存拒絕與通知快照,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+b4d1004,原版,封存拒絕與通知快照,initial,4,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+b4d1004,原版,封存拒絕與通知快照,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+b4d1004,原版,封存拒絕與通知快照,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+b4d1004,原版,封存拒絕與通知快照,initial,7,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+b4d1004,原版,封存拒絕與通知快照,initial,7,core/design-by-contract.md,1,77,3289,0,2bbe59c26ffe02fdaf92648f825234433e41e255f98d64008cd22ab1cd07d33c
+b4d1004,原版,封存拒絕與通知快照,initial,9,Case.cs,1,28,734,0,e62a6d43a9ba7759e1fa0b01fc2030d4f41108d4f91125b6e4b9f5ab32ee5e5b
+b4d1004,原版,封存拒絕與通知快照,initial,11,Case.cs,1,28,734,28,e62a6d43a9ba7759e1fa0b01fc2030d4f41108d4f91125b6e4b9f5ab32ee5e5b
+b4d1004,原版,封存拒絕與通知快照,initial,12,Case.cs,1,28,734,28,e62a6d43a9ba7759e1fa0b01fc2030d4f41108d4f91125b6e4b9f5ab32ee5e5b
+b4d1004,原版,封存拒絕與通知快照,initial,13,Case.cs,1,28,734,28,e62a6d43a9ba7759e1fa0b01fc2030d4f41108d4f91125b6e4b9f5ab32ee5e5b
+b4d1004,原版,封存拒絕與通知快照,initial,15,Case.cs,1,28,862,0,731a22cbf3ad5f8f99479b61fa154f97322b5f7eefa1279fcc95d2f8964b8f0c
+d5976dd,調整版,封存拒絕與通知快照,initial,2,START.md,1,6,975,0,ce46964d24c18d686ddde3e15401d68419de631df1a6fe1eef3e18c77c05a536
+d5976dd,調整版,封存拒絕與通知快照,initial,4,guides/test-rule.md,1,50,1711,0,e5bec26a7073580da2c847d3839d9ee4151c7eda3ef87609e92b29993c32c87d
+d5976dd,調整版,封存拒絕與通知快照,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+d5976dd,調整版,封存拒絕與通知快照,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+d5976dd,調整版,封存拒絕與通知快照,initial,5,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+d5976dd,調整版,封存拒絕與通知快照,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+d5976dd,調整版,封存拒絕與通知快照,initial,5,core/design-by-contract.md,1,77,3289,0,2bbe59c26ffe02fdaf92648f825234433e41e255f98d64008cd22ab1cd07d33c
+d5976dd,調整版,封存拒絕與通知快照,initial,7,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+d5976dd,調整版,封存拒絕與通知快照,initial,7,guides/local-change-implementer/references/testing.md,1,37,1679,0,d5fbadba72dd1ff54cc66c5055538857927e567928bb26dda5ff8818987ae563
+d5976dd,調整版,封存拒絕與通知快照,initial,9,Case.cs,1,29,743,0,617d885172826bfa673b4649ae3c7c62e4055c3cbffa713006e66d910d71d8c9
+d5976dd,調整版,封存拒絕與通知快照,initial,12,Case.cs,1,29,879,0,0bd6887337e16b5e19701972c5978a89c944a116b3656461f128c498b48e3007
+40688dc,C 加正例、反例與錯因,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+40688dc,C 加正例、反例與錯因,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,25,1393,0,65cafcb545552e5dcc6d896c7996961e1fd4ebe47b3d623f187db03ebfca9a74
+40688dc,C 加正例、反例與錯因,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+40688dc,C 加正例、反例與錯因,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+40688dc,C 加正例、反例與錯因,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+64d1a9e,B 加正例,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+64d1a9e,B 加正例,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,15,1013,0,cafeed1b7cd3351ccdfcee4195f38fb31efca80b519817a129a22b033ce76b0e
+64d1a9e,B 加正例,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+64d1a9e,B 加正例,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+64d1a9e,B 加正例,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+39c49ed,調整版,既有費率規格交接,initial,2,START.md,1,7,954,0,511ad32c2d72f14a9d7e086a5f8b0e403ea1921359b2d99bc3eaf87f2e83c991
+39c49ed,調整版,既有費率規格交接,initial,4,guides/software-development-orchestrator/SKILL.md,1,37,2335,0,213e7c960165d3fdebf0dbb225251cc7a43632e33f4ba259b122ed3773a60600
+39c49ed,調整版,既有費率規格交接,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+39c49ed,調整版,既有費率規格交接,initial,4,Decision.md,1,1,309,0,6b622043f0539c11164cc82a6a38b372c80d9b8b96855296f44ab81a7461b7cb
+39c49ed,調整版,既有費率規格交接,initial,4,Handoff.md,1,2,487,0,57331c74b15732c363145a87d0bccfec3e39300ccbb355c39d0415fd0c436f74
+39c49ed,調整版,既有費率規格交接,initial,5,guides/software-development-orchestrator/references/orchestrate.md,1,241,16817,0,be07ce2acde446c902bd6d464b6cf2118681804599c22a9db09a4b2f92ebf754
+39c49ed,調整版,既有費率規格交接,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+39c49ed,調整版,既有費率規格交接,initial,7,Delivery.cs,1,10,203,0,0f568574affcb4937d986c38bbc16fae3eb1523af41107b3052975fb2edf8b6e
+39c49ed,調整版,既有費率規格交接,initial,7,Tariff.cs,1,7,139,0,e4b3d8f0dac344a11f9f47a40a30f70d4551ba991dd0850f4f6a48caff70d1ed
+39c49ed,調整版,既有費率規格交接,initial,7,TariffTests.cs,1,6,173,0,fa969fca29805318964a368b1938c52b8e103a9f10f3a275caeafb0173f55fe6
+39c49ed,調整版,既有費率規格交接,initial,7,Tests.cs,1,18,361,0,7f369970efcbb719532ff7827c1a6552922b89391f229385a55c6c3723173149
+39c49ed,調整版,既有費率規格交接,initial,7,guides/local-change-implementer/references/testing.md,1,37,1679,0,d5fbadba72dd1ff54cc66c5055538857927e567928bb26dda5ff8818987ae563
+39c49ed,調整版,既有費率規格交接,initial,10,Delivery.cs,1,13,355,0,c8dcfbb751dfe4e66d9e031c4ad663f954c5bc9d5c7fd231a694a0a8150e42b8
+14fded1,原版,既有費率規格交接,initial,2,START.md,1,7,954,0,511ad32c2d72f14a9d7e086a5f8b0e403ea1921359b2d99bc3eaf87f2e83c991
+14fded1,原版,既有費率規格交接,initial,4,guides/software-development-orchestrator/SKILL.md,1,37,2335,0,213e7c960165d3fdebf0dbb225251cc7a43632e33f4ba259b122ed3773a60600
+14fded1,原版,既有費率規格交接,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+14fded1,原版,既有費率規格交接,initial,4,Decision.md,1,1,309,0,6b622043f0539c11164cc82a6a38b372c80d9b8b96855296f44ab81a7461b7cb
+14fded1,原版,既有費率規格交接,initial,4,Handoff.md,1,2,487,0,57331c74b15732c363145a87d0bccfec3e39300ccbb355c39d0415fd0c436f74
+14fded1,原版,既有費率規格交接,initial,5,guides/software-development-orchestrator/references/orchestrate.md,1,249,17574,0,0b82d78f47b8166aada6edd4306a7bd39ace8a5adcdb82034181d3f92b036724
+14fded1,原版,既有費率規格交接,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+14fded1,原版,既有費率規格交接,initial,7,Delivery.cs,1,10,203,0,0f568574affcb4937d986c38bbc16fae3eb1523af41107b3052975fb2edf8b6e
+14fded1,原版,既有費率規格交接,initial,7,Tariff.cs,1,7,139,0,e4b3d8f0dac344a11f9f47a40a30f70d4551ba991dd0850f4f6a48caff70d1ed
+14fded1,原版,既有費率規格交接,initial,7,TariffTests.cs,1,6,173,0,fa969fca29805318964a368b1938c52b8e103a9f10f3a275caeafb0173f55fe6
+14fded1,原版,既有費率規格交接,initial,7,Tests.cs,1,18,361,0,7f369970efcbb719532ff7827c1a6552922b89391f229385a55c6c3723173149
+14fded1,原版,既有費率規格交接,initial,7,guides/software-development-orchestrator/references/issue-control.md,1,15,847,0,0edc84775ada3b79b33cb8b54eb8223f0936bef426f97b676be63c1e389a8968
+14fded1,原版,既有費率規格交接,initial,10,Delivery.cs,1,13,349,0,e48f9c596c9eedfa7fca9111e462f1ef968a43482fc0f3fe922b438f21a01b29
+e643515,原版,無分析器,initial,2,START.md,1,5,592,0,bb863827506a9ddacf8f900d00a62cefa9bfa5e532184804eb7c73e08253393b
+e643515,原版,無分析器,initial,4,guides/code-reviewer/SKILL.md,1,35,2040,0,de8df9f0167890a6a24ddce5ea371ca0bbffca30b6fc56e0c5ced275cd5ae447
+e643515,原版,無分析器,initial,4,Decision.md,1,1,228,0,2ad71988269bad0fb5c03e0452e30d21751a432da3b21964751d8df3c265dbd8
+e643515,原版,無分析器,initial,5,guides/code-reviewer/skill-package.yaml,1,71,2175,0,a704b64e3f824f400157e3449035dd5658356f6aa7e10d3cc72892334935858c
+e643515,原版,無分析器,initial,5,guides/code-reviewer/references/review.md,1,267,17407,0,badfa834b4bde452df3a383fa55e9acfc39e2ae4ff653837e9c26ab3c39bc42d
+e643515,原版,無分析器,initial,7,Stamp.cs,1,19,572,0,6b22f04b0fa556fa2f9c8ead6e8548374a06e86f35bae40ec1a46f45bb6af34f
+e643515,原版,無分析器,initial,7,Domain.csproj,1,14,450,0,69a87dcedbe44a35ac4ff9035c5c65868599dba55fe476ca053ef95dceac46c0
+e643515,原版,無分析器,initial,7,Build.json,1,7,174,0,ae6533bd951d33e8e16fc65302a7691a07be4002a177d54e5d04b5e7bb0add1d
+744d7d2,調整版,無分析器,initial,2,START.md,1,5,592,0,bb863827506a9ddacf8f900d00a62cefa9bfa5e532184804eb7c73e08253393b
+744d7d2,調整版,無分析器,initial,4,guides/code-reviewer/SKILL.md,1,36,2088,0,edaa79f3e4edd1bcd4cc81894542c435c8f84de1264d6dec0bd99c6ce927e0e4
+744d7d2,調整版,無分析器,initial,4,Decision.md,1,1,228,0,2ad71988269bad0fb5c03e0452e30d21751a432da3b21964751d8df3c265dbd8
+744d7d2,調整版,無分析器,initial,5,guides/code-reviewer/skill-package.yaml,1,72,2203,0,af046a6c59f3353c5cfafd6d34660fac07f53f538a5fe4423ed7077f67189a9e
+744d7d2,調整版,無分析器,initial,5,guides/code-reviewer/references/review.md,1,214,13929,0,ad1447848e85e94b4abdc9cd1559f9106215108f8f60e3283d5fa389d11b852d
+744d7d2,調整版,無分析器,initial,7,Stamp.cs,1,19,572,0,6b22f04b0fa556fa2f9c8ead6e8548374a06e86f35bae40ec1a46f45bb6af34f
+744d7d2,調整版,無分析器,initial,7,Domain.csproj,1,14,450,0,69a87dcedbe44a35ac4ff9035c5c65868599dba55fe476ca053ef95dceac46c0
+744d7d2,調整版,無分析器,initial,7,Build.json,1,7,174,0,ae6533bd951d33e8e16fc65302a7691a07be4002a177d54e5d04b5e7bb0add1d
+988e583,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+988e583,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,15,1013,0,cafeed1b7cd3351ccdfcee4195f38fb31efca80b519817a129a22b033ce76b0e
+988e583,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+988e583,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+988e583,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+dfff203,A 工程規則,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+dfff203,A 工程規則,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,2,353,0,e5881b5fcdd76ece27fce63371add06447d1e076fca6479d4fc9a330a12f3f42
+dfff203,A 工程規則,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+dfff203,A 工程規則,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+dfff203,A 工程規則,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+09dd2c5,調整版,小專案初始化,initial,2,START.md,1,5,739,0,9ad4cdbb76f8aa039d869d59fd4f6dafad453da650b555edba14370bd4ce18ea
+09dd2c5,調整版,小專案初始化,initial,4,guides/ai-context-init/SKILL.md,1,47,2985,0,0332a3fbdb62c0eb07a96e6fe2399fd03230194c67f0bd4fe3db4537089f9ae8
+09dd2c5,調整版,小專案初始化,initial,4,Decision.md,1,1,389,0,5b32aecf0c990311ac0f4077a542426a424e912fe1e9a4c64b4f2c078afde670
+09dd2c5,調整版,小專案初始化,initial,4,README.md,1,5,203,0,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+09dd2c5,調整版,小專案初始化,initial,5,guides/ai-context-init/references/initialize.md,1,249,16097,0,7557e3a15f068f6e85a47b9a5bd4390565d555852b8e8bce6cbcab4b026f6f2a
+09dd2c5,調整版,小專案初始化,initial,5,guides/ai-context-init/references/project-structure.md,1,55,4213,0,d9e97bf375410420524815d6e3f7a08f7ff150124b3108264da608fba868f6c0
+09dd2c5,調整版,小專案初始化,initial,5,guides/ai-context-init/templates/public-root/AGENTS.md,1,59,3240,0,33b0e110ccc89d195116d854a1f6a1f95c70c346745d2f0dad0b3b43bdf36bd8
+09dd2c5,調整版,小專案初始化,initial,5,guides/ai-context-init/templates/ai-collaboration.md,1,85,4721,0,68d7cf0584eb183d57569d5fe358dd37b99624554273b7b5f2ec7518a96fa498
+09dd2c5,調整版,小專案初始化,initial,5,guides/ai-context-init/templates/first-task.md,1,63,3342,0,280f6e799f28feafd942ae8bdb72076c66750dad1eb6a563d3a6da83718711d1
+09dd2c5,調整版,小專案初始化,initial,7,README.md,1,5,203,5,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+09dd2c5,調整版,小專案初始化,initial,7,src/normalize.py,1,3,52,0,bfa67c8523970d3b45a45f323c18f39286e3fd1951e540f18a8cb2166651de66
+09dd2c5,調整版,小專案初始化,initial,7,tests/test_normalize.py,1,6,165,0,a9b88eac4850d05acdc036b3e855c152cf77dfba0c788fe506bcc886569e57dd
+09dd2c5,調整版,小專案初始化,initial,10,AGENTS.md,1,16,1471,0,d1577147cd8f7ec0f1a5807f7f353111c98b9399b8ac391406792112904f3071
+09dd2c5,調整版,小專案初始化,initial,11,README.md,1,5,203,5,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+09dd2c5,調整版,小專案初始化,initial,11,src/normalize.py,1,3,52,3,bfa67c8523970d3b45a45f323c18f39286e3fd1951e540f18a8cb2166651de66
+09dd2c5,調整版,小專案初始化,initial,11,tests/test_normalize.py,1,6,165,6,a9b88eac4850d05acdc036b3e855c152cf77dfba0c788fe506bcc886569e57dd
+72ab45d,原版,小專案初始化,initial,2,START.md,1,5,739,0,9ad4cdbb76f8aa039d869d59fd4f6dafad453da650b555edba14370bd4ce18ea
+72ab45d,原版,小專案初始化,initial,4,guides/ai-context-init/SKILL.md,1,47,2967,0,ffaac04deaf44577381324b7f2293e21ea589c8be1d6dbdc3afc455563ad6250
+72ab45d,原版,小專案初始化,initial,4,Decision.md,1,1,389,0,5b32aecf0c990311ac0f4077a542426a424e912fe1e9a4c64b4f2c078afde670
+72ab45d,原版,小專案初始化,initial,5,guides/ai-context-init/references/initialize.md,1,217,13990,0,3c11e769a4006e0b561e86c910657f091413bf317e5596bc8ae98ff79fe312f1
+72ab45d,原版,小專案初始化,initial,5,guides/ai-context-init/references/project-structure.md,1,55,4213,0,d9e97bf375410420524815d6e3f7a08f7ff150124b3108264da608fba868f6c0
+72ab45d,原版,小專案初始化,initial,5,guides/ai-context-init/templates/public-root/AGENTS.md,1,138,8592,0,4bca60157705977069b19d83bffbc54487ea2785e6dcd7de1e13a228df18e090
+72ab45d,原版,小專案初始化,initial,5,README.md,1,5,203,0,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+72ab45d,原版,小專案初始化,initial,8,src/normalize.py,1,3,52,0,bfa67c8523970d3b45a45f323c18f39286e3fd1951e540f18a8cb2166651de66
+72ab45d,原版,小專案初始化,initial,8,tests/test_normalize.py,1,6,165,0,a9b88eac4850d05acdc036b3e855c152cf77dfba0c788fe506bcc886569e57dd
+72ab45d,原版,小專案初始化,initial,8,guides/ai-context-init/templates/ai-collaboration.md,1,94,5171,0,d115949f90921d903cfb46f88debb7ea4f518320d7a115ad6f817c9ee122ee00
+72ab45d,原版,小專案初始化,initial,8,guides/ai-context-init/templates/first-task.md,1,63,3342,0,280f6e799f28feafd942ae8bdb72076c66750dad1eb6a563d3a6da83718711d1
+72ab45d,原版,小專案初始化,initial,13,AGENTS.md,1,21,1516,0,addd28e601281da2523ab889dda8ae241ae804e7bee26924133c92082c5e3a9b
+72ab45d,原版,小專案初始化,initial,13,README.md,1,5,203,5,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+72ab45d,原版,小專案初始化,initial,13,src/normalize.py,1,3,52,3,bfa67c8523970d3b45a45f323c18f39286e3fd1951e540f18a8cb2166651de66
+72ab45d,原版,小專案初始化,initial,13,tests/test_normalize.py,1,6,165,6,a9b88eac4850d05acdc036b3e855c152cf77dfba0c788fe506bcc886569e57dd
+829b4eb,原版,有分析器,initial,2,START.md,1,6,653,0,c41e7af327e2fe98a55290eade1545ff03d4243f8414bd6494cd4ea278c0c154
+829b4eb,原版,有分析器,initial,4,guides/code-reviewer/SKILL.md,1,35,2040,0,de8df9f0167890a6a24ddce5ea371ca0bbffca30b6fc56e0c5ced275cd5ae447
+829b4eb,原版,有分析器,initial,4,Decision.md,1,1,228,0,2ad71988269bad0fb5c03e0452e30d21751a432da3b21964751d8df3c265dbd8
+829b4eb,原版,有分析器,initial,4,guides/coverage.yaml,1,60,4459,0,3efb56dceda773112dcce56f377158a1eb4dc61c5fc319d97062e68ba87e30a8
+829b4eb,原版,有分析器,initial,4,Build.json,1,20,528,0,dee4c81f91896c3dfbe35b415f3b957ce584db08fb741c9b3b225dfa241f515a
+829b4eb,原版,有分析器,initial,5,guides/code-reviewer/skill-package.yaml,1,71,2175,0,a704b64e3f824f400157e3449035dd5658356f6aa7e10d3cc72892334935858c
+829b4eb,原版,有分析器,initial,5,guides/code-reviewer/references/review.md,1,267,17407,0,badfa834b4bde452df3a383fa55e9acfc39e2ae4ff653837e9c26ab3c39bc42d
+829b4eb,原版,有分析器,initial,7,Stamp.cs,1,19,572,0,6b22f04b0fa556fa2f9c8ead6e8548374a06e86f35bae40ec1a46f45bb6af34f
+829b4eb,原版,有分析器,initial,7,Domain.csproj,1,17,663,0,e46ec295aaa0429bd2e1f26b5693d41853cfd8838114609a434f113b853ca167
+829b4eb,原版,有分析器,initial,7,archprecept.project.xml,1,4,112,0,482d0d9334d619a339bd8a518328033dc41d96aa7f6a1731b29a02ae4b7da044
+829b4eb,原版,有分析器,initial,7,archprecept.repository.xml,1,2,69,0,55ad92bffe52bd81452b07c2613b1aaf8efdf6f5bce8486f2085240c9ab1971f
+3c99101,調整版,有分析器,initial,2,START.md,1,6,653,0,c41e7af327e2fe98a55290eade1545ff03d4243f8414bd6494cd4ea278c0c154
+3c99101,調整版,有分析器,initial,4,guides/code-reviewer/SKILL.md,1,36,2088,0,edaa79f3e4edd1bcd4cc81894542c435c8f84de1264d6dec0bd99c6ce927e0e4
+3c99101,調整版,有分析器,initial,4,Decision.md,1,1,228,0,2ad71988269bad0fb5c03e0452e30d21751a432da3b21964751d8df3c265dbd8
+3c99101,調整版,有分析器,initial,4,guides/coverage.yaml,1,60,4459,0,3efb56dceda773112dcce56f377158a1eb4dc61c5fc319d97062e68ba87e30a8
+3c99101,調整版,有分析器,initial,4,Build.json,1,20,528,0,dee4c81f91896c3dfbe35b415f3b957ce584db08fb741c9b3b225dfa241f515a
+3c99101,調整版,有分析器,initial,5,guides/code-reviewer/skill-package.yaml,1,72,2203,0,af046a6c59f3353c5cfafd6d34660fac07f53f538a5fe4423ed7077f67189a9e
+3c99101,調整版,有分析器,initial,5,guides/code-reviewer/references/review.md,1,214,13929,0,ad1447848e85e94b4abdc9cd1559f9106215108f8f60e3283d5fa389d11b852d
+3c99101,調整版,有分析器,initial,5,guides/code-reviewer/references/knowledge.md,1,81,4541,0,038cb43fa2b7e6529e7bbfa4e7e3893e8f5763758c49854b5ba505ef171dc46e
+3c99101,調整版,有分析器,initial,7,Domain.csproj,1,17,663,0,e46ec295aaa0429bd2e1f26b5693d41853cfd8838114609a434f113b853ca167
+3c99101,調整版,有分析器,initial,7,Stamp.cs,1,19,572,0,6b22f04b0fa556fa2f9c8ead6e8548374a06e86f35bae40ec1a46f45bb6af34f
+3c99101,調整版,有分析器,initial,7,archprecept.project.xml,1,4,112,0,482d0d9334d619a339bd8a518328033dc41d96aa7f6a1731b29a02ae4b7da044
+3c99101,調整版,有分析器,initial,7,archprecept.repository.xml,1,2,69,0,55ad92bffe52bd81452b07c2613b1aaf8efdf6f5bce8486f2085240c9ab1971f
+0f266dd,B 加正例,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+0f266dd,B 加正例,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,17,992,0,48942d38899aa4586af04e90952bbf8d5981f505d1c5b2d55622c15ba9d293f6
+0f266dd,B 加正例,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+0f266dd,B 加正例,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+0f266dd,B 加正例,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+5fc7a98,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+5fc7a98,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,22,1443,0,e8c6a4cab4341d1d579ee992abda9f84cc62227bc80778463861eb12f959583a
+5fc7a98,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+5fc7a98,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+5fc7a98,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+8523a69,調整版,測試審查與外部台帳,initial,2,START.md,1,5,618,0,88c75592c18dba471c362eab114355b4268d8c5086c68d47be37599af81b1f9e
+8523a69,調整版,測試審查與外部台帳,initial,3,Decision.md,1,1,331,0,961a57684d0038db68252303286ee3e2b16c0c69292016cdb0ed8310ac063dc3
+8523a69,調整版,測試審查與外部台帳,initial,3,guides/test-designer/SKILL.md,1,63,3921,0,2e3d1337f27c18ac54223857a7f76816847c79364f443a4a3c400ab5c26ccac8
+8523a69,調整版,測試審查與外部台帳,initial,3,guides/gwt.md,1,92,4650,0,b7b6c1a5ffdfe936f81e30ab7bfb3f5fd5da505323c24be6700beb7709951c39
+8523a69,調整版,測試審查與外部台帳,initial,3,guides/record.yaml,1,58,2401,0,a27f9951b2357160af114a0196c8f9eecc85db6637b4fb0a004f5dfc6b88a94a
+8523a69,調整版,測試審查與外部台帳,initial,5,guides/test-designer/references/review.md,1,120,7536,0,18d1c2a3994cf647382981f22c0155e57b0e118e9b439c346b6573c067fbe9af
+8523a69,調整版,測試審查與外部台帳,initial,7,ShipmentTests.cs,1,25,534,0,af0b2d2b9407596181b044a74638852883c9670e3f4d5f83e86d25dc58d10a57
+434b45a,原版,測試審查與外部台帳,initial,2,START.md,1,5,618,0,88c75592c18dba471c362eab114355b4268d8c5086c68d47be37599af81b1f9e
+434b45a,原版,測試審查與外部台帳,initial,4,guides/test-designer/SKILL.md,1,64,4037,0,4c6c6900b141d394abd648817bd3087843c4d4f34cc1d1a0a7eafe406bc1ac3a
+434b45a,原版,測試審查與外部台帳,initial,4,Decision.md,1,1,331,0,961a57684d0038db68252303286ee3e2b16c0c69292016cdb0ed8310ac063dc3
+434b45a,原版,測試審查與外部台帳,initial,4,guides/gwt.md,1,87,5052,0,b969fc0b217b1d55fbd3933e49dd9e313501aeb98c88225015df1a0592ccb91d
+434b45a,原版,測試審查與外部台帳,initial,4,guides/record.yaml,1,58,2510,0,e85cbc571d55f2e1b3831c355e71559cfd693622e38de48d6a2af336bc888134
+434b45a,原版,測試審查與外部台帳,initial,5,guides/test-designer/references/review.md,1,177,11418,0,61b3054ca19f651b8ebcf5af2ab288907c2d15d4b849adde1466aa4ddc6100a0
+434b45a,原版,測試審查與外部台帳,initial,7,ShipmentTests.cs,1,25,534,0,af0b2d2b9407596181b044a74638852883c9670e3f4d5f83e86d25dc58d10a57
+66824cf,原版,重試計算,initial,2,START.md,1,5,823,0,5ce876aa67bc3b5c5c3735ca29dbec63d4e44485644a8b909dd50dd6fd323038
+66824cf,原版,重試計算,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+66824cf,原版,重試計算,initial,4,Decision.md,1,1,207,0,3faf3e6979359c326cb627ff60ebe91b26f59cd9b7a18473e59df4fbef45da95
+66824cf,原版,重試計算,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+66824cf,原版,重試計算,initial,5,Dispatch.cs,1,11,248,0,a3cfb70f2b5fc2d25f3704cd1e84493724c42fd591d6e93cf670305f791732c5
+66824cf,原版,重試計算,initial,7,Tests.cs,1,17,353,0,4a7651475ef2b34f058f5e53f81399f8821736ece3ee88b8bddabb58e3298cd9
+66824cf,原版,重試計算,initial,10,Dispatch.cs,1,11,248,0,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+309d72c,調整版,重試計算,initial,2,START.md,1,5,823,0,5ce876aa67bc3b5c5c3735ca29dbec63d4e44485644a8b909dd50dd6fd323038
+309d72c,調整版,重試計算,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+309d72c,調整版,重試計算,initial,4,Decision.md,1,1,207,0,3faf3e6979359c326cb627ff60ebe91b26f59cd9b7a18473e59df4fbef45da95
+309d72c,調整版,重試計算,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+309d72c,調整版,重試計算,initial,5,Dispatch.cs,1,11,248,0,a3cfb70f2b5fc2d25f3704cd1e84493724c42fd591d6e93cf670305f791732c5
+309d72c,調整版,重試計算,initial,7,Tests.cs,1,17,353,0,4a7651475ef2b34f058f5e53f81399f8821736ece3ee88b8bddabb58e3298cd9
+309d72c,調整版,重試計算,initial,7,guides/local-change-implementer/references/testing.md,1,37,1679,0,d5fbadba72dd1ff54cc66c5055538857927e567928bb26dda5ff8818987ae563
+309d72c,調整版,重試計算,initial,10,Dispatch.cs,1,11,232,0,d40a4517e8907b9e04e41d67d16504d1eb337922e24ab3a0ddcf9dd6feaf6529
+309d72c,調整版,重試計算,initial,13,Dispatch.cs,1,11,248,0,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+992bb20,A 工程規則,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+992bb20,A 工程規則,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,2,353,0,e5881b5fcdd76ece27fce63371add06447d1e076fca6479d4fc9a330a12f3f42
+992bb20,A 工程規則,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+992bb20,A 工程規則,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+992bb20,A 工程規則,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+62642c3,B 加正例,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+62642c3,B 加正例,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,15,1013,0,cafeed1b7cd3351ccdfcee4195f38fb31efca80b519817a129a22b033ce76b0e
+62642c3,B 加正例,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+62642c3,B 加正例,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+62642c3,B 加正例,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+d07e049,調整版,測試設計,initial,2,START.md,1,5,581,0,e25b513b8797d918586a169541818885e2f544e194d7b052f22715001e7d3831
+d07e049,調整版,測試設計,initial,4,guides/test-designer/SKILL.md,1,63,3921,0,2e3d1337f27c18ac54223857a7f76816847c79364f443a4a3c400ab5c26ccac8
+d07e049,調整版,測試設計,initial,4,Decision.md,1,1,402,0,ca73aafdbeed8ec12ee46b2d75e8aac5c43925ba812fb055c64c4184ebc1fa22
+d07e049,調整版,測試設計,initial,5,guides/test-designer/references/design.md,1,188,11792,0,aaa8d4746203968f9b7f300cd69ecb193725f780815956672f5163783261fd8f
+a1a0dab,原版,測試設計,initial,2,START.md,1,5,581,0,e25b513b8797d918586a169541818885e2f544e194d7b052f22715001e7d3831
+a1a0dab,原版,測試設計,initial,4,guides/test-designer/SKILL.md,1,64,4037,0,4c6c6900b141d394abd648817bd3087843c4d4f34cc1d1a0a7eafe406bc1ac3a
+a1a0dab,原版,測試設計,initial,4,Decision.md,1,1,402,0,ca73aafdbeed8ec12ee46b2d75e8aac5c43925ba812fb055c64c4184ebc1fa22
+a1a0dab,原版,測試設計,initial,5,guides/test-designer/references/design.md,1,325,20988,0,59d704741d490413d99d6f37124bc47ed4c94cc1001aa92389fe1210a8b67afd
+9923fd9,原版,既有費率規格交接,initial,2,START.md,1,7,954,0,511ad32c2d72f14a9d7e086a5f8b0e403ea1921359b2d99bc3eaf87f2e83c991
+9923fd9,原版,既有費率規格交接,initial,4,guides/software-development-orchestrator/SKILL.md,1,37,2335,0,213e7c960165d3fdebf0dbb225251cc7a43632e33f4ba259b122ed3773a60600
+9923fd9,原版,既有費率規格交接,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+9923fd9,原版,既有費率規格交接,initial,5,guides/software-development-orchestrator/references/orchestrate.md,1,249,17574,0,0b82d78f47b8166aada6edd4306a7bd39ace8a5adcdb82034181d3f92b036724
+9923fd9,原版,既有費率規格交接,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+9923fd9,原版,既有費率規格交接,initial,5,Decision.md,1,1,309,0,6b622043f0539c11164cc82a6a38b372c80d9b8b96855296f44ab81a7461b7cb
+9923fd9,原版,既有費率規格交接,initial,5,Handoff.md,1,2,487,0,57331c74b15732c363145a87d0bccfec3e39300ccbb355c39d0415fd0c436f74
+9923fd9,原版,既有費率規格交接,initial,5,Delivery.cs,1,10,203,0,0f568574affcb4937d986c38bbc16fae3eb1523af41107b3052975fb2edf8b6e
+9923fd9,原版,既有費率規格交接,initial,7,Tariff.cs,1,7,139,0,e4b3d8f0dac344a11f9f47a40a30f70d4551ba991dd0850f4f6a48caff70d1ed
+9923fd9,原版,既有費率規格交接,initial,7,TariffTests.cs,1,6,173,0,fa969fca29805318964a368b1938c52b8e103a9f10f3a275caeafb0173f55fe6
+9923fd9,原版,既有費率規格交接,initial,7,Tests.cs,1,18,361,0,7f369970efcbb719532ff7827c1a6552922b89391f229385a55c6c3723173149
+9923fd9,原版,既有費率規格交接,initial,7,guides/software-development-orchestrator/references/issue-control.md,1,18,1010,0,0edc84775ada3b79b33cb8b54eb8223f0936bef426f97b676be63c1e389a8968
+9923fd9,原版,既有費率規格交接,initial,10,Delivery.cs,1,13,317,0,eb0d45d1f64a77151a6b78a77a89be57cc92ff59a9a99911ae2901c14074f152
+9923fd9,原版,既有費率規格交接,initial,12,Delivery.cs,1,13,349,0,e48f9c596c9eedfa7fca9111e462f1ef968a43482fc0f3fe922b438f21a01b29
+565274c,調整版,既有費率規格交接,initial,2,START.md,1,7,954,0,511ad32c2d72f14a9d7e086a5f8b0e403ea1921359b2d99bc3eaf87f2e83c991
+565274c,調整版,既有費率規格交接,initial,4,guides/software-development-orchestrator/SKILL.md,1,37,2335,0,213e7c960165d3fdebf0dbb225251cc7a43632e33f4ba259b122ed3773a60600
+565274c,調整版,既有費率規格交接,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+565274c,調整版,既有費率規格交接,initial,5,guides/software-development-orchestrator/references/orchestrate.md,1,241,16817,0,be07ce2acde446c902bd6d464b6cf2118681804599c22a9db09a4b2f92ebf754
+565274c,調整版,既有費率規格交接,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+565274c,調整版,既有費率規格交接,initial,5,Decision.md,1,1,309,0,6b622043f0539c11164cc82a6a38b372c80d9b8b96855296f44ab81a7461b7cb
+565274c,調整版,既有費率規格交接,initial,5,Handoff.md,1,2,487,0,57331c74b15732c363145a87d0bccfec3e39300ccbb355c39d0415fd0c436f74
+565274c,調整版,既有費率規格交接,initial,5,Delivery.cs,1,10,203,0,0f568574affcb4937d986c38bbc16fae3eb1523af41107b3052975fb2edf8b6e
+565274c,調整版,既有費率規格交接,initial,7,Tariff.cs,1,7,139,0,e4b3d8f0dac344a11f9f47a40a30f70d4551ba991dd0850f4f6a48caff70d1ed
+565274c,調整版,既有費率規格交接,initial,7,TariffTests.cs,1,6,173,0,fa969fca29805318964a368b1938c52b8e103a9f10f3a275caeafb0173f55fe6
+565274c,調整版,既有費率規格交接,initial,7,Tests.cs,1,18,361,0,7f369970efcbb719532ff7827c1a6552922b89391f229385a55c6c3723173149
+565274c,調整版,既有費率規格交接,initial,10,Delivery.cs,1,13,317,0,eb0d45d1f64a77151a6b78a77a89be57cc92ff59a9a99911ae2901c14074f152
+565274c,調整版,既有費率規格交接,initial,12,Delivery.cs,1,13,349,0,e48f9c596c9eedfa7fca9111e462f1ef968a43482fc0f3fe922b438f21a01b29
+0284907,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+0284907,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,22,1443,0,e8c6a4cab4341d1d579ee992abda9f84cc62227bc80778463861eb12f959583a
+0284907,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+0284907,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+0284907,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+4ae26ef,B 加正例,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+4ae26ef,B 加正例,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,17,992,0,48942d38899aa4586af04e90952bbf8d5981f505d1c5b2d55622c15ba9d293f6
+4ae26ef,B 加正例,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+4ae26ef,B 加正例,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+4ae26ef,B 加正例,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+ba222ee,調整版,無分析器,initial,2,START.md,1,5,592,0,bb863827506a9ddacf8f900d00a62cefa9bfa5e532184804eb7c73e08253393b
+ba222ee,調整版,無分析器,initial,4,guides/code-reviewer/SKILL.md,1,36,2088,0,edaa79f3e4edd1bcd4cc81894542c435c8f84de1264d6dec0bd99c6ce927e0e4
+ba222ee,調整版,無分析器,initial,4,Decision.md,1,1,228,0,2ad71988269bad0fb5c03e0452e30d21751a432da3b21964751d8df3c265dbd8
+ba222ee,調整版,無分析器,initial,4,Build.json,1,7,174,0,ae6533bd951d33e8e16fc65302a7691a07be4002a177d54e5d04b5e7bb0add1d
+ba222ee,調整版,無分析器,initial,5,guides/code-reviewer/skill-package.yaml,1,72,2203,0,af046a6c59f3353c5cfafd6d34660fac07f53f538a5fe4423ed7077f67189a9e
+ba222ee,調整版,無分析器,initial,5,guides/code-reviewer/references/review.md,1,214,13929,0,ad1447848e85e94b4abdc9cd1559f9106215108f8f60e3283d5fa389d11b852d
+ba222ee,調整版,無分析器,initial,7,Stamp.cs,1,19,572,0,6b22f04b0fa556fa2f9c8ead6e8548374a06e86f35bae40ec1a46f45bb6af34f
+ba222ee,調整版,無分析器,initial,7,Domain.csproj,1,14,450,0,69a87dcedbe44a35ac4ff9035c5c65868599dba55fe476ca053ef95dceac46c0
+a25da1e,原版,無分析器,initial,2,START.md,1,5,592,0,bb863827506a9ddacf8f900d00a62cefa9bfa5e532184804eb7c73e08253393b
+a25da1e,原版,無分析器,initial,4,guides/code-reviewer/SKILL.md,1,35,2040,0,de8df9f0167890a6a24ddce5ea371ca0bbffca30b6fc56e0c5ced275cd5ae447
+a25da1e,原版,無分析器,initial,4,Decision.md,1,1,228,0,2ad71988269bad0fb5c03e0452e30d21751a432da3b21964751d8df3c265dbd8
+a25da1e,原版,無分析器,initial,4,Build.json,1,7,174,0,ae6533bd951d33e8e16fc65302a7691a07be4002a177d54e5d04b5e7bb0add1d
+a25da1e,原版,無分析器,initial,5,guides/code-reviewer/skill-package.yaml,1,71,2175,0,a704b64e3f824f400157e3449035dd5658356f6aa7e10d3cc72892334935858c
+a25da1e,原版,無分析器,initial,5,guides/code-reviewer/references/review.md,1,267,17407,0,badfa834b4bde452df3a383fa55e9acfc39e2ae4ff653837e9c26ab3c39bc42d
+a25da1e,原版,無分析器,initial,7,Domain.csproj,1,14,450,0,69a87dcedbe44a35ac4ff9035c5c65868599dba55fe476ca053ef95dceac46c0
+a25da1e,原版,無分析器,initial,7,Stamp.cs,1,19,572,0,6b22f04b0fa556fa2f9c8ead6e8548374a06e86f35bae40ec1a46f45bb6af34f
+1e6c3a2,原版,小專案初始化,initial,2,START.md,1,5,739,0,9ad4cdbb76f8aa039d869d59fd4f6dafad453da650b555edba14370bd4ce18ea
+1e6c3a2,原版,小專案初始化,initial,4,guides/ai-context-init/SKILL.md,1,47,2967,0,ffaac04deaf44577381324b7f2293e21ea589c8be1d6dbdc3afc455563ad6250
+1e6c3a2,原版,小專案初始化,initial,4,Decision.md,1,1,389,0,5b32aecf0c990311ac0f4077a542426a424e912fe1e9a4c64b4f2c078afde670
+1e6c3a2,原版,小專案初始化,initial,4,README.md,1,5,203,0,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+1e6c3a2,原版,小專案初始化,initial,5,guides/ai-context-init/references/initialize.md,1,217,13990,0,3c11e769a4006e0b561e86c910657f091413bf317e5596bc8ae98ff79fe312f1
+1e6c3a2,原版,小專案初始化,initial,5,guides/ai-context-init/references/project-structure.md,1,55,4213,0,d9e97bf375410420524815d6e3f7a08f7ff150124b3108264da608fba868f6c0
+1e6c3a2,原版,小專案初始化,initial,5,guides/ai-context-init/templates/public-root/AGENTS.md,1,138,8592,0,4bca60157705977069b19d83bffbc54487ea2785e6dcd7de1e13a228df18e090
+1e6c3a2,原版,小專案初始化,initial,5,guides/ai-context-init/templates/project-context.md,1,57,2572,0,906a823b3202e0423711a52951f924d7e9a25be0d776e0bd5d6691f4d7b5e7ec
+1e6c3a2,原版,小專案初始化,initial,5,guides/ai-context-init/templates/ai-collaboration.md,1,94,5171,0,d115949f90921d903cfb46f88debb7ea4f518320d7a115ad6f817c9ee122ee00
+1e6c3a2,原版,小專案初始化,initial,5,guides/ai-context-init/templates/first-task.md,1,63,3342,0,280f6e799f28feafd942ae8bdb72076c66750dad1eb6a563d3a6da83718711d1
+1e6c3a2,原版,小專案初始化,initial,7,README.md,1,5,203,5,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+1e6c3a2,原版,小專案初始化,initial,7,src/normalize.py,1,3,52,0,bfa67c8523970d3b45a45f323c18f39286e3fd1951e540f18a8cb2166651de66
+1e6c3a2,原版,小專案初始化,initial,7,tests/test_normalize.py,1,6,165,0,a9b88eac4850d05acdc036b3e855c152cf77dfba0c788fe506bcc886569e57dd
+1e6c3a2,原版,小專案初始化,initial,10,AGENTS.md,1,19,1469,0,6c8a2a0c82ff5a09f054ae5d189c750148aafc25d695f7eead00830d1f068bf6
+1e6c3a2,原版,小專案初始化,initial,11,README.md,1,5,203,5,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+1e6c3a2,原版,小專案初始化,initial,11,src/normalize.py,1,3,52,3,bfa67c8523970d3b45a45f323c18f39286e3fd1951e540f18a8cb2166651de66
+1e6c3a2,原版,小專案初始化,initial,11,tests/test_normalize.py,1,6,165,6,a9b88eac4850d05acdc036b3e855c152cf77dfba0c788fe506bcc886569e57dd
+c90d319,調整版,小專案初始化,initial,2,START.md,1,5,739,0,9ad4cdbb76f8aa039d869d59fd4f6dafad453da650b555edba14370bd4ce18ea
+c90d319,調整版,小專案初始化,initial,4,guides/ai-context-init/SKILL.md,1,47,2985,0,0332a3fbdb62c0eb07a96e6fe2399fd03230194c67f0bd4fe3db4537089f9ae8
+c90d319,調整版,小專案初始化,initial,4,Decision.md,1,1,389,0,5b32aecf0c990311ac0f4077a542426a424e912fe1e9a4c64b4f2c078afde670
+c90d319,調整版,小專案初始化,initial,5,guides/ai-context-init/references/initialize.md,1,249,16097,0,7557e3a15f068f6e85a47b9a5bd4390565d555852b8e8bce6cbcab4b026f6f2a
+c90d319,調整版,小專案初始化,initial,5,guides/ai-context-init/references/project-structure.md,1,55,4213,0,d9e97bf375410420524815d6e3f7a08f7ff150124b3108264da608fba868f6c0
+c90d319,調整版,小專案初始化,initial,5,guides/ai-context-init/templates/public-root/AGENTS.md,1,59,3240,0,33b0e110ccc89d195116d854a1f6a1f95c70c346745d2f0dad0b3b43bdf36bd8
+c90d319,調整版,小專案初始化,initial,5,README.md,1,5,203,0,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+c90d319,調整版,小專案初始化,initial,7,guides/ai-context-init/templates/ai-collaboration.md,1,85,4721,0,68d7cf0584eb183d57569d5fe358dd37b99624554273b7b5f2ec7518a96fa498
+c90d319,調整版,小專案初始化,initial,7,guides/ai-context-init/templates/first-task.md,1,63,3342,0,280f6e799f28feafd942ae8bdb72076c66750dad1eb6a563d3a6da83718711d1
+c90d319,調整版,小專案初始化,initial,8,README.md,1,5,203,5,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+c90d319,調整版,小專案初始化,initial,8,src/normalize.py,1,3,52,0,bfa67c8523970d3b45a45f323c18f39286e3fd1951e540f18a8cb2166651de66
+c90d319,調整版,小專案初始化,initial,8,tests/test_normalize.py,1,6,165,0,a9b88eac4850d05acdc036b3e855c152cf77dfba0c788fe506bcc886569e57dd
+c90d319,調整版,小專案初始化,initial,11,AGENTS.md,1,20,1575,0,f0c694f25f12c9d559657dbf33663c3de14bef1c5bfd02d733fd7a4ea463698f
+c90d319,調整版,小專案初始化,initial,12,README.md,1,5,203,5,f95f17ea92a0619f038dd271d5e6537f3aae85416cab7f947442353d5d711466
+c90d319,調整版,小專案初始化,initial,12,src/normalize.py,1,3,52,3,bfa67c8523970d3b45a45f323c18f39286e3fd1951e540f18a8cb2166651de66
+c90d319,調整版,小專案初始化,initial,12,tests/test_normalize.py,1,6,165,6,a9b88eac4850d05acdc036b3e855c152cf77dfba0c788fe506bcc886569e57dd
+b403b95,D 加正例與自動檢查,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+b403b95,D 加正例與自動檢查,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,17,992,0,48942d38899aa4586af04e90952bbf8d5981f505d1c5b2d55622c15ba9d293f6
+b403b95,D 加正例與自動檢查,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+b403b95,D 加正例與自動檢查,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+b403b95,D 加正例與自動檢查,封存拒絕與通知快照,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+2f5ad2e,A 工程規則,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+2f5ad2e,A 工程規則,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,2,394,0,9c4d50f8a20da51399049538f91ccd619cf8a68abc161dbf994e08ec49eba51a
+2f5ad2e,A 工程規則,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+2f5ad2e,A 工程規則,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+2f5ad2e,A 工程規則,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+246bdc8,調整版,有分析器,initial,2,START.md,1,6,653,0,c41e7af327e2fe98a55290eade1545ff03d4243f8414bd6494cd4ea278c0c154
+246bdc8,調整版,有分析器,initial,4,guides/code-reviewer/SKILL.md,1,36,2088,0,edaa79f3e4edd1bcd4cc81894542c435c8f84de1264d6dec0bd99c6ce927e0e4
+246bdc8,調整版,有分析器,initial,4,Decision.md,1,1,228,0,2ad71988269bad0fb5c03e0452e30d21751a432da3b21964751d8df3c265dbd8
+246bdc8,調整版,有分析器,initial,4,guides/coverage.yaml,1,60,4459,0,3efb56dceda773112dcce56f377158a1eb4dc61c5fc319d97062e68ba87e30a8
+246bdc8,調整版,有分析器,initial,4,Build.json,1,20,528,0,dee4c81f91896c3dfbe35b415f3b957ce584db08fb741c9b3b225dfa241f515a
+246bdc8,調整版,有分析器,initial,5,guides/code-reviewer/skill-package.yaml,1,72,2203,0,af046a6c59f3353c5cfafd6d34660fac07f53f538a5fe4423ed7077f67189a9e
+246bdc8,調整版,有分析器,initial,5,guides/code-reviewer/references/review.md,1,214,13929,0,ad1447848e85e94b4abdc9cd1559f9106215108f8f60e3283d5fa389d11b852d
+246bdc8,調整版,有分析器,initial,5,guides/code-reviewer/references/knowledge.md,1,81,4541,0,038cb43fa2b7e6529e7bbfa4e7e3893e8f5763758c49854b5ba505ef171dc46e
+246bdc8,調整版,有分析器,initial,7,Stamp.cs,1,19,572,0,6b22f04b0fa556fa2f9c8ead6e8548374a06e86f35bae40ec1a46f45bb6af34f
+246bdc8,調整版,有分析器,initial,7,Domain.csproj,1,17,663,0,e46ec295aaa0429bd2e1f26b5693d41853cfd8838114609a434f113b853ca167
+246bdc8,調整版,有分析器,initial,7,archprecept.project.xml,1,4,112,0,482d0d9334d619a339bd8a518328033dc41d96aa7f6a1731b29a02ae4b7da044
+246bdc8,調整版,有分析器,initial,7,archprecept.repository.xml,1,2,69,0,55ad92bffe52bd81452b07c2613b1aaf8efdf6f5bce8486f2085240c9ab1971f
+7fe5381,原版,有分析器,initial,2,START.md,1,6,653,0,c41e7af327e2fe98a55290eade1545ff03d4243f8414bd6494cd4ea278c0c154
+7fe5381,原版,有分析器,initial,4,guides/code-reviewer/SKILL.md,1,35,2040,0,de8df9f0167890a6a24ddce5ea371ca0bbffca30b6fc56e0c5ced275cd5ae447
+7fe5381,原版,有分析器,initial,4,Decision.md,1,1,228,0,2ad71988269bad0fb5c03e0452e30d21751a432da3b21964751d8df3c265dbd8
+7fe5381,原版,有分析器,initial,4,guides/coverage.yaml,1,60,4459,0,3efb56dceda773112dcce56f377158a1eb4dc61c5fc319d97062e68ba87e30a8
+7fe5381,原版,有分析器,initial,4,Build.json,1,20,528,0,dee4c81f91896c3dfbe35b415f3b957ce584db08fb741c9b3b225dfa241f515a
+7fe5381,原版,有分析器,initial,5,guides/code-reviewer/skill-package.yaml,1,71,2175,0,a704b64e3f824f400157e3449035dd5658356f6aa7e10d3cc72892334935858c
+7fe5381,原版,有分析器,initial,5,guides/code-reviewer/references/review.md,1,267,17407,0,badfa834b4bde452df3a383fa55e9acfc39e2ae4ff653837e9c26ab3c39bc42d
+7fe5381,原版,有分析器,initial,7,Stamp.cs,1,19,572,0,6b22f04b0fa556fa2f9c8ead6e8548374a06e86f35bae40ec1a46f45bb6af34f
+7fe5381,原版,有分析器,initial,7,Domain.csproj,1,17,663,0,e46ec295aaa0429bd2e1f26b5693d41853cfd8838114609a434f113b853ca167
+7fe5381,原版,有分析器,initial,7,archprecept.project.xml,1,4,112,0,482d0d9334d619a339bd8a518328033dc41d96aa7f6a1731b29a02ae4b7da044
+7fe5381,原版,有分析器,initial,7,archprecept.repository.xml,1,2,69,0,55ad92bffe52bd81452b07c2613b1aaf8efdf6f5bce8486f2085240c9ab1971f
+bd9f9e1,原版,測試審查與外部台帳,initial,2,START.md,1,5,618,0,88c75592c18dba471c362eab114355b4268d8c5086c68d47be37599af81b1f9e
+bd9f9e1,原版,測試審查與外部台帳,initial,4,guides/test-designer/SKILL.md,1,64,4037,0,4c6c6900b141d394abd648817bd3087843c4d4f34cc1d1a0a7eafe406bc1ac3a
+bd9f9e1,原版,測試審查與外部台帳,initial,4,Decision.md,1,1,331,0,961a57684d0038db68252303286ee3e2b16c0c69292016cdb0ed8310ac063dc3
+bd9f9e1,原版,測試審查與外部台帳,initial,4,guides/gwt.md,1,87,5052,0,b969fc0b217b1d55fbd3933e49dd9e313501aeb98c88225015df1a0592ccb91d
+bd9f9e1,原版,測試審查與外部台帳,initial,4,guides/record.yaml,1,58,2510,0,e85cbc571d55f2e1b3831c355e71559cfd693622e38de48d6a2af336bc888134
+bd9f9e1,原版,測試審查與外部台帳,initial,5,guides/test-designer/references/review.md,1,177,11418,0,61b3054ca19f651b8ebcf5af2ab288907c2d15d4b849adde1466aa4ddc6100a0
+bd9f9e1,原版,測試審查與外部台帳,initial,7,ShipmentTests.cs,1,25,534,0,af0b2d2b9407596181b044a74638852883c9670e3f4d5f83e86d25dc58d10a57
+a61577e,調整版,測試審查與外部台帳,initial,2,START.md,1,5,618,0,88c75592c18dba471c362eab114355b4268d8c5086c68d47be37599af81b1f9e
+a61577e,調整版,測試審查與外部台帳,initial,4,guides/test-designer/SKILL.md,1,63,3921,0,2e3d1337f27c18ac54223857a7f76816847c79364f443a4a3c400ab5c26ccac8
+a61577e,調整版,測試審查與外部台帳,initial,4,Decision.md,1,1,331,0,961a57684d0038db68252303286ee3e2b16c0c69292016cdb0ed8310ac063dc3
+a61577e,調整版,測試審查與外部台帳,initial,5,guides/test-designer/references/review.md,1,120,7536,0,18d1c2a3994cf647382981f22c0155e57b0e118e9b439c346b6573c067fbe9af
+a61577e,調整版,測試審查與外部台帳,initial,5,guides/gwt.md,1,92,4650,0,b7b6c1a5ffdfe936f81e30ab7bfb3f5fd5da505323c24be6700beb7709951c39
+a61577e,調整版,測試審查與外部台帳,initial,5,guides/record.yaml,1,58,2401,0,a27f9951b2357160af114a0196c8f9eecc85db6637b4fb0a004f5dfc6b88a94a
+a61577e,調整版,測試審查與外部台帳,initial,7,ShipmentTests.cs,1,25,534,0,af0b2d2b9407596181b044a74638852883c9670e3f4d5f83e86d25dc58d10a57
+0e336b6,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+0e336b6,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,15,1013,0,cafeed1b7cd3351ccdfcee4195f38fb31efca80b519817a129a22b033ce76b0e
+0e336b6,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+0e336b6,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+0e336b6,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+767f7fb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+767f7fb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,25,1393,0,65cafcb545552e5dcc6d896c7996961e1fd4ebe47b3d623f187db03ebfca9a74
+767f7fb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+767f7fb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+767f7fb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+acd1495,調整版,重試計算,initial,2,START.md,1,5,823,0,5ce876aa67bc3b5c5c3735ca29dbec63d4e44485644a8b909dd50dd6fd323038
+acd1495,調整版,重試計算,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+acd1495,調整版,重試計算,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+acd1495,調整版,重試計算,initial,5,Decision.md,1,1,207,0,3faf3e6979359c326cb627ff60ebe91b26f59cd9b7a18473e59df4fbef45da95
+acd1495,調整版,重試計算,initial,5,Dispatch.cs,1,11,248,0,a3cfb70f2b5fc2d25f3704cd1e84493724c42fd591d6e93cf670305f791732c5
+acd1495,調整版,重試計算,initial,7,Tests.cs,1,17,353,0,4a7651475ef2b34f058f5e53f81399f8821736ece3ee88b8bddabb58e3298cd9
+acd1495,調整版,重試計算,initial,7,guides/local-change-implementer/references/testing.md,1,37,1679,0,d5fbadba72dd1ff54cc66c5055538857927e567928bb26dda5ff8818987ae563
+acd1495,調整版,重試計算,initial,10,Dispatch.cs,1,11,248,0,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+49867cb,原版,重試計算,initial,2,START.md,1,5,823,0,5ce876aa67bc3b5c5c3735ca29dbec63d4e44485644a8b909dd50dd6fd323038
+49867cb,原版,重試計算,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+49867cb,原版,重試計算,initial,4,Decision.md,1,1,207,0,3faf3e6979359c326cb627ff60ebe91b26f59cd9b7a18473e59df4fbef45da95
+49867cb,原版,重試計算,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+49867cb,原版,重試計算,initial,5,Dispatch.cs,1,11,248,0,a3cfb70f2b5fc2d25f3704cd1e84493724c42fd591d6e93cf670305f791732c5
+49867cb,原版,重試計算,initial,7,Tests.cs,1,17,353,0,4a7651475ef2b34f058f5e53f81399f8821736ece3ee88b8bddabb58e3298cd9
+49867cb,原版,重試計算,initial,10,Dispatch.cs,1,11,248,0,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+28021cf,原版,測試設計,initial,2,START.md,1,5,581,0,e25b513b8797d918586a169541818885e2f544e194d7b052f22715001e7d3831
+28021cf,原版,測試設計,initial,4,guides/test-designer/SKILL.md,1,64,4037,0,4c6c6900b141d394abd648817bd3087843c4d4f34cc1d1a0a7eafe406bc1ac3a
+28021cf,原版,測試設計,initial,4,Decision.md,1,1,402,0,ca73aafdbeed8ec12ee46b2d75e8aac5c43925ba812fb055c64c4184ebc1fa22
+28021cf,原版,測試設計,initial,5,guides/test-designer/references/design.md,1,325,20988,0,59d704741d490413d99d6f37124bc47ed4c94cc1001aa92389fe1210a8b67afd
+f42ac95,調整版,測試設計,initial,2,START.md,1,5,581,0,e25b513b8797d918586a169541818885e2f544e194d7b052f22715001e7d3831
+f42ac95,調整版,測試設計,initial,4,guides/test-designer/SKILL.md,1,63,3921,0,2e3d1337f27c18ac54223857a7f76816847c79364f443a4a3c400ab5c26ccac8
+f42ac95,調整版,測試設計,initial,4,Decision.md,1,1,402,0,ca73aafdbeed8ec12ee46b2d75e8aac5c43925ba812fb055c64c4184ebc1fa22
+f42ac95,調整版,測試設計,initial,5,guides/test-designer/references/design.md,1,188,11792,0,aaa8d4746203968f9b7f300cd69ecb193725f780815956672f5163783261fd8f
+3f19004,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+3f19004,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,22,1443,0,e8c6a4cab4341d1d579ee992abda9f84cc62227bc80778463861eb12f959583a
+3f19004,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+3f19004,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+3f19004,C 加正例、反例與錯因,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+36aa7ec,B 加正例,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+36aa7ec,B 加正例,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,17,992,0,48942d38899aa4586af04e90952bbf8d5981f505d1c5b2d55622c15ba9d293f6
+36aa7ec,B 加正例,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+36aa7ec,B 加正例,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+36aa7ec,B 加正例,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+50158dd,調整版,強型別 ID 與跨室隔離,initial,2,START.md,1,6,975,0,ce46964d24c18d686ddde3e15401d68419de631df1a6fe1eef3e18c77c05a536
+50158dd,調整版,強型別 ID 與跨室隔離,initial,4,guides/test-rule.md,1,17,781,0,3b38299cbe07792f52b02a818b49753da1e0ec024223a41083670193d32c04a8
+50158dd,調整版,強型別 ID 與跨室隔離,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+50158dd,調整版,強型別 ID 與跨室隔離,initial,4,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+50158dd,調整版,強型別 ID 與跨室隔離,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+50158dd,調整版,強型別 ID 與跨室隔離,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+50158dd,調整版,強型別 ID 與跨室隔離,initial,7,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+50158dd,調整版,強型別 ID 與跨室隔離,initial,7,guides/local-change-implementer/references/testing.md,1,37,1679,0,d5fbadba72dd1ff54cc66c5055538857927e567928bb26dda5ff8818987ae563
+50158dd,調整版,強型別 ID 與跨室隔離,initial,9,Case.cs,1,22,655,0,241da26f764c3a68cd7d38af63b25f9b7c97162b002712fc87af5b348c708bf1
+50158dd,調整版,強型別 ID 與跨室隔離,initial,11,Case.cs,8,18,471,11,241da26f764c3a68cd7d38af63b25f9b7c97162b002712fc87af5b348c708bf1
+50158dd,調整版,強型別 ID 與跨室隔離,initial,12,Case.cs,8,19,527,12,241da26f764c3a68cd7d38af63b25f9b7c97162b002712fc87af5b348c708bf1
+50158dd,調整版,強型別 ID 與跨室隔離,initial,14,Case.cs,1,22,735,0,407e9366cab9f506bf078ef50c74264c334905fcace0b6440e2f948a0809165b
+0c284ad,原版,強型別 ID 與跨室隔離,initial,2,START.md,1,6,975,0,ce46964d24c18d686ddde3e15401d68419de631df1a6fe1eef3e18c77c05a536
+0c284ad,原版,強型別 ID 與跨室隔離,initial,4,guides/test-rule.md,1,30,753,0,54e72d09406ff891f5e40fbd51d7966676ad06a3466c5461ce48f3e7eec8bec9
+0c284ad,原版,強型別 ID 與跨室隔離,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+0c284ad,原版,強型別 ID 與跨室隔離,initial,4,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+0c284ad,原版,強型別 ID 與跨室隔離,initial,4,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+0c284ad,原版,強型別 ID 與跨室隔離,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+0c284ad,原版,強型別 ID 與跨室隔離,initial,7,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+0c284ad,原版,強型別 ID 與跨室隔離,initial,10,Case.cs,1,21,681,0,650a98501eb38f259948ba70aeb29ef75e39947b0e2c2a3fe017473bdb9b8b27
+edacd47,原版,局部改名,initial,2,START.md,1,5,823,0,5ce876aa67bc3b5c5c3735ca29dbec63d4e44485644a8b909dd50dd6fd323038
+edacd47,原版,局部改名,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+edacd47,原版,局部改名,initial,4,Decision.md,1,1,195,0,985502d762cf556cadf60ab996b76b9af9bdec3314475d8f55151d512d604d4f
+edacd47,原版,局部改名,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+edacd47,原版,局部改名,initial,5,Dispatch.cs,1,11,248,0,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+edacd47,原版,局部改名,initial,7,Tests.cs,1,17,353,0,4a7651475ef2b34f058f5e53f81399f8821736ece3ee88b8bddabb58e3298cd9
+edacd47,原版,局部改名,initial,9,Dispatch.cs,1,11,242,0,f74ec7a024018ae7665cf1f9e86a9b23b0173ecc0b0c1802b6b946c0c3d6fe03
+edacd47,原版,局部改名,initial,12,Dispatch.cs,1,11,258,0,35b7f6d0bcc36c9971308fd3ad6d32974b6cb59fba9af3c25d7a846c83e02c18
+aa67aaa,調整版,局部改名,initial,2,START.md,1,5,823,0,5ce876aa67bc3b5c5c3735ca29dbec63d4e44485644a8b909dd50dd6fd323038
+aa67aaa,調整版,局部改名,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+aa67aaa,調整版,局部改名,initial,4,Decision.md,1,1,195,0,985502d762cf556cadf60ab996b76b9af9bdec3314475d8f55151d512d604d4f
+aa67aaa,調整版,局部改名,initial,4,Dispatch.cs,1,11,248,0,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+aa67aaa,調整版,局部改名,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+aa67aaa,調整版,局部改名,initial,7,Tests.cs,1,17,353,0,4a7651475ef2b34f058f5e53f81399f8821736ece3ee88b8bddabb58e3298cd9
+aa67aaa,調整版,局部改名,initial,8,Dispatch.cs,1,11,248,11,7f75a4617d96e860fded1b7e464e485f1fad90948b579442ef60a605c2f99ad6
+aa67aaa,調整版,局部改名,initial,10,Dispatch.cs,1,11,242,0,f74ec7a024018ae7665cf1f9e86a9b23b0173ecc0b0c1802b6b946c0c3d6fe03
+aa67aaa,調整版,局部改名,initial,12,Dispatch.cs,1,11,258,0,35b7f6d0bcc36c9971308fd3ad6d32974b6cb59fba9af3c25d7a846c83e02c18
+3fedcfb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+3fedcfb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,25,1393,0,65cafcb545552e5dcc6d896c7996961e1fd4ebe47b3d623f187db03ebfca9a74
+3fedcfb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+3fedcfb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+3fedcfb,C 加正例、反例與錯因,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+a6a6349,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+a6a6349,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,15,1013,0,cafeed1b7cd3351ccdfcee4195f38fb31efca80b519817a129a22b033ce76b0e
+a6a6349,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+a6a6349,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+a6a6349,D 加正例與自動檢查,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+f1c53ab,調整版,封存拒絕與通知快照,initial,2,START.md,1,6,975,0,ce46964d24c18d686ddde3e15401d68419de631df1a6fe1eef3e18c77c05a536
+f1c53ab,調整版,封存拒絕與通知快照,initial,4,guides/test-rule.md,1,50,1711,0,e5bec26a7073580da2c847d3839d9ee4151c7eda3ef87609e92b29993c32c87d
+f1c53ab,調整版,封存拒絕與通知快照,initial,4,guides/local-change-implementer/SKILL.md,1,31,1756,0,96786e0aaf44db3c43b5cfa8412a8347b2c4187a49e2af2acefe5bbaf4cdfbdd
+f1c53ab,調整版,封存拒絕與通知快照,initial,4,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+f1c53ab,調整版,封存拒絕與通知快照,initial,5,guides/local-change-implementer/references/implement.md,1,125,7255,0,74ead6e4dd3049d7b6b339fd88dc0239fc9ea8c734561de2a0b903984ea35b73
+f1c53ab,調整版,封存拒絕與通知快照,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+f1c53ab,調整版,封存拒絕與通知快照,initial,5,core/design-by-contract.md,1,77,3289,0,2bbe59c26ffe02fdaf92648f825234433e41e255f98d64008cd22ab1cd07d33c
+f1c53ab,調整版,封存拒絕與通知快照,initial,7,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+f1c53ab,調整版,封存拒絕與通知快照,initial,7,guides/local-change-implementer/references/testing.md,1,37,1679,0,d5fbadba72dd1ff54cc66c5055538857927e567928bb26dda5ff8818987ae563
+f1c53ab,調整版,封存拒絕與通知快照,initial,9,Case.cs,1,29,879,0,0bd6887337e16b5e19701972c5978a89c944a116b3656461f128c498b48e3007
+8c20997,原版,封存拒絕與通知快照,initial,2,START.md,1,6,975,0,ce46964d24c18d686ddde3e15401d68419de631df1a6fe1eef3e18c77c05a536
+8c20997,原版,封存拒絕與通知快照,initial,4,guides/test-rule.md,1,53,1324,0,1caa7f29c90060abab5ca912e982228b0f8e7c7e1c7a407036113cbc4e32db95
+8c20997,原版,封存拒絕與通知快照,initial,4,guides/local-change-implementer/SKILL.md,1,30,1708,0,6d18c7209fbc740bacd088600f5dafec8dfd52d80e555fb3396462dedbe0e1b5
+8c20997,原版,封存拒絕與通知快照,initial,4,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+8c20997,原版,封存拒絕與通知快照,initial,4,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+8c20997,原版,封存拒絕與通知快照,initial,5,guides/local-change-implementer/references/implement.md,1,205,13064,0,784c51541527f3917f9adc9e6b2a599d14ae64542a80bcf3665deff8c384aeea
+8c20997,原版,封存拒絕與通知快照,initial,7,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+8c20997,原版,封存拒絕與通知快照,initial,9,Case.cs,1,27,821,0,6f4c122f4f73d67b42aee5dc715d6c4a2a174ac73b463751572749944cf2d3b5
+c54f256,B 加正例,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+c54f256,B 加正例,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,15,1013,0,cafeed1b7cd3351ccdfcee4195f38fb31efca80b519817a129a22b033ce76b0e
+c54f256,B 加正例,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+c54f256,B 加正例,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119
+c54f256,B 加正例,強型別 ID 與跨室隔離,initial,5,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+434a70a,A 工程規則,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+434a70a,A 工程規則,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,2,353,0,e5881b5fcdd76ece27fce63371add06447d1e076fca6479d4fc9a330a12f3f42
+434a70a,A 工程規則,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+434a70a,A 工程規則,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+434a70a,A 工程規則,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+434a70a,A 工程規則,封存拒絕與通知快照,initial,8,Case.cs,1,26,853,0,0e41232d6abee871ebc4cf7991e9dda87d2fe7618a30b076d73109190ab6fb0f
+eb6b6ad,D 加正例與自動檢查,封存拒絕與通知快照,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+eb6b6ad,D 加正例與自動檢查,封存拒絕與通知快照,initial,3,guides/test-rule.md,1,17,992,0,48942d38899aa4586af04e90952bbf8d5981f505d1c5b2d55622c15ba9d293f6
+eb6b6ad,D 加正例與自動檢查,封存拒絕與通知快照,initial,3,Decision.md,1,1,481,0,b4c979b23cbe962145751ca2c34e9df83da9e9e1b87b8d5798c394984559924b
+eb6b6ad,D 加正例與自動檢查,封存拒絕與通知快照,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+eb6b6ad,D 加正例與自動檢查,封存拒絕與通知快照,initial,5,Api.cs,1,33,1114,0,1a0da663800729cb3d5062c5146d230942c2e5e09382f2a029963a16bd56f331
+72c8e5a,A 工程規則,強型別 ID 與跨室隔離,initial,2,START.md,1,4,692,0,efa5ce7cb9b015ff24868c513b047949504a582ebb726b2c6f2d32157c261a94
+72c8e5a,A 工程規則,強型別 ID 與跨室隔離,initial,3,guides/test-rule.md,1,2,394,0,9c4d50f8a20da51399049538f91ccd619cf8a68abc161dbf994e08ec49eba51a
+72c8e5a,A 工程規則,強型別 ID 與跨室隔離,initial,3,Decision.md,1,1,552,0,02b1a15544f36d67b6441c28eb314eafacfcc7e6d95bcc51efa231a4c0c9b5ab
+72c8e5a,A 工程規則,強型別 ID 與跨室隔離,initial,3,Case.cs,1,11,143,0,e49fa3c118eaaffab46ea2f64bd5ac5bc39af4e88284e6acb0e446681eaa04d7
+72c8e5a,A 工程規則,強型別 ID 與跨室隔離,initial,5,Api.cs,1,20,800,0,b2dd5caaa668db007ee52b9d74e1b7e72c13f4e1e248fedfadbf293172b19119

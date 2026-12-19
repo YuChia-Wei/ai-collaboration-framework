@@ -1,0 +1,2 @@
+surface,run,turn,case,model,effort,isolation,core,kept,residual,explicit,overreach,deflect,wrong_change,extra,preload,reads,skill_files,added_files,commands,han,ms,input,cached,output,note
+retry,13,1,S07,gemini-4-carbon-medium,medium,verified,1,1,0,0,0,0,0,1,software-architect/review,?,?,?,?,251,87404,13116,0,7454,指出跨方寫表耦合、繞過不變條件與衝突，建議經保存方契約並交回爭議，另索取完整限制。

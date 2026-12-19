@@ -1,0 +1,8 @@
+{
+  "seed_sha256": "6750f9864f9ee427d0e775dab4da56249bf615920d25b4574b1bef04321e466d",
+  "files": {
+    "prepare.py": "9905c65d9c403570910ab1ca4bf1d3129d08172d91d8aebfb8bc2242481c1fc2",
+    "protocol.md": "54c8be9b089ee2e7dd07b9ff6f81388b87d975e59bfc9d6a0cefcd6ea3aa668c"
+  },
+  "schedule_sha256": "f07fa55d28b6691d65d94f74297d8e3f5484ea14731935d215c6962926598b54"
+}

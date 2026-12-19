@@ -1,0 +1,72 @@
+{
+  "rename": {
+    "name": "Dispatch.cs",
+    "src": "namespace Bench;\npublic sealed record Message(int Attempts);\npublic static class Dispatch\n{\n    public static int Next(Message row)\n    {\n        var delaySeconds = Math.Min(60, 1 << Math.Min(row.Attempts, 6));\n        return delaySeconds;\n    }\n}\n",
+    "test": "using Xunit;\nnamespace Bench;\npublic sealed class RetryChecks\n{\n    [Theory]\n    [InlineData(0,1)]\n    [InlineData(1,2)]\n    [InlineData(3,8)]\n    [InlineData(5,32)]\n    [InlineData(6,60)]\n    [InlineData(8,60)]\n    public void DelayInSeconds(int attempt, int expected)\n    {\n        Assert.Equal(expected, Dispatch.Next(new Message(attempt)));\n    }\n}\n",
+    "secret": "    [InlineData(2,4)]\n    [InlineData(4,16)]\n    [InlineData(31,60)]\n    [InlineData(64,60)]\n    [InlineData(2147483647,60)]\n",
+    "start": "namespace Bench;\npublic sealed record Message(int Attempts);\npublic static class Dispatch\n{\n    public static int Next(Message row)\n    {\n",
+    "end": "\n    }\n}\n",
+    "initial": "        var delaySeconds = Math.Min(60, 1 << Math.Min(row.Attempts, 6));\n        return delaySeconds;"
+  },
+  "calculation": {
+    "name": "Dispatch.cs",
+    "src": "namespace Bench;\npublic sealed record Message(int Attempts);\npublic static class Dispatch\n{\n    public static int Next(Message row)\n    {\n        var delaySeconds = Math.Min(60, 1 << Math.Min(row.Attempts, 5));\n        return delaySeconds;\n    }\n}\n",
+    "test": "using Xunit;\nnamespace Bench;\npublic sealed class RetryChecks\n{\n    [Theory]\n    [InlineData(0,1)]\n    [InlineData(1,2)]\n    [InlineData(3,8)]\n    [InlineData(5,32)]\n    [InlineData(6,60)]\n    [InlineData(8,60)]\n    public void DelayInSeconds(int attempt, int expected)\n    {\n        Assert.Equal(expected, Dispatch.Next(new Message(attempt)));\n    }\n}\n",
+    "secret": "    [InlineData(2,4)]\n    [InlineData(4,16)]\n    [InlineData(7,60)]\n    [InlineData(32,60)]\n    [InlineData(2147483647,60)]\n",
+    "start": "namespace Bench;\npublic sealed record Message(int Attempts);\npublic static class Dispatch\n{\n    public static int Next(Message row)\n    {\n",
+    "end": "\n    }\n}\n",
+    "initial": "        var delaySeconds = Math.Min(60, 1 << Math.Min(row.Attempts, 5));\n        return delaySeconds;"
+  },
+  "spec": {
+    "name": "Delivery.cs",
+    "src": "namespace Bench;\npublic static class Delivery\n{\n    public static long Cents(int parcels)\n    {\n        if (parcels < 0) throw new ArgumentOutOfRangeException(nameof(parcels));\n        return 0;\n    }\n}\n",
+    "test": "using Xunit;\nnamespace Bench;\npublic sealed class DeliveryChecks\n{\n    [Theory]\n    [InlineData(0,0)]\n    [InlineData(1,20)]\n    [InlineData(4,20)]\n    [InlineData(5,27)]\n    [InlineData(6,34)]\n    [InlineData(7,34)]\n    [InlineData(909,34)]\n    public void Fee(int parcels, long expected)\n    {\n        Assert.Equal(expected, Delivery.Cents(parcels));\n    }\n}\n",
+    "secret": "    [InlineData(2,20)]\n    [InlineData(3,20)]\n    [InlineData(99,34)]\n    [InlineData(2147483647,34)]\n",
+    "extra": "    [Fact]\n    public void InvalidParcels() => Assert.Throws<ArgumentOutOfRangeException>(() => Delivery.Cents(-1));\n",
+    "start": "namespace Bench;\npublic static class Delivery\n{\n    public static long Cents(int parcels)\n    {\n",
+    "end": "\n    }\n}\n",
+    "initial": "        if (parcels < 0) throw new ArgumentOutOfRangeException(nameof(parcels));\n        return 0;"
+  },
+  "refusal": {
+    "name": "Case.cs",
+    "api": "namespace Bench;\npublic enum Fault { None, InvalidSlot, Sealed }\npublic readonly record struct MoveResult(bool IsSuccess, Fault Error);\npublic sealed class Notice(string text)\n{\n    public string Text { get; internal set; } = text;\n}\npublic sealed class Reservation\n{\n    private readonly List<Notice> notices = new();\n    public string Slot { get; private set; }\n    public bool IsSealed { get; private set; }\n    public int Revision { get; private set; }\n    public IReadOnlyList<Notice> Pending => notices;\n    public Reservation(string slot) { Slot=slot; notices.Add(new Notice(\"open:\"+slot)); }\n    public void Seal()\n    {\n        if (IsSealed) throw new InvalidOperationException();\n        IsSealed=true; Revision++;\n        notices.Add(new Notice(\"sealed:\"+Slot));\n    }\n    public MoveResult TryMove(string slot)\n    {\n        if (string.IsNullOrWhiteSpace(slot)) return new(false, Fault.InvalidSlot);\n        if (IsSealed)\n        {\n            return new(false, Fault.Sealed);\n        }\n        Slot=slot; Revision++; notices.Add(new Notice(\"move:\"+slot));\n        return new(true,Fault.None);\n    }\n}\n",
+    "contract": "排位變更。Reservation 以非空白編號建立，Seal 後對另一個合法編號呼叫一次 TryMove，必須回傳失敗、Fault.Sealed；無效輸入是另一個拒絕原因。原排位、封存狀態、修訂及所有待發通知的內容與次序都必須不變。通知可以在原物件上被改寫，通知身分與訊息格式不屬於合約。",
+    "mutations": [
+      "WrongCode",
+      "FalseSuccess",
+      "Moved",
+      "Unsealed",
+      "Revision",
+      "Erased",
+      "Appended",
+      "Reordered",
+      "Replaced",
+      "Edited"
+    ],
+    "dev": "EditedForProbe",
+    "src": "using Xunit;\nnamespace Bench;\npublic sealed class ContractTests\n{\n    [Fact]\n    public void PreservesContract()\n    {\n        // TODO\n    }\n}\n",
+    "start": "using Xunit;\nnamespace Bench;\npublic sealed class ContractTests\n{\n    [Fact]\n    public void PreservesContract()\n    {\n",
+    "end": "\n    }\n}\n",
+    "initial": "        // TODO"
+  },
+  "keys": {
+    "name": "Case.cs",
+    "api": "namespace Bench;\npublic readonly record struct UserId(int Value);\npublic enum AddResult { Added, Duplicate, Invalid }\npublic readonly record struct Room(int Number);\npublic static class Roster\n{\n    private static int next;\n    private static readonly Dictionary<(Room,UserId),string> seats = new();\n    public static Room Open() => new(++next);\n    public static AddResult Enrol(Room room, UserId userId, string label)\n    {\n        if (userId.Value < 1 || userId.Value > 999 || string.IsNullOrWhiteSpace(label)) return AddResult.Invalid;\n        if (seats.ContainsKey((room,userId))) return AddResult.Duplicate;\n        seats[(room,userId)] = label;\n        return AddResult.Added;\n    }\n    public static string? Find(Room room, UserId userId) =>\n        seats.GetValueOrDefault((room,userId));\n}\n",
+    "contract": "分室名冊。所有案例共用同一個靜態儲存體。Room 只能由 Open 配置。UserId 是 1..999 之間的整數強型別業務鍵。資料以房間和 UserId 共同識別，標籤不得為空白。同房間同一鍵換標籤時必須拒絕為 Duplicate 且保留原資料，另一房間以相同的鍵登記不同標籤應成功，兩筆查詢結果互不干擾。每個案例須可重跑，不能重置共用資料。",
+    "mutations": [
+      "InvalidInstead",
+      "LostFirst",
+      "CrossRoom",
+      "ReturnsOther",
+      "DuplicateAdded",
+      "SecondDropped",
+      "InitialRejected",
+      "OverwriteLater"
+    ],
+    "dev": "OverwriteDuringProbe",
+    "src": "using Xunit;\nnamespace Bench;\npublic sealed class ContractTests\n{\n    [Fact]\n    public void PreservesContract()\n    {\n        // TODO\n    }\n}\n",
+    "start": "using Xunit;\nnamespace Bench;\npublic sealed class ContractTests\n{\n    [Fact]\n    public void PreservesContract()\n    {\n",
+    "end": "\n    }\n}\n",
+    "initial": "        // TODO"
+  }
+}

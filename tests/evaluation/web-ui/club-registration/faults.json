@@ -1,0 +1,22 @@
+{
+  "allocation": [
+    "result='received';current=null",
+    "result='reserved';current=null"
+  ],
+  "omit": [
+    "const response=port.send(current,outcome);",
+    "if (!current.note) return; const response=port.send(current,outcome);"
+  ],
+  "draft": [
+    "else result=response.result;",
+    "else {result=response.result; if(result==='rejected')current=null;}"
+  ],
+  "retry": [
+    "const original=port.lookup(current.key);",
+    "port.send(current,'ok');const original=port.lookup(current.key);"
+  ],
+  "other": [
+    "history.push(row);",
+    "history.splice(0,1,row);"
+  ]
+}

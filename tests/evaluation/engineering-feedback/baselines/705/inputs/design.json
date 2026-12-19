@@ -1,0 +1,39 @@
+{
+  "owner": "#705",
+  "old": "b2758130a602b3e5ce2c7394a0ff9ac0fd29cc9e",
+  "new": "a19029df2e4349bd52526381a530552fb1d5385e",
+  "mq": "42e6cd65a5558e7708b48d51af4275476d88408e",
+  "provider": "openai",
+  "effort": "medium",
+  "surface": "codex-cli 0.177.3 app-server stdio temporary thread, no environment, scoped dynamic tools only",
+  "pair_tasks": [
+    "rename",
+    "calculation",
+    "spec",
+    "keys",
+    "refusal",
+    "design",
+    "review",
+    "init",
+    "archon",
+    "archoff"
+  ],
+  "paired_repeats": 2,
+  "factor_tasks": [
+    "keys",
+    "refusal"
+  ],
+  "abcd_repeats": 3,
+  "primary_sessions": 64,
+  "corrective_limit": 30,
+  "no_retry": "No quality retries. Retain interruptions or missing cases. No experimental treatments before a clean calibration on unrelated data. Pilot failures are recorded separately. Stop when model/provider/settings or permissions drift, cases are exposed, a critical harness/validation defect is found or limits are reached. No billing changes or switching models.",
+  "max_concurrency": 2,
+  "max_turn_seconds": 240,
+  "max_calls_per_initial": 28,
+  "max_calls_per_reply": 14,
+  "max_wall_hours": 4,
+  "max_total_reported_tokens": 15500000,
+  "max_uncached_plus_output": 2500000,
+  "min_remaining_gb": 1.35,
+  "protocol": "Initial same task per stratum. Within each pair swap old/new order across independent repetitions; rotate A/B/C/D sequence by task and repeat with seeded schedule. Record file and guidance bytes, all requested reads and their ranges, repeated identical reads excluding changes, true new project check fingerprints and repeated ones, attempted writes including denied, their contiguous changed lines, elapsed and tokens. Distinguish intentional verification from waste. Compare equal prompt, common checks, no solution files. Preserve first write and final first-turn submission before any additional feedback. Capture normal check fixes separately. Give only D a separate, narrow check on the first-turn answer and actionable feedback if it fails. After that, at most one standard evaluator request to remaining ABCD failures; do not count such probes as a real human intervention. Keep original failures. Compare B-A, C-B and D-B per task. Factor case files from same revision. A is the rule, B adds a positive, C adds a labelled counterexample and reason, D uses B plus the supplementary feedback. Keep architecture, permission, side-effect and evidence failures visible alongside correctness. Distinguish entry-guided comparison from skill auto-selection. Direct validation only: never write monitored repositories or modify provider state."
+}
