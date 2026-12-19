@@ -76,6 +76,10 @@ from native installation/apply/locking/interruption/recovery trials, which were
 removed by owner decision. These tests also do not assess skill instruction
 quality, agent outputs, downstream adoption, hosted CI or release publication.
 
+For existing AI Context and Skill studies, see the
+[manual evaluation cases and replay commands](evaluation/README.md).
+These run only on request, outside the test runner and CI.
+
 The Source change gate uses Windows/Python 3.13 and the fixed default suites.
 GitHub's native PR path filter selects only `src/**` and `tools/**`; no diff
 classifier or changed-file count is used. Platform/loader remain optional local
