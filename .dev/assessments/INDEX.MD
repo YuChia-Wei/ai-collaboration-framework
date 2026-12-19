@@ -9,6 +9,7 @@ owns its identity, current lifecycle state, subject revision, and relationships.
 
 | Assessment | Title | Type | Owner | Status | Subject Commit | Updated | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`ASM-20261219-17-yc0`](ASM-20261219-17-yc0/assessment.yaml) | AICF Evaluation 的既有證據、驗證設計與適用範圍 | `ai-context-audit` | `ai-context-auditor` | `draft` | `9c18e35505aac5beb4c369be0797d175a36e57d9` | `2026-12-19T17:18:03+08:00` | [report](ASM-20261219-17-yc0/report.md) |
 
 ## Final Assessments
 
