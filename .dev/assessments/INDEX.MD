@@ -9,12 +9,12 @@ owns its identity, current lifecycle state, subject revision, and relationships.
 
 | Assessment | Title | Type | Owner | Status | Subject Commit | Updated | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`ASM-20261219-17-yc0`](ASM-20261219-17-yc0/assessment.yaml) | AICF Evaluation 的既有證據、驗證設計與適用範圍 | `ai-context-audit` | `ai-context-auditor` | `draft` | `9c18e35505aac5beb4c369be0797d175a36e57d9` | `2026-12-19T17:18:03+08:00` | [report](ASM-20261219-17-yc0/report.md) |
 
 ## Final Assessments
 
 | Assessment | Title | Type | Owner | Status | Subject Commit | Updated | Report |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [`ASM-20261219-17-yc0`](ASM-20261219-17-yc0/assessment.yaml) | AICF Evaluation 的既有證據、驗證設計與適用範圍 | `ai-context-audit` | `ai-context-auditor` | `final` | `9c18e35505aac5beb4c369be0797d175a36e57d9` | `2026-12-19T17:31:13+08:00` | [report](ASM-20261219-17-yc0/report.md) |
 | [`ASM-20261213-18-rsz`](ASM-20261213-18-rsz/assessment.yaml) | Initial answers, invalid example values and diagnostic-assisted repair | `ai-context-comparison` | `ai-context-auditor` | `final` | `c1cd2313ac5bda4abf80e1955895ea87b9aee5a1` | `2026-12-13T19:29:41+08:00` | [report](ASM-20261213-18-rsz/report.md) |
 | [`ASM-20261213-17-pnb`](ASM-20261213-17-pnb/assessment.yaml) | Phase 4 AI behavior comparison across guidance versions and A/B/C/D support | `ai-context-comparison` | `ai-context-auditor` | `final` | `a19029df2e4349bd52526381a530552fb1d5385e` | `2026-12-13T17:12:05+08:00` | [report](ASM-20261213-17-pnb/report.md) |
 | [`ASM-20261109-23-dnr`](ASM-20261109-23-dnr/assessment.yaml) | .NET knowledge consolidation, rename and published-version migration assessment | `ai-context-audit` | `ai-context-auditor` | `final` | `c641602a50ee17016ea1729897625aefe708af2a` | `2026-11-09T23:21:32+08:00` | [report](ASM-20261109-23-dnr/report.md) |

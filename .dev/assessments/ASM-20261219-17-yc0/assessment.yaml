@@ -4,12 +4,12 @@ commit_search_id: ASM-20261219-17-yc0
 assessment_type: ai-context-audit
 title: AICF Evaluation 的既有證據、驗證設計與適用範圍
 owner_skill: ai-context-auditor
-status: draft
+status: final
 report: report.md
 artifact_branch: codex/assessment/asm-20261219-17-yc0
 base_branch: main
 created_at: '2026-12-19T17:18:03+08:00'
-updated_at: '2026-12-19T17:18:03+08:00'
+updated_at: '2026-12-19T17:31:13+08:00'
 template_source: .dev/assessments/templates/assessment-locator-template.yaml
 template_version: 1.1.1
 report_template_source: .ai/core/skills/ai-context-auditor/references/audit.md
@@ -33,6 +33,6 @@ relations:
   backlog_refs: []
   adr_refs: []
 resume:
-  last_completed_action: 核對題包、七組檢查、標註、配對、敏感度與歷史更正。
-  next_action: 完成原始研究脈絡複核，界定知識選型對照、盲測、成本、資料權限與採用條件。
+  last_completed_action: 已核對既有研究、隔離更正與成本，完成自評、知識選型正反例及分期驗收建議。
+  next_action: 如選擇續行，先由維護者確認優先問題與可接受風險，再用合成材料校準判準。
   blockers: []
