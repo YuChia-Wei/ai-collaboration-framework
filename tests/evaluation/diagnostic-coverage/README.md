@@ -2,7 +2,7 @@
 
 [回到手動評估](../README.md) · [研究起點 #705](https://github.com/YuChia-Wei/ai-collaboration-framework/issues/705#issuecomment-7870062998) · [如何隔離 Agent CLI](environment.md)
 
-**第 0 階段**只準備可重建的程式、建置證據、行為驗證、參考資料與評分方式。合成題模擬下游使用者，供 AICF 內部自評。沒有受測者紀錄、模型成績或成本結論。整個目錄可單獨複製，使用 .NET 10 手動執行，不依賴歷史重播工具。
+**第 1 階段**沿用八題與原有建置、行為及評分判準，加入[手動前置檢查與證據回讀](environment.md)。合成題模擬下游使用者，供 AICF 內部自評。沒有受測者紀錄、模型成績或成本結論。整個目錄可單獨複製，使用 .NET 10 手動執行，不依賴歷史重播工具。
 
 ## 先看一份完整交付
 
@@ -54,7 +54,7 @@ dotnet run --no-build --project Study -- score examples/A01-pass.labels.json
 dotnet run --no-build --project Study -- score examples/A01-miss.labels.json
 ```
 
-`global.json` 選 .NET 10 正式版 SDK，首次校準使用 10.0.405。離線重建停用套件弱點查詢，不能據此推論套件安全。僅執行題包和計分測試時，在 `dotnet test` 後加 `--filter "Category!=Calibration"`。完整測試會另建置十個暫存專案。測試只載入本題組自行建置的合成組件。
+`global.json` 選 .NET 10 正式版 SDK，首次校準使用 10.0.405。離線重建停用套件弱點查詢，不能據此推論套件安全。僅執行題包、前置檢查和計分測試時，在 `dotnet test` 後加 `--filter "Category!=Calibration"`。完整測試會另建置十個暫存專案。測試只載入本題組自行建置的合成組件。
 
 以下的 `$work` 和 `$receipts` 各指向不同且尚未建立的目錄，由操作者在隔離區內指定。`prepare` 與 `capture` 不覆寫目錄。`capture` 重建摘要供逐檔比較，沒有改寫基準或增加模型樣本。修改題目或摘錄後先重新建置方案，讓輸出目錄與來源一致。
 
@@ -65,7 +65,20 @@ dotnet run --no-build --project Study -- capture "$receipts"
 dotnet run --no-build --project Study -- isolation examples/preflight.json
 ```
 
-最後一行刻意使用未填紀錄，預期 `unknown` 且結束碼為 2。`excluded` 同為 2，`attested` 為 0。非法輸入、建置異常或題包不符為 1。`score` 成功完成計算時回傳 0，是否通過看 JSON。執行預覽與評分均不啟動任何 Agent。
+最後一行刻意使用未填紀錄，預期 `unknown` 且結束碼為 2。舊的 `isolation` 命令仍判讀人工表單，三種有效狀態都傳回 2。原先 `attested` 的成功結束碼已取消，避免把沒有查驗來源的聲明用作准入條件。非法輸入、建置異常或題包不符為 1。`score` 成功完成計算時回傳 0，是否通過看 JSON。執行預覽與評分均不啟動任何 Agent。
+
+## 準備 AI Agent 環境
+
+指定一個已存在且位於來源庫以外的乾淨暫存父目錄 `$scratch`。每次提供新的子目錄。以下以原有 A01 的 B 組為例，可選 `codex`、`agy`、`claude`、`pi`。
+
+```powershell
+$run = Join-Path $scratch ([guid]::NewGuid().ToString('N'))
+$observed = dotnet run --no-build --project Study -- preflight A01 B agy "$run" | ConvertFrom-Json
+$observed | Select-Object localStatus, isolation, blockers
+dotnet run --no-build --project Study -- verify "$run" $observed.evidenceSha256
+```
+
+僅 `preflight` 會呼叫本機 CLI 的探測命令。結束碼 0 表示本機檢查通過，2 表示有阻擋原因，1 表示資料不合法或無法核對。即使本機通過，`isolation` 仍為 `unknown`。請在控制端保留首次輸出的摘要。詳見[證據保存、記憶檢查及路徑診斷](environment.md)。
 
 ## 盲評與計分
 

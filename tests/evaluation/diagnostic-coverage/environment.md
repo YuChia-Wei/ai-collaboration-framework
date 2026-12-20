@@ -2,7 +2,50 @@
 
 [題組與手動入口](README.md) · [歷史啟動記憶更正](../clarification-target/isolation-update.md) · [空白隔離紀錄](examples/preflight.json)
 
-本階段只有評估端的主控台和 xUnit。以下規劃供後續獲准測試模型時使用。主控台不建立虛擬機、不操作帳號、不安裝 AICF，也不宣稱能檢查遠端隱藏狀態。
+第 1 階段可以在沒有模型呼叫的情況下準備環境並收集本機證據。正式的模型執行與試驗仍需另外安排。主控台不建立虛擬機、不操作帳號、不安裝 AICF，也不宣稱能檢查遠端隱藏狀態。
+
+## 第 1 階段的手動前置檢查
+
+在[測試方案](DiagnosticCoverage.slnx)建置後，為每題、每個條件及每個 CLI 選一個不存在的中性子目錄。父目錄須已存在、可寫、沒有目錄連結，並在來源庫和私人專案以外。先確認 PATH 中的程式可信。工具僅接受 `codex`、`agy`、`claude` 和 `pi`，透過 PATH 的絕對目錄直接尋找原生命令。Windows 僅探測 `.exe`，不經 shell 執行別名或命令包裝檔。
+
+以下在本題組目錄執行。將 `$scratch` 設成已核准的暫存父目錄，`$controller` 設成受測者無法讀取的控制端目錄。兩者都需事先備妥。可切換 `$agent` 或指定既有題號與條件。每次重新執行都產生新目錄。
+
+```powershell
+$agent = 'codex'
+$run = Join-Path $scratch ([guid]::NewGuid().ToString('N'))
+$record = Join-Path $controller ("{0}.json" -f (Split-Path -Leaf $run))
+$lines = dotnet run --no-build --project Study -- preflight A01 B $agent "$run"
+if ($LASTEXITCODE -notin 0,2) { throw 'No valid preflight receipt' }
+$lines | Set-Content -LiteralPath $record -Encoding utf8
+$observed = Get-Content -LiteralPath $record -Raw | ConvertFrom-Json
+$observed | Select-Object localStatus, isolation, blockers
+dotnet run --no-build --project Study -- verify "$run" $observed.evidenceSha256
+```
+
+`preflight` 會自行準備題包，無須先執行 `prepare`。在會將非零結束碼視為例外的 shell 中，另處理結束碼 2 以保留阻擋紀錄。`verify` 只核對既有證據，不再啟動外部 CLI。保存第一次的 `evidenceSha256`，不要事後從待驗檔案重新計算來取代它。摘要可偵測資料被換掉，不能驗證出具者身分。
+
+| 產物 | 內容 |
+| --- | --- |
+| `work/` | 原有單題輸入。若未來讓 Agent 存取專案，只掛入這一層 |
+| `profile/` | 乾淨的家目錄、CLI 設定、快取、暫存與工作階段位置。`controls` 的位置相對於此目錄 |
+| `evidence.json` | 版本、執行識別、時間、位置綁定摘要、題包與設定摘要、上層線索、命令支援、探測結果和可取得的記憶證據 |
+| 標準輸出 | 控制端保存的摘要、`localStatus`、`blockers`、`isolation` 與未知範圍 |
+
+[環境準備](Study/LocalEnvironment.cs)會查目錄本身與上層常見的指令、設定、版本庫及技能入口。發現線索時停止啟動 CLI，留下 `ancestor-context`。它採保守聯集，無法列舉所有自訂探索位置。受測目錄不應包含 `evidence.json`、控制端紀錄或其他試題。目錄分離本身無法限制程序讀取父目錄。
+
+[能力檢查](Study/CliProbe.cs)在一次性副本執行版本與說明，子程序只繼承有限的作業系統設定，分開家目錄、設定和快取。Codex 另核對記憶功能狀態，條件允許時使用無題目文字的 `debug prompt-input` 預覽。只留下訊息數、提示摘要與線索判讀。這些命令不送出題目，不主動登入或要求推論。CLI 本身仍可能使用受管設定或作業系統服務。一次性副本用完即刪，正式的 `profile/` 不會用來跑探測。
+
+[證據回讀](Study/Preflight.cs)會檢查目錄位置、檔案內容、外部保存的摘要、上層線索、可用的執行檔雜湊及 Windows 路徑結果。換版本、移動目錄、修改材料或產生新記憶後，重新建立前置檢查。舊紀錄只對當時的環境有效。
+
+| 結束碼 | 解讀 |
+| --- | --- |
+| 0 | 本機前置檢查通過。實際送出請求、服務端記憶、受管來源、工作階段及工具存取仍待驗 |
+| 2 | 已取得阻擋紀錄。檢查 `blockers`，不要當作模型失敗。`verify` 讀回相同的阻擋紀錄也傳回 2 |
+| 1 | 無法產生或信任紀錄，例如覆寫、外部摘要不符、環境漂移、未知題號或輸入不合法 |
+
+### Windows 上的 Codex 設定目錄
+
+[路徑診斷](Study/CodexHomeCheck.cs)在同一目錄取得控制代碼，分別查詢 DOS 及 NT 路徑，只保存 Win32 回傳碼。`openError=0`、`dosError=1`、`ntError=0` 表示能開啟目錄、能查到 NT 名稱，但 DOS 路徑查詢不受支援。對照 [Codex 0.179.0 的設定目錄處理](https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/utils/home-dir/src/lib.rs)、[Windows API](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfinalpathnamebyhandlew) 與 [OSFMount 已知限制](https://forums.passmark.com/osforensics-osfmount-osfclone/49217-win32-api-function-getfinalpathnamebyhandlew-fails-on-volume-mounted-by-osfmount)。`codex-home-dos-path-unavailable` 代表本機前置條件未滿足，`codex-home-canonicalization` 代表 CLI 也回報解析失敗。程式不會重掛磁碟、另選位置、移除 `CODEX_HOME` 或借用個人設定。
 
 ## 哪一種工作目錄
 
@@ -38,7 +81,7 @@
 
 ## 四種 CLI 可以留下什麼證據
 
-以下是手動試驗的操作參考，依 2026-12-20 可取得的官方文件整理。各版本可能不同。先核對實際執行檔、版本和說明，再確認有效設定。現有 `Study` 不會啟動這些 CLI。CLI 支援某個選項、這次確實套用、送出的內容符合預期，分別要有證據。
+以下是手動試驗的操作參考，依 2026-12-20 可取得的官方文件整理。各版本可能不同。先核對實際執行檔、版本和說明，再確認有效設定。`preflight` 只執行本機探測，不會向這些 CLI 提交題目。CLI 支援某個選項、這次確實套用、送出的內容符合預期，分別要有證據。
 
 第一輪若只想比較 A、B、C 提供的文字，可在控制端把同一題的檔案依固定檔名順序與格式組成單次輸入。把 `request.md` 作為任務，其餘檔案標明為材料，條件允許的 `reference.txt` 放在固定位置。送出前核對每段的內容摘要。優先關閉工具或使用受限的唯讀工具。沒有工具的比較與可以自主讀取檔案的比較分組報告。兩者都不能代替日後的原生安裝與選用測試。
 
@@ -66,7 +109,7 @@
 
 ## 核對隔離紀錄
 
-[現有判讀程式](Study/Scoring.cs)只驗六個欄位和 `evidenceRef` 是否有值。即使代碼對應的紀錄不存在，也可能回傳 `attested`。`check` 同樣只檢查指定目錄，不檢查上層指令。兩項都通過仍需獨立核對以下資料。
+[相容的人工表單判讀](Study/Scoring.cs)只驗六個欄位和 `evidenceRef` 是否有值。即使代碼對應的紀錄不存在，也可能回傳 `attested`。`check` 同樣只檢查指定目錄，不檢查上層指令。兩項都通過仍需獨立核對以下資料。
 
 | 時點 | 可由控制端核對 | 無從確認時 |
 | --- | --- | --- |

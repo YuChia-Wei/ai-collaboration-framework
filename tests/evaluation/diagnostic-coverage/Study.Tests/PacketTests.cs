@@ -146,7 +146,7 @@ public class RatingTests
     }
 
     [Fact]
-    public void CleanFilesDoNotEstablishMemoryIsolation()
+    public async Task CleanFilesDoNotEstablishMemoryIsolation()
     {
         var blank = Data.Parse<Isolation>(Data.Read("examples", "preflight.json"));
         Assert.Equal("unknown", blank.Status());
@@ -156,5 +156,55 @@ public class RatingTests
         Assert.Equal("unknown", (ok with { AccountMemoryOff = null }).Status());
         Assert.Equal("excluded", (blank with { StartupInspectedAndClean = false }).Status());
         Assert.Equal("excluded", (ok with { ProjectIsolated = false }).Status());
+
+        var scratch = Directory.CreateTempSubdirectory("isolation-");
+        try
+        {
+            // This marker must block probing even if a CLI happens to be available.
+            File.WriteAllText(Path.Combine(scratch.FullName, "AGENTS.md"), "synthetic marker");
+            var root = Path.Combine(scratch.FullName, "trial");
+            var proof = await Preflight.Prepare("A01", "B", "codex", root);
+            Assert.Null(proof.Cli);
+            Assert.Contains("1/AGENTS.md", proof.AncestorSignals);
+            Assert.Contains("ancestor-context", proof.Blockers);
+            Assert.Equal("blocked", proof.LocalStatus);
+            Assert.Equal("excluded", proof.Isolation);
+            var other = Path.Combine(scratch.FullName, "second");
+            var second = await Preflight.Prepare("A01", "B", "codex", other);
+            Assert.NotEqual(proof.RunId, second.RunId);
+            File.Copy(Path.Combine(root, "evidence.json"), Path.Combine(other, "evidence.json"), overwrite: true);
+            Assert.Throws<InvalidDataException>(() => Preflight.Verify(other, proof.Digest()));
+            var digest = proof.Digest();
+            Assert.Equal(proof.RunId, Preflight.Verify(root, digest).RunId);
+            Assert.Throws<InvalidDataException>(() => Preflight.Verify(root, new string('0', 64)));
+            await Assert.ThrowsAsync<IOException>(() => Preflight.Prepare("A01", "B", "codex", root));
+
+            var layout = new LocalEnvironment(root, "codex");
+            var start = layout.ProcessFor(Path.Combine(scratch.FullName, "unused"));
+            Assert.Equal(layout.Work, start.WorkingDirectory);
+            Assert.Equal(layout.CodexHome, start.Environment["CODEX_HOME"]);
+            Assert.DoesNotContain("OPENAI_API_KEY", start.Environment.Keys);
+            Assert.Empty(layout.ProbeWrites());
+            var extraFile = Path.Combine(layout.CodexHome, "MEMORY.md");
+            File.WriteAllText(extraFile, "synthetic marker");
+            Assert.Contains("memory", layout.ProbeWrites());
+            Assert.Throws<InvalidDataException>(() => Preflight.Verify(root, digest));
+            File.Delete(extraFile);
+
+            var changed = Path.Combine(scratch.FullName, "CLAUDE.md");
+            File.WriteAllText(changed, "synthetic marker");
+            Assert.Throws<InvalidDataException>(() => Preflight.Verify(root, digest));
+            File.Delete(changed);
+            Assert.Equal(proof.RunId, Preflight.Verify(root, digest).RunId);
+            File.AppendAllText(layout.Receipt, "\n");
+            Assert.Throws<InvalidDataException>(() => Preflight.Verify(root, digest));
+        }
+        finally { scratch.Delete(true); }
+
+        var input = Data.Format(new[] { new { text = "<memory>redacted</memory>" } });
+        var observed = CliProbe.ObserveInput(input);
+        Assert.True(observed?.MemorySignal);
+        Assert.DoesNotContain("redacted", Data.Format(observed));
+        Assert.Null(CliProbe.ObserveInput("not json"));
     }
 }

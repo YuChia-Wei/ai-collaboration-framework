@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="Study.Tests" />
     <Content Include="../global.json" Link="data/config/global.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../cases/*" Link="data/cases/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../fixtures/*" Link="data/fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
