@@ -1,0 +1,38 @@
+schema_version: '1.0'
+assessment_id: ASM-20261219-17-yc0
+commit_search_id: ASM-20261219-17-yc0
+assessment_type: ai-context-audit
+title: AICF Evaluation 的既有證據、驗證設計與適用範圍
+owner_skill: ai-context-auditor
+status: final
+report: report.md
+artifact_branch: codex/assessment/asm-20261219-17-yc0
+base_branch: main
+created_at: '2026-12-19T17:18:03+08:00'
+updated_at: '2026-12-19T17:31:13+08:00'
+template_source: .dev/assessments/templates/assessment-locator-template.yaml
+template_version: 1.1.1
+report_template_source: .ai/core/skills/ai-context-auditor/references/audit.md
+report_template_version: 0.1.1
+subject_ref:
+  repository: YuChia-Wei/ai-collaboration-framework
+  branch: main
+  commit: 9c18e35505aac5beb4c369be0797d175a36e57d9
+scope:
+  included:
+    - 既有單題包、路由、修正、釐清、標註、重算、隔離更正與 Lesson。
+    - 維護者自評、知識選型對照、成本及下游適用界線的評估建議。
+  excluded:
+    - 產品變更、選型機制設計、執行新模型試驗、下游安裝與發布。
+    - 私人原答重新標註、外部帳號資料與未經驗證的因果推論。
+relations:
+  supersedes: []
+  superseded_by: []
+  related_assessments: [ASM-20261213-17-pnb]
+  workflow_refs: []
+  backlog_refs: []
+  adr_refs: []
+resume:
+  last_completed_action: 已核對既有研究、隔離更正與成本，完成自評、知識選型正反例及分期驗收建議。
+  next_action: 如選擇續行，先由維護者確認優先問題與可接受風險，再用合成材料校準判準。
+  blockers: []
