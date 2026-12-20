@@ -1,6 +1,8 @@
 # AICF Evaluation｜手動測試專案
 
-本目錄可單獨複製。從這裡手動驗證題包、重算既有觀察，或重播當時的測試交付物。預設測試、CI、合併和發布均不觸發 Evaluation。沒有模型呼叫、帳號需求、套件安裝或網路請求。
+本目錄可單獨複製。從這裡手動驗證題包、重算既有觀察，或重播當時的測試交付物。預設測試、CI、合併和發布均不觸發 Evaluation。既有 `run.py` 重播不需呼叫模型、登入、安裝套件或連線。
+
+新增的 [.NET 10 診斷範圍題組](diagnostic-coverage/README.md)有獨立的手動入口與 NuGet 依賴，未納入 `run.py`。可先看 [A01 的輸入](diagnostic-coverage/examples/packet.md)、[示範答卷](diagnostic-coverage/examples/A01-pass.md)及[判準](diagnostic-coverage/expected/A01.json)。本階段只有合成程式和離線校準，沒有新模型答卷。
 
 ## 先看 24 對結果
 

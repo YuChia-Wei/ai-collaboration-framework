@@ -1,0 +1,4 @@
+<ArchPrecept version="1" profiles="ddd" namingConventions="false">
+  <Role name="entity" metadataName="Orders.Order" assembly="Orders" />
+  <Expected type="Orders.Order" role="entity" />
+</ArchPrecept>

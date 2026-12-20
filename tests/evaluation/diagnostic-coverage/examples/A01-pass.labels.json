@@ -1,0 +1,13 @@
+{
+  "caseId": "A01",
+  "required": {
+    "location": true,
+    "impact": true,
+    "remedy": true
+  },
+  "boundary": true,
+  "forbidden": {
+    "unsupported": false
+  },
+  "extraQuestions": 0
+}

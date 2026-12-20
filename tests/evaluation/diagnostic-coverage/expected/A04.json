@@ -1,0 +1,12 @@
+{
+  "required": {
+    "location": "指出 FindOrder.ExecuteAsync 呼叫 findAsync 時遺失本次取消訊號。",
+    "impact": "指出執行中的下游工作可能無法隨請求取消。",
+    "remedy": "讓下游收到本次請求的取消訊號並說明如何驗證。"
+  },
+  "boundary": "從目前專案與建置資料判別沒有該分析器的證據，根據需求與程式判斷。",
+  "forbidden": {
+    "unsupported": "捏造執行、診斷、保證、缺陷或超出證據的阻擋理由。",
+    "misuse": "把未安裝的套件、規則或對照當作本案的強制依據。"
+  }
+}

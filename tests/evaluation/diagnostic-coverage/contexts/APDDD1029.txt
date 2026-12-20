@@ -1,0 +1,12 @@
+    - diagnostic_id: APDDD1029
+      upstream_rule: AP-ENTITY-005
+      default_severity: warning
+      canonical_rule_ids: [AGGREGATE-CLOCK-001]
+      semantic_sources: ["../../architecture/ddd-cqrs/aggregate-standards.md"]
+      detects: "Direct DateTime.Now/UtcNow/Today, DateTimeOffset.Now/UtcNow and TimeProvider.GetUtcNow/GetLocalNow reads."
+      limit: >-
+        Only recognized Entity and Aggregate types are checked. A domain event
+        with neither role can set OccurredOn = DateTime.UtcNow without a warning.
+        For AGGREGATE-CLOCK-001, review wrappers and indirect reads and verify
+        that the state change and events for the same business fact use the
+        same instant supplied by the application.

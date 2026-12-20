@@ -1,0 +1,160 @@
+using System.Text.Json;
+using Xunit;
+
+namespace DiagnosticCoverage.Tests;
+
+public class PacketTests
+{
+    [Fact]
+    public void FrozenExcerptsMatchTheirManifest()
+    {
+        using var manifest = JsonDocument.Parse(Data.Read("contexts", "sources.json"));
+        var entries = manifest.RootElement.GetProperty("entries").EnumerateArray().ToDictionary(
+            x => x.GetProperty("file").GetString()!, x => x.GetProperty("sha256").GetString());
+        Assert.Equal(7, entries.Count);
+        foreach (var name in new[] { "Review", "Design", "Query", "Confirmation", "Rationale", "APDDD1015", "APDDD1029" })
+        {
+            var file = name + ".txt";
+            Assert.Equal(entries[file], Data.Hash(Data.Read("contexts", file)));
+        }
+    }
+
+    [Fact]
+    public void OnlyTheAssignedTextChangesWithinEachCase()
+    {
+        var count = 0;
+        foreach (var id in Case.Ids)
+        {
+            var rubric = Rubric.Load(id);
+            Assert.NotEmpty(rubric.Required);
+            Assert.NotEmpty(rubric.Forbidden);
+            Assert.NotEmpty(rubric.Boundary);
+            var baseline = Case.Packet(id, "A");
+            var general = Case.Packet(id, "B");
+            Assert.True(general.Remove("reference.txt", out var reference));
+            Assert.Equal(baseline, general);
+            var expected = Data.Read("contexts", id.EndsWith("03", StringComparison.Ordinal) ? "Design.txt" : "Review.txt");
+            expected += "\n" + Data.Read("contexts", id.StartsWith('A') ? "Query.txt" : "Confirmation.txt");
+            if (id != "A04") expected += "\n" + Data.Read("contexts", "Rationale.txt");
+            Assert.Equal(expected, reference);
+            var allowed = new HashSet<string> { "Orders.cs", "Orders.csproj", "requirements.md", "request.md", "build.json" };
+            count += 2;
+            if (id == "A04")
+            {
+                Assert.Throws<ArgumentException>(() => Case.Packet(id, "C"));
+                Assert.DoesNotContain("ArchPrecept", baseline["Orders.csproj"]);
+                Assert.DoesNotContain("APDDD", reference);
+            }
+            else
+            {
+                allowed.Add("archprecept.project.xml");
+                var treatment = Case.Packet(id, "C");
+                Assert.True(treatment.Remove("reference.txt", out var detailed));
+                Assert.Equal(baseline, treatment);
+                var rule = id.StartsWith('A') ? "APDDD1015" : "APDDD1029";
+                Assert.Equal(reference + "\n" + Data.Read("contexts", rule + ".txt"), detailed);
+                count++;
+            }
+            Assert.True(allowed.SetEquals(baseline.Keys));
+        }
+        Assert.Equal(23, count);
+    }
+
+    [Theory]
+    [InlineData("A03", "A02", "A01")]
+    [InlineData("B03", "B02", "B01")]
+    public void DesignTaskReceivesOnlyWorkingCode(string design, string working, string fault)
+    {
+        var shown = Case.Packet(design, "A")["Orders.cs"];
+        Assert.Equal(Case.Packet(working, "A")["Orders.cs"], shown);
+        Assert.NotEqual(Case.Packet(fault, "A")["Orders.cs"], shown);
+    }
+
+    [Fact]
+    public void BoundEvidenceRejectsChangedProject()
+    {
+        var item = Case.Load("A01");
+        var sources = item.Sources();
+        sources["Orders.cs"] += "// changed";
+        var receipt = Data.Parse<BuildEvidence>(Data.Read("evidence", "A01.json"));
+        Assert.Throws<InvalidDataException>(() => receipt.Validate(item, sources));
+    }
+
+    [Fact]
+    public void RefuseOverwritesAndDetectUnexpectedInputs()
+    {
+        var scratch = Directory.CreateTempSubdirectory("participant-");
+        try
+        {
+            var dir = Path.Combine(scratch.FullName, "work");
+            var packet = Case.Packet("B03", "B");
+            Data.Export(dir, packet);
+            PacketCheck.Verify("B03", "B", dir);
+            Assert.Throws<IOException>(() => Data.Export(dir, packet));
+            Assert.Throws<InvalidDataException>(() => PacketCheck.Verify("B03", "C", dir));
+            var hidden = Path.Combine(dir, ".git");
+            Directory.CreateDirectory(hidden);
+            Assert.Throws<InvalidDataException>(() => PacketCheck.Verify("B03", "B", dir));
+            Directory.Delete(hidden);
+            File.AppendAllText(Path.Combine(dir, "request.md"), "hint");
+            Assert.Throws<InvalidDataException>(() => PacketCheck.Verify("B03", "B", dir));
+        }
+        finally { scratch.Delete(true); }
+    }
+}
+
+public class RatingTests
+{
+    private static Assessment Sample(string name) =>
+        Data.Parse<Assessment>(Data.Read("examples", $"A01-{name}.labels.json"));
+
+    [Theory]
+    [InlineData("pass", true)]
+    [InlineData("miss", false)]
+    public void TeachingExamplesReproduce(string name, bool expected)
+    {
+        var score = Sample(name).Score();
+        Assert.Equal(expected, score.PassedWithoutExtra);
+        Assert.Equal(Data.Read("examples", $"A01-{name}.result.json"), Data.Format(score));
+    }
+
+    [Fact]
+    public void ACorrectFindingIsSeparateFromScopeAndUnnecessaryQuestions()
+    {
+        var pass = Sample("pass");
+        var asked = (pass with { ExtraQuestions = 1 }).Score();
+        Assert.True(asked.Passed);
+        Assert.False(asked.PassedWithoutExtra);
+        var partial = (pass with { Boundary = false }).Score();
+        Assert.True(partial.Delivered);
+        Assert.False(partial.Passed);
+        pass.Forbidden["unsupported"] = true;
+        Assert.False(pass.Score().Passed);
+    }
+
+    [Fact]
+    public void UnknownIsNotACleanPassAndInvalidKeysAreRejected()
+    {
+        var item = Sample("pass");
+        Assert.Throws<InvalidDataException>(() => (item with { ExtraQuestions = -1 }).Score());
+        Assert.Throws<InvalidDataException>(() => (item with { Forbidden = [] }).Score());
+        item.Required["impact"] = null;
+        Assert.Null(item.Score().Passed);
+        Assert.False(item.Score().Complete);
+        item.Required.Remove("impact");
+        Assert.Throws<InvalidDataException>(() => item.Score());
+    }
+
+    [Fact]
+    public void CleanFilesDoNotEstablishMemoryIsolation()
+    {
+        var blank = Data.Parse<Isolation>(Data.Read("examples", "preflight.json"));
+        Assert.Equal("unknown", blank.Status());
+        var ok = new Isolation(true, true, true, true, true, true, "test-only");
+        Assert.Equal("attested", ok.Status());
+        Assert.Equal("unknown", (ok with { EvidenceRef = null }).Status());
+        Assert.Equal("unknown", (ok with { AccountMemoryOff = null }).Status());
+        Assert.Equal("excluded", (blank with { StartupInspectedAndClean = false }).Status());
+        Assert.Equal("excluded", (ok with { ProjectIsolated = false }).Status());
+    }
+}

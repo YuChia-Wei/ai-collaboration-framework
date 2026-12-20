@@ -1,0 +1,10 @@
+{
+  "sourceSha256": "63dde4e05b408a01692fc4a3829b15d5a8216dc4ea118b449ed0172c2ac08741",
+  "analyzer": "ArchPrecept.Analyzers.Core 0.3.0",
+  "profile": "framework",
+  "subject": "Orders.FindOrder",
+  "role": "use-case",
+  "diagnostic": "APDDD1015",
+  "applicability": "applicable",
+  "warningsAndErrors": []
+}

@@ -1,0 +1,4 @@
+<ArchPrecept version="1" profiles="framework" namingConventions="false">
+  <Role name="use-case" metadataName="Orders.FindOrder" assembly="Orders" />
+  <Expected type="Orders.FindOrder" role="use-case" />
+</ArchPrecept>

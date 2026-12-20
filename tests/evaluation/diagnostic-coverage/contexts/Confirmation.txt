@@ -1,0 +1,6 @@
+When a business fact needs "now", the application observes the clock once at
+the decision that establishes that fact. Supply the same instant to its state
+change, domain event and any outbox event representing that occurrence.
+An effective business date can come from the command, including a rerun for a
+past date. When deriving a date, use the selected business timezone.
+Infrastructure may separately stamp a technical write time for audit.

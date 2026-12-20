@@ -1,0 +1,1 @@
+- An asynchronous operation MUST declare a non-optional `CancellationToken`.
