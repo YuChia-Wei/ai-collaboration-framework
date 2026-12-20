@@ -1,0 +1,18 @@
+{
+  "sol": {
+    "model": "gpt-6.2-sol",
+    "sha256": {
+      "answers.jsonl": "d9686222022b2984b5f4ca53248def499c687f7e5f8240e6739d4b6e85e61023",
+      "reads.csv": "53d97d0d7b5a879e6b9dae94a2f256ac2e7fb4d51b31e494ad26ab7820c74e6c",
+      "sensitivity.csv": "85ce2c961c1a0ae5eeb58d62abb052eb3535850a9b9ad750a9db8c9124aec603"
+    }
+  },
+  "astra": {
+    "model": "gpt-6.3-astra",
+    "sha256": {
+      "answers.jsonl": "29fd23d12de148e3555c4e28d8e5c95e6d20b0edc2d9771fda1612dc30b414f7",
+      "reads.csv": "6cd5145c20105bd0c9ad992582d3c41cdc0513cf991cbf018fc865107f31593c",
+      "sensitivity.csv": "a465b073a9539df59ca7e4bbd79eae6feb34bac2f0816a6111e722f87675d9ac"
+    }
+  }
+}

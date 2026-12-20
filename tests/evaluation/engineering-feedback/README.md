@@ -4,7 +4,9 @@
 
 從 Evaluation 目錄執行 `python -I -B run.py replay --suite engineering-feedback`。`history.py` 重算 #705 的 A 至 D 組，保留該批其餘任務的答卷、[Sol 原表](baselines/705/sol/summary.csv)與 [Astra 原表](baselines/705/astra/summary.csv)。`replay.cjs` 逐筆核對 #725 的輸入與觀察。兩者都不執行答卷中的 C#。
 
-`verify` 另以 [verify_history.py](verify_history.py) 比對兩批共 168 份答卷的位置，並從 #705 的 128 筆標註核對 68 列摘要，每列 24 個得分、用量與成本欄位。這只重算既有標註，沒有重新判讀回答或編譯 #705 的原始交付。
+重算前會核對 #705 觀察表的模型欄位。兩個模型使用相同的匿名代號和答卷順序，單靠位置無法辨別來源。[分組依據](baselines/705/cohorts.json)記錄各組的模型名稱，以及從 [#705 原始證據](https://github.com/YuChia-Wei/ai-collaboration-framework/tree/9c18e35505aac5beb4c369be0797d175a36e57d9/.dev/assessments/ASM-20261213-17-pnb/evidence)核實的答卷、讀取與敏感度檔案摘要。這三種檔案沒有模型欄位，以 UTF-8 和 LF 計算 SHA-256。
+
+`verify` 核對上述摘要與彙總表的模型，再以 [verify_history.py](verify_history.py) 比對兩批共 168 份答卷的位置，並從 #705 的 128 筆標註核對 68 列摘要，每列 24 個得分、用量與成本欄位。這只重算既有標註，沒有重新判讀回答或編譯 #705 的原始交付。
 
 下方的 xUnit 原生校準與重播須另行選用，只處理 #725。以 `$pack` 指向本頁所在的絕對路徑，`$data = Join-Path $pack 'baselines/725'`。使用已檢視的程式及隔離的本機套件來源。
 

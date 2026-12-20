@@ -1,5 +1,6 @@
 """Check the existing #705 summaries and the answer index across both studies."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -42,6 +43,14 @@ def rows(path):
         return list(csv.DictReader(stream))
 
 
+def check_cohort(cohort, source):
+    # Anonymous IDs and line order are identical across the two #705 models.
+    for name in ("answers.jsonl", "reads.csv", "sensitivity.csv"):
+        raw = (EARLY / cohort / name).read_text(encoding="utf-8").encode("utf-8")
+        if hashlib.sha256(raw).hexdigest() != source["sha256"][name]:
+            raise ValueError(f"{cohort}: unexpected #705 archive for {name}")
+
+
 def check_answers(cohort, column):
     early = rows(EARLY / cohort / "answers.jsonl")
     late = rows(LATE / cohort / "attempts.jsonl")
@@ -54,10 +63,12 @@ def check_answers(cohort, column):
             raise ValueError(f"{cohort}: inconsistent answer index for {study}")
 
 
-def check_summary(cohort):
+def check_summary(cohort, model):
     folder = EARLY / cohort
     observed = rows(folder / "observations.csv")
     summaries = rows(folder / "summary.csv")
+    if any(r["模型"] != model for r in observed + summaries):
+        raise ValueError(f"{cohort}: unexpected #705 model")
     cases = {r["case"] for r in rows(EARLY / "inputs/conditions.jsonl")}
     ids = {r["匿名代號"] for r in observed}
     if (len(observed) != 64 or len(ids) != 64 or ids != cases
@@ -84,6 +95,8 @@ def check_summary(cohort):
 
 
 if __name__ == "__main__":
+    sources = json.loads((EARLY / "cohorts.json").read_text("utf-8"))
     for name, column in (("sol", "Sol行號"), ("astra", "Astra行號")):
+        check_cohort(name, sources[name])
         check_answers(name, column)
-        check_summary(name)
+        check_summary(name, sources[name]["model"])
