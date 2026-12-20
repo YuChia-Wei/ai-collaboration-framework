@@ -11,10 +11,14 @@ Lessons preserve reusable knowledge without converting one observation into a
 rule. They do not authorize implementation, change repository behavior, or
 override another document class.
 
+See the [lesson index](INDEX.MD) for both collections. The identity, packet
+and category guidance below covers the Markdown `LESSON-*` catalog. For JSON
+records and their reading views, see [lesson-author records](INDEX.MD#configured-lesson-author-records).
+
 ## Historical Boundary
 
-The v0.0.x `.dev/INDEX.md` advertised `lessons/` and `lessons/dotnet/`, but Git
-history contains no tracked lesson directory or lesson document. Commit
+The v0.0.x `.dev/INDEX.md` advertised `lessons/` and `lessons/dotnet/`, but those
+revisions contained no tracked lesson directory or lesson document. Commit
 `bc7094d877731ad7177899781bdea3a9f19ef5b8` removed those absent active paths on
 2026-07-10, and the removal first appeared in v0.1.0. The archived
 [relationship-audit task](../workflows/2026-07-ai-context-relationship-audit/tasks/fix-dev-entry-index-relationships.json)
@@ -78,8 +82,9 @@ frontmatter. The packet records:
 - promotion target, supersedes, and superseded-by fields;
 - security and portability limits when host or environment evidence is involved.
 
-Use the [lesson template](templates/lesson-template.md). Add the lesson to both
-the root index and its category index in the same change.
+The [historical Markdown template](https://github.com/YuChia-Wei/ai-collaboration-framework/blob/526150aa6e966a8924bce07b2a9c89a71b7370f4/.dev/lessons/templates/lesson-template.md)
+shows this packet format. Add the lesson to both the root index and its
+category index in the same change.
 
 ## Promotion And Supersession
 
@@ -125,8 +130,8 @@ directory contents, or mutable machine-readiness snapshots in a lesson.
 
 ## Validation
 
-The source repository's AI-context validator checks the lesson contract only
-when source-governance context is present. It verifies required entry files,
-root and category index coverage, stable IDs, allowed lifecycle values,
-required packet sections, lifecycle-field consistency, and exact lesson paths.
-It does not decide whether prose is correct or promote a lesson automatically.
+The historical AI-context validator checked Markdown entry files, index
+coverage, IDs, lifecycle consistency, packet sections and exact paths when
+source governance was present. That validator is absent from the current
+tree. For JSON records, see the installed skill's
+[validation and query operations](../../.ai/core/skills/lesson-author/references/operations.md).
