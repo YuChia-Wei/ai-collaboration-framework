@@ -2,7 +2,9 @@
 
 本目錄可單獨複製。從這裡手動驗證題包、重算既有觀察，或重播當時的測試交付物。預設測試、CI、合併和發布均不觸發 Evaluation。既有 `run.py` 重播不需呼叫模型、登入、安裝套件或連線。
 
-新增的 [.NET 10 診斷範圍題組](diagnostic-coverage/README.md)有獨立的手動入口與 NuGet 依賴，未納入 `run.py`。可先看 [A01 的輸入](diagnostic-coverage/examples/packet.md)、[示範答卷](diagnostic-coverage/examples/A01-pass.md)及[判準](diagnostic-coverage/expected/A01.json)。本階段只有合成程式和離線校準，沒有新模型答卷。
+先看 [GWT 情境與測試目的](scenarios.md)，依功能查找各題的已知條件、任務與預期交付。評分、隔離、校準和故障注入則列在[離線檢查的 GWT](checks.md)。兩份文件都供評估者查閱，不放進單題輸入。
+
+[.NET 10 診斷範圍題組](diagnostic-coverage/README.md)有獨立的手動入口與 NuGet 依賴，未納入 `run.py`。可先看 [A01 的輸入](diagnostic-coverage/examples/packet.md)、[示範答卷](diagnostic-coverage/examples/A01-pass.md)及[判準](diagnostic-coverage/expected/A01.json)。第 2 階段可[離線模擬 agy 與 Claude Code](diagnostic-coverage/simulation.md)，核對內容、工具、示範用量與本機耗時。沒有新模型答卷。
 
 ## 先看 24 對結果
 
