@@ -131,7 +131,7 @@ internal static class Preflight
         return evidence;
     }
 
-    private static string PacketDigest(Dictionary<string, string> packet) =>
+    internal static string PacketDigest(Dictionary<string, string> packet) =>
         Data.Hash(string.Concat(packet.OrderBy(p => p.Key, StringComparer.Ordinal)
             .Select(p => p.Key + "\n" + Data.Hash(p.Value) + "\n")));
 }

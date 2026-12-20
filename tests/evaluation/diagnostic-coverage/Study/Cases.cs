@@ -94,6 +94,15 @@ public sealed record Case(string Task, string Component, string Variant, bool An
         return code.Replace(from, to);
     }
 
+    internal IEnumerable<string> References(string arm)
+    {
+        if (arm == "A") yield break;
+        yield return Task + ".txt";
+        yield return Component + ".txt";
+        if (Analyzer) yield return "Rationale.txt";
+        if (arm == "C") yield return Rule + ".txt";
+    }
+
     public static Dictionary<string, string> Packet(string id, string arm)
     {
         var item = Load(id);
@@ -107,13 +116,7 @@ public sealed record Case(string Task, string Component, string Variant, bool An
         files["request.md"] = Data.Read("fixtures", item.Task + ".md");
         files["requirements.md"] = Data.Read("fixtures", item.Component + ".md");
         if (arm != "A")
-        {
-            var context = Data.Read("contexts", item.Task + ".txt");
-            context += "\n" + Data.Read("contexts", item.Component + ".txt");
-            if (item.Analyzer) context += "\n" + Data.Read("contexts", "Rationale.txt");
-            if (arm == "C") context += "\n" + Data.Read("contexts", item.Rule + ".txt");
-            files["reference.txt"] = context;
-        }
+            files["reference.txt"] = string.Join("\n", item.References(arm).Select(name => Data.Read("contexts", name)));
         return files;
     }
 }

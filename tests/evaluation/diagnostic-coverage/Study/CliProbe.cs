@@ -122,7 +122,7 @@ internal static class CliProbe
         }
     }
 
-    private static async Task<string?> Read(StreamReader stream, CancellationToken token)
+    internal static async Task<string?> Read(StreamReader stream, CancellationToken token)
     {
         const int limit = 1024 * 1024;
         var result = new StringBuilder();

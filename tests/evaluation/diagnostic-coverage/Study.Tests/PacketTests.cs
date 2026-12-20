@@ -206,5 +206,54 @@ public class RatingTests
         Assert.True(observed?.MemorySignal);
         Assert.DoesNotContain("redacted", Data.Format(observed));
         Assert.Null(CliProbe.ObserveInput("not json"));
+
+        VerifySimulatedEvidence();
+    }
+
+    private static void VerifySimulatedEvidence()
+    {
+        // Even a matching input and a complete result cannot cancel a refusal or a failed tool.
+        var packet = Case.Packet("A01", "C");
+        var hash = Data.Hash(packet["reference.txt"]);
+        var ack = "fixture-stdin-sha256=" + hash;
+        const string agy = """
+            {"event":"init","conversation_id":"hidden","init":{"tools":["view_file"]}}
+            {"event":"step_update","step_update":{"conversation_id":"hidden","step_index":1,"state":"ACTIVE","step_type":"tool","tool_name":"view_file"}}
+            {"event":"step_update","step_update":{"conversation_id":"hidden","step_index":1,"state":"DONE","step_type":"tool","tool_name":"view_file","tool_info":{"name":"view_file","parameters":{"AbsolutePath":"Orders.cs"},"output":"partial"}}}
+            {"event":"step_update","step_update":{"conversation_id":"hidden","state":"DONE","step_type":"agent_response","usage":{"input_tokens":7}}}
+            {"event":"result","result":{"conversation_id":"hidden","status":"SUCCESS","response":"hidden","duration_seconds":1.5,"usage":{"input_tokens":20,"output_tokens":5,"total_tokens":25}}}
+            """;
+        var partial = new AgentTrace("agy", ".", packet);
+        partial.Collect(agy, ack + "\npermission denied: hidden", hash);
+        Assert.True(partial.StdinConfirmed);
+        Assert.Null(Assert.Single(partial.Tools).VerifiedContent);
+        Assert.Contains("unverified-read", partial.Issues);
+        Assert.Contains("permission-signal", partial.Issues);
+        Assert.Equal(new Tokens(20, 5, null, null, null, 25), partial.Usage);
+        Assert.Equal(1500m, partial.ReportedMs);
+        Assert.DoesNotContain("hidden", Data.Format(partial));
+
+        const string claude = """
+            {"type":"system","subtype":"init","session_id":"hidden","tools":["Read"]}
+            {"type":"assistant","session_id":"hidden","message":{"content":[{"type":"tool_use","id":"r","name":"Read","input":{"file_path":"Orders.cs"}}]}}
+            {"type":"user","session_id":"hidden","message":{"content":[{"type":"tool_result","tool_use_id":"r","is_error":true,"content":"hidden"}]}}
+            {"type":"result","subtype":"success","is_error":true,"session_id":"hidden","result":"hidden","permission_denials":[{}],"usage":{"input_tokens":9,"cache_read_input_tokens":7,"cache_creation_input_tokens":2}}
+            """;
+        var failed = new AgentTrace("claude", ".", packet);
+        failed.Collect(claude, ack, Data.Hash("different input"));
+        Assert.Contains("stdin-unconfirmed", failed.Issues);
+        Assert.Contains("agent-error", failed.Issues);
+        Assert.Contains("permission-signal", failed.Issues);
+        Assert.Contains("tool-failed", failed.Issues);
+        Assert.Null(Assert.Single(failed.Tools).VerifiedContent);
+        Assert.Null(failed.Response);
+        Assert.Equal(new Tokens(9, null, 7, 2, null, null), failed.Usage);
+        Assert.DoesNotContain("hidden", Data.Format(failed));
+
+        var mixed = new AgentTrace("claude", ".", packet);
+        mixed.Collect(claude.Replace("\"session_id\":\"hidden\",\"result\"", "\"session_id\":\"other\",\"result\""), ack, hash);
+        Assert.Contains("invalid-stream", mixed.Issues);
+        Assert.Contains("incomplete-stream", mixed.Issues);
+        Assert.Null(mixed.Usage);
     }
 }

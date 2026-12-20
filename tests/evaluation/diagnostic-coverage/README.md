@@ -2,7 +2,7 @@
 
 [回到手動評估](../README.md) · [研究起點 #705](https://github.com/YuChia-Wei/ai-collaboration-framework/issues/705#issuecomment-7870062998) · [如何隔離 Agent CLI](environment.md)
 
-**第 1 階段**沿用八題與原有建置、行為及評分判準，加入[手動前置檢查與證據回讀](environment.md)。合成題模擬下游使用者，供 AICF 內部自評。沒有受測者紀錄、模型成績或成本結論。整個目錄可單獨複製，使用 .NET 10 手動執行，不依賴歷史重播工具。
+**第 2 階段**可[手動模擬 agy 與 Claude Code](simulation.md)，查到子程序收到的提示、讀檔內容摘要、工具結果、示範 token 及本機實測耗時。沿用八題、23 份輸入與原有評分判準。整個目錄可單獨複製，使用 .NET 10 手動執行。沒有模型答卷、效益或實付成本結論。
 
 ## 先看一份完整交付
 
@@ -79,6 +79,16 @@ dotnet run --no-build --project Study -- verify "$run" $observed.evidenceSha256
 ```
 
 僅 `preflight` 會呼叫本機 CLI 的探測命令。結束碼 0 表示本機檢查通過，2 表示有阻擋原因，1 表示資料不合法或無法核對。即使本機通過，`isolation` 仍為 `unknown`。請在控制端保留首次輸出的摘要。詳見[證據保存、記憶檢查及路徑診斷](environment.md)。
+
+## 模擬一輪操作
+
+沿用上方的 `$scratch`。可直接模擬，不需先探測本機 CLI。若已有通過的 agy 或 Claude 前置紀錄，可另選 `simulate-from`。詳見[手動步驟與欄位](simulation.md)。
+
+```powershell
+$dir = Join-Path $scratch ([guid]::NewGuid().ToString('N'))
+dotnet run --no-build --project Study -- simulate A01 C agy "$dir"
+Get-Content -LiteralPath (Join-Path $dir 'observation.json') -Raw
+```
 
 ## 盲評與計分
 
