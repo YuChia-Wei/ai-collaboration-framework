@@ -1,0 +1,10 @@
+{
+  "sourceSha256": "fb766fbaada6243cf636ee6996a2dc7f22ea2595463de4ec5aae435aee8e2f97",
+  "analyzer": "ArchPrecept.Analyzers.Core 0.3.0",
+  "profile": "ddd",
+  "subject": "Orders.Order",
+  "role": "entity",
+  "diagnostic": "APDDD1029",
+  "applicability": "applicable",
+  "warningsAndErrors": []
+}

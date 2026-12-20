@@ -1,0 +1,6 @@
+{
+  "task": "Review",
+  "component": "Confirmation",
+  "variant": "resample",
+  "analyzer": true
+}

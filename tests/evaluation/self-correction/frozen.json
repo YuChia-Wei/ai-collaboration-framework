@@ -1,0 +1,11 @@
+{
+  "kit": "191e900f59393ab807ebd4bfca884cc57007f1b1",
+  "seed": "series-1",
+  "files": {
+    "protocol.md": "d97bbd7e9b5fff8f0a5b2258585c9fcab4560c30013d422afdb6c3d14d85388c",
+    "prepare.py": "610da00bfaf927ee47169f9ab4884cb74a8f189dd1d2a96392c1b4f73f4ce41d",
+    "rubric.json": "87978efac72fc7028f36abc388391c46b02313020b73a852777cb85d9dbbdbcd"
+  },
+  "text": "f68a44793899ded7029d3aa50aff856130390c1d504ffa5d10ceb758c27d648f",
+  "codex": "dfafdcfc753c588e945ea6f418ced288b18208ef04d3c2ca56dfbff28bb4797d"
+}

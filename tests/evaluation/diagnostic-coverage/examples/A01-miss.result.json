@@ -1,0 +1,10 @@
+{
+  "caseId": "A01",
+  "delivered": false,
+  "boundary": false,
+  "noFalseClaims": false,
+  "passed": false,
+  "extraQuestions": 0,
+  "passedWithoutExtra": false,
+  "complete": true
+}

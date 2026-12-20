@@ -1,0 +1,6 @@
+{
+  "task": "Review",
+  "component": "Query",
+  "variant": "reference",
+  "analyzer": true
+}

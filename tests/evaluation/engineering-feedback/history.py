@@ -1,15 +1,20 @@
 """Recount the earlier comparison without regrading it under a new contract."""
 
 import csv
+import json
 from collections import Counter
 from pathlib import Path
 
-PRIOR = Path(__file__).resolve().parents[2] / ".dev/assessments/ASM-20261213-17-pnb/evidence"
+PRIOR = Path(__file__).resolve().parent / "baselines/705"
 
 
 def summarize(cohort):
+    model = json.loads((PRIOR / "cohorts.json").read_text("utf-8"))[cohort]["model"]
     with (PRIOR / cohort / "observations.csv").open(encoding="utf-8-sig", newline="") as data:
-        rows = [r for r in csv.DictReader(data) if r["條件"].split()[0] in {"A", "B", "C", "D"}]
+        observed = list(csv.DictReader(data))
+    if any(r["模型"] != model for r in observed):
+        raise ValueError(f"{cohort}: unexpected #705 model")
+    rows = [r for r in observed if r["條件"].split()[0] in {"A", "B", "C", "D"}]
     groups = Counter((r["任務"], r["條件"][0]) for r in rows)
     assert len(groups) == 8 and set(groups.values()) == {3}
     assert len({r["匿名代號"] for r in rows}) == 24

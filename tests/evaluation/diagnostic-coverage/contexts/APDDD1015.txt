@@ -1,0 +1,7 @@
+    - diagnostic_id: APDDD1015
+      upstream_rule: AP-USECASE-001
+      default_severity: error
+      canonical_rule_ids: []
+      semantic_sources: ["../../architecture/ddd-cqrs/usecase-standards.md"]
+      detects: "Use Case signature violations such as multiple ExecuteAsync operations, a missing or optional final CancellationToken, or recognized transport types in inputs or results."
+      limit: "Review orchestration and test whether the implementation actually honors cancellation."

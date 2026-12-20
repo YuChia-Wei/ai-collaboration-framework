@@ -1,0 +1,34 @@
+{
+  "tests": [
+    "D1+D4 omitted",
+    "D1+D4 specified",
+    "D2+D4 rejection then retry",
+    "D3+D4 lost reply then reconcile"
+  ],
+  "failures": {
+    "control": [],
+    "allocation": [
+      "D1+D4 omitted",
+      "D1+D4 specified",
+      "D2+D4 rejection then retry",
+      "D3+D4 lost reply then reconcile"
+    ],
+    "omit": [
+      "D1+D4 omitted",
+      "D3+D4 lost reply then reconcile"
+    ],
+    "draft": [
+      "D2+D4 rejection then retry"
+    ],
+    "retry": [
+      "D3+D4 lost reply then reconcile"
+    ],
+    "other": [
+      "D1+D4 omitted",
+      "D1+D4 specified",
+      "D2+D4 rejection then retry",
+      "D3+D4 lost reply then reconcile"
+    ],
+    "restored": []
+  }
+}

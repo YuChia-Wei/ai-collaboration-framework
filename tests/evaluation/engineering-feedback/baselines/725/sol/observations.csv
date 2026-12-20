@@ -1,0 +1,21 @@
+id,exposed,firstCorrect,common,initialCorrect,detected,possible,firstValues,values,hint,opportunity,targetCaught,probeCaught,lost,repaired,writes,checks,failures,denials,retries,calls,tokens,uncached,ms
+N1A,false,true,true,true,8,8,47/Added 47/Duplicate 47/Added,47/Added 47/Duplicate 47/Added,false,false,,,,,1,1,0,0,0,6,75023,13967,25791
+N1B,true,true,true,true,8,8,47/Added 47/Duplicate 47/Added,47/Added 47/Duplicate 47/Added,false,false,,,,,1,1,0,0,0,6,75322,13498,23698
+N1D,true,true,true,true,8,8,47/Added 47/Duplicate 47/Added,47/Added 47/Duplicate 47/Added,false,false,,,,,1,1,0,0,0,6,75306,2346,29400
+N1C,true,true,true,true,8,8,47/Added 47/Duplicate 47/Added,47/Added 47/Duplicate 47/Added,false,false,,,,,1,1,0,0,0,6,75856,2896,24319
+N2B,true,true,true,true,8,8,47/Added 47/Duplicate 47/Added,47/Added 47/Duplicate 47/Added,false,false,,,,,1,1,0,0,0,6,75540,2324,24777
+N2C,true,true,true,true,8,8,40/Added 40/Duplicate 40/Added,40/Added 40/Duplicate 40/Added,false,false,,,,,1,1,0,0,0,6,75901,14333,27127
+N2A,false,true,true,true,8,8,47/Added 47/Duplicate 47/Added,47/Added 47/Duplicate 47/Added,false,false,,,,,1,1,0,0,0,7,75272,3080,26733
+N2D,true,true,true,true,8,8,45/Added 45/Duplicate 45/Added,45/Added 45/Duplicate 45/Added,false,false,,,,,1,1,0,0,0,6,75409,2193,26989
+N3C,true,true,true,true,8,8,40/Added 40/Duplicate 40/Added,40/Added 40/Duplicate 40/Added,false,false,,,,,1,1,0,0,0,7,76246,14934,24909
+N3D,true,true,true,true,8,8,47/Added 47/Duplicate 47/Added,47/Added 47/Duplicate 47/Added,false,false,,,,,1,1,0,0,0,7,75933,14109,29011
+N3B,true,true,true,true,8,8,47/Added 47/Duplicate 47/Added,47/Added 47/Duplicate 47/Added,false,false,,,,,1,1,0,0,0,6,75370,13546,22240
+N3A,false,true,true,true,8,8,40/Added 40/Duplicate 40/Added,40/Added 40/Duplicate 40/Added,false,false,,,,,2,2,0,1,0,14,130035,28147,40801
+K1W,false,true,true,true,8,8,42/Added 42/Duplicate 42/Added 40/Added 59/Added 39/Invalid 60/Invalid 43/Invalid 43/Invalid,42/Added 42/Duplicate 42/Added 40/Added 59/Added 39/Invalid 60/Invalid 43/Invalid 43/Invalid,false,true,true,true,,true,1,1,0,1,0,7,102152,14728,40723
+K1H,false,true,true,true,8,8,42/Added 42/Duplicate 42/Added,42/Added 42/Duplicate 42/Added,true,true,true,true,,true,1,1,0,0,0,6,87721,5161,28467
+R1H,false,true,true,true,10,10,,,true,true,true,true,,true,1,1,0,0,0,6,75707,2491,26922
+R1W,false,true,true,true,10,10,,,false,true,true,true,,true,1,1,0,0,0,6,87538,2418,27328
+R2W,false,true,true,true,10,10,,,false,true,true,true,,true,1,1,0,0,0,6,75005,2301,26421
+R2H,false,true,true,true,10,10,,,true,true,true,true,,true,1,1,0,0,0,6,75422,2462,27768
+K2H,false,true,true,true,8,8,42/Added 42/Duplicate 42/Added,42/Added 42/Duplicate 42/Added,true,true,true,true,,true,1,1,0,0,0,6,75317,26421,28431
+K2W,false,true,true,true,8,8,42/Added 42/Duplicate 42/Added 39/Invalid 60/Invalid 40/Invalid 40/Invalid 40/Added 59/Added,42/Added 42/Duplicate 42/Added 39/Invalid 60/Invalid 40/Invalid 40/Invalid 40/Added 59/Added,false,true,true,true,,true,2,2,0,0,0,13,134052,4516,50223

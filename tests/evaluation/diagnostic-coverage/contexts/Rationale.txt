@@ -1,0 +1,13 @@
+- For purely custom entities, map the role and select `ddd` or enable the
+  desired rules. Supply XML through MSBuild `AdditionalFiles`. Each role can
+  map several distinct contracts. Project mappings replace the whole repository
+  set for that role. Check APDDD0001 for duplicate or unresolved mappings.
+  Individual rules apply after profile and contract defaults. For example,
+  `<Rule id="APDDD1030" enabled="false" />` disables this check for both.
+  Raising Roslyn severity alone cannot activate a rule.
+- Read [scope reports](https://github.com/YuChia-Wei/ArchPrecept/blob/41245bc56c1fbb329306495d726d68422d3763e8/docs/scope-report.md)
+  as `schemaVersion=2`. A type marked `applicable` qualifies for a check.
+  `observed` requires matching evaluation evidence. Review violations and
+  unevaluated members separately. APDDD0002 can show APDDD1031 method checks
+  for an `Expected` entity or aggregate. Without XML there is no assembly
+  configuration summary. Violations can still appear.

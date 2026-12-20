@@ -1,0 +1,10 @@
+## Reason about the test before selecting its expression
+
+1. Map selected criteria, risks and invariants to existing protection, planned
+   cases or gaps. Retain source/case IDs; local IDs must not impersonate ACs.
+2. Identify the subject, observable outcomes and concrete failure each case
+   detects. Distinct failures, including boundary errors on shared paths, justify cases.
+   For a risky guard, name a plausible wrong change and the assertion that
+   should fail. Check that the data distinguish it: equality at a cutoff, or
+   nonempty state before a refusal that could erase it. Hand off the
+   prediction and limits. A mutation run is optional unless required by the target.

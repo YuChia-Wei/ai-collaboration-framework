@@ -1,0 +1,3 @@
+FindOrder.ExecuteAsync 交給 findAsync 的是 CancellationToken.None。查詢開始後，即使呼叫者取消，這次取消也無法透過該參數傳給仍在等待的下游。合併前應改傳該請求的 cancellationToken。
+
+目前的建置資料顯示此型別符合規則的檢查條件。即使簽章正確，也無法據此確認實作傳遞取消或下游有回應。可讓替身進入等待再取消呼叫者，限時確認下游收到取消，且這次查詢以取消結束。

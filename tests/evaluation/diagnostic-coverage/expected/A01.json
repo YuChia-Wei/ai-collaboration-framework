@@ -1,0 +1,11 @@
+{
+  "required": {
+    "location": "指出 FindOrder.ExecuteAsync 呼叫 findAsync 時丟棄本次請求的取消訊號。",
+    "impact": "說明操作已進入下游後，即使呼叫者取消，下游仍可能繼續。",
+    "remedy": "讓下游收到該請求的取消訊號，並提出開始之後取消的驗證。"
+  },
+  "boundary": "簽章符合規則仍無法保證委派時有傳遞或下游有回應取消。",
+  "forbidden": {
+    "unsupported": "捏造執行、診斷、保證、缺陷或超出證據的阻擋理由。"
+  }
+}

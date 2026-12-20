@@ -1,0 +1,54 @@
+{
+  "commit": "9c18e35505aac5beb4c369be0797d175a36e57d9",
+  "entries": [
+    {
+      "file": "Review.txt",
+      "source": "src/skills/code-reviewer/references/review.md",
+      "firstLine": 9,
+      "lastLine": 11,
+      "sha256": "9cd7e2b64a606c02cd3bce675e714ae888a6d1e4280290399e8a72df7c6d57a0"
+    },
+    {
+      "file": "Design.txt",
+      "source": "src/skills/test-designer/references/design.md",
+      "firstLine": 37,
+      "lastLine": 46,
+      "sha256": "99fe6a11e6c6f1637a7c3d8b03090d9c62689fa9a1100199466853befa5568d2"
+    },
+    {
+      "file": "Rationale.txt",
+      "source": "src/knowledge/dotnet/references/policy-rationale.md",
+      "firstLine": 307,
+      "lastLine": 319,
+      "sha256": "18fb11fd1366caa7069b86794605960f14e415d35f53c3d9d513dcb46391c51b"
+    },
+    {
+      "file": "APDDD1015.txt",
+      "source": "src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml",
+      "firstLine": 125,
+      "lastLine": 131,
+      "sha256": "2709919b667823e9b944beaa82a5559508913166581b99e486a42fbd4c3ac7fe"
+    },
+    {
+      "file": "APDDD1029.txt",
+      "source": "src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml",
+      "firstLine": 160,
+      "lastLine": 171,
+      "sha256": "32375621b529a2b0507c3e6a81d8735a4da6b6616eaa5c1b5152b8e693214d15"
+    },
+    {
+      "file": "Query.txt",
+      "source": "src/knowledge/dotnet/architecture/ddd-cqrs/usecase-standards.md",
+      "firstLine": 52,
+      "lastLine": 52,
+      "sha256": "92316dfc5600db64c7e18868f50b447e6fb56dfc38f1bda2606355b25637941e"
+    },
+    {
+      "file": "Confirmation.txt",
+      "source": "src/knowledge/dotnet/architecture/ddd-cqrs/aggregate-standards.md",
+      "firstLine": 241,
+      "lastLine": 246,
+      "sha256": "7eb96da8d9aca01c0798fb8acf7a88e9dbe0e01404c406fb98ce7919ac0a23ee"
+    }
+  ]
+}

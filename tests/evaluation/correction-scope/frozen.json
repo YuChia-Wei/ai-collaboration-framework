@@ -1,0 +1,9 @@
+{
+  "kit": "191e900f59393ab807ebd4bfca884cc57007f1b1",
+  "inputs": {
+    "protocol.md": "7d3ed5ae7a50fbbc1b007cfd4a15248619bee3305905a0f5abbcdbdcfd5f9b77",
+    "candidate.txt": "5743e30272a6757567a66d3fc24b0a57154d2e9646fe8709c5af029313c7e322",
+    "prepare.py": "9b90ed5ae15f1af29c7d69d5473f332de24909432d2d64571dc86e157efcaaeb"
+  },
+  "schedule": "4d94f6350db4595ede066641dce35ce49c10269bee309e69d8c5189185dea9e5"
+}

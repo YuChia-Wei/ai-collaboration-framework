@@ -1,0 +1,3 @@
+Verify the exact version, resources, applicable bindings and target authority.
+Selection alone grants no rule authority. Stop only dependent work for gaps.
+Review stays read-only.
