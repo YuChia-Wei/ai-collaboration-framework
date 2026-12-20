@@ -6,15 +6,19 @@ This directory retains governance documents and proposed or accepted structural 
 
 | ADR | Title | Status | Date | Related Work |
 | --- | --- | --- | --- | --- |
-| [ADR-001](ADR-001-separate-source-config-from-downstream-templates.md) | Separate Source Repository Configuration From Downstream Templates | Accepted | 2026-07-23 | [`CFG-001`](../backlog/items/CFG-001.yaml) |
+| [ADR-001](ADR-001-separate-source-config-from-downstream-templates.md) | Separate Source Repository Configuration From Downstream Templates | Accepted | 2026-07-23 | [`CFG-001` (historical backlog)](https://github.com/YuChia-Wei/ai-collaboration-framework/blob/526150aa6e966a8924bce07b2a9c89a71b7370f4/.dev/backlog/items/CFG-001.yaml) |
 
-## Current Contents
+## ADR Guidance
 
-| File | Role |
-| --- | --- |
-| `README.md` | ADR governance guidance |
-| `ADR-TEMPLATE.md` | Template for a new ADR |
-| `WHEN-TO-CREATE-ADR.MD` | Criteria for creating an ADR |
+See [ADR governance](README.md) for this directory's scope. The status and
+naming rules below describe Markdown records such as ADR-001.
+
+The installed [adr-author](../../.ai/core/skills/adr-author/SKILL.md) provides
+[guidance on when to create an ADR](../../.ai/core/skills/adr-author/references/WHEN-TO-CREATE-ADR.MD).
+With the [project configuration](../../.ai/project/framework.json), the skill
+queries `*.adr.json` in this directory and uses its
+[template](../../.ai/core/skills/adr-author/templates/adr.md) to render those
+records. Look up Markdown decisions in the table above.
 
 ## Status Rule
 

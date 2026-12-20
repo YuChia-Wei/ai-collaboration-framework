@@ -1,8 +1,10 @@
 # Lessons Index
 
-This index owns lesson discovery and current lifecycle state. Read
-[README.MD](README.MD) for the knowledge-class contract and use the
-[lesson template](templates/lesson-template.md) for new entries.
+This index owns discovery and lifecycle state for the `LESSON-*` entries in
+the [Markdown catalog](#lesson-catalog). The
+[lesson-author records](#configured-lesson-author-records) have separate JSON
+identities and lifecycle states. See [README.MD](README.MD) for the
+non-normative role of both collections.
 
 ## Categories
 
@@ -10,7 +12,6 @@ This index owns lesson discovery and current lifecycle state. Read
 | --- | --- | --- | --- |
 | `environment/` | `ENV` | Host, shell, process-environment, and runtime-availability knowledge. | [environment index](environment/INDEX.MD) |
 | `validation/` | `VAL` | Validation scheduling, immutable snapshots, timeout orchestration, and evidence integrity. | [validation index](validation/INDEX.MD) |
-| `templates/` | n/a | Reusable lesson authoring template. | [lesson template](templates/lesson-template.md) |
 
 ## Lesson Catalog
 
@@ -24,11 +25,15 @@ packet together. Promoted and superseded lessons remain indexed as provenance.
 
 ## Configured Lesson-Author Records
 
-The project configuration at `.ai/custom/framework.json` selects `records/`
-for the installed lesson-author JSON store. These records retain their own
-schema and lifecycle; they do not convert the historical Markdown lessons above.
+With the [project configuration](../../.ai/project/framework.json), the installed
+[lesson-author](../../.ai/core/skills/lesson-author/SKILL.md) queries
+`records/*.lesson.json`. Each JSON record owns its revision and status.
+The [rendering template](../../.ai/core/skills/lesson-author/templates/lesson.md)
+formats a record for reading. The hotfix view below identifies its source
+revision by the SHA-256 of the linked JSON file.
 
 | Record | Reading view | Status | Evidence / scope |
 | --- | --- | --- | --- |
 | [lesson-0506f884c87943a9a27ca3ffb5f76dd4](records/lesson-0506f884c87943a9a27ca3ffb5f76dd4.lesson.json) | [Hotfix testing, release timing and context continuity](records/hotfix-testing-release-20261019.md) | `candidate` | v0.20.1 / Issue #467; measured timing, lessons and read-only entrypoint proposals. Non-normative; no rule adoption. |
-| [Worktree registration/access recovery](records/lesson-2a0d6ef0b36e48f09278e272108b4a47.lesson.json) | Record only | `candidate` | Historical 2026-10-17 observation: distinguish checkout creation, app registration and filesystem access; avoid placing durable worktrees in an ignored nested scratch directory. Tentative, not reproduced or adopted as policy. |
+| [Worktree registration/access recovery](records/lesson-2a0d6ef0b36e48f09278e272108b4a47.lesson.json) | Record only | `candidate` | The 2026-10-17 observation distinguishes checkout creation, app registration and filesystem access. It was tentative and unreproduced. See [Git flow](../TEAM-GIT-FLOW-RULES.MD#worktree-location-and-failed-setup) for the current procedure. |
+| [Domain boundaries and skill routing](records/lesson-57c23efe57fa449d9a0ea10f31532887.lesson.json) | Record only | `candidate` | Distinguish initial routing, correction after a challenge and identification of business responsibilities. |

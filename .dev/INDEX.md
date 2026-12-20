@@ -28,12 +28,12 @@ historical paths in retained records do not establish current availability.
 | [Skill evolution design (2026-10-22)](design/skill-evolution-2026-10-22/README.md) | Authorized domain/software split: complete design, responsibility contracts, source mapping and references; local workflow/customization are separate future work |
 | [Workflow 0.22.0 design](design/workflow-0220-2026-10-25/design.md) | Issue 483 design: optional local work items, selected Board platform, migration and multi-carrier contract; remaining owner choices explicit |
 | `requirement/` | Source requirement records |
-| `adr/` | Architectural decisions |
-| `assessments/` | Durable observations and their evidence |
+| [Architectural decisions](adr/INDEX.md) | Retained decisions, status and ADR guidance |
+| [Assessments](assessments/INDEX.MD) | Durable observations and their evidence |
 | `workflows/` | Historical/pre-cutover Git execution locators and handoffs; current discovery follows the store policy |
 | [Domain/software split](workflows/2026-10-22-domain-architecture-split/workflow-plan.md) | Historical Git record of design review, Issues 476-480, authorized source work and validation |
 | [Workflow 0.22.0 records and Board V2 query adapter](workflows/2026-10-25-workflow-0220-design/workflow-plan.md) | Pre-cutover Git record of bounded design, SQLite and Board increments, tests, plugin queries and review; native continuation acceptance is recorded separately |
-| [Lessons](lessons/INDEX.MD) | Evidence-backed experience; not independent normative authority |
+| [Lessons](lessons/INDEX.MD) | Markdown lessons, JSON records and reading views. Lessons carry no normative authority. |
 
 Existing design/requirement/ADR/assessment/workflow contents are excluded from
 this cleanup. New authorized execution uses the selected native identity and

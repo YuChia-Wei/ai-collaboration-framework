@@ -114,7 +114,7 @@ canonical assessment source.
 - [Assessment artifact policy](../standards/ASSESSMENT-ARTIFACT-POLICY.md)
 - [Workflow gate policy](../standards/WORKFLOW-GATE-POLICY.md)
 - [Git commit policy](../standards/GIT-COMMIT-POLICY.md)
-- [Durable backlog](../backlog/INDEX.MD)
+- [Source work management](../standards/SOURCE-WORK-MANAGEMENT-AUTHORITY.md)
 
 ## External Review Sources
 
