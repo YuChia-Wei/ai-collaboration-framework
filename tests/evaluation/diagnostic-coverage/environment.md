@@ -36,6 +36,49 @@
 
 受測者只交付審查或測試設計。評分者先盲評，再將結果與觀察資料關聯。原始紀錄只在允許的受限位置保存，提交內容只保留必要的去識別資料與可公開的合成範例。不得要求模型提供隱藏推理。
 
+## 四種 CLI 可以留下什麼證據
+
+以下是手動試驗的操作參考，依 2026-12-20 可取得的官方文件整理。各版本可能不同。先核對實際執行檔、版本和說明，再確認有效設定。現有 `Study` 不會啟動這些 CLI。CLI 支援某個選項、這次確實套用、送出的內容符合預期，分別要有證據。
+
+第一輪若只想比較 A、B、C 提供的文字，可在控制端把同一題的檔案依固定檔名順序與格式組成單次輸入。把 `request.md` 作為任務，其餘檔案標明為材料，條件允許的 `reference.txt` 放在固定位置。送出前核對每段的內容摘要。優先關閉工具或使用受限的唯讀工具。沒有工具的比較與可以自主讀取檔案的比較分組報告。兩者都不能代替日後的原生安裝與選用測試。
+
+### Codex CLI
+
+- [本機記憶](https://learn.chatgpt.com/docs/customization/memories)與 ChatGPT 網頁記憶分開。每次用獨立的 `CODEX_HOME` 及作業系統使用者環境。確認 `features.memories`、`memories.use_memories` 和 `memories.generate_memories` 的有效設定已關閉。若使用 `--ignore-user-config`，不能再依賴被忽略的使用者設定檔。
+- 檢查[各層指令](https://learn.chatgpt.com/docs/agent-configuration/agents-md)、[技能來源](https://learn.chatgpt.com/docs/build-skills)和[專案與受管設定](https://learn.chatgpt.com/docs/config-file/config-basic)。`--ignore-rules` 只涉及執行政策檔，`--ephemeral` 只控制工作階段檔案保存。
+- 可先用 [`codex debug prompt-input`](https://learn.chatgpt.com/docs/developer-commands?surface=cli) 檢查啟動輸入，比對目錄、身分、設定和正式執行參數。預覽與正式執行若有差異，保留缺口。另從 [`exec --json`](https://learn.chatgpt.com/docs/non-interactive-mode) 核對工具和用量。預覽不能證明後續每次請求或服務端的狀態。無法解析隔離目錄時，停止該路徑的檢查，避免退回私人設定。
+
+### Claude Code
+
+- [自動記憶](https://code.claude.com/docs/en/memory)預設由同一儲存庫的 worktree 共用。每次建立獨立的 `CLAUDE_CONFIG_DIR` 和中性專案，另查自訂記憶位置。可用 [`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` 及 `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`](https://code.claude.com/docs/en/env-vars) 控制自動記憶和指令檔載入。也要核對 `AGENTS.md`、規則、匯入及組織設定。
+- [`--bare`](https://code.claude.com/docs/en/headless) 略過多項自動探索，仍會讀取設定。使用 Anthropic 服務時需可用的 API 驗證方式，不能沿用一般訂閱登入。若需保留原驗證方式，可另評估 [`--safe-mode`](https://code.claude.com/docs/en/debug-your-config)，仍可能有受管政策及掛鉤。不可為測試自行切換帳號或計費途徑。
+- [`--no-session-persistence`](https://code.claude.com/docs/en/cli-reference) 控制列印模式的工作階段保存。一般模式可用 [`InstructionsLoaded`](https://code.claude.com/docs/en/hooks) 觀察啟動及延遲載入的指令檔，無法阻止載入或列舉所有記憶。停用掛鉤的模式沒有事件也不能當作乾淨證據。
+
+### Antigravity CLI（agy）
+
+- 使用新會話與獨立使用者設定，避免續接、共用伺服器與遠端專案。版本支援時用 [`--no-server`](https://antigravity.google/blog/agent-view-in-antigravity-cli/) 分開伺服器。依[探索規則](https://antigravity.google/docs/customization-discovery/?tab=cli)核對個人與工作區的 `.agents`、`AGENTS.md`、`GEMINI.md`、外掛和全域設定。
+- [`--disable-slash-commands`](https://antigravity.google/docs/cli/reference/) 只限制列印模式的指令及技能展開。終端沙箱也不保證停用記憶。從[串流輸出](https://antigravity.google/docs/cli/headless/)核對 `init`、`step_update`、`result`，另看標準錯誤。需要的工具可能被拒絕，程序仍以 0 結束。[`/context`](https://antigravity.google/docs/cli/commands/context/) 可輔助檢查載入類別。這些資料不足以重建完整送出內容，目前也沒有從上述介面核實帳號記憶總開關。
+
+### Pi
+
+- [命令列](https://docs.pi.dev/latest/cli)可分別使用 `--agent-dir`、`--no-session`、`--no-approve`、`--no-context-files`。依條件加上 `--no-extensions`、`--no-skills`、`--no-prompt-templates`、`--no-mcp`、`--no-tools`。只[拒絕專案信任](https://docs.pi.dev/latest/security)仍可能讀取指令檔，另查工作階段目錄及系統提示來源。
+- 若要核對用戶端送出的請求，可明確載入唯一一個受控的唯讀[觀察擴充](https://docs.pi.dev/latest/extensions)，固定其版本和載入順序。在 `before_provider_request` 核對提供者格式的內容、工具、前次回應引用與重試。明示 `-e` 的擴充仍能載入。只保留比對結果與摘要，避免記錄完整請求。連線可能只送差量，需核對先前狀態。無法據此查明提供者內部追加的內容。
+
+## 核對隔離紀錄
+
+[現有判讀程式](Study/Scoring.cs)只驗六個欄位和 `evidenceRef` 是否有值。即使代碼對應的紀錄不存在，也可能回傳 `attested`。`check` 同樣只檢查指定目錄，不檢查上層指令。兩項都通過仍需獨立核對以下資料。
+
+| 時點 | 可由控制端核對 | 無從確認時 |
+| --- | --- | --- |
+| 啟動前 | 本次批次與題包摘要、執行檔版本、獨立設定及儲存位置、工作目錄與其祖先、工具及掛載清單 | 缺少必要隔離時先修正，不以私人環境替用 |
+| 首次送出與後續呼叫 | 比對內容與工具清單，檢查續接識別、記憶、額外指令、讀取事件及工具回傳。區分預覽、請求和輸出事件 | 只有參數或用量時，不能推定實際內容 |
+| 帳號與服務 | 查對測試身分的設定、管理政策與當次生效範圍。本機記憶與服務端個人化分開記錄 | 相關狀態不可見時維持未知。沒有通用的 CLI 證明 |
+| 結束後 | 驗證代碼能解析，紀錄屬於本次執行，摘要、時間順序和結束狀態一致 | 缺證據或關聯不明的紀錄不進主要比較，確認污染則排除並追查整組 |
+
+建議依「用戶端可重建」「用戶端只看得到部分事件」與「已知有污染」三類分開統計，另列帳號與組織端的已確認範圍。即使能重建完整請求，也無法據此宣稱服務端完全沒有其他背景。必要的帳號證據不可取得時，在現有表單把 `accountMemoryOff` 保留為 `null`。這類結果可供排查環境或探索差異，不能據此認定乾淨盲測已通過。
+
+可用同一題在隔離的本機預覽中，先放入無關的合成標記確認檢查能發現，再從乾淨快照重建並確認標記消失。若服務不提供預覽或請求觀察，註明可見範圍。這一步只校準檢查方式，不增加題數或模型觀察。不要把標記放入正式題包或私人記憶。
+
 ## 將來如何決定是否值得
 
 先固定題包摘要、模型版本和推理設定、Agent CLI 版本、啟動設定、工具與預算。每題獨立配對，平衡執行順序。更換模型或 CLI 分組報告。A 與 B 觀察一般指引的增益，B 與 C 只比較七題，報告改善、相同及退步的逐題數目。兩組都答對，沒有增加成功交付的證據。只有 C 答對仍需重複驗證。若有訊號，再比較等長且移除關鍵資訊的條件。若測按需選用，保留所有已分派案例，包括未讀取的案例，避免只挑主動讀取者。
@@ -43,3 +86,17 @@
 逐題保留額外提問、資料載入量、輸入與輸出 token、快取、工具次數、重試、執行與等待時間、失敗和可取得的實付成本。環境準備與每題成本分列。缺值保持未知。每份合格交付成本以整組成本除以通過且沒有多問的份數，分母為零時不計。兩組成功數有正差時，另算新增一份成功交付的增量成本。對照同一模型與同一計費條件，不跨供應商直接相加 token。
 
 事先約定可接受的額外成本、時間與誤報上限。若只多引用規則、出現新誤用、改善無法重現或超過預算，保留既有設定。只有可靠的交付收益或成本節省才能支持下一階段選用試驗。八題適合初篩，無法直接決定所有語言、模型與安裝的發布策略。
+
+## 八題的比較與回歸
+
+| 問題 | 第一輪分母 | 主要判讀 |
+| --- | --- | --- |
+| 一般指引有沒有幫助 | A 與 B 最多八對 | 區分模型已有能力、開始答對、原本答對卻退步 |
+| 指定提供診斷對照有沒有增益 | B 與 C 最多七對 | 只比較相同七題。分列交付、診斷範圍、誤報、多問和成本 |
+| 不適用時會不會誤用 | A04 的 A 與 B | 只能觀察有沒有無據套用規則。這題沒有 C，也沒有主動選用紀錄 |
+
+每次重複都先列出分派、完成、可用配對及排除原因。隔離不明或缺少一邊時，不能把另一邊當成完整配對。保留逾時、拒絕、重試與未交付的次數及成本，不能只報成功答卷。主指標可用 `passedWithoutExtra`。每個條件另報 `delivered`、`boundary` 與 `noFalseClaims`，避免把範圍說明改善當成多抓到缺陷。用「原本未通過、後來通過」減去「原本通過、後來未通過」，除以可比較的配對數，並保留逐題明細。配對數為零時不計。
+
+以[原始摘錄](contexts/sources.json)和[題包產生方式](Study/Cases.cs)核對時，C 相較 B 增加一個 LF 和一條診斷。APDDD1015 三題每題增加 494 個 UTF-8 位元組，APDDD1029 四題每題增加 731 個，共 4,406 個。七題的題包總大小由 23,183 增至 27,589 個位元組，約增加 19.0%。實際 token、快取與時間須由同一執行端量測，不把步驟用量和已包含它們的整次用量相加。
+
+回歸時保存原題、判準、參考資料、模型與 CLI 版本、隔離證據及逐題基線。用相同執行環境重跑原版與變更版，只改待驗證項目。對照表若已變動，另建候選快照，不能沿用兩次相同的舊摘錄。檢查原始檔與快照的差異可以發現刪改，重算歷史標註只能驗證計分。兩者都不能推論模型已退化。重複同一題能觀察穩定度，不會增加獨立題材。原本通過的題目變差或出現新誤報時，先核對隔離與版本，再重測相關配對。
