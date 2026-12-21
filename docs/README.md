@@ -9,6 +9,8 @@ AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與�
 
 ## 從你的任務開始
 
+在[技能目錄](skills/README.md)中，每項技能都可直接查閱英文原文、完整繁中入口譯本及使用說明。
+
 | 我想完成的事 | 先看這裡 | 完成時可以確認 |
 | --- | --- | --- |
 | 第一次試用 | [下載與驗證](installation.md#1-先取得並驗證已發布封存檔) → [組裝候選子集](installation.md#5-僅組裝候選子集) → [空專案教學](installation.md#7-檢查計畫套用與復原) | 看到所選技能的入口，且 `inspect` 回報受管內容一致 |
@@ -19,7 +21,7 @@ AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與�
 | 建立團隊協作入口 | [初始化指南](skills/ai-context-init.md) | Agent 知道可以改什麼、怎麼驗證、哪些動作需要授權 |
 | 換模型後精簡 AGENTS.md | [評估與改寫範例](context-maintenance.md) | 減少無關的必讀文件，維持原有核准條件 |
 | 處理安裝中斷 | [復原指南](recovery.md) | 能辨識原操作、復原方向與停止條件 |
-| 為既有任務挑選技能 | [依成果選擇技能](skills/README.md#常見選擇) | 找到合適的操作、需要提供的資料與可取得的結果 |
+| 為既有任務挑選技能 | [常見選擇](skills/README.md#常見選擇) · [容易混淆的情境與分流範例](skills/skill-selection.md) | 從同一句問法辨別要做的決定，選擇技能並檢查回答 |
 
 ## 第一次使用
 

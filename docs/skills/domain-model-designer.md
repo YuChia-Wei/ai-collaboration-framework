@@ -1,5 +1,7 @@
 # domain-model-designer 使用說明
 
+[英文原文](../../src/skills/domain-model-designer/SKILL.md) · [繁中譯本](translations/domain-model-designer.md)
+
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md) ·
 [舊 architect 遷移](domain-architecture-migration.md)
 

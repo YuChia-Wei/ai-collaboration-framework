@@ -1,5 +1,7 @@
 # workflow-board-experimental
 
+[英文原文](../../src/skills/workflow-board-experimental/SKILL.md) · [繁中譯本](translations/workflow-board-experimental.md)
+
 實驗性選用套件，版本 `0.1.0`，需要明確選取 `workflow-records@0.2.0`。
 預設 presets 不安裝；安裝後仍不啟用。每次 CLI 呼叫須明確加上 `--activate`，
 沒有此選項時回傳 `experimental_not_activated`，在讀取 request 或載入橋接模組前停止。

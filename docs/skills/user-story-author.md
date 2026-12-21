@@ -1,5 +1,7 @@
 # user-story-author 使用說明
 
+[英文原文](../../src/skills/user-story-author/SKILL.md) · [繁中譯本](translations/user-story-author.md)
+
 [回 Skill 目錄](README.md) · [安裝](../installation.md)
 
 套件版本：`0.2.8`。這是來源 catalog 的獨立選配能力；可用性依實際安裝

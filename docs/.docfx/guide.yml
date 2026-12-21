@@ -14,12 +14,62 @@
     href: first-task.md
   - name: 技能總覽
     href: skills/index.md
+  - name: Skill 分流與情境範例
+    href: skills/skill-selection.md
   - name: 知識套件
     href: knowledge-packages.md
   - name: .NET 與 ArchPrecept
     href: archprecept.md
   - name: 精簡協作規則
     href: context-maintenance.md
+- name: Skill 入口繁中譯本
+  items:
+  - name: 架構決策紀錄（ADR）
+    href: skills/translations/adr-author.md
+  - name: AI 協作情境稽核
+    href: skills/translations/ai-context-auditor.md
+  - name: AI 協作情境治理
+    href: skills/translations/ai-context-governance.md
+  - name: AI 協作情境初始化
+    href: skills/translations/ai-context-init.md
+  - name: 程式碼審查
+    href: skills/translations/code-reviewer.md
+  - name: 診斷分析
+    href: skills/translations/diagnostic-analyst.md
+  - name: 領域模型設計
+    href: skills/translations/domain-model-designer.md
+  - name: 工程政策
+    href: skills/translations/engineering-policy.md
+  - name: 經驗紀錄（Lesson）
+    href: skills/translations/lesson-author.md
+  - name: 局部變更實作
+    href: skills/translations/local-change-implementer.md
+  - name: 合併請求（Pull Request）
+    href: skills/translations/pr-author.md
+  - name: 問題框架編寫
+    href: skills/translations/problem-frame-author.md
+  - name: 需求編寫
+    href: skills/translations/requirement-author.md
+  - name: 切片實作
+    href: skills/translations/slice-implementer.md
+  - name: 軟體架構設計
+    href: skills/translations/software-architect.md
+  - name: 軟體開發協調
+    href: skills/translations/software-development-orchestrator.md
+  - name: 規格編寫
+    href: skills/translations/spec-author.md
+  - name: 限定範圍的規格符合性驗證
+    href: skills/translations/spec-compliance-validator.md
+  - name: 測試設計
+    href: skills/translations/test-designer.md
+  - name: 網站介面與使用者體驗設計
+    href: skills/translations/ui-ux-designer.md
+  - name: 使用者故事編寫
+    href: skills/translations/user-story-author.md
+  - name: 實驗性工作流程看板
+    href: skills/translations/workflow-board-experimental.md
+  - name: 工作流程紀錄
+    href: skills/translations/workflow-records.md
 - name: 協作與任務管理
   items:
   - name: 初始化專案

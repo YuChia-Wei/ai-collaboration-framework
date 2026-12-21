@@ -1,5 +1,7 @@
 # ui-ux-designer 使用說明
 
+[英文原文](../../src/skills/ui-ux-designer/SKILL.md) · [繁中譯本](translations/ui-ux-designer.md)
+
 [回 Skill 目錄](README.md) · [安裝與選取](../installation.md) · [知識選配](../knowledge-packages.md)
 
 來源版本 `0.1.0`。適用於桌面與行動瀏覽器中的網站。使用前確認下載的 catalog
