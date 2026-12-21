@@ -1,5 +1,7 @@
 # ai-context-init 使用說明
 
+[英文原文](../../src/skills/ai-context-init/SKILL.md) · [繁中譯本](translations/ai-context-init.md)
+
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
 本頁對應來源版本 `ai-context-init@0.2.8`。請從目標專案核對實際安裝的版本和資源，

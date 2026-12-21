@@ -1,5 +1,7 @@
 # test-designer 使用說明
 
+[英文原文](../../src/skills/test-designer/SKILL.md) · [繁中譯本](translations/test-designer.md)
+
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
 套件版本為 `0.4.31`。操作名稱以實際安裝的 metadata 為準。

@@ -1,5 +1,7 @@
 # problem-frame-author 使用說明（實驗性，明確選配）
 
+[英文原文](../../src/skills/problem-frame-author/SKILL.md) · [繁中譯本](translations/problem-frame-author.md)
+
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
 套件版本：`0.1.1`。操作名稱以實際安裝的 metadata 為準。

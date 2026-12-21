@@ -1,5 +1,7 @@
 # ai-context-governance 使用說明
 
+[英文原文](../../src/skills/ai-context-governance/SKILL.md) · [繁中譯本](translations/ai-context-governance.md)
+
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
 套件版本：`0.1.4`。操作名稱以實際安裝的 metadata 為準。

@@ -1,5 +1,7 @@
 # workflow-records
 
+[英文原文](../../src/skills/workflow-records/SKILL.md) · [繁中譯本](translations/workflow-records.md)
+
 [回 Skill 目錄](README.md) · [模組與資料流](../workflow-module-map.md)
 
 來源版 `workflow-records@0.2.0` 提供離線 workflow 紀錄、同步意圖、讀取來源選擇、
