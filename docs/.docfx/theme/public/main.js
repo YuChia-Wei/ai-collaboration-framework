@@ -6,11 +6,12 @@ export default {
   start() {
     const search = document.getElementById('search-query')
     search?.setAttribute('aria-label', '搜尋手冊')
-    search?.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        search.value = ''
-        search.dispatchEvent(new Event('input'))
-      }
+    // Some browsers move focus to the page before an Escape reaches the site.
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || !search?.value) return
+      if (event.target !== search && event.target !== document.body) return
+      search.value = ''
+      search.dispatchEvent(new Event('input', { bubbles: true }))
     })
     document.querySelector('[data-bs-target="#navpanel"]')?.setAttribute('aria-label', '切換主選單')
     document.querySelector('[data-bs-target="#tocOffcanvas"]')?.setAttribute('aria-label', '顯示目錄')

@@ -1,33 +1,60 @@
 <header class="intro">
-  <div>
-    <p class="eyebrow">開發者指南</p>
-    <h1>AI Collaboration<br>Framework</h1>
-    <p>讓 Codex 與 Claude 依照團隊規則協作。從一項技能開始，串起需求、設計、實作與驗證。</p>
-    <div class="actions">
-      <a class="primary" href="guide/installation.md">開始安裝 <i class="bi bi-arrow-right"></i></a>
-      <a href="guide/first-task.md">試做第一個任務</a>
-    </div>
-  </div>
-  <img src="layers.svg" alt="" width="460" height="320">
+  <img src="mark.svg" alt="" width="88" height="88">
+  <h1>AI Collaboration Framework</h1>
+  <p>讓 Codex 與 Claude 依照團隊的規則，從需求討論一路協作到程式碼審查。</p>
+  <nav aria-label="快速開始">
+    <a href="guide/installation.md"><i class="bi bi-download" aria-hidden="true"></i>安裝指南</a>
+    <a href="guide/first-task.md"><i class="bi bi-terminal" aria-hidden="true"></i>試做第一個任務</a>
+  </nav>
 </header>
 
-<section class="paths">
-  <h2>從你的任務開始</h2>
-  <div class="cards">
-    <a href="guide/skills/index.md"><i class="bi bi-grid"></i><strong>選擇技能</strong><p>按預期成果找到適合的技能，查看輸入、範例和使用限制。</p></a>
-    <a href="guide/context-maintenance.md"><i class="bi bi-file-earmark-text"></i><strong>精簡協作規則</strong><p>檢查 AGENTS.md 的重複指令，保留必要的核准與驗證要求。</p></a>
-    <a href="guide/engineering-policy-upgrade.md"><i class="bi bi-arrow-repeat"></i><strong>升級既有專案</strong><p>比對安裝選擇、工程政策與工具版本，保留團隊的自訂設定。</p></a>
+<section class="guides">
+  <div class="guide-heading">
+    <h2>從你的任務開始</h2>
+    <a href="guide/index.md">完整使用手冊 <span aria-hidden="true">→</span></a>
   </div>
+  <ul>
+    <li>
+      <a href="guide/skills/index.md">
+        <span>挑選技能</span>
+        <strong>找到這次工作需要的 Skill</strong>
+        <p>從撰寫需求到審查程式碼，查閱各項技能的用途、範例與繁中譯本。</p>
+      </a>
+    </li>
+    <li>
+      <a href="guide/context-maintenance.md">
+        <span>協作規則</span>
+        <strong>精簡專案的 AGENTS.md</strong>
+        <p>對照改寫前後的範例，看看哪些規則需要每次載入，哪些可以等用到時再讀。</p>
+      </a>
+    </li>
+    <li>
+      <a href="guide/workflow-records-walkthrough.md">
+        <span>工作流程</span>
+        <strong>接手一項進行中的工作</strong>
+        <p>跟著 Git 範例建立紀錄、保存進度，在下一次對話中查閱先前的操作結果。</p>
+      </a>
+    </li>
+    <li>
+      <a href="guide/engineering-policy-upgrade.md">
+        <span>版本升級</span>
+        <strong>升級既有專案，保留團隊設定</strong>
+        <p>核對已選用的工程政策與工具版本，確認哪些變更需要團隊重新決定。</p>
+      </a>
+    </li>
+    <li>
+      <a href="guide/recovery.md">
+        <span>疑難排解</span>
+        <strong>安裝中斷後，如何安全復原？</strong>
+        <p>先辨識中斷的操作，再根據現有紀錄判斷該繼續、還原，或停下來檢查。</p>
+      </a>
+    </li>
+  </ul>
 </section>
 
-<section class="paths">
-  <h2>深入了解</h2>
-  <div class="topics">
-    <a href="guide/product-behavior-manual.md">產品行為說明書</a>
-    <a href="guide/sub-agents.md">子代理與角色分工</a>
-    <a href="guide/skill-management.md">自訂技能管理</a>
-    <a href="guide/workflow-records-walkthrough.md">接續工作實例</a>
-    <a href="guide/recovery.md">安裝中斷與復原</a>
-    <a href="guide/index.md">完整使用手冊</a>
-  </div>
-</section>
+<nav class="more-guides" aria-labelledby="深入了解">
+  <h2 id="深入了解">深入了解</h2>
+  <a href="guide/product-behavior-manual.md">產品行為說明書</a>
+  <a href="guide/sub-agents.md">子代理與角色分工</a>
+  <a href="guide/skill-management.md">自訂技能管理</a>
+</nav>
