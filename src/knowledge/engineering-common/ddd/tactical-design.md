@@ -24,6 +24,12 @@ Identify all competing operations that could violate it.
 Determine which model owner must control the relevant mutation.
 A candidate aggregate should protect that immediate consistency responsibility.
 
+With one license left, two competing requests can receive **at most one**
+additional grant between them. The limit alone cannot guarantee a successful
+grant, choose a winner or specify a refusal reason. If the proposed model
+reserves a license while a request is pending, explain how that would protect
+the limit and identify who can approve the reservation policy.
+
 Do not choose the boundary by copying a database foreign-key graph.
 An aggregate is not a table, a screen or every object reachable from a root.
 Ask whether a proposed boundary needs unrelated objects just for display.

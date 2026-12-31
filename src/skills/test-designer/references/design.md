@@ -4,8 +4,10 @@ Use the target's own sources and rules for test design.
 Skip the optional reader unless the caller requests installed knowledge or
 the target requires it. In that case, follow [the knowledge protocol](knowledge.md)
 for capability `test-design` and operation `design` before reading
-selected resources. Consult the [topic map](knowledge-topics.md) only for
-the relevant question.
+selected resources. In the [topic map](knowledge-topics.md), choose the
+Testing handoff for setup, real actions and independent observations even
+when the input uses Given/When/Then. Choose the BDD handoff for mapping
+individual steps to their test responsibilities.
 
 ## Establish sources and the verification goal
 
@@ -168,6 +170,11 @@ When `.feature` is requested, expressing the design does not authorize runner
 installation, step implementation, parsing or execution.
 
 ## Output and implementation handoff
+
+For one bounded risk, a compact case can cover the design. Show the minimum
+setup, the actual action, where to observe each result and which wrong
+behavior the check would catch. Include the source and any limit on the
+claim. Expand only where the risk or requested format warrants it.
 
 Return source/status bindings, goal and exclusions, design reasoning, selected
 level and infrastructure limits, cases/properties/rows, setup/oracle notes,

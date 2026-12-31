@@ -260,15 +260,17 @@ scenario IDs, unresolved choices and the selected artifact type. Describe
 only inspection actually performed. A coherent draft or parseable document
 is not schema validation, executed test evidence or specification compliance.
 
-For one requested scenario, lead with that scenario. A short source and status
-note can cover the scope, rationale and remaining decisions. Include each
-outcome once unless a selected template or traceability need requires more.
+For a single inline scenario, give the requested wording first. Reuse the
+supplied ID and include each outcome once. A brief note can identify the
+source, what was agreed and what wording is under review. Ask only about
+gaps that change this scenario. Omit planning, new identifiers and filing
+questions unless the caller or target format requires them.
 
-Return the complete selected draft, type/rationale, source bindings, assumptions,
-open decisions and coverage limits. For normalization, include material changes.
-State actual delivery location: conversation-only, successfully written path or
-unexecuted path suggestion. File writes require a caller-authorized destination
-and the target's write controls; inspect existing content, preserve unrelated
+For other artifacts, return the complete selected draft, type and rationale,
+source bindings, assumptions, open decisions and coverage limits. For any
+normalization, include material changes. Distinguish delivery in conversation,
+a successful write and a suggested path. File writes require a caller-authorized
+destination and the target's write controls. Inspect existing content, preserve unrelated
 edits and avoid collisions. No hidden framework path or store is required.
 If writing is unavailable, return the artifact and disclose that it was not
 written. Do not rewrite adjacent artifacts to match a suggested layout.

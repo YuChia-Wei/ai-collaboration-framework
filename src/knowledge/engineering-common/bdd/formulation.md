@@ -44,6 +44,11 @@ Given establishes relevant data, permissions, time, dependency responses and sta
 State what must be controlled and what still needs a target decision.
 Do not depend on an earlier scenario's execution to create the state.
 
+Keep a change distinct from a starting value. If a declined payment creates
+no new receipt, keep that outcome in Then. Earlier receipts may exist.
+An empty receipt history can be useful test data without becoming a Given
+that limits the agreed rule.
+
 When identifies the primary behavior and its inputs.
 One main event usually makes an example easier to understand.
 An essential sequence is valid when its purpose is explicit;

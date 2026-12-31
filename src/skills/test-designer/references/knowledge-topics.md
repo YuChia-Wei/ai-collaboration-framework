@@ -19,7 +19,8 @@ resource you read. Read only the topic needed for the question.
 | How should a selected formal Test Spec preserve design and product boundaries during authoring or migration? | .NET `member:testing/test-spec-guide.md` |
 | When and where should a target use a `.feature` file? | .NET `member:testing/gherkin-feature-storage.md` |
 | Why did a mutation survive, or how is the selected tool used? | Testing `member:references/mutation-testing.md` for diagnosis or .NET `member:testing/mutation-testing.md` for the tool example |
-| What must reach implementation? | Testing `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md` for general design. Common BDD `member:references/GWT-TEST-HANDOFF-CONTRACT.md` for GWT steps and Then mappings. |
+| What data, action and independent observations would detect an incorrect result or hidden write? | Testing `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md`, including when the source is an agreed GWT scenario. |
+| How does each GWT step map to setup, action or assertions? | Common BDD `member:references/GWT-TEST-HANDOFF-CONTRACT.md` for step and row mappings, including continuations. |
 
 Go directly to the selected topic. For a technology-specific question,
 confirm the target profile and the corresponding consumption in the metadata.

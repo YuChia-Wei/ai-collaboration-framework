@@ -26,6 +26,14 @@ For each selected check, preserve:
 - The independent source of each oracle, including permitted value ranges.
 - Unknowns, conflicting sources, exclusions and deferred decisions.
 
+Suppose a declined payment must show a specific message and create no
+receipt. In the test environment, use a fresh payment reference and a known
+decline condition. Submit through the payment entry and check the message.
+After processing completes, query the receipt source again for that reference.
+A matching receipt exposes a write even if the message was correct. The fresh
+reference is a fixture choice. Requiring every historical receipt to stay
+identical would need its own rule.
+
 A property generator supplies inputs, not the truth of the expected result.
 Preserve the sourced property, domain and preconditions separately from generator
 or shrinking choices. Do not invent round-trip, idempotency or other properties
