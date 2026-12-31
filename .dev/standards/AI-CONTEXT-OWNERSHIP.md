@@ -54,13 +54,40 @@ Keep a worked counterexample where omission can change the decision. Treat
 assumptions about a model's prior knowledge as hypotheses. Preserve material
 constraints even if a model usually infers them.
 
-Prefer one semantic owner and task-specific links. Split a package when its
-consumers can select it independently and its dependencies, maintenance owner
-and verification justify the extra boundary. A new chapter alone needs no
-package. On revision, consolidate duplication at the owner, check affected
-entry paths and retire obsolete advice. If claiming a behavioral or cost
-improvement, compare the same cases and acceptance evidence under comparable
-conditions and disclose missed defects and missing measurements.
+Prefer one semantic owner and task-specific links. On revision, consolidate
+duplication at the owner, check affected entry paths and retire obsolete
+advice. If claiming a behavioral or cost improvement, compare the same cases
+and acceptance evidence under comparable conditions and disclose missed
+defects and missing measurements.
+
+## Knowledge placement and package boundaries
+
+A topic folder helps readers find guidance. A package lets a project choose
+what to install. When adding or reorganizing knowledge in `src/knowledge`,
+apply these five questions in order.
+
+1. **Does the method work across technologies?** Place a portable method in
+   the narrowest engineering topic that covers the decision, even when several
+   skills use it. Keep language, framework and tool instructions in the
+   corresponding technology package.
+2. **Who would select this topic separately?** Identify a team, the task it
+   can complete with this guidance and the related topics it can leave out.
+3. **Can it evolve independently?** Check whether changes to the method,
+   examples and verification can ship without revising neighboring topics.
+4. **Which dependencies are necessary?** Check whether the task still works
+   without each proposed dependency. Include required resources or declare
+   their packages as dependencies. Keep alternative methods optional.
+5. **Is separate selection worth the cost?** Identify who would maintain the
+   package and how to verify it with only its declared dependencies. Keep a
+   chapter or folder in the existing package unless independent use and updates
+   justify the cost of versioning, compatibility checks and maintenance.
+
+For example, the product specification sets the account lockout threshold.
+A QA team can design an end-to-end check from that contract without BDD.
+If the end-to-end guides lived only in `engineering-common`, QA would need
+the whole package and every `dotnet` consumer would receive the guides.
+A separate `testing` package lets both teams choose. Load testing can start
+as a chapter there until a distinct need justifies another package.
 
 ## Compatible Legacy Registry
 
