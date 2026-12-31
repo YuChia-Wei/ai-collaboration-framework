@@ -37,9 +37,10 @@ State designs retain the sourced states, guards, events and transition outcomes.
 Shared implementations are valid when those meanings and identities remain
 traceable; materially different cases must not disappear inside a shared helper.
 
-For selected GWT, preserve concrete Given, primary When and every Then/And
-with its expected-value source. The optional [GWT handoff guidance](GWT-TEST-HANDOFF-CONTRACT.md)
-adds step-specific detail when useful; loading both contracts is not mandatory.
+Keep the supplied notation and all its obligations. Where the project uses
+named steps, preserve the setup, action and every expected outcome by step
+and row. A team can hand off an accepted example or decision table directly.
+Mark unanswered rows as open. Do not turn them into passing assertions.
 
 ## Implement without silently changing the claim
 

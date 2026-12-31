@@ -1,16 +1,15 @@
 preset_version: 1
 id: source-repository
-version: 0.3.0
+version: 0.4.0
 skills:
 - adr-author
+- code-implementer
 - code-reviewer
 - diagnostic-analyst
 - domain-model-designer
 - lesson-author
-- local-change-implementer
 - pr-author
 - requirement-author
-- slice-implementer
 - software-architect
 - software-development-orchestrator
 - spec-author

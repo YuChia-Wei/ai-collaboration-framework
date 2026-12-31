@@ -1,6 +1,6 @@
 metadata_version: 4
 id: user-story-author
-version: 0.2.8
+version: 0.2.9
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:
@@ -71,7 +71,7 @@ operations:
 knowledge_consumption:
 - id: common-story-authoring
   package: engineering-common
-  version: 0.4.6
+  version: 0.5.0
   operations:
   - draft
   - normalize
@@ -80,16 +80,18 @@ knowledge_consumption:
   - member:bdd/discovery.md
   - member:bdd/formulation.md
   - member:ddd/domain-discovery.md
+  - member:discovery/specification-by-example.md
   requirement: optional
   on_missing: unavailable
 - id: common-story-planning
   package: engineering-common
-  version: 0.4.6
+  version: 0.5.0
   operations:
   - plan
   resources:
   - member:bdd/discovery.md
   - member:ddd/domain-discovery.md
   - member:discovery/collaborative-discovery.md
+  - member:discovery/specification-by-example.md
   requirement: optional
   on_missing: unavailable

@@ -5,7 +5,7 @@
 訂單明細的數量必須大於零。如果呼叫端可以直接寫入 `line.Quantity = 0`，即使團隊有檢查數量的規範，也可能繞過驗證。
 本章示範如何用 AICF 說明規則、用 ArchPrecept 在建置時找出寫入位置，再用測試確認拒絕修改時會發生什麼事。
 
-以下以 AICF 原始碼中的 `dotnet@0.3.15` 知識包和 ArchPrecept 0.3.0 為例。兩者分開選用和升級。
+以下以 AICF 原始碼中的 `dotnet@0.3.16` 知識包和 ArchPrecept 0.3.0 為例。兩者分開選用和升級。
 若要讓技能參考 AICF 的 .NET 規範，依[安裝說明](installation.md)選取 `dotnet` 和 `engineering-common`。
 安裝知識包不會修改專案的 NuGet 相依或啟用 Analyzer。
 

@@ -12,6 +12,13 @@ Review stays read-only.
 
 ## Establish the subject and authority
 
+When reviewing an executable test, stay with code review and use the
+supplied scenario as the expected behavior. A request to critique the
+design itself belongs to test-design review. Mentioning a scenario does
+not require opening both skills. Trace the real action and its observations
+using the available project files. If an implementation is unavailable,
+label examples of what it could do as hypothetical.
+
 For a structural change compare references, project membership and diagnostics
 on both sides. Check the adopted operation, worktree, solution, index coverage
 and permission before relying on provider evidence. Missing mandatory evidence
@@ -53,6 +60,29 @@ project inputs separate from installed knowledge resources.
 - **Unknown or stale** — Check the missing decision, configuration or result.
   An installed package, build success or silence cannot establish coverage.
   If unresolved, qualify that claim and continue independent review.
+
+For requested or required installed knowledge, choose by review question.
+Check the `review` capability and `review` operation on the exact resource and
+binding. A design-review binding for `test-design` cannot supply code review.
+Go directly to a known topic. An optional index needs its own permitted read.
+
+- For fidelity to a handed-off design, `testing-review` in `testing` allows
+  `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md` for cases, tables and
+  properties. A supplied design can be reviewed directly.
+- For BDD, `common-review` in `engineering-common` offers `member:bdd/automation.md`
+  to check whether a run exercised the agreed example. Trace steps to setup,
+  actions or assertions, including And/But continuations. For that mapping
+  select `member:references/GWT-TEST-HANDOFF-CONTRACT.md`.
+  Verify the binding for each needed resource. Neither permits running tests.
+- For execution evidence, use `testing` with `member:e2e.md` for the entry
+  and observations, `member:test-data.md` for isolation and cleanup,
+  `member:cross-implementation.md` for target identity and shared oracles
+  or `member:performance.md` for measurement claims.
+- For a language-specific question, match the technology profile and
+  saved coverage for the resource before requesting its body. For example,
+  a test that never calls the selected action can be reviewed from the
+  supplied scenario and code. Its file extension alone gives no reason
+  to request a platform's testing conventions.
 
 Use supplied guidance only within its scope. Neither a file suffix nor
 a tool supplies specialist review. Report missing coverage, never a clean
@@ -165,7 +195,8 @@ make the claimed fault observable. For mutation evidence compare the selected
 change, clean baseline, failing assertion and restoration. Flag unexamined
 survivors, missing cases and timeouts presented as assertion failures.
 Keep review read-only. For selected guidance use `member:references/mutation-testing.md`
-for diagnosis or `member:testing/mutation-testing.md` for tool results.
+in `testing` for diagnosis or `member:testing/mutation-testing.md` in `dotnet`
+for tool results.
 
 Compare tests with observable behavior and contracts: relevant assertions, failure
 cases, isolation, boundary inputs and gaps. Follow helpers and step definitions into

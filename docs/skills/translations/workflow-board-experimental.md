@@ -2,7 +2,7 @@
 
 [英文原文](../../../src/skills/workflow-board-experimental/SKILL.md) · [使用說明](../workflow-board-experimental.md) · [技能目錄](../README.md)
 
-> 本頁翻譯 `workflow-board-experimental@0.1.0` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
+> 本頁翻譯 `workflow-board-experimental@0.1.1` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
 
 <!-- source-sha256: 5803c1da48b3b34a669c77ad8147c44bfbaa03cc212497a1796be2cc36639630 -->
 

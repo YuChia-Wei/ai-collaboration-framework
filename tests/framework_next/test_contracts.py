@@ -142,6 +142,9 @@ class SourceDeclarationTests(unittest.TestCase):
                     ordered(preset[field])
                 self.assertEqual(preset["id"], row["id"])
                 self.assertLessEqual(set(preset["adapters"]), adapters)
+                self.assertFalse({"testing", "rust"}.intersection(preset["knowledge"]))
+                if preset["id"] in {"collaboration", "complete", "engineering", "source-repository"}:
+                    self.assertEqual(preset["skills"].count("code-implementer"), 1)
                 selected = {(kind, name) for kind, field in (("skill", "skills"), ("knowledge", "knowledge"), ("sub-agent", "sub_agents")) for name in preset.get(field,[])}
                 self.assertLessEqual(selected, packages.keys())
                 closure(sorted((descriptor(kind, packages[(kind, name)]) for kind, name in selected), key=lambda row: (row["kind"], row["id"])))
@@ -306,6 +309,213 @@ class ArchitectureSplitSelectionTests(unittest.TestCase):
                 catalog.resolve_selection(self.parent_catalog, self.desired(
                     (skill,), knowledge=("problem-frames",), bindings=(binding,)))
 
+    def test_one_implementer_replaces_both_old_selections_without_implicit_aliases(self):
+        retired = ("local-change-implementer", "slice-implementer")
+        for previous in (retired[:1], retired[1:], retired):
+            with self.subTest(previous=previous):
+                with self.assertRaisesRegex(DistributionError, "selection-unavailable"):
+                    catalog.resolve_selection(self.parent_catalog, self.desired(previous))
+        for selected in (("code-implementer",), ("code-reviewer",)):
+            result = catalog.resolve_selection(self.parent_catalog, self.desired(selected))
+            self.assertEqual([c["id"] for c in result["components"]], list(selected))
+        package = self.parent_catalog.packages[("skill", "code-implementer")]
+        self.assertEqual([op["id"] for op in package.metadata["operations"]], ["implement"])
+        self.assertEqual(package.metadata["dependencies"]["required"], [])
+
+    def test_implementer_preserves_local_and_coordinated_resource_sets(self):
+        owner = "code-implementer"
+        package = self.parent_catalog.packages[("skill", owner)]
+        uses = {row["id"]: row for row in package.metadata["knowledge_consumption"]}
+        omitted = catalog.resolve_selection(self.parent_catalog, self.desired((owner,)))
+        missing = {row["consumption"]: set(row["missing"]) for row in omitted["unavailable"]}
+        # Keep the old consumption IDs. The installer reports availability by
+        # consumption, while the instruction selects one scope for the task.
+        local = {
+            "common": {"engineering-rule-catalog"},
+            "testing": {
+                "member:cross-implementation.md", "member:e2e.md", "member:examples/account-lock.md",
+                "member:guidance.md", "member:performance.md", "member:references/mutation-testing.md",
+                "member:test-data.md",
+            },
+            "dotnet": {
+                "engineering-rule-catalog",
+                "member:application-types/web-api/controller-standards.md",
+                "member:architecture/ddd-cqrs/aggregate-standards.md",
+                "member:architecture/ddd-cqrs/usecase-standards.md",
+                "member:integration/persistence/repository-standards.md",
+                "member:references/policy-rationale.md",
+                "member:testing/mutation-testing.md",
+                "member:testing/test-standards.md",
+                "member:tooling/development-tools.md",
+                "member:tooling/generation/README.md",
+                "member:tooling/implementation-guidance.md",
+            },
+        }
+        coordinated_only = {
+            "common": {"member:bdd/automation.md", "member:references/GWT-TEST-HANDOFF-CONTRACT.md"},
+            "testing": {"member:references/TEST-DESIGN-HANDOFF-CONTRACT.md"},
+            "dotnet": {"member:core/design-by-contract.md",
+                       "member:integration/messaging/transactional-messaging-standards.md"},
+        }
+        for prefix, shared in local.items():
+            for scope in ("local-change", "implementation"):
+                key = f"{prefix}-{scope}"
+                with self.subTest(consumption=key):
+                    expected = shared if scope == "local-change" else shared | coordinated_only[prefix]
+                    self.assertIn(key, uses)
+                    self.assertEqual(uses[key]["operations"], ["implement"])
+                    self.assertEqual(set(uses[key]["resources"]), expected)
+                    self.assertEqual(missing[key], expected)
+
+    def test_general_and_gwt_handoffs_can_be_bound_individually_for_each_consumer(self):
+        consumers = (("test-designer", "test-design", "design"),
+                     ("test-designer", "test-design", "review"),
+                     ("code-implementer", "implementation", "implement"),
+                     ("code-reviewer", "review", "review"))
+        for owner, capability, operation in consumers:
+            skill = self.parent_catalog.packages[("skill", owner)]
+            for package, name in (("testing", "TEST-DESIGN-HANDOFF-CONTRACT"),
+                                  ("engineering-common", "GWT-TEST-HANDOFF-CONTRACT")):
+                resource = f"member:references/{name}.md"
+                with self.subTest(owner=owner, operation=operation, resource=resource):
+                    allowed = [row["package"] for row in skill.metadata["knowledge_consumption"]
+                               if operation in row["operations"] and resource in row["resources"]]
+                    self.assertEqual(allowed, [package])
+                    binding = self.binding(capability, operation, (resource,))
+                    binding["package"] = package
+                    selected = self.desired((owner,), knowledge=(package,), bindings=(binding,))
+                    result = catalog.resolve_selection(self.parent_catalog, selected)
+                    self.assertEqual(result["binding_observations"], [
+                        {"binding": binding, "status": "available", "semantic_applicability": "target-owned"}])
+
+    def test_bdd_automation_and_feature_examples_are_independently_selectable(self):
+        # A valid resource binding cannot by itself grant a skill access.
+        # Check the actual consumers as well as the package-side selectors.
+        common = "engineering-common"
+        design = {("test-designer", "common-test-design", "test-design", op)
+                  for op in ("design", "review")}
+        automation = design | {
+            ("code-implementer", "common-implementation", "implementation", "implement"),
+            ("code-reviewer", "common-review", "review", "review"),
+        }
+        cases = (("automation.md", "knowledge", automation),
+                 ("examples/library-renewal.feature", "example", design),
+                 ("examples/transactional-message.feature", "example", design))
+        for path, kind, expected in cases:
+            resource = "member:bdd/" + path
+            allowed = {(owner, row["id"], op)
+                       for (component, owner), package in self.parent_catalog.packages.items()
+                       if component == "skill"
+                       for row in package.metadata.get("knowledge_consumption", [])
+                       if row["package"] == common and resource in row["resources"]
+                       for op in row["operations"]}
+            with self.subTest(resource=resource):
+                self.assertEqual(allowed, {(owner, row, op) for owner, row, _, op in expected})
+            for owner, _, capability, operation in sorted(expected):
+                with self.subTest(resource=resource, owner=owner, operation=operation):
+                    binding = dict(self.binding(capability, operation, (resource,)), use_as=kind)
+                    choice = self.desired((owner,), knowledge=(common,), bindings=(binding,))
+                    resolved = catalog.resolve_selection(self.parent_catalog, choice)
+                    self.assertEqual(resolved["binding_observations"], [
+                        {"binding": binding, "status": "available", "semantic_applicability": "target-owned"}])
+
+        local = self.binding("local-change", "implement", ("member:bdd/automation.md",))
+        with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+            catalog.resolve_selection(self.parent_catalog, self.desired(
+                ("code-implementer",), knowledge=(common,), bindings=(local,)))
+
+    def test_old_common_bindings_require_explicit_reselection_without_cross_package_aliases(self):
+        common = "engineering-common"
+        gwt = "member:references/GWT-TEST-HANDOFF-CONTRACT.md"
+        handoff = "member:references/TEST-DESIGN-HANDOFF-CONTRACT.md"
+        mutation = "member:references/mutation-testing.md"
+        resources = self.parent_catalog.packages[("knowledge", common)].metadata["resources"]
+        self.assertEqual([r["path"] for r in resources if r["id"] == gwt], ["bdd/gwt-test-handoff.md"])
+
+        def resolve(rows, knowledge=(common, "testing"), owner="test-designer"):
+            desired = self.desired((owner,), knowledge=knowledge, bindings=rows)
+            return catalog.resolve_selection(self.parent_catalog, desired)["binding_observations"]
+
+        # Merely installing testing must not repair a stale or a mixed binding.
+        for ids in ((handoff,), (mutation,), (gwt, handoff, mutation)):
+            with self.subTest(old=ids), self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+                resolve([self.binding("test-design", "design", ids)])
+        # Exercise the actual split shown to operators. Neither half can drop
+        # required coverage, widen selectors or implicitly select the other.
+        manual = (ROOT / "docs/installation.md").read_text(encoding="utf-8")
+        section = manual.split("## 測試資源的綁定遷移\n", 1)[1].split("\n## ", 1)[0]
+        retained, moved = json.loads(section.split("```json\n", 1)[1].split("```", 1)[0])
+        original = self.binding("test-design", "design", (gwt, handoff, mutation))
+        original.update(id="access-design", required_for_coverage=True)
+        original["selector"].update(path_prefixes=["tests/access"], file_types=["md"], execution_modes=["direct"])
+        self.assertEqual(retained, dict(original, resources=[gwt]))
+        self.assertEqual(moved, dict(original, id="access-design-testing", package="testing",
+                                     resources=[handoff, mutation]))
+        self.assertEqual([r["binding"] for r in resolve([retained, moved])], [retained, moved])
+        self.assertEqual(resolve([retained], (common,))[0]["binding"], retained)
+        self.assertEqual(resolve([moved], ("testing",))[0]["binding"], moved)
+        with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+            resolve([dict(moved, resources=[gwt])])
+        # Only the mutation guide can move into the local scope. A valid
+        # selector for that guide cannot authorize the other resource too.
+        local = dict(moved, selector=dict(moved["selector"], capabilities=["local-change"],
+                                          operations=["implement"]))
+        with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+            resolve([local], ("testing",), "code-implementer")
+        local_mutation = dict(local, resources=[mutation])
+        self.assertEqual(resolve([local_mutation], ("testing",), "code-implementer")[0]["binding"],
+                         local_mutation)
+
+    def test_testing_and_rust_are_independent_and_bound_by_operation_and_profile(self):
+        consumers = (
+            ("code-implementer", "local-change", "implement"),
+            ("code-implementer", "implementation", "implement"),
+            ("test-designer", "test-design", "design"),
+            ("test-designer", "test-design", "review"),
+            ("code-reviewer", "review", "review"),
+        )
+        for package, topic, profile in (("testing", "member:e2e.md", None),
+                                        ("rust", "member:lifetimes.md", "rust")):
+            alone = catalog.resolve_selection(self.parent_catalog, self.desired((), knowledge=(package,)))
+            self.assertEqual([(c["kind"], c["id"]) for c in alone["components"]], [("knowledge", package)])
+            self.assertEqual(alone["binding_observations"], [])
+            self.assertEqual(alone["unavailable"], [])
+            for owner, capability, operation in consumers:
+                with self.subTest(package=package, owner=owner, capability=capability, operation=operation):
+                    skill = self.parent_catalog.packages[("skill", owner)]
+                    consumption, = (row for row in skill.metadata["knowledge_consumption"]
+                                    if row["package"] == package and operation in row["operations"]
+                                    and (package != "testing" or owner != "code-implementer"
+                                         or row["id"] == "testing-" + capability))
+                    self.assertIn(topic, consumption["resources"])
+                    self.assertEqual("member:guidance.md" in consumption["resources"], operation == "implement")
+                    missing = catalog.resolve_selection(self.parent_catalog, self.desired((owner,)))
+                    self.assertTrue(any(row.get("consumption") == consumption["id"] and
+                                        row["status"] == "unavailable" for row in missing["unavailable"]))
+                    binding = self.binding(capability, operation, (topic,))
+                    binding["package"] = package
+                    binding["selector"]["technology_profile"] = profile
+                    request = self.desired((owner,), knowledge=(package,), bindings=(binding,))
+                    result = catalog.resolve_selection(self.parent_catalog, request)
+                    self.assertEqual(result["binding_observations"], [
+                        {"binding": binding, "status": "available", "semantic_applicability": "target-owned"}])
+            binding = self.binding("review", "review", (topic,))
+            binding["package"] = package
+            binding["selector"]["technology_profile"] = profile
+            invalid_selectors = [{"operations": ["draft"]}, {"capabilities": ["architecture"]}]
+            if profile:
+                invalid_selectors.append({"technology_profile": "dotnet-backend"})
+            for override in invalid_selectors:
+                with self.subTest(package=package, invalid_selector=override):
+                    invalid = deepcopy(binding)
+                    invalid["selector"].update(override)
+                    with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+                        catalog.resolve_selection(self.parent_catalog, self.desired(
+                            ("code-reviewer",), knowledge=(package,), bindings=(invalid,)))
+            with self.assertRaisesRegex(DistributionError, "binding-unresolved"):
+                catalog.resolve_selection(self.parent_catalog, self.desired(
+                    ("code-reviewer",), bindings=(binding,)))
+
     def test_architecture_split_selection_and_retirement(self):
         choices = (("domain-model-designer",), ("software-architect",),
                    ("domain-model-designer", "software-architect"))
@@ -392,25 +602,45 @@ class ArchitectureSplitSelectionTests(unittest.TestCase):
                 self.assertEqual(result["binding_observations"], [{"binding": binding,
                                  "status": "available", "semantic_applicability": "target-owned"}])
 
+    def test_specification_by_example_is_available_without_selecting_bdd_or_testing_resources(self):
+        resource = "member:discovery/specification-by-example.md"
+        for name, capability, operations in (
+                ("requirement-author", "requirements", ("explore", "draft", "normalize")),
+                ("user-story-author", "requirements", ("plan", "draft", "normalize", "review")),
+                ("spec-author", "specification", ("draft", "normalize")),
+                ("test-designer", "test-design", ("design", "review"))):
+            uses = self.parent_catalog.packages[("skill", name)].metadata["knowledge_consumption"]
+            for operation in operations:
+                with self.subTest(owner=name, operation=operation):
+                    self.assertTrue(any(row["package"] == "engineering-common" and
+                                        row["requirement"] == "optional" and operation in row["operations"]
+                                        and resource in row["resources"] for row in uses))
+                    binding = self.binding(capability, operation, (resource,))
+                    desired = self.desired((name,), knowledge=("engineering-common",), bindings=(binding,))
+                    result = catalog.resolve_selection(self.parent_catalog, desired)
+                    self.assertEqual(result["binding_observations"], [
+                        {"binding": binding, "status": "available", "semantic_applicability": "target-owned"}])
+
     def test_mutation_guides_resolve_only_for_selected_knowledge_and_consumer_operation(self):
         consumers = (
             ("test-designer", "test-design", "design"),
             ("test-designer", "test-design", "review"),
-            ("local-change-implementer", "local-change", "implement"),
-            ("slice-implementer", "implementation", "implement"),
+            ("code-implementer", "local-change", "implement"),
+            ("code-implementer", "implementation", "implement"),
             ("code-reviewer", "review", "review"),
         )
         common = "engineering-common"
         guides = (
-            (common, "member:references/mutation-testing.md", (common,), None),
+            ("testing", "member:references/mutation-testing.md", ("testing",), None),
             ("dotnet", "member:testing/mutation-testing.md", (common, "dotnet"), "dotnet-backend"),
         )
         for owner, capability, operation in consumers:
             consumer = self.parent_catalog.packages[("skill", owner)]
             for package, resource, knowledge, profile in guides:
-                with self.subTest(owner=owner, operation=operation, package=package):
+                with self.subTest(owner=owner, capability=capability, operation=operation, package=package):
                     consumption = next(row for row in consumer.metadata["knowledge_consumption"]
-                                       if row["package"] == package and operation in row["operations"])
+                                       if row["package"] == package and operation in row["operations"]
+                                       and (owner != "code-implementer" or row["id"].endswith("-" + capability)))
                     self.assertIn(resource, consumption["resources"])
                     self.assertEqual(consumption["requirement"], "optional")
                     selection = self.desired((owner,), knowledge=knowledge[:-1])

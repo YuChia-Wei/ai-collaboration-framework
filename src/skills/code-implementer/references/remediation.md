@@ -1,8 +1,8 @@
 # Remediation overlay
 
-Use with exactly one selected command/query/reactor/generic mode when repairing
-authorized review findings or validation failures. It is not a replacement
-execution mode and does not change that mode's accepted architecture.
+Use for an authorized repair of review findings or validation failures in
+either scope. Keep the selected scope, any coordinated mode and its accepted
+architecture. Reassess new impact before the affected edit.
 
 Keep three inputs separate: authorization, normative requirements/decisions,
 and finding/failure evidence. Bind a finding's reviewed subject/revision when
@@ -32,6 +32,6 @@ Use truthful dispositions:
   review/decision owner, not silently declared by the implementer.
 
 Implementation with validation deferred is not a resolved finding. Return
-mode/overlay, finding-to-disposition mapping, changed files, before/after and
+scope, any coordinated mode, finding dispositions, changed files, before/after and
 check evidence, remaining/new findings and any required verification handoff.
 A target may require independent review; self-check cannot satisfy it.

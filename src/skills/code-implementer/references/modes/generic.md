@@ -1,8 +1,9 @@
 # Generic mode
 
-Use for one bounded feature/fix, coordinated behavior-preserving refactor,
-adapter/port extraction under an accepted design, or concrete test-only slice
-that is not primarily command, query or reactor behavior.
+Use for a bounded goal outside command, query and reactor implementation,
+including a coordinated refactor or adapter extraction under an accepted
+design. Also use this mode whenever executable tests are the sole deliverable,
+regardless of the behavior exercised.
 
 No technology role, role registry or command/query/reactor method is required.
 Load only the target rules and references needed for the actual scope. Accepted

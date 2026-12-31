@@ -31,6 +31,7 @@ repeat the pair. Verify restoration and exclude the mutant from delivery.
 Distinguish failed checks from unavailable tools and undiscovered tests.
 
 For selected knowledge, follow the calling operation's
-[knowledge protocol](knowledge.md) before using
-`member:references/mutation-testing.md` for survivors or
-`member:testing/mutation-testing.md` for tool reports under the allowed binding.
+[knowledge protocol](knowledge.md). Check the applicable binding for
+`member:references/mutation-testing.md` in `testing` to investigate survivors
+or `member:testing/mutation-testing.md` in `dotnet` to interpret tool reports.
+Use only the consumption for the current scope.

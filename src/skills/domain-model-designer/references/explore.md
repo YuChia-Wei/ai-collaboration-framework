@@ -9,11 +9,13 @@ Code reveals current behavior; it does not establish intended business policy.
 Reuse sufficient inputs. Ask only for facts needed by the affected judgment and
 continue independent supported analysis.
 
-For requested selected knowledge use [the installed protocol](knowledge.md) with
-capability `architecture` and operation `explore`. The allowlist contains domain
-discovery, its navigation/example, BDD discovery and collaborative discovery.
-Choose the needed topic directly; do not load the collection. This operation
-does not select .NET rules, a rule catalog or design templates.
+When the caller or project selects knowledge, use [the installed protocol](knowledge.md)
+with capability `architecture` and operation `explore`. For ownership and
+consistency questions, check coverage for `member:ddd/domain-discovery.md`.
+Consult a worked example only when its model decision is relevant and its
+own binding applies. A shared verb such as “cancel” says little about which
+facts must stay consistent. BDD and collaborative discovery are optional.
+This operation does not select .NET rules, a rule catalog or design templates.
 
 ## Exploration
 
@@ -26,9 +28,9 @@ does not select .NET rules, a rule catalog or design templates.
    changes meaning, and which requirements may need consistency across owners.
    These are model hypotheses until supported and accepted, not automatic
    aggregate, service or storage decisions.
-4. Challenge hypotheses with a bounded counterexample. For cancellation, compare
-   before/after shipment, repeat requests and concurrent payment only when relevant.
-   A missing refund rule remains a business question, not an inferred mechanism.
+4. Challenge hypotheses with a bounded counterexample. For example, can two
+   individually valid changes together violate the rule? Keep a missing
+   business decision open for the owner.
 5. Stop when the selected uncertainty is sufficiently explained or the remaining
    decision has a named owner and bounded impact. Do not keep asking questions
    to fill a template or produce every DDD artifact.

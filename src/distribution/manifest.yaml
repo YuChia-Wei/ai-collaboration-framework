@@ -25,7 +25,7 @@ profiles:
 components:
 - kind: knowledge
   id: dotnet
-  version: 0.3.15
+  version: 0.3.16
   source: src/knowledge/dotnet
   metadata: content-package.yaml
   members:
@@ -151,7 +151,7 @@ components:
     destination: .ai/core/knowledge/dotnet/tooling/on-demand-mechanical-validation/templates/provider-selection.template.yaml
 - kind: knowledge
   id: engineering-common
-  version: 0.4.6
+  version: 0.5.0
   source: src/knowledge/engineering-common
   metadata: content-package.yaml
   members:
@@ -175,6 +175,8 @@ components:
     destination: .ai/core/knowledge/engineering-common/bdd/formulation.md
   - source: bdd/gherkin.md
     destination: .ai/core/knowledge/engineering-common/bdd/gherkin.md
+  - source: bdd/gwt-test-handoff.md
+    destination: .ai/core/knowledge/engineering-common/bdd/gwt-test-handoff.md
   - source: content-package.yaml
     destination: .ai/core/knowledge/engineering-common/content-package.yaml
   - source: ddd/README.md
@@ -191,6 +193,8 @@ components:
     destination: .ai/core/knowledge/engineering-common/ddd/tactical-design.md
   - source: discovery/collaborative-discovery.md
     destination: .ai/core/knowledge/engineering-common/discovery/collaborative-discovery.md
+  - source: discovery/specification-by-example.md
+    destination: .ai/core/knowledge/engineering-common/discovery/specification-by-example.md
   - source: domain-language/README.MD
     destination: .ai/core/knowledge/engineering-common/domain-language/README.MD
   - source: domain-language/templates/aggregate-vocabulary-template.md
@@ -217,8 +221,6 @@ components:
     destination: .ai/core/knowledge/engineering-common/references/CONTEXT-RESOURCE-OWNERSHIP.md
   - source: references/ENGINEERING-IDENTITY-CONTRACT.md
     destination: .ai/core/knowledge/engineering-common/references/ENGINEERING-IDENTITY-CONTRACT.md
-  - source: references/GWT-TEST-HANDOFF-CONTRACT.md
-    destination: .ai/core/knowledge/engineering-common/references/GWT-TEST-HANDOFF-CONTRACT.md
   - source: references/IMPLEMENTATION-SCOPE-ROUTING-CONTRACT.md
     destination: .ai/core/knowledge/engineering-common/references/IMPLEMENTATION-SCOPE-ROUTING-CONTRACT.md
   - source: references/PROMPT-PORTABILITY-RULES.md
@@ -227,10 +229,6 @@ components:
     destination: .ai/core/knowledge/engineering-common/references/SKILL-AND-SUB-AGENT-TAXONOMY.md
   - source: references/TECHNOLOGY-SELECTION-POLICY.md
     destination: .ai/core/knowledge/engineering-common/references/TECHNOLOGY-SELECTION-POLICY.md
-  - source: references/TEST-DESIGN-HANDOFF-CONTRACT.md
-    destination: .ai/core/knowledge/engineering-common/references/TEST-DESIGN-HANDOFF-CONTRACT.md
-  - source: references/mutation-testing.md
-    destination: .ai/core/knowledge/engineering-common/references/mutation-testing.md
 - kind: knowledge
   id: problem-frames
   version: 0.1.0
@@ -269,6 +267,32 @@ components:
     destination: .ai/core/knowledge/rust/language.md
   - source: lifetimes.md
     destination: .ai/core/knowledge/rust/lifetimes.md
+- kind: knowledge
+  id: testing
+  version: 0.1.0
+  source: src/knowledge/testing
+  metadata: content-package.yaml
+  members:
+  - source: README.md
+    destination: .ai/core/knowledge/testing/README.md
+  - source: content-package.yaml
+    destination: .ai/core/knowledge/testing/content-package.yaml
+  - source: cross-implementation.md
+    destination: .ai/core/knowledge/testing/cross-implementation.md
+  - source: e2e.md
+    destination: .ai/core/knowledge/testing/e2e.md
+  - source: examples/account-lock.md
+    destination: .ai/core/knowledge/testing/examples/account-lock.md
+  - source: guidance.md
+    destination: .ai/core/knowledge/testing/guidance.md
+  - source: performance.md
+    destination: .ai/core/knowledge/testing/performance.md
+  - source: references/TEST-DESIGN-HANDOFF-CONTRACT.md
+    destination: .ai/core/knowledge/testing/references/TEST-DESIGN-HANDOFF-CONTRACT.md
+  - source: references/mutation-testing.md
+    destination: .ai/core/knowledge/testing/references/mutation-testing.md
+  - source: test-data.md
+    destination: .ai/core/knowledge/testing/test-data.md
 - id: adr-author
   source: src/skills/adr-author
   metadata: skill-package.yaml
@@ -323,7 +347,7 @@ components:
   version: 0.1.4
 - kind: skill
   id: ai-context-init
-  version: 0.2.8
+  version: 0.2.9
   source: src/skills/ai-context-init
   metadata: skill-package.yaml
   members:
@@ -359,6 +383,34 @@ components:
     destination: .ai/core/skills/ai-context-init/templates/public-root/README.md
   - source: templates/technology-requirements.md
     destination: .ai/core/skills/ai-context-init/templates/technology-requirements.md
+- id: code-implementer
+  source: src/skills/code-implementer
+  metadata: skill-package.yaml
+  members:
+  - source: SKILL.md
+    destination: .ai/core/skills/code-implementer/SKILL.md
+  - source: references/implement.md
+    destination: .ai/core/skills/code-implementer/references/implement.md
+  - source: references/knowledge.md
+    destination: .ai/core/skills/code-implementer/references/knowledge.md
+  - source: references/modes/command.md
+    destination: .ai/core/skills/code-implementer/references/modes/command.md
+  - source: references/modes/generic.md
+    destination: .ai/core/skills/code-implementer/references/modes/generic.md
+  - source: references/modes/query.md
+    destination: .ai/core/skills/code-implementer/references/modes/query.md
+  - source: references/modes/reactor.md
+    destination: .ai/core/skills/code-implementer/references/modes/reactor.md
+  - source: references/remediation.md
+    destination: .ai/core/skills/code-implementer/references/remediation.md
+  - source: references/test-handoff.md
+    destination: .ai/core/skills/code-implementer/references/test-handoff.md
+  - source: references/testing.md
+    destination: .ai/core/skills/code-implementer/references/testing.md
+  - source: skill-package.yaml
+    destination: .ai/core/skills/code-implementer/skill-package.yaml
+  kind: skill
+  version: 0.1.0
 - id: code-reviewer
   source: src/skills/code-reviewer
   metadata: skill-package.yaml
@@ -372,7 +424,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/code-reviewer/skill-package.yaml
   kind: skill
-  version: 0.2.32
+  version: 0.2.33
 - id: diagnostic-analyst
   source: src/skills/diagnostic-analyst
   metadata: skill-package.yaml
@@ -402,7 +454,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/domain-model-designer/skill-package.yaml
   kind: skill
-  version: 0.1.23
+  version: 0.1.24
 - id: engineering-policy
   source: src/skills/engineering-policy
   metadata: skill-package.yaml
@@ -443,22 +495,6 @@ components:
     destination: .ai/core/skills/lesson-author/templates/lesson.md
   kind: skill
   version: 0.2.0
-- id: local-change-implementer
-  source: src/skills/local-change-implementer
-  metadata: skill-package.yaml
-  members:
-  - source: SKILL.md
-    destination: .ai/core/skills/local-change-implementer/SKILL.md
-  - source: references/implement.md
-    destination: .ai/core/skills/local-change-implementer/references/implement.md
-  - source: references/knowledge.md
-    destination: .ai/core/skills/local-change-implementer/references/knowledge.md
-  - source: references/testing.md
-    destination: .ai/core/skills/local-change-implementer/references/testing.md
-  - source: skill-package.yaml
-    destination: .ai/core/skills/local-change-implementer/skill-package.yaml
-  kind: skill
-  version: 0.2.31
 - id: pr-author
   source: src/skills/pr-author
   metadata: skill-package.yaml
@@ -530,35 +566,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/requirement-author/skill-package.yaml
   kind: skill
-  version: 0.2.12
-- id: slice-implementer
-  source: src/skills/slice-implementer
-  metadata: skill-package.yaml
-  members:
-  - source: SKILL.md
-    destination: .ai/core/skills/slice-implementer/SKILL.md
-  - source: references/implement.md
-    destination: .ai/core/skills/slice-implementer/references/implement.md
-  - source: references/knowledge.md
-    destination: .ai/core/skills/slice-implementer/references/knowledge.md
-  - source: references/modes/command.md
-    destination: .ai/core/skills/slice-implementer/references/modes/command.md
-  - source: references/modes/generic.md
-    destination: .ai/core/skills/slice-implementer/references/modes/generic.md
-  - source: references/modes/query.md
-    destination: .ai/core/skills/slice-implementer/references/modes/query.md
-  - source: references/modes/reactor.md
-    destination: .ai/core/skills/slice-implementer/references/modes/reactor.md
-  - source: references/remediation.md
-    destination: .ai/core/skills/slice-implementer/references/remediation.md
-  - source: references/test-handoff.md
-    destination: .ai/core/skills/slice-implementer/references/test-handoff.md
-  - source: references/testing.md
-    destination: .ai/core/skills/slice-implementer/references/testing.md
-  - source: skill-package.yaml
-    destination: .ai/core/skills/slice-implementer/skill-package.yaml
-  kind: skill
-  version: 0.2.31
+  version: 0.2.13
 - id: software-architect
   source: src/skills/software-architect
   metadata: skill-package.yaml
@@ -574,7 +582,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-architect/skill-package.yaml
   kind: skill
-  version: 0.1.22
+  version: 0.1.23
 - id: software-development-orchestrator
   source: src/skills/software-development-orchestrator
   metadata: skill-package.yaml
@@ -592,7 +600,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/software-development-orchestrator/skill-package.yaml
   kind: skill
-  version: 0.5.8
+  version: 0.5.9
 - id: spec-author
   source: src/skills/spec-author
   metadata: skill-package.yaml
@@ -618,7 +626,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/spec-author/skill-package.yaml
   kind: skill
-  version: 0.3.14
+  version: 0.3.15
 - id: spec-compliance-validator
   source: src/skills/spec-compliance-validator
   metadata: skill-package.yaml
@@ -660,7 +668,7 @@ components:
   - source: skill-package.yaml
     destination: .ai/core/skills/test-designer/skill-package.yaml
   kind: skill
-  version: 0.4.31
+  version: 0.4.32
 - id: ui-ux-designer
   source: src/skills/ui-ux-designer
   metadata: skill-package.yaml
@@ -679,7 +687,7 @@ components:
   version: 0.1.0
 - kind: skill
   id: user-story-author
-  version: 0.2.8
+  version: 0.2.9
   source: src/skills/user-story-author
   metadata: skill-package.yaml
   members:
@@ -707,7 +715,7 @@ components:
     destination: .ai/core/skills/user-story-author/skill-package.yaml
 - kind: skill
   id: workflow-board-experimental
-  version: 0.1.0
+  version: 0.1.1
   source: src/skills/workflow-board-experimental
   metadata: skill-package.yaml
   members:

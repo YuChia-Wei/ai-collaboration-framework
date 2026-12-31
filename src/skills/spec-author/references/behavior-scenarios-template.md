@@ -4,6 +4,9 @@ Portable prose guidance for `draft` or `normalize`, used directly for standalone
 histories or embedded in a System Specification/product behavior manual. Honor
 the target's selected format, IDs, authority and destination. Include only useful
 sections; this outline requires no knowledge package, schema, runtime or tool.
+For one example, an inline note may suffice, such as “Policy P-4 agreed
+according to the product owner. Scenario wording submitted for review.”
+Use the actual source and preserve any uncertainty about who approved it.
 
 ```markdown
 # <Business flow / Behavior Scenarios>
@@ -12,6 +15,7 @@ sections; this outline requires no knowledge package, schema, runtime or tool.
 
 - Subject, exclusions, audience and maintainer:
 - Scenario ID/version and acceptance status: <exploratory / proposed / accepted with decision reference / unresolved or conflicted>
+- When drafting agreed behavior for review, distinguish the reported decision and its source from the status of the new wording.
 - Evidence basis: <not inspected / inferred-from-code / observed at runtime; fixed revision and method>
 - Source requirements/contracts/accepted examples: <IDs, revisions, sections, status>
 - Rule and scenario decision owners; authorized editors:

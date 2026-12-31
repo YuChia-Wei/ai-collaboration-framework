@@ -4,7 +4,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-來源套件版本：`0.3.14`。實際操作與版本以已安裝 metadata 為準。
+來源套件版本：`0.3.15`。實際操作與版本以已安裝 metadata 為準。
 
 ## 用途與操作
 
@@ -69,8 +69,8 @@ production specification，保留其 ownership、invariants、輸入、輸出與
 可明選 `problem-frames@0.1.0` 作為非規範方法參考；不會自動安裝，缺少時
 普通工作仍可進行，所要求的方法覆蓋須揭露為 unavailable。見[選配與讀取](../knowledge-packages.md#明選-problem-frames-方法)。
 
-本 skill 使用 metadata 4，optional engineering-common@0.4.6 可供 draft/normalize
-選讀 BDD formulation、DDD discovery/tactical 與 authoring boundary。這些方法只幫助
+本 skill 使用 metadata 4，optional engineering-common@0.5.0 可供 draft/normalize
+選讀 [SbE](../testing.md#從例子到測試判準)、BDD formulation、DDD discovery/tactical 與 authoring boundary。這些方法只幫助
 表達已接受模型，不授權新 aggregate、交易或業務決策。缺少時揭露 unavailable，
 依 [knowledge protocol](../../src/skills/spec-author/references/knowledge.md) 驗證安裝資源。
 先確認已安裝 runtime entry，提供操作、範圍、來源及可寫目的地。
@@ -86,11 +86,12 @@ binding 的 selector 限制。明選 Problem Frames 導引可依該 protocol 使
 
 ### common-specification
 
-`engineering-common@0.4.6`；操作：`draft`、`normalize`。
+`engineering-common@0.5.0`；操作：`draft`、`normalize`。
 
 - `member:bdd/formulation.md`
 - `member:ddd/domain-discovery.md`
 - `member:ddd/tactical-design.md`
+- `member:discovery/specification-by-example.md`
 - `member:references/AUTHORING-BOUNDARY-CONTRACT.md`
 
 ### problem-frames-method

@@ -2,15 +2,15 @@
 
 [英文原文](../../../src/skills/domain-model-designer/SKILL.md) · [使用說明](../domain-model-designer.md) · [技能目錄](../README.md)
 
-> 本頁翻譯 `domain-model-designer@0.1.23` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
+> 本頁翻譯 `domain-model-designer@0.1.24` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
 
-<!-- source-sha256: a772f9f955c76e70e163ed24b4f25e57d822f7523761ab2634b5085367fa221d -->
+<!-- source-sha256: fb10da149088945ef59d5aa74f6b6fcf77e1345c025476c543888268e36277f0 -->
 
-**技能描述**　使用業務語言、行為範例、不變條件的責任歸屬與一致性要求，探索、設計或審查範圍明確的領域模型。保留已接受的規則，揭露未決的業務事項，不選擇軟體機制。
+**技能描述**　探索、設計或審查範圍明確的領域模型。釐清共用的業務語言、狀態、不變條件的責任歸屬與一致性。用例子檢視模型是否成立。保留已接受的規則，未決的產品政策留給權責人決定。
 
 只選擇要求的操作。
 
-- [explore](../../../src/skills/domain-model-designer/references/explore.md) 釐清限定範圍內的語言、規則、行為或模型責任疑點，無須模型圖。
+- [explore](../../../src/skills/domain-model-designer/references/explore.md) 釐清領域概念、規則或責任如何影響模型。無須模型圖。若比較不同產品政策只是為了準備向利害關係人提問，則屬於需求探索。
 - [design](../../../src/skills/domain-model-designer/references/design.md) 提出領域模型，或依明確要求修訂模型。
 - [review](../../../src/skills/domain-model-designer/references/review.md) 評估固定的模型產物，不修改它。
 

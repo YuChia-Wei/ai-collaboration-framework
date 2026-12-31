@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Review selected code, a diff or concrete implementation guidance for actionable defects against intended behavior and target-owned rules. Use for artifact-based findings; causal investigation of an observed symptom belongs to diagnosis. Keep review read-only.
+description: Review code (including executable tests), a diff or concrete implementation guidance for defects against intended behavior and project rules. Check whether test code can pass despite a defect. Keep review read-only. Use diagnosis for investigating symptoms.
 ---
 
 # Code reviewer

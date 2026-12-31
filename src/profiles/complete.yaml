@@ -1,18 +1,17 @@
 preset_version: 1
 id: complete
-version: 0.4.0
+version: 0.5.0
 skills:
 - adr-author
 - ai-context-auditor
 - ai-context-governance
+- code-implementer
 - code-reviewer
 - diagnostic-analyst
 - domain-model-designer
 - lesson-author
-- local-change-implementer
 - pr-author
 - requirement-author
-- slice-implementer
 - software-architect
 - software-development-orchestrator
 - spec-author

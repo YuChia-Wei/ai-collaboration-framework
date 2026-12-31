@@ -2,7 +2,7 @@
 
 [英文原文](../../../src/skills/software-architect/SKILL.md) · [使用說明](../software-architect.md) · [技能目錄](../README.md)
 
-> 本頁翻譯 `software-architect@0.1.22` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
+> 本頁翻譯 `software-architect@0.1.23` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
 
 <!-- source-sha256: 15c9e4b635fb2be36d9163fd9796c47ddad0d96e81cf01225d85d6198f6776c7 -->
 

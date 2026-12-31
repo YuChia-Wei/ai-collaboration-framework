@@ -8,6 +8,10 @@ behavior needed for the selected task.
 Discovery creates shared understanding with people who know the business,
 delivery and testing constraints. It does not approve requirements on their behalf.
 A useful result may be one precise question rather than a scenario set.
+If [Specification by Example](../discovery/specification-by-example.md)
+already supplied the agreed rule and examples, reuse them. Focus discovery
+on the open questions, terminology and scope of the change. A single
+accepted example settles only that case unless its owner confirms more.
 
 ## Start with a small outcome
 
@@ -72,7 +76,8 @@ For a combined task, carry supported rules and their IDs into formulation while
 keeping affected examples provisional.
 Reopen discovery when later feedback exposes a material misunderstanding.
 
-See the [library example](examples/library-renewal.md) for a complete small slice.
+The optional [library example](examples/library-renewal.md) follows the same
+rule into formulation and automation. Check access to linked topics separately.
 
 ## Sources and limits
 

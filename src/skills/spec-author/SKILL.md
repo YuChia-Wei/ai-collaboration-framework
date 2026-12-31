@@ -11,6 +11,12 @@ Scenarios** (sourced normal/rejection histories across commands or events).
 Follow [the authoring method](references/authoring.md). A scenario may be the
 complete requested output.
 
+When the caller or project requires relevant installed guidance, check the
+operation's allowlist and [verified bindings](references/knowledge.md) before
+drafting. Use BDD formulation to express agreed outcomes as a scenario.
+Use Specification by Example to distinguish competing interpretations.
+Report missing coverage and leave rule adoption to the target.
+
 Honor the target's template/schema and destination. Otherwise select the useful
 prose outline:
 
@@ -34,7 +40,5 @@ permission, preserving unrelated content. With no destination return it in the
 conversation. Report authoring as authoring; business approval, implementation,
 execution and compliance conclusions require their respective authority/evidence.
 
-This instruction package works independently with no configuration, store or
-programming runtime. Requested optional knowledge follows the [verified resource
-protocol](references/knowledge.md) and metadata allowlist; report missing coverage
-as unavailable and retain target-owned rule adoption.
+This instruction package works independently with no required knowledge
+package, configuration, store or programming runtime.

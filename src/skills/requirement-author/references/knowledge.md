@@ -6,6 +6,11 @@ For requested knowledge coverage, take the caller's explicit canonical
 the current operation (`explore`, `draft` or `normalize`), execution mode, affected paths/file types, technology,
 requested coverage and permitted target authority inputs.
 
+For competing rules select SbE, or BDD discovery for shared behavior questions.
+The `explore` row also offers collaborative discovery. Only `draft` and
+`normalize` offer BDD formulation. These common resources require a matching
+binding. The navigation exception below applies only to Problem Frames here.
+
 Choose a candidate package and resource ID from the task and the operation's
 `knowledge_consumption` allowlist. Do not infer technology from a file suffix
 or select a package implicitly. For each independent read, take `authorities`
@@ -44,9 +49,13 @@ saved binding. Those named resources must have empty `rule_ids` and must not be
 `normative-rule` or `rule-catalog`; the consumption allowlist still applies.
 Respect saved binding execution-mode, path-prefix, technology-profile, file-type
 and authority constraints. Other coverage requires matching saved bindings. Read
-only needed installed `.ai/core/knowledge/<id>/<member>` bytes with bounded
-direct reads matching the returned raw SHA-256. Re-observe the exact lock,
-markers and authority hashes around those reads; discard the result on drift.
+only the needed resources at the exact package version in this operation's
+allowlist. For ordinary resources use the returned `member` verbatim relative
+to `project_root`. It already includes `.ai/core/knowledge/<package>/`.
+Never reconstruct a path from a resource ID. A link grants no access to its
+target. Verify each resource separately, matching its raw SHA-256 on a
+bounded read. Recheck the lock, markers and authority hashes around the read
+and discard the result on drift.
 
 Knowledge explains and examples illustrate. Normative rules require adopted
 binding and the existing target-owned resolver/gate; an index or source catalog

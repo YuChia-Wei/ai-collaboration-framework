@@ -1,14 +1,16 @@
 ---
 name: domain-model-designer
-description: Explore, design or review a bounded domain model using business language, behavioral examples, invariant ownership and consistency requirements. Preserve accepted rules and expose unresolved business decisions without selecting software mechanisms.
+description: Explore, design or review a bounded domain model. Clarify shared business language, state, invariant ownership and consistency. Use examples to challenge the model. Preserve accepted rules and leave open product policy to its owner.
 ---
 
 # Domain Model Designer
 
 Select only the requested operation:
 
-- [explore](references/explore.md): resolve bounded uncertainty in language,
-  rules, behavior or model responsibility; a model diagram is not required.
+- [explore](references/explore.md): clarify how a domain concept, rule or
+  responsibility shapes the model. No diagram is required. Comparing possible
+  product policies solely to prepare stakeholder questions belongs to
+  requirement exploration.
 - [design](references/design.md): propose or explicitly revise a domain model.
 - [review](references/review.md): assess a fixed model artifact without editing it.
 

@@ -306,7 +306,7 @@ Engine 2 在所有支援平台都採用保守的 240 UTF-16 code units 完整路
 
 ## 3. 檢視 catalog 與選擇規格
 
-目前沒有一個「列出 catalog」的互動式 CLI。請讀取 `catalog/metadata/catalog.json` 檢視 components 與 presets，並讀取 `catalog/metadata/build.json` 取得 catalog identity 與兩個 digest。本來源 catalog 的 skills 見[skill 目錄](skills/README.md)（包括明確標示的實驗性能力，選取前請先核對），另有三個知識包、六個 sub-agent 角色及 Codex/Claude adapters；既有下載成品以其 catalog 為準。知識與角色都是明確選配，不能由 preset 名稱推定。
+目前沒有一個「列出 catalog」的互動式 CLI。請讀取 `catalog/metadata/catalog.json` 檢視 components 與 presets，並讀取 `catalog/metadata/build.json` 取得 catalog identity 與兩個 digest。本來源 catalog 的 skills 見[skill 目錄](skills/README.md)（包括明確標示的實驗性能力，選取前請先核對），另有五個知識包、六個 sub-agent 角色及 Codex/Claude adapters；既有下載成品以其 catalog 為準。知識與角色都是明確選配，不能由 preset 名稱推定。
 
 ```powershell
 $Catalog = Get-Content -Raw "$PackageRoot\catalog\metadata\catalog.json" | ConvertFrom-Json
@@ -356,11 +356,15 @@ if (Test-Path -LiteralPath $Selection) { throw '請選擇新的 selection 檔名
 [selection schema](../src/distribution/schemas/selection.schema.json)供核對；實際
 catalog 與配對 engine 的閉包才是這次操作的依據。
 
-`skill_naming` 是 `original` 或 `prefixed`。`original` 讓 runtime entry 使用原始 skill ID；`prefixed` 會使用 `aicf-` 前綴。使用 `--preset` 時預設 `original`，可用 `--skill-naming` 覆寫；使用已儲存的 `--selection` 時，名稱模式只能由 selection 本身決定。
+`skill_naming` 選 `original` 時，入口使用原始 Skill ID。選 `prefixed` 時，入口加上 `aicf-` 前綴。
+`--preset` 預設採用 `original`，可用 `--skill-naming` 覆寫。
+使用 `--selection` 時，名稱模式由儲存的 selection 決定。
 
-lock 中 adapter metadata 的 `prefix: "aicf-"` 表示可用的前綴設定；
-只有 `skill_naming: "prefixed"` 才套用。選 `original` 時仍可能看到這份
-metadata，應以 selection 與實際 runtime entry 名稱核對，不能只看 prefix 欄位。
+**第 1 版 selection** 沒有 `skill_naming` 欄位，入口預設帶 `aicf-`。
+要在第 2 或第 3 版 selection 保留原命名方式，請明寫 `"skill_naming": "prefixed"`。
+例如兩個舊實作技能合併後，`skills` 填 `code-implementer`，實際入口是 `aicf-code-implementer`。
+lock 中的 adapter metadata 在兩種模式下都可能列出 `prefix: "aicf-"`，
+請核對 selection 與實際入口名稱。
 
 修改 `skills` 為你要的 canonical IDs；[skill 目錄](skills/README.md)
 可逐一挑選。只用 Claude 時填 `"adapters": ["claude"]`，兩者都用填
@@ -416,9 +420,11 @@ knowledge 或 adapter，改用完整 JSON selection，勿以 preset 名稱猜測
 
 | 知識包 | 版本 | 相依性 |
 | --- | --- | --- |
-| `engineering-common` | `0.4.6` | 無 |
+| `engineering-common` | `0.5.0` | 無 |
+| [testing](testing.md) | `0.1.0` | 無。可單獨整理一般測試交接、變異測試、E2E、資料與證據。 |
+| [rust](rust.md) | `0.1.0` | 無。可獨立選用，無須變更其他技術組合。 |
 | `problem-frames` | `0.1.0` | 無；明選方法包，沒有 CBF 工具 |
-| `dotnet` | `0.3.15` | 必須同時選 `engineering-common@0.4.6` |
+| `dotnet` | `0.3.16` | 必須同時選 `engineering-common@0.5.0` |
 
 舊 `dotnet-backend` selection 不會自動 alias 到 `dotnet`。升級前請依
 [知識套件遷移說明](knowledge-packages.md#從-dotnet-backend-遷移到-dotnet)
@@ -432,7 +438,10 @@ consumer `package`、`consumption`、缺少的 resource IDs `missing` 與 `statu
 這是本次選配的診斷輸出，不寫入 desired selection、lock 或 artifact identity，
 也不代表已安裝、執行 skill 或採納知識規則。
 
-三種常用選擇只需替換 selection 的 `knowledge`：
+以下是常用的 `knowledge` 選擇。單獨使用測試知識可填 `["testing"]`。
+.NET 專案要加測試知識可填 `["dotnet", "engineering-common", "testing"]`。
+只用 Rust 知識可填 `["rust"]`。兩個獨立包也可選 `["rust", "testing"]`。
+詳見[依任務選用測試與語言知識](knowledge-packages.md#依任務選用測試與語言知識)。
 
 ```json
 "knowledge": []
@@ -455,16 +464,20 @@ consumer `package`、`consumption`、缺少的 resource IDs `missing` 與 `statu
 | Skill | `engineering-common` 缺少時 | `dotnet` 缺少時 | 缺少 `problem-frames` |
 | --- | --- | --- | --- |
 | `requirement-author` | `explore`／`draft`／`normalize` 選定方法的 coverage 不可用 | 沒有直接宣告 .NET binding | `explore`／`draft`／`normalize` 的明選 Problem Frames 方法不可用 |
-| `test-designer` | `design`、`review` 的共通測試設計與 BDD 邊界指引不可用 | `design`、`review` 的 .NET 測試規範、正式 Test Spec 與 Gherkin 儲存指引不可用 | 無直接 consumption |
-| `code-reviewer` | `review` 的 engineering rule catalog 不可用 | `review` 的 .NET design-by-contract、aggregate、repository、test、use-case standards 不可用 | 無直接 consumption |
+| `test-designer` | `design`、`review` 的 SbE、BDD 與 GWT 交接指引不可用 | `design`、`review` 的 .NET 測試規範、正式 Test Spec 與 Gherkin 儲存指引不可用 | 無直接 consumption |
+| `code-reviewer` | `review` 的共通規則目錄與 GWT 交接指引不可用 | `review` 的 .NET design-by-contract、aggregate、repository、test、use-case standards 不可用 | 無直接 consumption |
 | `domain-model-designer` | explore/design/review 的選定模型與 BDD 方法不可用 | design/review 的 aggregate／DbC 覆蓋不可用；explore 不選 .NET | 無直接 consumption |
 | `software-architect` | design/review 的選定架構方法不可用 | design/review 的 building blocks／DbC／messaging／usecase／structure 不可用 | 無直接 consumption |
-| `user-story-author` | plan/draft/normalize/review 的選定 discovery/formulation 不可用 | 無直接 .NET binding | 無直接 consumption |
-| `spec-author` | draft/normalize 的選定 BDD/DDD 方法與 authoring boundary 不可用 | 無直接 .NET binding | `draft`／`normalize` 的明選 Problem Frames 方法不可用 |
-| `local-change-implementer` | `implement` 的 common rule catalog 不可用 | `implement` 的 .NET aggregate、repository、test、use-case standards 不可用 | 無直接 consumption |
-| `slice-implementer` | `implement` 的 common engineering/GWT handoff 資源不可用 | `implement` 的 .NET design、aggregate、repository、test、messaging、use-case standards 不可用 | 無直接 consumption |
+| `user-story-author` | plan/draft/normalize/review 的選定 SbE 與 discovery/formulation 不可用 | 無直接 .NET binding | 無直接 consumption |
+| `spec-author` | draft/normalize 的選定 SbE、BDD/DDD 方法與 authoring boundary 不可用 | 無直接 .NET binding | `draft`／`normalize` 的明選 Problem Frames 方法不可用 |
+| `code-implementer` | `implement` 的共通規則及協調實作時的 GWT 交接指引不可用 | .NET 規範與工具指引不可用 | 無直接 consumption |
 
-未列於上表的 skills 沒有直接宣告上述三包的 knowledge consumption；這不表示任務無需
+另外，`test-designer` 的 `design` 與 `review`、`code-reviewer` 的 `review`、
+`code-implementer` 的 `implement` 可分別選用 `testing` 和 `rust`。缺少其中一包，
+只影響該包的覆蓋。兩者都沒有規範性規則，也不預選執行工具。
+原先透過共通包讀取一般交接或變異測試方法的專案，請先處理[測試資源的綁定遷移](#測試資源的綁定遷移)。
+
+未列於上表的 skills 沒有直接宣告上述知識包的 knowledge consumption；這不表示任務無需
 目標專案的領域、規則、事實或其他所選能力。
 
 ## 5. 僅組裝候選子集
@@ -1431,6 +1444,113 @@ AGENTS 與索引導覽；有明確政策依據的過時委派條文，以有界�
 處理；`.dev/INDEX.md` 等其他專案文件由一般授權文件維護處理，無須擴大
 installer allowlist。兩者不構成跨文件原子交易，也不證明 runtime 已遵循政策。
 
+## 改用 code-implementer
+
+目前來源的 [code-implementer](skills/code-implementer.md) 保留 `implement` 操作。
+`collaboration`、`complete`、`engineering`、`source-repository` 四個來源 preset 已改用新入口。
+舊成品和已安裝入口依各自版本運作。新 catalog 沒有舊 ID 的別名。
+先比對既有專案的選擇，再為新 catalog 準備新的 selection。
+
+| 既有 skills | 新選擇 | 需核對的限制 |
+| --- | --- | --- |
+| 只有 `local-change-implementer` | `code-implementer` 一次 | 保留局部修改限制與 `local-change` 綁定。 |
+| 只有 `slice-implementer` | `code-implementer` 一次 | 保留原有行為範圍與 `implementation` 綁定。 |
+| 兩者都有 | 合併為一個 `code-implementer` | 保留兩種 capability 的篩選條件與權限，分開比對。 |
+| 都沒選 | 維持未選 | 不因新版預設組合而自行加入。 |
+
+1. 核對專案入口、腳本和自訂設定引用。先依[測試資源的綁定遷移](#測試資源的綁定遷移)處理改由 `testing` 提供的資源，保留其他選配、綁定 ID、資源、操作、路徑、技術條件與權威來源。原本限制只能局部修改的專案，應在專案規則中保留限制。單一入口能處理兩種工作，安裝本身不會替專案限制編輯範圍。
+2. 依本頁的安裝流程使用新版 catalog 重新組裝候選子集。`testing` 與 `rust` 都需明選。比對未提供的資源、版本及相依性。若選了 `dotnet`，也要保留相符的 `engineering-common`。
+3. 先檢查 plan，核對舊託管入口的移除與新入口的新增，含原先採用的前綴和平台。保留自訂項目。若出現 `unowned-collision`，代表目的地有未受舊安裝管理的檔案，即使內容相同也會衝突。遇到漂移或衝突時，先釐清歸屬，避免直接覆寫、搬移或刪除。
+4. 只套用已核對且獲准的計畫，確認實際入口、選配與讀取範圍。由引擎產生 lock。歷史測試與決策仍保留當時的技能名稱。
+
+若自訂報表讀取 `unavailable`，請把 `package` 的技能 ID 改為 `code-implementer`。
+`consumption` 保留局部的 `common-local-change`、`dotnet-local-change` 及協調的
+`common-implementation`、`dotnet-implementation`。測試包則分別使用 `testing-local-change` 與
+`testing-implementation`。同一個入口可能同時列出兩組缺少的資源。
+請依本次範圍判讀，不能用另一組補上缺口。專案自訂的 binding ID 及 selector 仍照原來的限制使用。
+
+## 測試資源的綁定遷移
+
+升級至 `engineering-common@0.5.0` 時，先比對舊 selection 中的 `package` 和 `resources`。
+下表三個資源 ID 都保留。實際讀取位置依新版安裝索引的 `member`，不能把 ID 去掉
+`member:` 前綴當成檔案路徑。未升級的專案繼續依原本的 catalog、lock 和安裝內容運作。
+
+| 原先在 `engineering-common` 的資源 ID | 新套件 | 套件內的檔案 |
+| --- | --- | --- |
+| `member:references/GWT-TEST-HANDOFF-CONTRACT.md` | `engineering-common` | [bdd/gwt-test-handoff.md](../src/knowledge/engineering-common/bdd/gwt-test-handoff.md) |
+| `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md` | `testing` | [references/TEST-DESIGN-HANDOFF-CONTRACT.md](../src/knowledge/testing/references/TEST-DESIGN-HANDOFF-CONTRACT.md) |
+| `member:references/mutation-testing.md` | `testing` | [references/mutation-testing.md](../src/knowledge/testing/references/mutation-testing.md) |
+
+- **只用 GWT 或 .NET 工具的專案**可以沿用原綁定。更新寫死的 GWT 路徑。`dotnet` 仍需
+  `engineering-common`，其 `member:testing/mutation-testing.md` 仍提供 Stryker.NET 指引。
+- **整筆綁定都移到 Testing 時**，在 `knowledge` 明選 `testing`，把該筆 `package` 改成 `testing`，
+  保留綁定 ID 和原有限制。
+- **一筆綁定涵蓋兩個套件時**，明選兩包並拆成兩筆。原 ID 留給共通包的資源。
+  為移出的資源指定未使用的綁定 ID，保留原來的 `selector`、`authorities`、`use_as` 和
+  `required_for_coverage`。這三項資源都是參考知識，`required_rule_ids` 維持空陣列。
+
+其他綁定保持原樣。綁定依 ID 排序，資源清單也要排序且不重複。
+未使用移出資源的專案不用為了升級加裝 `testing`。
+
+例如原本 `access-design` 包含表中三個資源，只供 `tests/access` 下的設計工作使用。
+以下是選用兩包後的 `bindings` 陣列範例。此例原本沒有 authority，實際專案須保留自己的設定。
+
+```json
+[
+  {
+    "id": "access-design",
+    "package": "engineering-common",
+    "resources": ["member:references/GWT-TEST-HANDOFF-CONTRACT.md"],
+    "use_as": "knowledge",
+    "selector": {
+      "capabilities": ["test-design"], "operations": ["design"],
+      "path_prefixes": ["tests/access"], "technology_profile": null,
+      "file_types": ["md"], "execution_modes": ["direct"]
+    },
+    "authorities": [], "required_rule_ids": [], "required_for_coverage": true
+  },
+  {
+    "id": "access-design-testing",
+    "package": "testing",
+    "resources": [
+      "member:references/TEST-DESIGN-HANDOFF-CONTRACT.md",
+      "member:references/mutation-testing.md"
+    ],
+    "use_as": "knowledge",
+    "selector": {
+      "capabilities": ["test-design"], "operations": ["design"],
+      "path_prefixes": ["tests/access"], "technology_profile": null,
+      "file_types": ["md"], "execution_modes": ["direct"]
+    },
+    "authorities": [], "required_rule_ids": [], "required_for_coverage": true
+  }
+]
+```
+
+一般交接適用於 `test-design` 的 `design`／`review`、`review` 的 `review` 和
+`implementation` 的 `implement`。變異測試另可用於 `local-change` 的 `implement`。
+兩者都需要適用的已存綁定，安裝導覽不會授權讀取。若舊 selector 超出新資源的適用範圍，
+或原本要求的覆蓋無法保留，先由專案負責人決定如何收斂。不要刪除必要條件或把局部修改改成協調實作。
+
+保留舊的套件歸屬會讓 derive 以 `binding-unresolved` 拒絕，單獨加裝 `testing` 也無法修正。
+使用[既有升級流程](#既有-managed-安裝的調整)重新組裝，核對 saved selection、catalog pins 和計畫中的
+舊託管檔移除、新託管檔新增及自訂檔案保護。完成後依新版 lock 讀回實際成員路徑與綁定，
+確認重新規劃沒有額外變更。歷史驗收證據保留原來的版本與路徑。
+
+### 選用 BDD 自動化與範例
+
+原有的 GWT 步驟交接綁定可以保留。要讓 Skill 讀取其他資源時，請在 `engineering-common`
+明確綁定所需的 ID，並核對實際任務的條件。只需交接時，無須新增下列資源。
+
+| 資源 | 能力與操作 |
+| --- | --- |
+| `member:bdd/automation.md` | `test-design` 的 `design` 或 `review`、`implementation` 的 `implement`，或 `review` 的 `review` |
+| `member:bdd/examples/library-renewal.feature`、`member:bdd/examples/transactional-message.feature` | `test-design` 的 `design` 或 `review`，按需以 `use_as: example` 選擇各檔 |
+
+例如 `test-design` 的 `review` 能讀到自動化指引時，程式審查仍需符合 `review` 能力的綁定。
+限定在 `tests/access` 的綁定也不能用於其他路徑。請保留舊綁定的條件，避免為了讓另一個角色
+讀到同一份指引而放寬範圍。局部修改不取用協調實作的資源。
+
 ## 新 test-designer ID 的受控升級
 
 目前 source catalog 使用 canonical `test-designer`；新 catalog 不接受舊 `bdd-gwt-test-designer` ID，也沒有 alias engine。既有安裝不能只改名稱當作已升級。
@@ -1444,7 +1564,7 @@ installer allowlist。兩者不構成跨文件原子交易，也不證明 runtim
 | --- | --- |
 | `member:references/BDD-METHOD.md` | 依原用途選 `member:bdd/discovery.md`、`member:bdd/formulation.md`、`member:bdd/automation.md`；需要導覽時另選 `member:bdd/README.md` |
 | `member:references/GHERKIN-SCENARIOS.md` | `member:bdd/gherkin.md` |
-| `member:references/GWT-TEST-HANDOFF-CONTRACT.md` | ID 保持不變；新的通用 `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md` 須按需要明確選入 |
+| `member:references/GWT-TEST-HANDOFF-CONTRACT.md` | ID 與套件保持不變，檔案移入 `bdd/`。一般測試交接改由 `testing` 提供，詳見[綁定遷移](#測試資源的綁定遷移)。 |
 
 這是由升級者檢視的資源對應，不是自動 alias 或隱含擴大允許讀取的範圍。只有套件宣告和 binding 同時允許、且符合本次任務的文件才可消費；不得以來源倉庫檔案補足缺少的安裝資源。
 

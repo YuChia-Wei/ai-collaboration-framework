@@ -75,6 +75,20 @@ proposed until accepted. Diagram dependencies/effects only when it helps; no
 fixed document family or required artifact count. Persist only to a selected
 authorized destination and preserve unrelated content.
 
+When documenting an existing mechanism, identify the observed revision,
+entry, responsibility changes, state transitions, side effects and recovery.
+Use a sequence diagram for timing or a state diagram for legal transitions
+when useful. Trace at least the relevant success and failure paths to actual
+components. Label proposed changes and unresolved drift separately. Revisit
+the affected view when responsibilities, ordering or failure semantics change.
+
+Link to the owning behavior contract, decision rationale, verification cases
+and operations procedure where present. The architecture overview gives the
+system boundaries. The current design explains how this path works. A visual
+design reference can describe intended interaction. Test evidence must show
+what the delivered path actually did. Do not generate extra documents merely
+to fill each role.
+
 Relevant deployment constraints and network failure assumptions may inform this
 software design. Do not expand into network routing/DNS/firewall topology,
 cross-datacenter infrastructure, hardware capacity, platform operations, IaC or

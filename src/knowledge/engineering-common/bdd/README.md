@@ -8,6 +8,9 @@ It is not a file format, runner, or mandatory sequence of skills.
 Do not load the whole directory for every task.
 Existing acceptance criteria may already support useful scenario design.
 Complete supplied scenarios may already support implementation.
+An agreed example from Specification by Example can go straight into a
+conversation, a scenario or a check. Use the same ID and decision status.
+The table is a topic map. Each linked resource needs its own access check.
 
 ## Select the needed guidance
 
@@ -16,6 +19,7 @@ Complete supplied scenarios may already support implementation.
 | Clarify a rule, counterexample or unknown outcome | [Discovery](discovery.md) | Gherkin syntax and automation details |
 | Express agreed behavior precisely | [Formulation](formulation.md) | Repeating discovery already supported by sources |
 | Connect examples to meaningful executed checks | [Automation](automation.md) | Choosing a new runner when the target has one |
+| Map a supplied scenario to its assertions | [GWT handoff](gwt-test-handoff.md) | Rewriting a complete design |
 | Write or review requested Gherkin | [Gherkin](gherkin.md) | Gherkin for a prose-only request |
 | Follow one example across these activities | [Library renewal](examples/library-renewal.md) | Copying the example's rules into another product |
 | Relate scenarios to DDD, CA or selected Inbox/Outbox | [Architecture boundaries](architecture-boundaries.md) | Adopting a pattern or runner from an example |

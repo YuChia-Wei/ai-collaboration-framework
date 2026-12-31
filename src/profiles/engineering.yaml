@@ -1,13 +1,12 @@
 preset_version: 1
 id: engineering
-version: 0.3.0
+version: 0.4.0
 skills:
+- code-implementer
 - code-reviewer
 - diagnostic-analyst
 - domain-model-designer
-- local-change-implementer
 - requirement-author
-- slice-implementer
 - software-architect
 - spec-author
 - spec-compliance-validator

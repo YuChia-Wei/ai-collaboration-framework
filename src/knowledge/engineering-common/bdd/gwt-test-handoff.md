@@ -1,9 +1,10 @@
 # GWT Scenario-To-Test Handoff
 
-Use this contract when selected Given/When/Then scenarios are handed to test
-implementation or executable-test review. It adds traceability to the existing
-artifact; it does not require another design stage, document format, skill,
-runner, or authorization checkpoint. Target-owned schemas keep their authority.
+Use this contract to connect supplied Given/When/Then scenarios to test
+implementation and review. It works with named steps in prose, code or Gherkin.
+Keep the project's format and schema. If a general case or row mapping exists,
+add the step details to it. This contract needs no additional design, document,
+runner, approval step or knowledge package.
 
 ## Design Input
 
@@ -18,10 +19,16 @@ For each selected scenario, preserve:
   permissions and isolation needs;
 - one primary When behavior and its inputs; identify an intentional action
   sequence when the behavior requires more than one operation;
-- each Then/And outcome with an observable value, relation, state, event or
+- each Then outcome with an observable value, relation, state, event or
   exception contract, plus the source of the expected result;
 - assumptions, contradictory sources, missing facts and deferred cases, without
   converting observed behavior into an approved requirement.
+
+In Gherkin, classify `And` and `But` by the step they continue. Preserve
+continuations of Given as setup and of When as actions. Map continuations
+of Then to assertions, including negative outcomes. For example, in a loan
+renewal scenario “And Ben has reserved the item” after Given sets up the
+refusal. “And the due date remains 20 October” after Then needs a check.
 
 Examples tables may share one scenario and implementation when each data row
 has a stable identity and remains traceable. Split rows whose preconditions,
@@ -39,9 +46,9 @@ test spec or implementation report; a separate artifact is not mandatory.
 | --- | --- | --- | --- | --- |
 | Stable scenario and row IDs | Existing binding | Concrete implemented location | Every designed outcome maps to the assertion that checks it | Actual command/result reference, or explicitly not run |
 
-One assertion may prove several equivalent Then statements if the mapping
-explains that equivalence. Separate assertions are needed for distinct
-observable outcomes. A helper name or an assertion count alone proves neither.
+One assertion may prove several equivalent outcomes if the mapping explains
+the equivalence. Distinct outcomes each need a check, even when a single
+comparison covers several fields. A helper name or assertion count proves neither.
 If a target schema cannot store this mapping, keep it in an adjacent permitted
 report rather than extending the schema silently.
 
@@ -56,7 +63,7 @@ may retain the same scenario and assertion mapping.
 The reviewer follows the selected test's step calls into their implementations
 and checks the mapping against the source. Verify that the primary action
 actually executes, expectations inspect its observable result, and every
-important Then is covered. GWT comments, step names, a generated report, code
+expected outcome is covered. GWT comments, step names, a generated report, code
 compilation, and a green test run are separate evidence; none alone establishes
 scenario fidelity or meaningful assertions.
 

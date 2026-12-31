@@ -13,8 +13,13 @@ source root does not need renaming to match these examples.
 | Product background | `.dev/project-context.md` | Accepted purpose, users, scope and constraints, or a link to equivalent existing content |
 | Repository inventory | `.dev/project-config.yaml` | Optional evidence-backed facts, constraints and target-owned technology/capability decisions; preserve an existing destination and format |
 | Product intent | `.dev/requirement/` | Owner requirements and acceptance criteria |
-| Architecture | `.dev/ARCHITECTURE.md` | Current boundaries, dependency direction and decisions |
-| Production and test specifications | `.dev/specs/` | Selected domain/use-case/test contracts, separated when needed |
+| Domain language | `.dev/domain/` | Vocabulary, invariants and examples shared by multiple contracts |
+| Production and test specifications | `.dev/specs/` | Selected contracts and short behavior examples. Preserve the existing home of formal test specifications. |
+| User journeys | `.dev/scenarios/` | Long or cross-feature paths that span several specifications |
+| Architecture | `.dev/ARCHITECTURE.md` | System boundaries and dependency direction |
+| Current design | `.dev/design/` | Versioned flow, responsibility, failure and recovery paths for the current system |
+| Testing | `.dev/testing/` | Test strategy, case or specification links, data catalogue, environments, performance plans and evidence pointers |
+| Product manuals | `docs/` | How a user completes a task or recovers from a problem |
 | Architectural decisions | `.dev/adr/` | Alternatives and actual owner decisions |
 | Problem frames | `.dev/problem-frames/` | Only when this artifact is selected |
 | Operations | `.dev/operations/` | Actual runbooks, topology and event contracts |
@@ -24,6 +29,15 @@ source root does not need renaming to match these examples.
 | Human guides | `.dev/guides/` | Explanations and use examples |
 | Product code and tests | `src/`, `tests/` | Existing or owner-selected module/test boundaries |
 | Samples | `samples/` | Real examples explicitly distinguished from production |
+
+For a journey that crosses boundaries, trace one example from its requirement
+and contract through current design, test case, runnable entry, owned data
+and evidence. Link by stable ID. Reuse the existing test specification instead
+of copying expectations into a second case directory. Store executable
+fixtures, doubles, regression data and workload generators with their tests.
+Keep product initialization with delivery, optional demo seeds with developer
+tools and recovery procedures with operations. Store run output under the
+target's retention rules. A link to evidence is enough in the guide.
 
 Keep product facts and decisions separate from collaboration rules and package
 mechanics. Managed `.ai/core/`, `.agents/skills/` and `.claude/skills/` are installer

@@ -117,10 +117,10 @@ class SkillGuidanceTests(unittest.TestCase):
     def test_standalone_skills_ship_the_same_optional_knowledge_protocol(self):
         from test_contracts import source_inventory
         _, _, contents = source_inventory()
-        owners = ('local-change-implementer', 'slice-implementer', 'code-reviewer', 'test-designer')
+        owners = ('code-implementer', 'code-reviewer', 'test-designer')
         payload = {key: raw for key, raw in contents.items() if key[0] == 'skill' and key[1] in owners}
         parent = replace_payload(tiny_catalog(), payload)
-        # Maintain shared references in local-change-implementer. Ship identical
+        # Maintain the shared protocol in code-implementer. Ship identical
         # copies because a package may only reference its own installed files.
         member = 'references/knowledge.md'
         for owner in owners:
@@ -132,10 +132,10 @@ class SkillGuidanceTests(unittest.TestCase):
                     method = output[root + op['instructions']]
                     self.assertNotIn(b'distribution.catalog.read_installed_resources(', method, op['id'])
                     self.assertIn(b'](knowledge.md)', method, op['id'])
-                self.assertEqual(output[root + member], contents[('skill', 'local-change-implementer', member)])
-                if owner in ('local-change-implementer', 'slice-implementer'):
+                self.assertEqual(output[root + member], contents[('skill', 'code-implementer', member)])
+                if owner == 'code-implementer':
                     self.assertEqual(output[root + 'references/testing.md'],
-                                     contents[('skill', 'local-change-implementer', 'references/testing.md')])
+                                     contents[('skill', owner, 'references/testing.md')])
 
     def test_knowledge_consumers_request_one_resource_before_reading(self):
         from test_contracts import source_inventory
@@ -143,7 +143,7 @@ class SkillGuidanceTests(unittest.TestCase):
         owners = [pid for (kind, pid), package in packages.items()
                   if kind == 'skill' and package.metadata.get('knowledge_consumption')]
         self.assertIn('code-reviewer', owners)
-        self.assertIn('slice-implementer', owners)
+        self.assertIn('code-implementer', owners)
         for owner in owners:
             with self.subTest(owner=owner):
                 guide = contents[('skill', owner, 'references/knowledge.md')].decode()
@@ -155,6 +155,9 @@ class SkillGuidanceTests(unittest.TestCase):
                 self.assertIn('all bindings for that package and resource', before)
                 self.assertNotIn('from all saved bindings', before)
                 self.assertIn('full index', guide)
+                # Installed member already includes the knowledge root and
+                # package. Prepending either makes a valid scoped read fail.
+                self.assertNotIn('.ai/core/knowledge/<id>/<member>', guide)
 
     def test_selected_unselected_other_and_deselected_references_preserve_entries(self):
         parent = guidance_catalog()
@@ -222,32 +225,96 @@ class SkillGuidanceTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 load_content_package(source_blob('content-package.yaml', json_bytes(altered)))
 
-    def test_real_implementation_skills_have_dotnet_text_only_when_selected(self):
+    def test_code_implementer_has_dotnet_text_only_when_selected(self):
         from test_contracts import source_inventory
         _, _, contents = source_inventory()
-        owners = ('slice-implementer', 'local-change-implementer')
-        selected = {('skill', name) for name in owners} | {('knowledge', name) for name in ('dotnet', 'engineering-common')}
+        owner = 'code-implementer'
+        selected = {('skill', owner), ('knowledge', 'dotnet'), ('knowledge', 'engineering-common')}
         payload = {key: raw for key, raw in contents.items() if key[:2] in selected}
         parent = replace_payload(tiny_catalog(), payload)
-        neutral = project(parent, skills=tuple(sorted(owners)))[2]
-        specialized = project(parent, ('dotnet', 'engineering-common'), tuple(sorted(owners)))[2]
+        neutral = project(parent, skills=(owner,))[2]
+        specialized = project(parent, ('dotnet', 'engineering-common'), (owner,))[2]
         fragment = contents[('knowledge', 'dotnet', 'tooling/implementation-guidance.md')]
-        for owner in owners:
-            for member in ('SKILL.md', 'references/implement.md'):
-                self.assertNotIn(b'.NET', neutral[f'.ai/core/skills/{owner}/{member}'])
-            for runtime in ('agents', 'claude'):
-                target = f'.{runtime}/skills/{owner}/SKILL.md'
-                self.assertNotIn(b'.NET', neutral[target])
-                self.assertEqual(neutral[target], specialized[target])
-            target = f'.ai/core/skills/{owner}/references/knowledge/dotnet/tooling/implementation-guidance.md'
-            self.assertNotIn(target, neutral)
-            self.assertEqual(specialized[target], fragment)
-            # A guidance link does not project the linked knowledge into the skill.
-            for path in ('tooling/development-tools.md', 'tooling/generation/README.md'):
-                self.assertIn(('member:' + path).encode(), fragment)
-                self.assertEqual(specialized[f'.ai/core/knowledge/dotnet/{path}'],
-                                 contents[('knowledge', 'dotnet', path)])
-                self.assertNotIn(f'.ai/core/skills/{owner}/references/knowledge/dotnet/{path}', specialized)
+        for member in ('SKILL.md', 'references/implement.md'):
+            self.assertNotIn(b'.NET', neutral[f'.ai/core/skills/{owner}/{member}'])
+        for runtime in ('agents', 'claude'):
+            target = f'.{runtime}/skills/{owner}/SKILL.md'
+            self.assertNotIn(b'.NET', neutral[target])
+            self.assertEqual(neutral[target], specialized[target])
+        target = f'.ai/core/skills/{owner}/references/knowledge/dotnet/tooling/implementation-guidance.md'
+        self.assertNotIn(target, neutral)
+        self.assertEqual(specialized[target], fragment)
+        # A guidance link does not project the linked knowledge into the skill.
+        for path in ('tooling/development-tools.md', 'tooling/generation/README.md'):
+            self.assertIn(('member:' + path).encode(), fragment)
+            self.assertEqual(specialized[f'.ai/core/knowledge/dotnet/{path}'],
+                             contents[('knowledge', 'dotnet', path)])
+            self.assertNotIn(f'.ai/core/skills/{owner}/references/knowledge/dotnet/{path}', specialized)
+
+    def test_independent_guidance_and_shared_implementer_on_both_adapters(self):
+        from test_contracts import source_inventory
+        _, _, contents = source_inventory()
+        owners = ('code-implementer', 'code-reviewer', 'test-designer')
+        dotnet = ('dotnet', 'engineering-common')
+        topics = {'rust': 'examples/behavior.md', 'testing': 'examples/account-lock.md'}
+        selected = {('skill', owner) for owner in owners}
+        selected.update(('knowledge', package) for package in (*dotnet, *topics))
+        parent = replace_payload(tiny_catalog(), {key: raw for key, raw in contents.items()
+                                                  if key[:2] in selected})
+        baseline = project(parent, skills=owners)[2]
+        roots = ('.agents/skills/', '.claude/skills/')
+        implementation = '.ai/core/skills/code-implementer/'
+        method = baseline[implementation + 'references/implement.md'].decode()
+        for mode in ('command', 'query', 'reactor', 'generic'):
+            self.assertIn(implementation + f'references/modes/{mode}.md', baseline)
+            self.assertIn(f'](modes/{mode}.md)', method)
+        for route in ('test-handoff', 'remediation', 'testing'):
+            self.assertIn(implementation + f'references/{route}.md', baseline)
+            self.assertIn(f']({route}.md)', method)
+        # Both scopes have the same operation. Check the projected routing
+        # table as well as the package declarations to catch a swapped row.
+        for scope, capability in (('Local', 'local-change'), ('Coordinated', 'implementation')):
+            rows = re.findall(r'^\|\s*' + scope + r'\s*\|([^|]+)\|', method, re.MULTILINE)
+            ids = {item for row in rows for item in re.findall(r'`([^`]+)`', row)}
+            self.assertEqual(ids, {f'{name}-{capability}' for name in ('common', 'dotnet', 'testing')})
+        for choice in ((), dotnet, ('testing',), ('rust',), (*dotnet, 'testing'),
+                       ('rust', 'testing'), (*dotnet, 'rust', 'testing')):
+            with self.subTest(knowledge=choice):
+                selection, inventory, output = project(parent, choice, owners)
+                catalog.verify_subset_contents(parent.document, parent.inventory, selection, inventory, output)
+                # A projected navigation fragment can grant access without a saved
+                # binding. Both moved resources still need explicit coverage.
+                for name in ('TEST-DESIGN-HANDOFF-CONTRACT.md', 'mutation-testing.md'):
+                    path = 'references/' + name
+                    self.assertNotIn('.ai/core/knowledge/engineering-common/' + path, output)
+                    self.assertEqual('.ai/core/knowledge/testing/' + path in output, 'testing' in choice)
+                    if 'testing' in choice:
+                        fragment = output[implementation + 'references/knowledge/testing/guidance.md']
+                        self.assertNotIn(('member:' + path).encode(), fragment)
+                self.assertEqual('.ai/core/knowledge/engineering-common/bdd/gwt-test-handoff.md' in output,
+                                 'engineering-common' in choice)
+                for root in roots:
+                    entries = {path for path in output if path.startswith(root) and path.endswith('/SKILL.md')}
+                    self.assertEqual(entries, {root + owner + '/SKILL.md' for owner in owners})
+                    for path in entries:
+                        self.assertEqual(output[path], baseline[path])
+                for package, example in topics.items():
+                    prefix = f'.ai/core/knowledge/{package}/'
+                    copies = {path for path in output if f'/references/knowledge/{package}/' in path}
+                    if package not in choice:
+                        self.assertFalse(any(path.startswith(prefix) for path in output))
+                        self.assertFalse(copies)
+                        continue
+                    copy = implementation + f'references/knowledge/{package}/guidance.md'
+                    self.assertEqual(copies, {copy})
+                    self.assertEqual(output[copy], contents[('knowledge', package, 'guidance.md')])
+                    self.assertIn(('member:' + example).encode(), output[copy])
+                    self.assertEqual(output[prefix + example], contents[('knowledge', package, example)])
+                    changed = dict(output)
+                    changed[copy] += b'changed'
+                    with self.assertRaises(ValueError):
+                        catalog.verify_subset_contents(parent.document, parent.inventory,
+                                                       selection, inventory, changed)
 
     def test_real_problem_frames_guidance_requires_selection_and_verified_bytes(self):
         from test_contracts import source_inventory

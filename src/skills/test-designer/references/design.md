@@ -104,6 +104,12 @@ effects. For order, shared records or partial failures, use the
 [history method](history.md) and, if helpful, the
 [fixture comparison](examples.md#fixture-or-history).
 
+For an end-to-end case, link the accepted journey and current mechanism
+to the real entry, observed target, data recipe, expected effects and
+evidence destination. Name substitutions and what they leave untested.
+Specify setup ownership, parallel isolation, cleanup and failure recovery.
+Reuse existing IDs and destinations. A planned check carries no run result.
+
 ## Preserve existing design during migration
 
 Reuse the existing general or GWT handoff; no new pipeline or record family is
@@ -127,10 +133,13 @@ Use an explicit target template or adopted format when provided. Otherwise,
 choose concise notes or the form that best exposes the rule and uncertainty.
 Do not translate a complete supplied design solely to impose BDD or GWT.
 
-Choose a consequential example a stakeholder can confirm. What changes
-the outcome, and why does it matter? In Specification by Example (SbE)
-or BDD, prefer Given/When/Then to show that decision. Even a one-line
-calculation can decide whether an order ships in full. Preserve that
+For a business decision, reuse the stakeholder's agreed example and ID,
+including prose or a table row. If two readings predict different outcomes,
+return that example and the open question to the owner. Keep extra probes
+linked to the accepted rule without treating them as new product decisions.
+For a new BDD scenario use the team's chosen expression. Given/When/Then
+is a useful default when none was chosen. Honor any adopted GWT rule.
+Even a one-line calculation can decide whether an order ships in full. Preserve that
 scenario when adding a technical check. Where the target permits it,
 Arrange/Act/Assert (3A) alone can cover a purely technical property with
 no scenario obligation. Check the source and leave unknown reasons open.
@@ -152,8 +161,9 @@ State diagrams and decision tables must not silently add transition or precedenc
 rules. Split cases whose setup, event or assertion responsibilities materially differ.
 Shared rows remain traceable; a label or case count alone proves no coverage.
 
-When GWT is supplied or selected, preserve concrete Given, primary When and every
-Then/And with its oracle. Do not drop a Then while converting to another form.
+For GWT, preserve concrete Given, primary When and each Then with its oracle.
+Keep `And` and `But` with the setup, action or outcome they continue.
+Preserve all outcomes when converting to another form.
 When `.feature` is requested, expressing the design does not authorize runner
 installation, step implementation, parsing or execution.
 
@@ -166,8 +176,10 @@ Formal test specifications belong here as test-design output; production,
 entity and adapter semantics remain with their selected authoring responsibility.
 Do not require spec-author to re-author this design before implementation.
 
-Persist only to the caller-selected authorized destination with an available
-editor. There is no mandatory test-spec folder, format or record store.
+For read-only work, keep the plan and any intermediate reports in the
+conversation. Persist only to the caller-selected authorized destination
+with an available editor. There is no mandatory test-spec folder, format
+or record store.
 For a requested formal artifact, use the supplied target contract; use
 [the optional formal-test outline](formal-test-template.md) only when useful.
 Do not reproduce all product specifications inside a test specification.

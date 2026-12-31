@@ -45,7 +45,9 @@ AI Collaboration Framework 讓團隊按工作選擇 AI 技能、工程知識與�
 | --- | --- |
 | 只要一項能力 | 明確列出該 skill；必要相依項由 selection contract 檢查 |
 | 系統規格、產品情境與驗證設計 | `spec-author` 編寫一般契約與具體歷程；`test-designer` 補驗證設計，正式 Test Spec 按需選用 |
-| 一般需求、設計、實作、審查 | 選需要的 skills；可不安裝工程或 .NET 知識 |
+| 一般需求、設計、實作、審查 | 選需要的技能。局部修改、跨元件行為與實作測試都可用 [code-implementer](skills/code-implementer.md)，不必預選知識包。 |
+| 整理 E2E、測試環境、資料和效能證據 | 明選 [testing](testing.md)，可獨立於 BDD 與技術套件使用。 |
+| 維護 Rust 程式 | 明選 [rust](rust.md)，可單獨使用或另選測試知識。 |
 | 設計或審查桌面與行動瀏覽器的操作流程 | 明選 [ui-ux-designer](skills/ui-ux-designer.md)，規劃使用旅程、互動狀態與驗收方式 |
 | 檢查 Git 提交訊息、檔案與工具能力 | 明選 [engineering-policy](skills/engineering-policy.md)，再由團隊決定採用哪些檢查 |
 | 要共通工程方法、命名／測試／審查等參考 | 另外選 `engineering-common` |
@@ -77,6 +79,7 @@ Preset 是選擇的起點，名稱不保證包含所有你需要的項目。
 
 - **需求與測試**　從[產品行為說明書](product-behavior-manual.md)串起契約與情境，
   再看[訂單範例](product-behavior-examples.md)及[訂閱範例](product-behavior-subscription-example.md)。
+- **測試與實作**　用[登入案例](testing.md)整理 E2E、資料與證據，或查閱 [Rust 知識與離線範例](rust.md)。
 - **技能與知識**　查閱[技能目錄](skills/README.md)、[知識套件](knowledge-packages.md)、
   [工具型技能設定](tool-skills.md)或[自訂技能管理](skill-management.md)。
 - **協作與接續**　選擇[子代理角色](sub-agents.md)、[管理團隊角色](sub-agent-management.md)，

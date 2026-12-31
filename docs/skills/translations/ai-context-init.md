@@ -2,7 +2,7 @@
 
 [英文原文](../../../src/skills/ai-context-init/SKILL.md) · [使用說明](../ai-context-init.md) · [技能目錄](../README.md)
 
-> 本頁翻譯 `ai-context-init@0.2.8` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
+> 本頁翻譯 `ai-context-init@0.2.9` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
 
 <!-- source-sha256: 0332a3fbdb62c0eb07a96e6fe2399fd03230194c67f0bd4fe3db4537089f9ae8 -->
 

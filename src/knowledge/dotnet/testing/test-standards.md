@@ -185,7 +185,7 @@ details during Then; do not swallow exceptions to make the test green. A bounded
 eventual assertion may wait for an observable asynchronous outcome, but must not
 repeat the command/query that caused it.
 
-Use the [GWT handoff contract](../../engineering-common/references/GWT-TEST-HANDOFF-CONTRACT.md)
+Use the [GWT handoff contract](../../engineering-common/bdd/gwt-test-handoff.md)
 to preserve scenario/data-row IDs, source/AC bindings and every Then-to-assertion
 mapping. Parameterized cases are valid when each row remains identifiable and
 uses the same behavior and assertion responsibilities. A generated report,

@@ -55,6 +55,13 @@ failure cannot demonstrate detection. Report the affected claim as unresolved.
 
 ## Investigate survivors
 
+Passing tests alone cannot tell you which check was missing. A test can
+reach a changed comparison at its boundary and still pass. For example,
+a later guard can reject the request in both versions, or the test may
+check only that a response arrived. Distinguish the input that would
+expose the change from evidence that the current suite used that input,
+propagated the difference and checked it.
+
 | Question | Response |
 | --- | --- |
 | Did a selected case reach the decision? | Check discovery and coverage. Add a missing input or history only when sourced. |
