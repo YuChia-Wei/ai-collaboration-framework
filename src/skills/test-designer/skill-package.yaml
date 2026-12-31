@@ -1,6 +1,6 @@
 metadata_version: 4
 id: test-designer
-version: 0.4.31
+version: 0.4.32
 delivery_status: implemented
 entrypoint: SKILL.md
 dependencies:
@@ -52,7 +52,7 @@ operations:
 knowledge_consumption:
 - id: common-test-design
   package: engineering-common
-  version: 0.4.6
+  version: 0.5.0
   operations:
   - design
   - review
@@ -62,17 +62,18 @@ knowledge_consumption:
   - member:bdd/architecture-boundaries.md
   - member:bdd/automation.md
   - member:bdd/discovery.md
+  - member:bdd/examples/library-renewal.feature
   - member:bdd/examples/library-renewal.md
+  - member:bdd/examples/transactional-message.feature
   - member:bdd/formulation.md
   - member:bdd/gherkin.md
+  - member:discovery/specification-by-example.md
   - member:references/GWT-TEST-HANDOFF-CONTRACT.md
-  - member:references/TEST-DESIGN-HANDOFF-CONTRACT.md
-  - member:references/mutation-testing.md
   requirement: optional
   on_missing: unavailable
 - id: dotnet-test-design
   package: dotnet
-  version: 0.3.15
+  version: 0.3.16
   operations:
   - design
   - review
@@ -84,5 +85,37 @@ knowledge_consumption:
   - member:testing/test-scenario-review.md
   - member:testing/test-spec-guide.md
   - member:testing/test-standards.md
+  requirement: optional
+  on_missing: unavailable
+- id: rust-test-design
+  package: rust
+  version: 0.1.0
+  operations:
+  - design
+  - review
+  resources:
+  - member:README.md
+  - member:cargo.md
+  - member:examples/behavior.md
+  - member:examples/features.md
+  - member:language.md
+  - member:lifetimes.md
+  requirement: optional
+  on_missing: unavailable
+- id: testing-test-design
+  package: testing
+  version: 0.1.0
+  operations:
+  - design
+  - review
+  resources:
+  - member:README.md
+  - member:cross-implementation.md
+  - member:e2e.md
+  - member:examples/account-lock.md
+  - member:performance.md
+  - member:references/TEST-DESIGN-HANDOFF-CONTRACT.md
+  - member:references/mutation-testing.md
+  - member:test-data.md
   requirement: optional
   on_missing: unavailable

@@ -1,6 +1,6 @@
 content_package_version: 1
 id: dotnet
-version: 0.3.15
+version: 0.3.16
 entrypoint: README.md
 members:
 - path: README.md
@@ -1779,7 +1779,7 @@ dependencies:
   required:
   - kind: knowledge
     id: engineering-common
-    version: 0.4.6
+    version: 0.5.0
   optional: []
 references:
 - from: README.md
@@ -3442,7 +3442,7 @@ references:
   resource_id: member:references/GWT-TEST-HANDOFF-CONTRACT.md
   target:
     package: engineering-common
-    path: references/GWT-TEST-HANDOFF-CONTRACT.md
+    path: bdd/gwt-test-handoff.md
     anchor: null
   requirement: required
   on_missing: unavailable
@@ -3546,7 +3546,7 @@ references:
   resource_id: member:references/GWT-TEST-HANDOFF-CONTRACT.md
   target:
     package: engineering-common
-    path: references/GWT-TEST-HANDOFF-CONTRACT.md
+    path: bdd/gwt-test-handoff.md
     anchor: null
   requirement: required
   on_missing: unavailable

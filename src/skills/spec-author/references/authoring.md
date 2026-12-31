@@ -93,6 +93,13 @@ These are separate axes: an accepted expectation may coexist with a matching or
 conflicting observation. Event terms such as request accepted or confirmed
 completion describe lifecycle points, not owner approval of the specification.
 
+Track the source decision separately from review of its wording. If the
+caller reports that a rule was agreed and asks for a scenario for product
+review, preserve the reported agreement and its source. Mark the new
+wording as a draft. Keep any formal sign-off unverified unless supplied.
+A general note about tentative discussions cannot by itself reopen a
+specific decision. Surface a real conflict about that same rule and scope.
+
 For recovery, use the outline's observation record even without a normative
 contract: retain before/after values, documents and apparent next-action guards
 with the evidence method and limitations. Leave expected values and legal-next-
@@ -164,8 +171,9 @@ contradictions, move records or broaden coverage as an incidental rewrite.
 
 State general rules independently of the examples that illustrate them: quantities,
 state meanings, pre/postconditions, invariants and refusal effects. A contract
-includes failure behavior. SBE examples explore or illustrate that contract;
-Gherkin is an optional expression, not approval or execution evidence.
+includes failure behavior. Specification by Example (SbE) can clarify that
+contract before the owner accepts it. Preserve accepted example IDs, status
+and revision. Writing Gherkin alone establishes neither approval nor execution.
 Do not impose DbC notation or a global format; express the accepted contract
 in the target's language and selected schema.
 
@@ -252,11 +260,17 @@ scenario IDs, unresolved choices and the selected artifact type. Describe
 only inspection actually performed. A coherent draft or parseable document
 is not schema validation, executed test evidence or specification compliance.
 
-Return the complete selected draft, type/rationale, source bindings, assumptions,
-open decisions and coverage limits. For normalization, include material changes.
-State actual delivery location: conversation-only, successfully written path or
-unexecuted path suggestion. File writes require a caller-authorized destination
-and the target's write controls; inspect existing content, preserve unrelated
+For a single inline scenario, give the requested wording first. Reuse the
+supplied ID and include each outcome once. A brief note can identify the
+source, what was agreed and what wording is under review. Ask only about
+gaps that change this scenario. Omit planning, new identifiers and filing
+questions unless the caller or target format requires them.
+
+For other artifacts, return the complete selected draft, type and rationale,
+source bindings, assumptions, open decisions and coverage limits. For any
+normalization, include material changes. Distinguish delivery in conversation,
+a successful write and a suggested path. File writes require a caller-authorized
+destination and the target's write controls. Inspect existing content, preserve unrelated
 edits and avoid collisions. No hidden framework path or store is required.
 If writing is unavailable, return the artifact and disclose that it was not
 written. Do not rewrite adjacent artifacts to match a suggested layout.
@@ -270,12 +284,18 @@ grants no implementation, test execution, review or compliance authority.
 
 ## Selected methods and feedback
 
-For requested optional knowledge follow [the installed protocol](knowledge.md)
-with capability `specification` and operation `draft` or `normalize`. BDD
-formulation supports precise observable examples; DDD discovery/tactical guidance
-helps interpret and express accepted language, responsibility and invariants.
-Read only needed allowlisted resources. These methods do not authorize choosing
-new aggregates, transaction owners, business rules, persistence or failure policy.
+When the caller or project selects knowledge, follow [the installed protocol](knowledge.md)
+with capability `specification` and operation `draft` or `normalize`.
+Check the binding in `engineering-common` for the question at hand.
+
+- To express agreed behavior as an observable scenario, read `member:bdd/formulation.md`.
+- To distinguish competing readings, read `member:discovery/specification-by-example.md`.
+- For an accepted model, select only the DDD discovery or tactical guidance
+  needed to describe its language, responsibilities or invariants.
+
+An example alone does not require both discovery and formulation. These
+methods do not authorize choosing new aggregates, transaction owners,
+business rules, persistence or failure policy.
 
 If an example contradicts a requirement, preserve the conflict for its requirement
 owner. If accepted state or invariant ownership is unclear, identify the domain

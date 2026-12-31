@@ -1,20 +1,24 @@
 ---
 name: domain-model-designer
-description: Explore, design or review a bounded domain model using business language, behavioral examples, invariant ownership and consistency requirements. Preserve accepted rules and expose unresolved business decisions without selecting software mechanisms.
+description: Explore, design or review a bounded domain model. Clarify shared business language, state, invariant ownership and consistency. Use examples to challenge the model. Preserve accepted rules and leave open product policy to its owner.
 ---
 
 # Domain Model Designer
 
 Select only the requested operation:
 
-- [explore](references/explore.md): resolve bounded uncertainty in language,
-  rules, behavior or model responsibility; a model diagram is not required.
-- [design](references/design.md): propose or explicitly revise a domain model.
-- [review](references/review.md): assess a fixed model artifact without editing it.
+- [explore](references/explore.md) to clarify a domain concept, who must
+  uphold a rule or which facts must agree. An example can show the responsibility
+  without choosing a concrete model. Comparing possible product policies
+  solely to prepare stakeholder questions belongs to requirement exploration.
+- [design](references/design.md) to propose or revise a domain model, such as
+  choosing which aggregate owns a decision. Start here when that choice is
+  requested and the inputs suffice. Exploration is optional.
+- [review](references/review.md) to assess a fixed model artifact without editing it.
 
 Supply the bounded question, permitted sources, behavior/examples and their
 acceptance status, existing model/decisions, constraints and current authority.
-No PRD, complete Context Map or upstream skill is mandatory. Reuse supplied
+No PRD, diagram, complete Context Map or upstream skill is mandatory. Reuse supplied
 artifacts and IDs; distinguish accepted rules, observations, proposals and unknowns.
 
 Own domain language, context relationships, state, behavior, invariants and which

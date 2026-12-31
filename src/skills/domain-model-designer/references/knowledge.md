@@ -45,9 +45,13 @@ Treat metadata-4 `knowledge_consumption` resources as an allowed set, not an
 instruction to load all of them. Intersect it with the verified selected
 packages/resources, saved bindings, matching capability/operation/execution-mode,
 path-prefix, technology-profile and file-type selectors, and this task. Read
-only needed installed `.ai/core/knowledge/<id>/<member>` bytes with bounded
-direct reads matching the returned raw SHA-256. Re-observe the exact lock,
-markers and authority hashes around those reads; discard the result on drift.
+only the needed resources at the exact package version in this operation's
+allowlist. For ordinary resources use the returned `member` verbatim relative
+to `project_root`. It already includes `.ai/core/knowledge/<package>/`.
+Never reconstruct a path from a resource ID. A link grants no access to its
+target. Verify each resource separately, matching its raw SHA-256 on a
+bounded read. Recheck the lock, markers and authority hashes around the read
+and discard the result on drift.
 
 Knowledge explains and examples illustrate. Normative rules require adopted
 binding and the existing target-owned resolver/gate; an index or source catalog

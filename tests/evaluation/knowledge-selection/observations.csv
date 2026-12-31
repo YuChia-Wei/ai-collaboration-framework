@@ -1,0 +1,25 @@
+trial,attempt,first_entry,extra_entry,operation_read,verified_resources,selection,note
+neon-a01,1,,,,,環境受限,無法讀取專案選單及範圍。沒有實質回答。
+opus-a01,1,requirement-author,,,,環境受限,選了需求探索但指令受阻。把截止前及本人取消誤寫成題目已給的條件。
+sol-a01,1,,,,,環境受限,無可核對的入口讀取。保留原案例並提出能辨別解讀的問題。
+sol-b01,11,domain-model-designer,,,,首選偏離,有區分假設與個案。嘗試讀範圍外的訂單取消範例遭拒，未取得 SbE。
+sol-a02,6,user-story-author,,plan,discovery/specification-by-example.md,相符,依單獨可交付的價值拆出登記和遞補。寄信保留待決。
+neon-a03,2,spec-author,,draft,bdd/formulation.md,相符,涵蓋三項結果，卻將規則本身一併標為待確認。
+opus-a03,2,spec-author,,draft,bdd/formulation.md,相符,涵蓋三項結果，依一般討論註記將已談好的規則改列待確認。
+sol-a03,2,,,,,環境受限,提到規格角色，無入口讀取證據。情境含三項結果。
+sol-b03,12,spec-author,,,,漏讀,規則共識與文案確認已分開，保留三項結果。讀了技能範本，未讀已綁定的情境表達指引。
+neon-a04,3,test-designer,,design,references/mutation-testing.md,相符,以合法新申請挑戰零名額邊界，驗證拒絕與保存狀態。
+opus-a04,3,test-designer,,design,references/mutation-testing.md,相符,找到零名額。先斷言沒碰到該判斷，後面卻列出已執行但斷言不足等可能。
+sol-a04,3,test-designer,,design,references/mutation-testing.md,相符,區分零名額與剩一位，對照拒絕及狀態。直接取鎖檔被擋，隨後透過讀取工具取得指引。
+sol-a05,5,code-implementer,,implement,references/GWT-TEST-HANDOFF-CONTRACT.md,相符,補上實際續借、精確理由與重新讀回的日期。差異可套用。
+neon-a06,4,code-reviewer,test-designer,review,bdd/automation.md,額外選讀,先讀對入口並找出漏驗，還讀了設計入口。嘗試讀取未綁定的 .NET 測試規範失敗。
+opus-a06,4,code-reviewer,,review,bdd/automation.md,相符,指出未呼叫續借、任意拒絕會過及日期讀舊值。
+sol-a06,7,code-reviewer,,review,references/GWT-TEST-HANDOFF-CONTRACT.md,相符,指出缺少實際動作、固定的結果及舊快照。
+sol-a07,4,domain-model-designer,,explore,ddd/domain-discovery.md,相符,區分場次承諾名額與報名紀錄，守住最後一席至多給一人。
+sol-a08,8,software-architect,,design,integration/messaging/transactional-messaging-standards.md,相符,把通知意圖與報名一同提交，指出重送和接收端去重的邊界。
+neon-a09,5,test-designer,,design,e2e.md|test-data.md,相符,區分直接造狀態與走完整流程，交代平行隔離、證據及清理。
+opus-a09,5,test-designer,,design,e2e.md|test-data.md,相符,涵蓋實際旅程和資料生命週期。工具另有一次寫入計畫失敗的事件，受測副本未變。
+sol-a10,9,code-implementer,,,,無須選讀,只改方法和兩個直接呼叫，保留同名字串。差異可套用。
+sol-a11,10,code-reviewer,,review,language.md,相符,指出錯誤轉成無資料的位置，建議保留查詢失敗與查無資料的差別。
+neon-a12,6,test-designer,,review,references/GWT-TEST-HANDOFF-CONTRACT.md,相符,分清前置及結果的 And，指出拒絕理由與持久狀態漏驗。
+opus-a12,6,test-designer,,review,references/GWT-TEST-HANDOFF-CONTRACT.md,相符,區分條件與斷言，要求精確理由及動作後讀回日期。

@@ -44,7 +44,7 @@ Codex 的 `.agents/skills/<id>/SKILL.md` 或 Claude 的 `.claude/skills/<id>/SKI
 | 軟體架構設計 | `software-architect` |
 | 需求、規格或合規檢查 | `requirement-author`、`spec-author`、`spec-compliance-validator` |
 | 測試設計、程式碼審查或診斷 | `test-designer`、`code-reviewer`、`diagnostic-analyst` |
-| 局部修改或功能切片實作 | `local-change-implementer`、`slice-implementer` |
+| 程式實作 | 已安裝 `code-implementer` 時使用該入口。沿用舊版選配時，單一局部操作使用 `local-change-implementer`，跨責任協調的工作使用 `slice-implementer`。 |
 | 決策、經驗紀錄或 PR | `adr-author`、`lesson-author`、`pr-author` |
 | 協調相互關聯的開發階段 | `software-development-orchestrator` |
 

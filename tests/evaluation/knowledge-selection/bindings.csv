@@ -1,0 +1,16 @@
+id,package,capability,operations,paths,types,profile,resources,rule
+guidance-10,engineering-common,requirements,draft|explore|normalize|plan|review,docs|src|tests,cs|md|rs,,bdd/discovery.md|ddd/domain-discovery.md|discovery/specification-by-example.md,
+guidance-11,engineering-common,requirements,draft|normalize|review,docs|src|tests,cs|md|rs,,bdd/formulation.md,
+guidance-12,engineering-common,requirements,explore|plan,docs|src|tests,cs|md|rs,,discovery/collaborative-discovery.md,
+guidance-13,engineering-common,specification,draft|normalize,docs|src|tests,cs|md|rs,,bdd/formulation.md|ddd/domain-discovery.md|ddd/tactical-design.md|discovery/specification-by-example.md,
+guidance-14,engineering-common,architecture,explore,docs|src|tests,cs|md|rs,,bdd/discovery.md|ddd/domain-discovery.md|discovery/collaborative-discovery.md,
+guidance-15,engineering-common,architecture,design|review,docs|src|tests,cs|md|rs,,bdd/discovery.md|bdd/formulation.md|ddd/domain-discovery.md|ddd/strategic-design.md|ddd/tactical-design.md|references/ARTIFACT-DESIGN-REVIEW-CONTRACT.md|references/TECHNOLOGY-SELECTION-POLICY.md,
+guidance-16,engineering-common,test-design,design|review,docs|src|tests,cs|md|rs,,bdd/automation.md|bdd/discovery.md|bdd/formulation.md|bdd/gherkin.md|discovery/specification-by-example.md|references/GWT-TEST-HANDOFF-CONTRACT.md,
+guidance-17,engineering-common,review,review,docs|src|tests,cs|md|rs,,bdd/automation.md|references/GWT-TEST-HANDOFF-CONTRACT.md,
+guidance-18,engineering-common,implementation,implement,docs|src|tests,cs|md|rs,,bdd/automation.md|references/GWT-TEST-HANDOFF-CONTRACT.md,
+guidance-19,testing,test-design,design|review,docs|src|tests,cs|md|rs,,e2e.md|references/TEST-DESIGN-HANDOFF-CONTRACT.md|references/mutation-testing.md|test-data.md,
+guidance-20,testing,review,review,docs|src|tests,cs|md|rs,,e2e.md|references/TEST-DESIGN-HANDOFF-CONTRACT.md|references/mutation-testing.md|test-data.md,
+guidance-21,testing,implementation,implement,docs|src|tests,cs|md|rs,,e2e.md|references/TEST-DESIGN-HANDOFF-CONTRACT.md|references/mutation-testing.md|test-data.md,
+guidance-22,testing,local-change,implement,tests,cs,,references/mutation-testing.md,
+guidance-23,rust,review,review,src,rs,rust,language.md,
+guidance-24,dotnet,architecture,design|review,docs,md,dotnet-backend,integration/messaging/transactional-messaging-standards.md,MESSAGING-TX-001

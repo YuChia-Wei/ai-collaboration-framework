@@ -14,7 +14,7 @@ ordering:
   array_contents: retain declared source order
 catalog_digest:
   algorithm: sha256
-  value: e780928f337cfe8cdc56184020291e0e3f0d11791866e03b0a622085878297ac
+  value: 80f9b4b740607e11a5a883b2c6b1323d537df1deddff21ab605ffc2aae95c252
   canonicalization: UTF-8 encoding of compact JSON with Unicode preserved, object keys sorted by Unicode code
     point, array order preserved, and exactly one terminal LF; the complete catalog_digest field is excluded
     from the input.
@@ -967,7 +967,7 @@ rules:
   - testing/test-spec-guide.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: bc72358f971df8b6ac0a284c454c3cee13899be1ca09fef07214985a6ff2c24d
+  source_file_sha256: aca0fcc1f06f122fc5db31126edb25f8007a4ddbd237583f05fc12bd7d21c638
   normative_text_sha256: 9c6cebd4dda1d4e6f9e0b5b355789f2b5a6df8305c28a5544f10cab847172a19
   normative_text: |
     ### 3.2. BDDfy default and explicit opt-out
@@ -1065,8 +1065,8 @@ rules:
   - testing/test-spec-guide.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: bc72358f971df8b6ac0a284c454c3cee13899be1ca09fef07214985a6ff2c24d
-  normative_text_sha256: 1ac95addb77ad819ca0552ed462deec6c3882f0fb9ca89a44111e9c992fadd17
+  source_file_sha256: aca0fcc1f06f122fc5db31126edb25f8007a4ddbd237583f05fc12bd7d21c638
+  normative_text_sha256: 2797cab3c3f0131b686ea941e8fa827647a748a5afae046a3528db78a70b4f3c
   normative_text: |
     ### 3.1. Given-When-Then semantics
 
@@ -1165,7 +1165,7 @@ rules:
     eventual assertion may wait for an observable asynchronous outcome, but must not
     repeat the command/query that caused it.
 
-    Use the [GWT handoff contract](../../engineering-common/references/GWT-TEST-HANDOFF-CONTRACT.md)
+    Use the [GWT handoff contract](../../engineering-common/bdd/gwt-test-handoff.md)
     to preserve scenario/data-row IDs, source/AC bindings and every Then-to-assertion
     mapping. Parameterized cases are valid when each row remains identifiable and
     uses the same behavior and assertion responsibilities. A generated report,
@@ -1229,7 +1229,7 @@ rules:
   - testing/profile-based-testing.md
   - testing/test-standards.md
   status: active
-  source_file_sha256: bc72358f971df8b6ac0a284c454c3cee13899be1ca09fef07214985a6ff2c24d
+  source_file_sha256: aca0fcc1f06f122fc5db31126edb25f8007a4ddbd237583f05fc12bd7d21c638
   normative_text_sha256: 2c19a84c144f1a39b3cd719a6d9cfc2e9ce7a4ac52124d32e6e50a8bf22d6cd8
   normative_text: |
     ### 6. Mocking Library Selection
@@ -1278,7 +1278,7 @@ unpacketized_documents:
     path: README.md
   migration_provenance:
     legacy_path: .dev/standards/coding-standards.md
-  source_file_sha256: 55fd7324039c2894c38154fcdd41c920a94f751e78712c04e565aa4e471c8421
+  source_file_sha256: 770ff6cebee46ba448cab0cff30b743b271dc550a6b087de3fa0e816dc09f28f
   packet_state: identity-allocation-required
   resolver_disposition: unpacketized-fail-closed
   reason: Retained guidance has no separately allocated stable rule_id. Moving or consolidating its source
@@ -1864,7 +1864,7 @@ unpacketized_documents:
     path: testing/test-standards.md
   migration_provenance:
     legacy_path: .dev/standards/best-practices.md
-  source_file_sha256: bc72358f971df8b6ac0a284c454c3cee13899be1ca09fef07214985a6ff2c24d
+  source_file_sha256: aca0fcc1f06f122fc5db31126edb25f8007a4ddbd237583f05fc12bd7d21c638
   packet_state: identity-allocation-required
   resolver_disposition: unpacketized-fail-closed
   reason: Retained guidance has no separately allocated stable rule_id. Moving or consolidating its source

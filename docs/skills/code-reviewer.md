@@ -4,7 +4,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本為 `0.2.32`。操作名稱以實際安裝的 metadata 為準。
+套件版本為 `0.2.33`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -40,7 +40,8 @@
 
 ## 知識
 
-可選 `engineering-common@0.4.6`（依當前 allowlist 選讀）與 `dotnet@0.3.15`（依當前 allowlist 選讀）審查 binding；未裝時不可宣稱有那些專門覆蓋。
+需要套件知識時，依 `review` 的適用綁定選讀 `engineering-common`、`dotnet`、`testing` 或 `rust`。
+缺少資源時，分開說明能依專案契約審查的部分與未涵蓋的專門知識。
 
 ## 開始使用
 
@@ -58,14 +59,21 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### common-review
 
-`engineering-common@0.4.6`；操作：`review`。
+`engineering-common@0.5.0`；操作：`review`。
 
-- `member:references/mutation-testing.md`
+- `member:bdd/automation.md`
+- `member:references/GWT-TEST-HANDOFF-CONTRACT.md`
 - `engineering-rule-catalog`
+
+審查已寫好的測試時，先對照原設計、實際呼叫和斷言。需要套件指引時，
+一般案例、決策表和性質測試可查 `testing` 的一般交接契約，具體步驟可查 BDD 的 GWT 交接契約。
+要判斷執行紀錄是否真的涵蓋該例子，可選讀 BDD 自動化指引。
+各資源都需要適用的程式審查綁定。能力與操作都須為 `review`，
+測試設計審查的 `test-design` 綁定不能沿用。
 
 ### dotnet-review
 
-`dotnet@0.3.15`；操作：`review`。
+`dotnet@0.3.16`；操作：`review`。
 
 - `engineering-rule-catalog`
 - `member:application-types/web-api/controller-standards.md`
@@ -87,6 +95,13 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 - `member:testing/test-standards.md`
 
 依目標已採用的技術與本次操作選讀；允許讀取不代表採用規則，連結不擴大 allowlist。
+
+### testing-review 與 rust-review
+
+`testing@0.1.0` 的 `review` 可選讀 `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md`
+核對測試交接，或 `member:references/mutation-testing.md` 分析存活原因。實際工具報告由技術包說明。
+
+需要核對 E2E 是否走到真實入口、資料是否隔離或量測結論是否成立時，可選 [testing](../testing.md)。針對 Rust 專案可另選 [rust](../rust.md)。每項資源都要符合 `review` 能力與操作的綁定。
 
 ## 權威參考
 

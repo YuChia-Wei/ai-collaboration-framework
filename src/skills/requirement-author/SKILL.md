@@ -1,6 +1,6 @@
 ---
 name: requirement-author
-description: Explore bounded requirements, or draft or normalize a requirement document from stakeholder intent, business rules, source material and observable acceptance criteria. Preserve assumptions and source authority using caller-selected templates and destinations.
+description: Clarify a product rule by comparing interpretations with examples and preparing stakeholder questions. Draft or normalize a requirement document from stakeholder needs, business rules and observable acceptance criteria. Preserve sources and assumptions.
 ---
 
 # Requirement Author

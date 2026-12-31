@@ -1,6 +1,6 @@
 ---
 name: test-designer
-description: Design or review tests and formal test specifications from source behavior, target constraints and independent expected-value sources. Select proportionate test levels and expressions without implementing or executing tests.
+description: Design checks or review a test design or formal test specification. Choose proportionate test levels, cases, data and independent expected values from behavior and project constraints. Leave executable code review, implementation and execution to their owners.
 ---
 
 # Test Designer

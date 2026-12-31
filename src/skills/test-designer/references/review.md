@@ -9,6 +9,11 @@ the relevant question.
 
 ## Bind the subject
 
+Review the supplied design and what the implementer would be expected to
+verify. A request about defects in executable test code belongs to code
+review. In either case keep the supplied behavior as the source of the
+expected outcome and preserve unresolved product questions.
+
 Bind the fixed artifact path/version and digest, or quote the bounded inline
 design. Record behavior sources, IDs, revisions/status, verification goal,
 selected coverage, target conventions and actual infrastructure constraints.
@@ -59,8 +64,9 @@ outcome and reason. For a purely technical property, accept a focused
 Arrange/Act/Assert (3A) design if the target permits it and no scenario
 or step format is required. Leave step implementation to the implementer.
 
-For GWT or Gherkin, check each Then/And, independent scenario setup and meaningful
-primary event or justified sequence. Separate syntax defects from optional
+For GWT or Gherkin, check independent setup, a meaningful primary event or
+justified sequence and every outcome. Check `And` and `But` against the role
+they continue. Separate syntax defects from optional
 writing advice. For tables, inspect partition meaning, row identity, unknown
 cells and any claimed precedence. For state designs, check guards, permitted
 and rejected transitions against the source. For properties, inspect the sourced
@@ -99,6 +105,11 @@ Choose and justify the review classification:
 
 Different prompts/models and a hash alone do not prove independence.
 This package mandates no review packet. Preserve target acceptance authority.
+
+For a journey, can another tester locate the entry, provision a known state,
+distinguish a real target from a double, observe the specified effects and
+release only owned data after failure? Call out an unobserved boundary or
+a missing expected-value source with its effect on the claim.
 
 ## Keep artifact review separate from executable evidence
 

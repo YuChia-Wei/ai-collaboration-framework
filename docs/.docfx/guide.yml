@@ -18,6 +18,10 @@
     href: skills/skill-selection.md
   - name: 知識套件
     href: knowledge-packages.md
+  - name: E2E、測試資料與執行證據
+    href: testing.md
+  - name: Rust 開發與驗證
+    href: rust.md
   - name: .NET 與 ArchPrecept
     href: archprecept.md
   - name: 精簡協作規則
@@ -42,16 +46,14 @@
     href: skills/translations/engineering-policy.md
   - name: 經驗紀錄（Lesson）
     href: skills/translations/lesson-author.md
-  - name: 局部變更實作
-    href: skills/translations/local-change-implementer.md
+  - name: 程式實作
+    href: skills/translations/code-implementer.md
   - name: 合併請求（Pull Request）
     href: skills/translations/pr-author.md
   - name: 問題框架編寫
     href: skills/translations/problem-frame-author.md
   - name: 需求編寫
     href: skills/translations/requirement-author.md
-  - name: 切片實作
-    href: skills/translations/slice-implementer.md
   - name: 軟體架構設計
     href: skills/translations/software-architect.md
   - name: 軟體開發協調
@@ -106,10 +108,8 @@
     href: skills/spec-author.md
 - name: 實作與驗證
   items:
-  - name: 局部修改
-    href: skills/local-change-implementer.md
-  - name: 功能切片
-    href: skills/slice-implementer.md
+  - name: 程式實作
+    href: skills/code-implementer.md
   - name: 測試設計
     href: skills/test-designer.md
   - name: 程式碼審查

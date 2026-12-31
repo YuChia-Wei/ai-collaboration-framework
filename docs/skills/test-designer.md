@@ -4,7 +4,7 @@
 
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md)
 
-套件版本為 `0.4.31`。操作名稱以實際安裝的 metadata 為準。
+套件版本為 `0.4.32`。操作名稱以實際安裝的 metadata 為準。
 
 ## 用途與操作
 
@@ -49,11 +49,15 @@
 
 ## 知識
 
-可選兩個 binding：`engineering-common@0.4.6`（`design`,`review`，依當前 allowlist 選讀）與 `dotnet@0.3.15`（依當前 allowlist 選讀）。缺失只會使這些專門準則不可用，通用情境設計仍可完成。
+`design` 與 `review` 可分別選讀 `engineering-common`、`dotnet`、`testing` 和 `rust` 的適用資源。
+先依問題選主題，再核對該操作的綁定。知道主題時可直接查閱。例如只綁定 `testing` 的 `member:e2e.md` 就能讀取該主題。索引頁有自己的讀取條件，無須先綁定首頁。未選套件時仍可用專案提供的規格和判準完成一般測試設計。
 
-需要釐清規則、例子與未決問題時，選讀 BDD 方法；明確要求 Gherkin 輸出或
-審查時，才選讀 Gherkin 表述指引。只探索需求可先交付問題與暫定例子，
-不必強制產生 `.feature`、驗收通過聲明或完整作者流程。Story 保持其作者責任，正式測試規格由本 skill 的 design 操作負責，方法知識不授予核准需求或實作的權限。
+已有可用的產品例子時，直接沿用。要區分兩種規則解讀，可選讀 SbE。
+團隊採用 BDD 時，再依問題選擇探索、情境表達或自動化指引。
+需要撰寫或審查 Gherkin 語法時才查閱該主題。上述資源可以各自選用。
+
+產品規則未決時，交付問題與暫定例子即可。保留 Story 作者的決策範圍。
+正式測試規格由本 Skill 的 `design` 操作負責，方法知識不授予核准需求或實作的權限。
 
 想確認案例能否攔截特定錯誤時，先描述錯誤如何影響可觀察結果、需要哪些前置資料，
 再指定能判斷差異的斷言。參考[兩個變異驗證範例](../knowledge-packages.md#如何驗證測試判別力)。
@@ -75,9 +79,8 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 ### common-test-design
 
-`engineering-common@0.4.6`；操作：`design`、`review`。
+`engineering-common@0.5.0`；操作：`design`、`review`。
 
-- `member:references/mutation-testing.md`
 - `engineering-rule-catalog`
 - `member:bdd/README.md`
 - `member:bdd/discovery.md`
@@ -85,13 +88,21 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 - `member:bdd/architecture-boundaries.md`
 - `member:bdd/automation.md`
 - `member:bdd/gherkin.md`
+- `member:bdd/examples/library-renewal.feature`
 - `member:bdd/examples/library-renewal.md`
-- `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md`
+- `member:bdd/examples/transactional-message.feature`
+- `member:discovery/specification-by-example.md`
 - `member:references/GWT-TEST-HANDOFF-CONTRACT.md`
+
+只查語法時選讀 Gherkin 指引即可。要對照實際格式，可另以 `use_as: example` 綁定
+[館藏續借](../../src/knowledge/engineering-common/bdd/examples/library-renewal.feature)或
+[交易訊息](../../src/knowledge/engineering-common/bdd/examples/transactional-message.feature)範例。
+以續借為例，第一個 `And` 延續 Given，描述預約狀態。第二個 `And` 延續 Then，
+必須驗證到期日不變。`But` 也依前一步的角色處理。範例本身不提供執行證據。
 
 ### dotnet-test-design
 
-`dotnet@0.3.15`；操作：`design`、`review`。
+`dotnet@0.3.16`；操作：`design`、`review`。
 
 - `engineering-rule-catalog`
 - `member:references/policy-rationale.md`
@@ -107,6 +118,15 @@ reference 執行；若本次任務需要編輯或測試，使用專案已有且�
 
 相容與遷移：目前 canonical package ID 是 `test-designer`；退役 ID 不提供 alias
 或隱含 fallback。既有安裝依所選 catalog 與 lock 選取此能力，歷史記錄保留原始 ID。
+
+### testing-test-design 與 rust-test-design
+
+`testing@0.1.0` 的 `design` 與 `review` 可分別選用以下方法。GWT 步驟對照仍由 BDD 提供。
+
+- `member:references/TEST-DESIGN-HANDOFF-CONTRACT.md` 保留一般案例、決策表與性質的判準。
+- `member:references/mutation-testing.md` 分析測試能否區分指定錯誤。
+
+可獨立選用 [testing](../testing.md) 的 E2E、資料、跨實作與效能指引，或 [rust](../rust.md) 的技術例子。`test-design` 的 `design` 和 `review` 各自受適用綁定限制。請分別記錄計畫、真實執行入口和仍缺少的證據。
 
 ## 權威參考
 

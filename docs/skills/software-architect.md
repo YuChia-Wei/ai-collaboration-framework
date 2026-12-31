@@ -5,7 +5,7 @@
 [回 Skill 目錄](README.md) · [安裝](../installation.md) · [知識選配](../knowledge-packages.md) ·
 [舊 architect 遷移](domain-architecture-migration.md)
 
-來源套件版本：`0.1.22`。實際可用性依已安裝 metadata 與 runtime entry。
+來源套件版本：`0.1.23`。實際可用性依已安裝 metadata 與 runtime entry。
 本套件提供指令方法，沒有同名 CLI、配置或 managed store。
 
 ## 用途、輸入與輸出
@@ -20,6 +20,8 @@
 預設對話輸出；保存須有目的地與寫入範圍。Design 是提案，不代替 owner 採納。
 
 ## 責任與範圍
+
+若目標是補齊現行設計，請用實際版本、元件和責任轉移說明成功與失敗路徑。架構概觀、決策理由和測試證據各自連回原處。參考[一段登入歷程的分工](../testing.md#登入案例的完整路徑)。
 
 [Domain model designer](domain-model-designer.md) 擁有語言、不變條件與業務一致性責任；
 software architect 擁有實現機制。若只有最終一致性卻要求原子成立，必須明列衝突、
@@ -46,8 +48,8 @@ Review 請另外提供固定檔案／版本與需求來源；reviewer 維持唯�
 
 ## 知識選配
 
-- `engineering-common@0.4.6`：rule catalog、technology selection、authoring boundaries、artifact review。
-- `dotnet@0.3.15`：rule catalog、building-block reconstruction、DbC、transactional messaging、UseCase/Command/Handler relationship、Controller、Repository、usecase、project structure 與政策理由 guidance；required common dependency 一起選。
+- `engineering-common@0.5.0`：rule catalog、technology selection、authoring boundaries、artifact review。
+- `dotnet@0.3.16`：rule catalog、building-block reconstruction、DbC、transactional messaging、UseCase/Command/Handler relationship、Controller、Repository、usecase、project structure 與政策理由 guidance；required common dependency 一起選。
 
 Capability 為 `architecture`，operations 為 design/review；只載入匹配 allowlist 與
 目標 bindings 的資源。模型是 caller input，不為架構問題預載全部 DDD。

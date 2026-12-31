@@ -54,7 +54,7 @@ Never edit generated entries or managed `.ai/core/` files by hand.
 | Design software architecture | `software-architect` |
 | Requirements, specifications or compliance | `requirement-author`, `spec-author`, `spec-compliance-validator` |
 | Test design, review or diagnosis | `test-designer`, `code-reviewer`, `diagnostic-analyst` |
-| Implement a local change or a slice | `local-change-implementer`, `slice-implementer` |
+| Implement a code change | `code-implementer` when installed. On the earlier selection use `local-change-implementer` for a bounded operation and `slice-implementer` for coordinated work. |
 | Decisions, lessons or pull requests | `adr-author`, `lesson-author`, `pr-author` |
 | Coordinate connected development stages | `software-development-orchestrator` |
 

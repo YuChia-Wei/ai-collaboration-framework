@@ -98,7 +98,7 @@ const prepareRequest = {
     payload: {
       title: "Synthetic command bridge check", goal: "Verify selected host bridge",
       scope: {included: "Synthetic records", excluded: "Production changes"},
-      skill: {id: "slice-implementer", version: null}, external_work_refs: []
+      skill: {id: "code-implementer", version: null}, external_work_refs: []
     }
   }
 };

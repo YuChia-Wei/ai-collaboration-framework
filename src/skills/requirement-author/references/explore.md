@@ -26,14 +26,19 @@ Preserve its identity and the resulting uncertainty; do not invent its content.
 Distinguish facts/observations, accepted decisions, proposals and unknowns.
 Attribute statements and acceptance to the person or record that supports them.
 A stakeholder statement is not automatically an accepted policy for every scope.
+Restate a supplied case with exactly the facts given. If a proposed condition
+would explain it, introduce that condition in a separate hypothetical case.
+Do not assign an unstated time, actor, exception or approval to the original.
 Do not repeat a resolved question unless new evidence creates a material conflict.
 
 ## Select optional knowledge narrowly
 
-Follow [the verified installed-resource protocol](knowledge.md) for optional
-collaborative discovery, BDD discovery and DDD domain discovery. Select only
-resources needed for the bounded question; do not preload whole topic collections.
-Missing knowledge does not block common exploration based on caller sources.
+When the caller or project selects knowledge, follow [the verified installed-resource protocol](knowledge.md).
+For competing readings of a product rule, use the matching
+`engineering-common` binding for `member:discovery/specification-by-example.md`
+to find a case that distinguishes them. Choose collaborative discovery, BDD
+discovery or DDD domain discovery only for a corresponding question.
+Report unavailable coverage and continue common exploration from caller sources.
 
 ## Ask a small batch with a purpose
 
@@ -41,6 +46,9 @@ Choose questions whose answers could change scope, acceptance, priority or the
 next action. Normally use one to three related questions at a time; adjust to
 the caller's budget and complexity rather than enforcing a fixed interrogation.
 Explain the consequence of the choice briefly and use concrete examples.
+For a request for a few examples, keep the smallest set that separates the
+likely interpretations. Combine equivalent questions and leave unrelated
+policy dimensions for later.
 When evidence supports a recommendation, offer a recommended option, its reason
 and the tradeoff. Keep it proposed until the owner chooses it.
 When evidence is insufficient, say what is missing instead of manufacturing a

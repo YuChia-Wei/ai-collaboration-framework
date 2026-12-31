@@ -1,0 +1,255 @@
+content_package_version: 1
+id: testing
+version: 0.1.0
+entrypoint: README.md
+members:
+- path: README.md
+  kind: index
+- path: content-package.yaml
+  kind: metadata
+- path: cross-implementation.md
+  kind: knowledge
+- path: e2e.md
+  kind: knowledge
+- path: examples/account-lock.md
+  kind: example
+- path: guidance.md
+  kind: skill-guidance
+- path: performance.md
+  kind: knowledge
+- path: references/TEST-DESIGN-HANDOFF-CONTRACT.md
+  kind: knowledge
+- path: references/mutation-testing.md
+  kind: knowledge
+- path: test-data.md
+  kind: knowledge
+resources:
+- id: member:README.md
+  path: README.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: null
+- id: member:cross-implementation.md
+  path: cross-implementation.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: null
+- id: member:e2e.md
+  path: e2e.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: null
+- id: member:examples/account-lock.md
+  path: examples/account-lock.md
+  kind: example
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: null
+- id: member:guidance.md
+  path: guidance.md
+  kind: skill-guidance
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  operations:
+  - implement
+  technology_profile: null
+- id: member:performance.md
+  path: performance.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: null
+- id: member:references/TEST-DESIGN-HANDOFF-CONTRACT.md
+  path: references/TEST-DESIGN-HANDOFF-CONTRACT.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: null
+- id: member:references/mutation-testing.md
+  path: references/mutation-testing.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: null
+- id: member:test-data.md
+  path: test-data.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: null
+dependencies:
+  required: []
+  optional: []
+references:
+- from: README.md
+  resource_id: member:cross-implementation.md
+  target:
+    package: testing
+    path: cross-implementation.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:e2e.md
+  target:
+    package: testing
+    path: e2e.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:examples/account-lock.md
+  target:
+    package: testing
+    path: examples/account-lock.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:guidance.md
+  target:
+    package: testing
+    path: guidance.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:performance.md
+  target:
+    package: testing
+    path: performance.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:references/TEST-DESIGN-HANDOFF-CONTRACT.md
+  target:
+    package: testing
+    path: references/TEST-DESIGN-HANDOFF-CONTRACT.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:references/mutation-testing.md
+  target:
+    package: testing
+    path: references/mutation-testing.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:test-data.md
+  target:
+    package: testing
+    path: test-data.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:cross-implementation.md
+  target:
+    package: testing
+    path: cross-implementation.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:e2e.md
+  target:
+    package: testing
+    path: e2e.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:examples/account-lock.md
+  target:
+    package: testing
+    path: examples/account-lock.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:performance.md
+  target:
+    package: testing
+    path: performance.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:test-data.md
+  target:
+    package: testing
+    path: test-data.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable

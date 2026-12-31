@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | 取消後是否仍可出貨尚未決定 | [requirement-author](skills/requirement-author.md) | 「列出會改變使用者結果的未決問題，區分已確認和假設。」 |
 | 團隊已決定規則，需要一份共同閱讀的契約 | [spec-author](skills/spec-author.md) | 「分開寫所有訂單適用的規則，以及這張訂單的兩條具體歷程。」 |
-| 已有契約和測試設計，要修改專案 | [slice-implementer](skills/slice-implementer.md) | 「在已授權的出貨命令範圍實作超量拒絕，補上兩個獨立測試。回報實際執行的命令及結果。」 |
+| 已有契約和測試設計，要修改專案 | [code-implementer](skills/code-implementer.md) | 「在已授權的出貨命令範圍實作超量拒絕，補上兩個獨立測試。回報實際執行的命令及結果。」 |
 | 已有測試結果，要判斷哪些條件有證據 | [spec-compliance-validator](skills/spec-compliance-validator.md) | 「用 assess-runtime 對照這份契約與執行紀錄，指出哪些資料只檢查了回應，沒有讀回持久化結果。」 |
 
 如果需要串連多項工作，可以使用 [software-development-orchestrator](skills/software-development-orchestrator.md)。

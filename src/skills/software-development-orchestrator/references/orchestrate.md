@@ -95,8 +95,7 @@ skill's description and operation. These defaults apply only when installed.
 | Is a proposed mechanism feasible? | Evidence from an authorized lookup or bounded experiment with success and refutation signals and a stopping condition. | Direct investigation under project policy |
 | Where and how can the behavior be verified? | A test design, formal test specification or design review identifying the boundary, data and independent source of expected results. | `test-designer` |
 | Why does observed behavior differ from the expected result? | Causal evidence, remaining uncertainty and a repair proposal. | `diagnostic-analyst` |
-| Can one technical operation and its direct callers preserve the accepted contracts and responsibility boundaries? | A bounded implementation and immediate checks, including any necessary direct call-site edits. | `local-change-implementer` |
-| Must implementation coordinate responsibilities for one behavior or refactor, change a public contract, or deliver a concrete test slice? | One coherent increment with its internal edits and verification across the affected boundaries. | `slice-implementer` |
+| Is the goal an authorized code change, refactor or executable test? | One implementation and its verification. Choose local or coordinated scope within the same skill. | `code-implementer` |
 | What defects are present in this code, diff or concrete implementation guidance? | Review findings against intended behavior and target rules. | `code-reviewer` |
 | How will every selected criterion be checked, or does a fixed subject satisfy it? | A coverage plan, specification review or evidence-based assessment when requested or required. | `spec-compliance-validator` |
 | What happened when a selected check ran? | Actual results from the target's commands and prerequisites. | Direct test execution under target policy |
@@ -112,13 +111,14 @@ result or the explicitly selected author; without either, report that structural
 coverage unavailable and continue only unaffected work.
 
 Reassess scope before the first edit that would exceed a local operation.
-Several direct callers can stay local. A single file can require a slice if it
+Several direct callers can stay local. A single file can require coordinated work if it
 changes a public contract or coordinates responsibilities. Identify the behavior,
-affected boundaries and checks that must move together. When the wider slice
-fits accepted decisions and existing authorization, select it and carry the
-local findings forward. If a compatibility, business or scope decision is open,
-return that decision to its owner before dependent edits. The slice owns its
-internal local operations without a handoff per method.
+affected boundaries and checks that must move together. When the wider scope
+fits accepted decisions and existing authorization, keep the same implementer,
+carry the local findings forward and reassess the applicable knowledge
+binding. If a compatibility, business or scope decision is open, return it
+to its owner before dependent edits. Keep internal edits and validation
+with the implementer without a handoff per method.
 
 Read the selected owner's entry and applicable operation before applying it.
 If no matching skill exists, direct execution of a bounded capability may remain

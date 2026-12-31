@@ -46,7 +46,8 @@ Do not invent an oracle, infrastructure availability or results to fill the outl
 
 <Use one suitable expression or a purposeful combination. Preserve case/row IDs,
 source bindings, relevant input domains, setup, action and every expected outcome.
-For GWT retain every Then/And. For a decision table keep unknown cells unresolved.
+For GWT retain all steps, including And/But continuations in their original roles.
+For a decision table keep unknown cells unresolved.
 For transitions record sourced states/guards/results. For properties define the
 sourced relation, domain/preconditions and counterexample interpretation.>
 

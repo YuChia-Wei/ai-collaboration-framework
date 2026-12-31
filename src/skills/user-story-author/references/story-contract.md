@@ -68,8 +68,12 @@ its discovery row; draft/normalize/review use their authoring row. Read only
 needed leaf resources, not an undeclared BDD index. Without knowledge, common
 work based on caller sources remains available with its coverage limits.
 
-BDD discovery/formulation can clarify rules and observable examples, and DDD
-discovery can clarify language. They do not authorize context/aggregate ownership,
+For examples that distinguish acceptance criteria or reveal an unresolved
+decision, select `member:discovery/specification-by-example.md` in
+`engineering-common`. Retain the same example IDs across Story revisions.
+Use BDD discovery for open questions. Only draft, normalize and review can
+select BDD formulation to express agreed examples. DDD discovery can clarify
+language. These methods do not authorize context/aggregate ownership,
 persistence or transaction decisions. Carry concrete model questions to its
 owner and software mechanism questions to the architecture owner only when needed.
 GWT in AC is not test design; reuse the same example IDs when test level, data,

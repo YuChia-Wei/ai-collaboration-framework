@@ -1,6 +1,6 @@
 content_package_version: 1
 id: engineering-common
-version: 0.4.6
+version: 0.5.0
 entrypoint: README.md
 members:
 - path: README.md
@@ -23,6 +23,8 @@ members:
   kind: knowledge
 - path: bdd/gherkin.md
   kind: knowledge
+- path: bdd/gwt-test-handoff.md
+  kind: knowledge
 - path: content-package.yaml
   kind: metadata
 - path: ddd/README.md
@@ -38,6 +40,8 @@ members:
 - path: ddd/tactical-design.md
   kind: knowledge
 - path: discovery/collaborative-discovery.md
+  kind: knowledge
+- path: discovery/specification-by-example.md
   kind: knowledge
 - path: domain-language/README.MD
   kind: index
@@ -65,8 +69,6 @@ members:
   kind: knowledge
 - path: references/ENGINEERING-IDENTITY-CONTRACT.md
   kind: knowledge
-- path: references/GWT-TEST-HANDOFF-CONTRACT.md
-  kind: knowledge
 - path: references/IMPLEMENTATION-SCOPE-ROUTING-CONTRACT.md
   kind: knowledge
 - path: references/PROMPT-PORTABILITY-RULES.md
@@ -74,10 +76,6 @@ members:
 - path: references/SKILL-AND-SUB-AGENT-TAXONOMY.md
   kind: knowledge
 - path: references/TECHNOLOGY-SELECTION-POLICY.md
-  kind: knowledge
-- path: references/TEST-DESIGN-HANDOFF-CONTRACT.md
-  kind: knowledge
-- path: references/mutation-testing.md
   kind: knowledge
 resources:
 - id: engineering-rule-catalog
@@ -180,12 +178,15 @@ resources:
   kind: knowledge
   rule_ids: []
   capabilities:
+  - implementation
   - requirements
+  - review
   - test-design
   operations:
   - design
   - draft
   - explore
+  - implement
   - normalize
   - review
   technology_profile: null
@@ -375,6 +376,22 @@ resources:
   capabilities:
   - architecture
   - requirements
+  - test-design
+  operations:
+  - design
+  - draft
+  - explore
+  - normalize
+  - plan
+  - review
+  technology_profile: null
+- id: member:discovery/specification-by-example.md
+  path: discovery/specification-by-example.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - requirements
+  - specification
   - test-design
   operations:
   - design
@@ -627,7 +644,7 @@ resources:
   - review-semantics
   technology_profile: null
 - id: member:references/GWT-TEST-HANDOFF-CONTRACT.md
-  path: references/GWT-TEST-HANDOFF-CONTRACT.md
+  path: bdd/gwt-test-handoff.md
   kind: knowledge
   rule_ids: []
   capabilities:
@@ -768,51 +785,6 @@ resources:
   - review-draft
   - review-semantics
   technology_profile: null
-- id: member:references/TEST-DESIGN-HANDOFF-CONTRACT.md
-  path: references/TEST-DESIGN-HANDOFF-CONTRACT.md
-  kind: knowledge
-  rule_ids: []
-  capabilities:
-  - architecture
-  - compliance-validation
-  - context-audit
-  - context-maintenance
-  - implementation
-  - local-change
-  - problem-framing
-  - requirements
-  - review
-  - specification
-  - test-design
-  operations:
-  - apply
-  - assess-runtime
-  - audit
-  - compare
-  - design
-  - draft
-  - implement
-  - normalize
-  - plan-validation
-  - propose
-  - review
-  - review-draft
-  - review-semantics
-  technology_profile: null
-- id: member:references/mutation-testing.md
-  path: references/mutation-testing.md
-  kind: knowledge
-  rule_ids: []
-  capabilities:
-  - implementation
-  - local-change
-  - review
-  - test-design
-  operations:
-  - design
-  - implement
-  - review
-  technology_profile: null
 dependencies:
   required: []
   optional: []
@@ -846,6 +818,14 @@ references:
   target:
     package: engineering-common
     path: discovery/collaborative-discovery.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:discovery/specification-by-example.md
+  target:
+    package: engineering-common
+    path: discovery/specification-by-example.md
     anchor: null
   requirement: required
   on_missing: unavailable
@@ -949,7 +929,7 @@ references:
   resource_id: member:references/GWT-TEST-HANDOFF-CONTRACT.md
   target:
     package: engineering-common
-    path: references/GWT-TEST-HANDOFF-CONTRACT.md
+    path: bdd/gwt-test-handoff.md
     anchor: null
   requirement: required
   on_missing: unavailable
@@ -982,22 +962,6 @@ references:
   target:
     package: engineering-common
     path: references/TECHNOLOGY-SELECTION-POLICY.md
-    anchor: null
-  requirement: required
-  on_missing: unavailable
-- from: README.md
-  resource_id: member:references/TEST-DESIGN-HANDOFF-CONTRACT.md
-  target:
-    package: engineering-common
-    path: references/TEST-DESIGN-HANDOFF-CONTRACT.md
-    anchor: null
-  requirement: required
-  on_missing: unavailable
-- from: README.md
-  resource_id: member:references/mutation-testing.md
-  target:
-    package: engineering-common
-    path: references/mutation-testing.md
     anchor: null
   requirement: required
   on_missing: unavailable
@@ -1049,6 +1013,14 @@ references:
     anchor: null
   requirement: required
   on_missing: unavailable
+- from: bdd/README.md
+  resource_id: member:references/GWT-TEST-HANDOFF-CONTRACT.md
+  target:
+    package: engineering-common
+    path: bdd/gwt-test-handoff.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
 - from: bdd/architecture-boundaries.md
   resource_id: member:bdd/automation.md
   target:
@@ -1081,11 +1053,27 @@ references:
     anchor: null
   requirement: required
   on_missing: unavailable
+- from: bdd/automation.md
+  resource_id: member:references/GWT-TEST-HANDOFF-CONTRACT.md
+  target:
+    package: engineering-common
+    path: bdd/gwt-test-handoff.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
 - from: bdd/discovery.md
   resource_id: member:bdd/examples/library-renewal.md
   target:
     package: engineering-common
     path: bdd/examples/library-renewal.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: bdd/discovery.md
+  resource_id: member:discovery/specification-by-example.md
+  target:
+    package: engineering-common
+    path: discovery/specification-by-example.md
     anchor: null
   requirement: required
   on_missing: unavailable
@@ -1310,14 +1298,6 @@ references:
   target:
     package: engineering-common
     path: references/CONTEXT-RESOURCE-OWNERSHIP.md
-    anchor: null
-  requirement: required
-  on_missing: unavailable
-- from: references/TEST-DESIGN-HANDOFF-CONTRACT.md
-  resource_id: member:references/GWT-TEST-HANDOFF-CONTRACT.md
-  target:
-    package: engineering-common
-    path: references/GWT-TEST-HANDOFF-CONTRACT.md
     anchor: null
   requirement: required
   on_missing: unavailable

@@ -2,7 +2,7 @@
 
 Use with the test route, its fresh effective `TEST-GWT-001` / `TEST-BDDFY-001`
 rules, the canonical [test standard](test-standards.md)
-and the [handoff contract](../../engineering-common/references/GWT-TEST-HANDOFF-CONTRACT.md).
+and the [handoff contract](../../engineering-common/bdd/gwt-test-handoff.md).
 
 Start with the accepted example or contract (standard section 3.1).
 If dispatch must reserve two boxes for seven items, an integer-division

@@ -1,89 +1,59 @@
-# Connect examples to meaningful executed checks
+# Connect a behavior example to an automated check
 
-Read this when supported examples are being implemented, executed or reviewed
-against real test evidence. It is unnecessary for discovery-only work or a request
-that ends with scenario text.
-This guidance is not a runner and supplies no test command or execution result.
+Use this when designing, implementing or reviewing the connection between
+an agreed example and a running system. A proposed mapping is useful before
+implementation. It cannot establish that a check ran. Read only the part
+needed for the current task. The target owns commands and execution authority.
 
-Automation connects agreed examples to the system and provides feedback.
-The target owns implementation authority, tools, commands, environment and
-the evidence required for acceptance.
-Selecting knowledge does not authorize package installation or execution.
+## Follow one example through the check
 
-## Preserve the example during implementation
+Take the agreed example in its existing form. A table row can be automated
+directly. For named steps, the optional [GWT handoff](gwt-test-handoff.md)
+covers each step and its continuations. Verify access to that
+resource separately. A complete example needs no second design document.
 
-Carry scenario and data-row IDs, source revisions and status, requirement or AC
-bindings, concrete setup, primary action and every important expected outcome.
-Use complete supplied examples directly; another design ceremony is unnecessary.
-Return unresolved business behavior to its decision owner.
+Suppose another member's reservation prevents renewal of loan L7 and the
+due date must stay 20 October. Trace scenario S-R1-01 through the code.
 
-Implement the real primary action and assertions against its observable result.
-Follow step and helper calls to establish that the action actually executes.
-A helper named “Then” is not evidence that it contains a meaningful assertion.
-Do not replace the subject under test with a mock, drop an outcome, weaken an
-exception contract or narrow the data silently.
-
-## Choose a boundary that can prove the claim
-
-| Boundary | What it can address | Limit to disclose |
+| What the example says | What to follow | A misleading green result |
 | --- | --- | --- |
-| Domain object or aggregate | Invariants and state transitions | Does not establish application wiring |
-| Application operation | Input, result and orchestration | Controlled dependencies do not prove their real behavior |
-| API or adapter | Mapping and public request/response contract | Does not automatically establish a whole user journey |
-| Integration | Real database, message or external adapter interaction | Proves the selected environment and configuration |
-| Journey across boundaries | Coupled behavior through necessary real components | Still limited to the executed paths and observations |
+| Ben reserved the item borrowed by Ada. | The setup binds distinct members, the same loan and an initial due date. | Both names resolve to the borrower or a previous scenario left the reservation behind. |
+| Ada requests renewal. | The action calls the selected renewal entry for L7. | A step returns a prepared refusal without calling the subject. |
+| Renewal is refused. | The check inspects the actual refusal and its contractual meaning. | Any exception counts, including a broken fixture. |
+| The due date stays unchanged. | Read the relevant state after refusal and compare it to the agreed date. | The step checks the input object or an earlier snapshot even though the stored date changed. |
 
-Select the smallest credible boundary for the intended claim.
-These are reasoning choices, not required folders, frameworks or test classes.
-A mock can isolate orchestration but cannot prove a real dependency's semantics.
-Do not label unit or fixture evidence as integration or end-to-end acceptance.
+Keep the real subject and each required outcome. If the example concerns
+the rule alone, checking the domain object may suffice. If the claim concerns
+persisted state, verify the real storage boundary. For a user journey,
+exercise the agreed entry and observations. Controlled dependencies limit
+what the result establishes. Isolate cases, control relevant time and data
+and clean up through the target's fixture mechanism.
 
-## Make the fixture support the behavior
+## Check the evidence for this example
 
-Control relevant data, identity, permissions, time and dependency responses.
-Use a fixed clock and explicit calendar context when date rules depend on them.
-Make each scenario independently executable with appropriate isolation.
-Shared setup can reduce repetition without passing mutable state between scenarios.
+For a scenario outline, follow the selected row all the way to its result.
+For plain code, follow the test and helpers. Reuse the existing record keyed
+by example ID, source revision and actual test identifier.
 
-Plan cleanup and recovery through the target's fixture mechanism.
-Identify concurrency, nondeterminism and unavailable dependencies explicitly.
-Do not prescribe a database, browser or message broker from a method example.
-A fixture must not simulate away the very boundary the acceptance requires.
+- A parsed feature can still have undefined, ambiguous or pending steps.
+- A bound step can call the wrong action or omit an observation.
+- A discovered test can be filtered out, skipped or blocked by setup.
+- A passing test can miss the unchanged date. Inspect its observations.
 
-## Record what actually happened
+Record the actual subject, command, environment, selected and executed cases,
+outcomes and evidence location when a run exists. Preserve earlier failures
+and distinguish skipped, blocked, interrupted and unexecuted examples.
+Zero discovered cases provide no execution evidence for the example.
+An illustrative fixture establishes only its own result.
 
-Keep design, implementation, parsing, step binding, discovery and execution separate.
-A rendered feature is a design artifact.
-Successful parsing does not prove step binding.
-Compilation does not prove a test ran.
-A green run alone does not establish scenario fidelity or sufficient assertions.
+## Return feedback to the right owner
 
-Record the selected command, immutable subject or revision, environment,
-discovered and executed tests, outcomes and evidence location.
-Zero discovered tests does not demonstrate that selected scenarios ran.
-Preserve failed, skipped, blocked, interrupted and not-run states.
-A later success does not erase an earlier failure or its circumstances.
-
-## Keep traceability compact
-
-Use the target's existing artifact or implementation report to connect:
-scenario/data row → source/AC → actual test identifier →
-action and outcome assertions → execution evidence/status.
-This is useful information, not a mandatory new store or machine schema.
-
-Explain whether one assertion proves several equivalent outcomes.
-Use appropriate observations for distinct outcomes.
-For library renewal, retain both refusal and the unchanged due date.
-Do not infer that every designed case ran from the presence of one test file.
-
-## Use feedback to improve understanding
-
-When execution contradicts an agreed example, separate a test defect,
-environment problem, implementation defect and unresolved behavior.
-Correct a test only with a supported oracle.
-Reopen discovery when the example exposes a genuine requirement question.
-A synthetic fixture demonstrates that fixture, not general generation reliability
-or downstream acceptance.
+If the example and result disagree, distinguish an incorrect step or fixture,
+an environment failure, a defect in the implementation and a disputed rule.
+For instance, a changed date after refusal contradicts the agreed example.
+Whether an overdue loan can be renewed is a different product question.
+Keep the first failure visible and return the second question for discovery.
+A passing implementation cannot settle the policy.
 
 ## Sources and limits
 

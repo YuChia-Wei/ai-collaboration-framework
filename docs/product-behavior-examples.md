@@ -12,7 +12,7 @@
 | 內容 | 讀者、來源與狀態 | 可維護內容與允許變更者 |
 | --- | --- | --- |
 | 一般規則與契約 | 產品、開發、測試；目標已接受需求、領域決策與系統規格；包含不變量及拒絕結果 | 目標指定的規則 owner 接受語意變更，獲授權的作者修改原權威來源 |
-| 探索例子 | 共同釐清政策；SBE 可用敘述、表格或 GWT；仍是提問／假設 | 獲授權作者可整理問題，不能把例子中的猜測升為已接受規則 |
+| 探索例子 | 共同釐清政策，[SbE](testing.md#從例子到測試判準) 可用敘述、表格或 GWT，未決事項保留為提問或假設 | 獲授權作者可整理問題，不能把例子中的猜測升為已接受規則 |
 | 已確認跨功能情境 | 共同閱讀一筆物件的演變；由已接受規則或目標權威允許的已接受個案支持，保留來源／狀態 | 目標指定情境維護者更新例子及引用；變更預期須處理其權威來源；個案不自動推論為通則 |
 | 測試設計 | 開發、測試；依已確認規則與風險選邊界、資料、獨立預期值與觀察 | 獲授權 test-designer 維護驗證設計；不能替產品更改正確答案 |
 | 實際結果 | 實作者、測試與驗收者；固定程式、環境、命令與原始結果 | 執行者記錄觀察，保留失敗、未執行、假設；驗收者依目標政策判定接受 |
@@ -89,8 +89,8 @@ D2 在 S1.2 檢查 R 時會看到 6 而不是 4；就算下次出貨只看 A=Q�
 
 ## 五、把設計接到真實證據
 
-沿用既有 [GWT 交接契約](../src/knowledge/engineering-common/references/GWT-TEST-HANDOFF-CONTRACT.md)
-或 [一般測試交接](../src/knowledge/engineering-common/references/TEST-DESIGN-HANDOFF-CONTRACT.md)。
+沿用既有 [GWT 交接契約](../src/knowledge/engineering-common/bdd/gwt-test-handoff.md)
+或 [一般測試交接](../src/knowledge/testing/references/TEST-DESIGN-HANDOFF-CONTRACT.md)。
 不需新增 pipeline、記錄種類或 CBF。這些來源連結供讀者核對，實際操作依安裝 allowlist 讀取資源。
 
 | 規則／場景／步驟 | 設計 | 真實 test ID、操作與斷言位置 | 結果及限制 |
@@ -138,7 +138,7 @@ D2 在 S1.2 檢查 R 時會看到 6 而不是 4；就算下次出貨只看 A=Q�
 | [software-architect design/review](../src/skills/software-architect/SKILL.md) | 已接受模型、場景、契約與品質限制 | 組件、依賴、ports/adapters、失敗／恢復機制；review 唯讀 | 機制不能實現不變量時帶證據回 owner，不降低規則 |
 | [spec-author draft/normalize](../src/skills/spec-author/SKILL.md) | 需求、已接受設計、來源 IDs／狀態 | 系統一般契約、拒絕效果、內嵌或引用的已確認情境；記錄允許編輯者 | 未知設計／規則不填成已接受；閉合 schema 外用允許的 companion |
 | [test-designer design/review](../src/skills/test-designer/SKILL.md) | 已確認場景、規則、風險、設施 | 邊界、資料、獨立 oracle、觀察、覆蓋、選用正式 Test Spec；review 唯讀 | 預期衝突回原規則 owner；不改產品正確答案 |
-| [slice-implementer](../src/skills/slice-implementer/SKILL.md)／[local-change-implementer](../src/skills/local-change-implementer/SKILL.md) | 已授權契約、完整設計與 IDs、目標規則 | 範圍內程式／測試、真實呼叫與斷言映射、實際檢查結果 | 新領域／架構決策回 owner；不默默刪斷言 |
+| [code-implementer](../src/skills/code-implementer/SKILL.md) | 已授權契約、完整設計與 IDs、目標規則 | 範圍內程式／測試、真實呼叫與斷言映射、實際檢查結果 | 新領域／架構決策回 owner；不默默刪斷言 |
 | [spec-compliance-validator](../src/skills/spec-compliance-validator/SKILL.md) | 固定規格、全部判準、結構 owner 結果與真實證據 | 規劃、語意 findings 或範圍內證據結論 | 未具足 required evidence 為 unavailable，不替代執行 |
 | [orchestrator orchestrate/resume](../src/skills/software-development-orchestrator/SKILL.md) | 已接受輸入、未決問題、實際狀態與原授權 | 選必要工作、交接與 checkpoint；不重寫專家規則 | 缺哪一個決定就回該 owner，不強迫每個技能都跑一次 |
 
@@ -232,13 +232,13 @@ oracle，實作者直接消費完整設計；不需重新請需求、模型或 s
 ## 九、適用版本與套件選用
 
 歷程指引最早見於 `spec-author@0.3.4`、終點／序列與證據映射見於
-`test-designer@0.4.17`。目前來源的 `spec-author@0.3.14` 可直接編寫行為情境，
-並交付獨立大綱。操作 IDs 與目標 schema 維持原樣；`test-designer@0.4.31` 提供
+`test-designer@0.4.17`。目前來源的 `spec-author@0.3.15` 可直接編寫行為情境，
+並交付獨立大綱。操作 IDs 與目標 schema 維持原樣，`test-designer@0.4.32` 提供
 optional allowlist，供 design/review 選讀正式 Test Spec、Gherkin 儲存及共通 BDD 邊界指引。
-[spec-author metadata](../src/skills/spec-author/skill-package.yaml) 可選 engineering-common@0.4.6
+[spec-author metadata](../src/skills/spec-author/skill-package.yaml) 可選 engineering-common@0.5.0
 與獨立的 problem-frames@0.1.0 方法包；
-[test-designer metadata](../src/skills/test-designer/skill-package.yaml) 選用 engineering-common@0.4.6、
-dotnet@0.3.15。實際讀取仍受套件、operation、binding 與 profile 限定，連結不是讀取授權，
+[test-designer metadata](../src/skills/test-designer/skill-package.yaml) 選用 engineering-common@0.5.0、
+dotnet@0.3.16，也可分別選讀 [testing](testing.md) 與 [rust](rust.md)。實際讀取仍受套件、operation、binding 與 profile 限定，連結不是讀取授權，
 allowlist 也不是必讀清單或規則採用。
 
 現有 GWT／一般交接與 validator 已能承接這類場景，不必增加技能、固定檔名、Gherkin 或

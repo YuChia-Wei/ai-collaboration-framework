@@ -187,6 +187,8 @@ rather than repeated status polling.
 When a downstream report prompts a proposed framework change, use the
 [feedback criteria](AI-CONTEXT-OWNERSHIP.md#downstream-feedback) to decide
 whether a source change is warranted and which resource owns it.
+For new or reorganized knowledge, apply the
+[placement and package criteria](AI-CONTEXT-OWNERSHIP.md#knowledge-placement-and-package-boundaries).
 
 For an authorized rule change, delete or replace obsolete, duplicate and
 contradictory instructions at their owner. Keep one coherent effective body;

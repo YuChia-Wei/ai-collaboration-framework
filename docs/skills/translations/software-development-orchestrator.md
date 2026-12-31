@@ -2,7 +2,7 @@
 
 [英文原文](../../../src/skills/software-development-orchestrator/SKILL.md) · [使用說明](../software-development-orchestrator.md) · [技能目錄](../README.md)
 
-> 本頁翻譯 `software-development-orchestrator@0.5.8` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
+> 本頁翻譯 `software-development-orchestrator@0.5.9` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
 
 <!-- source-sha256: 3718ccce24a7b3d9fc71ceb93e564d184733785c9bea49b3932be65ebad0fcb0 -->
 

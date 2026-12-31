@@ -4,7 +4,7 @@
 
 ## 先說結論
 
-目前來源 catalog 的 [skills](skills/README.md) 都可以在不安裝這三個知識套件的選擇中使用，前提是各自
+目前來源 catalog 的 [skills](skills/README.md) 都可以在未安裝知識套件時使用，前提是各自
 作業需要的專案規則、輸入、工具、設定與授權齊備。**不安裝知識不會讓
 skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果任務明確要求
 該覆蓋，就要補齊依賴或把該部分列為 unavailable／blocked，不能說完整完成。
@@ -22,7 +22,34 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 [ui-ux-designer](skills/ui-ux-designer.md) 的網站設計與審查方法隨 skill
 提供。兩個操作皆可只依使用者情境或提供的畫面進行，沒有知識包綁定。
 
-## 三個套件分別提供什麼
+## 如何依工作問題找知識
+
+[軟體產品開發知識總覽](../src/knowledge/README.md)提供三個入口。
+需要釐清產品行為或責任時，先看[共用開發方法、規範與範本](../src/knowledge/engineering-common/README.md)。
+要確認哪些錯誤會漏掉，從[測試與驗證](../src/knowledge/testing/README.md)開始。
+已選定實作平台，再由[技術知識](../src/knowledge/technology/README.md)找到該平台的指引。
+分類方便找資料。安裝時請使用下表的套件 ID，無須選取整個分類。
+
+**軟體工程涵蓋需求、設計、建構、測試、維運與維護。** 這些工作還會用到品質、安全、
+流程、管理與成本評估等知識。[IEEE Computer Society 的 SWEBOK 指南](https://ieeecs-media.computer.org/media/education/swebok/swebok-v4.pdf#page=40)
+把測試列為一個知識領域。團隊整理產品開發資料時，也可以依要做的決定尋找方法。
+
+| 當前問題 | 適合的知識 | 工作成果 |
+| --- | --- | --- |
+| 使用者需要什麼？哪個例子能分辨兩種需求解讀？ | 協作探索、實例規格化（SbE） | 由產品負責人確認的案例、規則與尚待決定的問題 |
+| 哪個領域概念負責維持這條規則？ | 領域驅動設計（DDD） | 共用語言、責任邊界與不變條件 |
+| 團隊如何把同一個例子說清楚並持續檢查？ | 行為驅動開發（BDD） | 共同理解的行為，視需要連到可執行的檢查 |
+| 哪種錯誤會漏過？需要走到哪個入口、觀察什麼？ | 測試設計、測試資料、變異測試、端對端驗證 | 案例、判準、資料、執行結果與證據限制 |
+| 如何在選定的技術上實作與執行？ | .NET、Rust 等技術知識 | 符合該專案的實作、工具用法及技術限制 |
+
+這些問題可以重疊，沒有固定先後順序。例子可以從需求討論一路用到自動化測試。
+沿用同一個識別碼即可，產品決議留在規格，測試設計記錄要驗證的風險。
+參見[登入失敗次數的例子](testing.md#從例子到測試判準)。
+
+下表的 `engineering-common` 是「共用開發方法、規範與範本」的安裝 ID。
+不同專案可以分開選用測試和技術知識。套件邊界反映安裝需求，同一學科可以跨多個套件。
+
+## 各套件分別提供什麼
 
 下表是目前來源版本；下載成品與已安裝專案仍以各自 catalog／lock 為準。
 來源版本更新不代表已發布或自動升級。
@@ -30,8 +57,63 @@ skill 自動失效，但會減少下列 skills 的套件專業覆蓋。** 如果
 | 套件 | 內容與適用範圍 | 相依與限制 |
 | --- | --- | --- |
 | `problem-frames@0.1.0` | Problem Frames 方法、世界／機器／現象與證據界線、原創跨系統非同步案例 | 無相依，可單獨選取；不是 CBF 工具或專案規範 |
-| `engineering-common@0.4.6` | 共通工程規則 catalog、按主題選讀的 BDD／DDD、協作探索、一般與 GWT 測試交接、領域語言、context map、event catalog、runbook 等參考與模板 | 不預選技術、不自動採用規則；可以單獨選取 |
-| `dotnet@0.3.15` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 60 個檔案 | 必要相依為 `engineering-common@0.4.6`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
+| `engineering-common@0.5.0` | 共用開發方法、規範與範本，包含協作探索、SbE、DDD、BDD、GWT 步驟交接、領域語言、context map、event catalog 與 runbook | 可單獨選取，技術選擇與規則採用由專案決定 |
+| `dotnet@0.3.16` | 共通 C#／.NET、Web API、選用 DDD/CQRS、persistence、messaging、testing 與工具指引，共 60 個檔案 | 必要相依為 `engineering-common@0.5.0`；依目標已採用的技術選讀，沒有完整 Worker／Console／MQ consumer 實作 |
+| [testing@0.1.0](testing.md) | 一般測試交接、變異測試方法、E2E、測試資料與隔離、跨實作驗證、效能證據與完整案例 | 可獨立選用，無相依 |
+| [rust@0.1.0](rust.md) | 語言邊界、資源生命週期、工具與離線範例 | 可獨立選用，無相依 |
+
+## 依任務選用測試與語言知識
+
+**資料夾方便選讀，套件決定安裝範圍。** `engineering-common` 以 `bdd/`、`ddd/` 和
+`discovery/` 整理共用開發方法。選了這個套件，實際讀取仍依任務與綁定篩選。
+`dotnet` 必須搭配 `engineering-common`。E2E、資料管理、跨實作與效能驗證另有單獨使用的需求，
+因此 [testing](testing.md) 保留自己的安裝選項。使用 .NET 的專案可以只沿用原來的工程與平台規範。
+
+| 工作 | selection 的 `knowledge` | 讀取範圍 |
+| --- | --- | --- |
+| 只整理一般測試交接、變異測試、E2E、資料和證據 | `["testing"]` | 無須其他套件、BDD 或指定語言。 |
+| 用例子釐清需求或對照 GWT 步驟 | `["engineering-common"]` | [SbE](../src/knowledge/engineering-common/discovery/specification-by-example.md) 和 [GWT 交接](../src/knowledge/engineering-common/bdd/gwt-test-handoff.md) 可分開綁定。 |
+| .NET 專案加測試方法 | `["dotnet", "engineering-common", "testing"]` | 保留原來的 .NET 規範。只在測試問題需要時查共用方法。 |
+| 只讀 Rust 或同時設計測試 | `["rust"]` 或 `["rust", "testing"]` | 各自獨立，按題目選讀。 |
+| 同時維護多種實作 | `["dotnet", "engineering-common", "rust", "testing"]` | 依專案已確認的技術、路徑與本次操作篩選。 |
+
+[測試知識的分工](testing.md#既有資源要不要搬)依任務列出行為範例、交接和執行證據的維護位置。
+原有資源 ID 保留，一般交接與變異測試方法的[綁定套件需改成 testing](installation.md#測試資源的綁定遷移)。
+[Rust 知識](rust.md)保存語言細節及可重驗的例子。
+`testing` 與 `rust` 都能單獨選取供人閱讀，沒有規範性規則，也不會安裝測試平台。
+
+| 使用者 | 能力與操作 | 讀取條件 |
+| --- | --- | --- |
+| `test-designer` | `test-design` 搭配 `design` 或 `review` | 需要相符的已存綁定。設計與審查分別核對。 |
+| `code-reviewer` | `review` 搭配 `review` | 需要涵蓋程式審查的綁定。測試設計的審查綁定不能通用。 |
+| `code-implementer` | `local-change` 或 `implementation` 搭配 `implement` | 依工作範圍核對。只有符合[導覽例外](#依選擇配置-skill-參考)的導覽及其點名的非規範資源可在無綁定時按需讀取。 |
+
+例如同一份 BDD 自動化指引已安裝，專案只綁定 `test-design` 的 `review`。
+此時 `test-designer` 能按綁定審查測試設計，`code-reviewer` 仍缺少程式審查所需的綁定。
+這不影響直接查閱專案提供的設計與程式。需要額外知識時，再查[綁定對照](installation.md#選用-bdd-自動化與範例)。
+
+以下是供 `test-designer` 設計 `tests/e2e/` 內 Markdown 測試文件的 `bindings` 單筆範例。
+要審查設計或處理其他路徑，需依實際需求調整。只選套件時，不足以宣稱此操作讀過這些資源。
+
+```json
+{
+  "id": "journey-design",
+  "package": "testing",
+  "resources": ["member:e2e.md", "member:test-data.md"],
+  "use_as": "knowledge",
+  "selector": {
+    "capabilities": ["test-design"],
+    "operations": ["design"],
+    "path_prefixes": ["tests/e2e"],
+    "technology_profile": null,
+    "file_types": ["md"],
+    "execution_modes": ["direct"]
+  },
+  "authorities": [],
+  "required_rule_ids": [],
+  "required_for_coverage": false
+}
+```
 
 ## 怎麼判讀規則與範例
 
@@ -87,8 +169,8 @@ Provider 的範本、片段與不可用能力見[選配映射](../src/knowledge/
 
 `dotnet` 提供[低依賴開發指引](../src/knowledge/dotnet/tooling/development-tools.md)。
 以目標 SDK、Git 與既有 AI CLI 開始，依介面或規格實作，再按實際變更驗證與審閱。
-IDE 與 generation bundle 依操作需要選用。兩個實作 skills 的通用入口保持技術中立。
-選用此套件後，兩個 skills 的共用 `references/knowledge/dotnet/tooling/` 各配置一份
+IDE 與 generation bundle 依操作需要選用。`code-implementer` 的通用入口保持技術中立。
+選用此套件後，實作技能的 `references/knowledge/dotnet/tooling/` 會多出一份
 `implementation-guidance.md`。Codex／Claude 可依 `implement` 操作按需讀取該短指引，
 再透過 installed-resource protocol 讀取它指向的 `tooling/development-tools.md` 等資源。
 來源驗證不等於實際任務試行或目標安裝完成。
@@ -101,7 +183,7 @@ IDE 與 generation bundle 依操作需要選用。兩個實作 skills 的通用�
 
 | 需要回答的問題 | 可以選讀的資源 |
 | --- | --- |
-| 過期改名會清空舊回條，為什麼測試還通過？ | [共通變異驗證方法](../src/knowledge/engineering-common/references/mutation-testing.md)示範如何準備非空歷史，區分測試資料、斷言與預期來源的問題。 |
+| 過期改名會清空舊回條，為什麼測試還通過？ | [Testing 的變異測試方法](../src/knowledge/testing/references/mutation-testing.md)示範如何準備非空歷史，區分測試資料、斷言與預期來源的問題。 |
 | 日期判斷少了等號，哪一個測試抓得到？ | [.NET 限定範圍的 Stryker.NET 實例](../src/knowledge/dotnet/testing/mutation-testing.md)示範如何從 JSON 找到同一個變異，再核對失敗的資料列。 |
 
 例如既有期間從 12 月 28 日開始，前一期結束於 27 日可接受、29 日應拒絕。
@@ -124,7 +206,7 @@ IDE 與 generation bundle 依操作需要選用。兩個實作 skills 的通用�
 ES replay 仍由 `AGGREGATE-ES-001` 管理。這些是來源規範與範例更新，
 不是已發布、目標已採用或 analyzer 已實作的證據。
 
-`dotnet@0.3.15` 與 CT-005 範例對應 ArchPrecept 0.3.0。已安裝 Analyzer 的專案即使沒有設定檔，官方 Entity 持有時鐘也可能使建置失敗（APDDD1030）。升級時請核對[預設檢查、自有角色映射與報告格式](archprecept.md#既有專案升級與其他-net-規範)。命令拒絕後的狀態與事件、快照還原仍須以行為測試確認。[診斷對照與人工審查範圍](../src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml)
+`dotnet@0.3.16` 與 CT-005 範例對應 ArchPrecept 0.3.0。已安裝 Analyzer 的專案即使沒有設定檔，官方 Entity 持有時鐘也可能使建置失敗（APDDD1030）。升級時請核對[預設檢查、自有角色映射與報告格式](archprecept.md#既有專案升級與其他-net-規範)。命令拒絕後的狀態與事件、快照還原仍須以行為測試確認。[診斷對照與人工審查範圍](../src/knowledge/dotnet/tooling/on-demand-mechanical-validation/diagnostic-mapping.yaml)
 
 CT-005 範本的五個 Contracts 參考同步更新至 `[0.3.0]`。既有生成專案可一起更新五個版本，依所用 SDK 重跑範例；選用 Contracts 不會安裝 Analyzer。[下游驗證方式](../src/knowledge/dotnet/testing/domain-contract-examples.md)
 
@@ -182,30 +264,30 @@ knowledge 選擇與 binding 的 `package` 欄位，保留 `technology_profile: d
 
 ## 哪些 skills 會失去完整的配套效果
 
-`capability` 是較粗的消費分類，例如兩個新 skills 都使用 `architecture`。
+`capability` 標示工作類型。例如 `test-designer` 和 `code-reviewer` 都能執行 `review`，
+前者審查測試設計，使用 `test-design` 能力，後者審查程式，使用 `review` 能力。
 配套規範覆蓋須同時符合 operation、resource selectors、skill allowlist、
 選定 binding 與已安裝版本／成員。目標專案的 adopted authority 決定規則是否適用。
 allowlist 不能單獨授權採用規則，套件存在也不代表資源適用於所有操作。
 
-以下是 metadata 明確宣告的 optional consumption；版本分別是
-`engineering-common@0.4.6`、`dotnet@0.3.15` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
+測試與 Rust 的影響見[選用表](#依任務選用測試與語言知識)。以下三包的版本分別為
+`engineering-common@0.5.0`、`dotnet@0.3.16` 與 `problem-frames@0.1.0`。宣告與 resource allowlist 以當前各 skill metadata 核對，不另維護易漂移的引用總數。
 這不是實際已採用的 target binding 數，也不是執行過的檢查數。
 
 | Skill／操作 | 缺少 `engineering-common` | 缺少 `dotnet` | 缺少 `problem-frames` | 仍可做的工作 |
 | --- | --- | --- | --- | --- |
-| [requirement-author](skills/requirement-author.md) `explore`／`draft`／`normalize` | 所選探索、BDD 與 DDD 方法覆蓋不可用 | 無直接 .NET binding | `explore`／`draft`／`normalize` 的明選 Problem Frames 方法不可用 | 依 caller 來源探索與整理需求；保留已決事項 |
-| [test-designer](skills/test-designer.md) `design`／`review` | 共通工程 catalog、BDD 方法與邊界、Gherkin 表述及 GWT 交接準則不可用 | .NET catalog、測試規範、正式 Test Spec 與 Gherkin 儲存指引不可用 | 無直接 consumption | 依提供的需求與專案慣例設計、審查驗證案例 |
-| [code-reviewer](skills/code-reviewer.md) `review` | 共通工程 catalog 覆蓋不可用 | .NET catalog、DbC、aggregate／repository／test／use-case 規範覆蓋不可用 | 無直接 consumption | 對照預期行為與目標規則找程式缺陷 |
+| [requirement-author](skills/requirement-author.md) `explore`／`draft`／`normalize` | 所選探索、SbE、BDD 與 DDD 方法覆蓋不可用 | 無直接 .NET binding | `explore`／`draft`／`normalize` 的明選 Problem Frames 方法不可用 | 依 caller 來源探索與整理需求；保留已決事項 |
+| [test-designer](skills/test-designer.md) `design`／`review` | 共通工程 catalog、SbE、BDD 方法與邊界、Gherkin 表述及 GWT 交接準則不可用 | .NET catalog、測試規範、正式 Test Spec 與 Gherkin 儲存指引不可用 | 無直接 consumption | 依提供的需求與專案慣例設計、審查驗證案例 |
+| [code-reviewer](skills/code-reviewer.md) `review` | 共用規則目錄、BDD 自動化與 GWT 步驟交接指引不可用 | .NET catalog、DbC、aggregate／repository／test／use-case 規範覆蓋不可用 | 無直接 consumption | 對照預期行為與目標規則找程式缺陷 |
 | [domain-model-designer](skills/domain-model-designer.md) explore/design/review | DDD、語言、Context Map、BDD 方法覆蓋不可用 | design/review 的 aggregate／DbC 覆蓋不可用 | 無直接 consumption | 依 caller sources 探索／設計／審查領域模型 |
 | [software-architect](skills/software-architect.md) design/review | 技術選擇與邊界／review 方法覆蓋不可用 | building blocks、DbC、messaging、usecase、project structure 覆蓋不可用 | 無直接 consumption | 依接受模型與限制設計軟體機制 |
-| [user-story-author](skills/user-story-author.md) plan/draft/normalize/review | 所選 discovery/formulation 覆蓋不可用 | 無直接 .NET binding | 無直接 consumption | Story 與 AC authoring/review |
-| [spec-author](skills/spec-author.md) draft/normalize | BDD formulation、DDD discovery/tactical 與 authoring boundary 不可用 | 無直接 .NET binding | `draft`／`normalize` 的明選 Problem Frames 方法不可用 | 依 accepted design 表達系統契約與例子 |
-| [local-change-implementer](skills/local-change-implementer.md) `implement` | 共通工程 catalog 覆蓋不可用 | .NET catalog、aggregate／repository／test／use-case 規範覆蓋不可用 | 無直接 consumption | 依接受的行為與技術，完成局部修改及直接檢查 |
-| [slice-implementer](skills/slice-implementer.md) `implement` | 共通工程 catalog、一般與 GWT 測試交接準則不可用 | .NET catalog、DbC、aggregate／repository／test／交易訊息／use-case 規範覆蓋不可用 | 無直接 consumption | 依已接受架構與情境，實作一個行為 slice |
+| [user-story-author](skills/user-story-author.md) plan/draft/normalize/review | 所選 SbE、discovery/formulation 覆蓋不可用 | 無直接 .NET binding | 無直接 consumption | Story 與 AC authoring/review |
+| [spec-author](skills/spec-author.md) draft/normalize | SbE、BDD formulation、DDD discovery/tactical 與 authoring boundary 不可用 | 無直接 .NET binding | `draft`／`normalize` 的明選 Problem Frames 方法不可用 | 依 accepted design 表達系統契約與例子 |
+| [code-implementer](skills/code-implementer.md) `implement` | 共用規則、協調實作時的 BDD 自動化與 GWT 步驟交接指引不可用 | .NET 規範、契約設計、交易訊息及工具指引不可用 | 無直接 consumption | 依專案契約處理局部或協調修改 |
 
-對 test-designer、code-reviewer 與兩個 implementer 而言，省略共通包會少了
-存活原因分析與回條實例，省略 .NET 包會少了 Stryker.NET 報告判讀實例。
-四者仍可依已確認的規則判斷一個具體錯誤能否被測試發現。
+對 test-designer、code-reviewer 與 code-implementer 而言，省略 `testing` 會少了
+一般交接、變異存活原因分析與回條實例，省略 .NET 包會少了 Stryker.NET 報告判讀實例。
+三者仍可依已確認的規則判斷一個具體錯誤能否被測試發現。
 
 未列於上表的 skills 沒有直接宣告上述三包的 knowledge consumption；這不表示任務無需
 目標專案的領域、規則、事實或其他所選能力。
@@ -226,7 +308,7 @@ allowlist 不能單獨授權採用規則，套件存在也不代表資源適用�
    capability、operation、execution mode、path、technology、file type 下適用。
    安裝檔案或在 prompt 寫「遵守 .NET 規範」不會自動完成所有規範採用。
 
-局部與切片實作、程式碼審查及測試設計與審查都可單獨使用。只依專案規則工作時，直接進入該操作即可。當任務或專案要求使用套件知識時，才查閱該技能內的 `references/knowledge.md`。例如，只允許 `design` 的綁定無法用於測試審查，須確認綁定也涵蓋 `review`。兩個實作技能的[導覽例外](#依選擇配置-skill-參考)只提供查找指引，不能據此宣稱已採用規範。
+局部與協調實作共用同一入口。程式實作、程式碼審查及測試設計與審查都可單獨使用。只依專案規則工作時，直接進入該操作即可。當任務或專案要求使用套件知識時，才查閱該技能內的 `references/knowledge.md`。例如，只允許 `design` 的綁定無法用於測試審查，須確認綁定也涵蓋 `review`。`code-implementer` 的[導覽例外](#依選擇配置-skill-參考)只提供查找指引，不能據此宣稱已採用規範。
 
 若只是需要參考範例，可以明確要求「作為 guidance，保留專案既有決策」。
 若要宣稱符合配套規範，先選定採用規則、authority 的路徑／digest／selector
@@ -242,7 +324,7 @@ Binding 欄位與設定方式見[安裝說明](installation.md)。
 ```
 
 ```text
-使用 slice-implementer 實作已接受的庫存保留 slice。
+使用 code-implementer 實作已接受的庫存保留行為。
 請確認安裝 lock 與此操作的已採用知識 bindings，
 只載入符合目前路徑與技術條件的資源；列出缺少或無法驗證的專業覆蓋。
 沿用專案選定的 persistence、transaction 與測試工具。
@@ -257,10 +339,10 @@ allowlist 包含該資源並有相符 operation 時，subset 才把 Markdown 原
 仍按需讀取，不會整包複製到 skill。生成器不依 `.NET` 或其他套件名稱判斷；
 未選套件不產生參考檔，未宣告消費的 skill 也不會收到它。
 
-例如選用 `dotnet` 的兩個實作 skills，會各自得到：
+例如選用 `dotnet` 後，`code-implementer` 會多出一份導覽。
 
 ```text
-.ai/core/skills/<skill>/
+.ai/core/skills/code-implementer/
   SKILL.md
   references/
     implement.md
@@ -271,6 +353,11 @@ allowlist 包含該資源並有相符 operation 時，subset 才把 Markdown 原
 提供通用讀取入口，先驗證 installed-resource index，再依可讀資源、operation
 及本次任務選讀適用參考，並核對複製檔與知識來源的 SHA-256。不把整個目錄
 預載入上下文；選用不代表已讀取、規則採用或工具安裝。
+
+讀取一般資源時，索引的 `member` 已包含套件路徑，從專案根目錄使用一次即可。
+例如 GWT 交接的 ID 仍是 `member:references/GWT-TEST-HANDOFF-CONTRACT.md`，
+索引回傳的檔案則是 `.ai/core/knowledge/engineering-common/bdd/gwt-test-handoff.md`。
+只有查找 Skill 內的導覽副本時，才用 `resource.path` 接在該 Skill 的 `references/knowledge/<套件>/` 後面。
 
 副本的用途是讓依選用內容配置的短導引位於 skill 的參考目錄，讓共用操作方法
 有固定的相鄰導航位置；知識包中的原檔仍是內容來源。這不是繞過 reader 的

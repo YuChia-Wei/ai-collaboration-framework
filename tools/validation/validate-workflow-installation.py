@@ -375,7 +375,7 @@ class Smoke:
         self.check("bounded catalog and standalone engine", self.catalog.is_relative_to(self.work / "c") and self.engine.is_relative_to(self.work / "e"))
         self.check("independent engine pin matches package", built["engine_bundle"]["engine"] == self.pin)
         self.candidate, candidate_identity = self.derive(["workflow-records"], "workflow")
-        optional, _ = self.derive(["local-change-implementer"], "optional")
+        optional, _ = self.derive(["code-implementer"], "optional")
         self.check("unselected workflow runtime absent", not any("workflow_records" in path.parts or "workflow-records" in path.parts
                                                                for path in optional.rglob("*")))
         self.fixture()

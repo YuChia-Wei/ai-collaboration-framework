@@ -2,11 +2,11 @@
 
 [英文原文](../../../src/skills/test-designer/SKILL.md) · [使用說明](../test-designer.md) · [技能目錄](../README.md)
 
-> 本頁翻譯 `test-designer@0.4.31` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
+> 本頁翻譯 `test-designer@0.4.32` 的完整入口，執行以英文原文為準。文內連結指向原套件資源。
 
-<!-- source-sha256: 2e3d1337f27c18ac54223857a7f76816847c79364f443a4a3c400ab5c26ccac8 -->
+<!-- source-sha256: edc4f0371aa1da88c35e4ce4c94d23c85ea1a1570556d71f4cf02a9f26130bbb -->
 
-**技能描述**　依來源行為、目標限制與獨立預期值來源，設計或審查測試與正式測試規格。選擇適度的測試層級與表達方式，不實作或執行測試。
+**技能描述**　設計驗證方式，或審查測試設計及正式測試規格。依行為與專案限制選擇合適的測試層級、案例、資料及獨立的預期值。可執行程式碼的審查、實作與執行由各自的負責者處理。
 
 以 `design` 依[設計方法](../../../src/skills/test-designer/references/design.md)產出或依明確要求修訂範圍限定的測試設計。以 `review` 依[審查方法](../../../src/skills/test-designer/references/review.md)評估固定的測試設計。
 

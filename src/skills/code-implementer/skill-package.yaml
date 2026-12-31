@@ -1,0 +1,156 @@
+metadata_version: 4
+id: code-implementer
+version: 0.1.0
+delivery_status: implemented
+entrypoint: SKILL.md
+dependencies:
+  required: []
+  optional: []
+runtime:
+- id: skill-instruction-reader
+  requirement: Read the implementation instructions, applicable scope and permitted target sources
+  for_operations:
+  - implement
+  on_missing: unavailable
+- id: authorized-target-editor
+  requirement: Inspect and edit the explicitly authorized target paths
+  for_operations:
+  - implement
+  on_missing: unavailable
+configuration: null
+artifact_roles: []
+resources:
+  references:
+  - references/implement.md
+  - references/knowledge.md
+  - references/modes/command.md
+  - references/modes/query.md
+  - references/modes/reactor.md
+  - references/modes/generic.md
+  - references/test-handoff.md
+  - references/remediation.md
+  - references/testing.md
+  schemas: []
+  templates: []
+  tools: []
+operations:
+- id: implement
+  execution: instruction
+  inputs:
+  - Authorized goal, expected behavior, non-goals, affected contracts and acceptance
+  - One technical target, operation and permitted radius or one coordinated outcome
+  - Existing authorization, target normative sources and optional finding evidence kept separately
+  - Accepted architecture, selected technology guidance, permitted paths and target validation commands
+  - Scenario input when concrete tests are in scope and optional remediation overlay
+  outputs:
+  - Local or coordinated scope with reason, applicable mode, touched files, callers and compatibility impact
+  - Actual validation outcomes, deferred work and scenario-to-assertion mapping when applicable
+  - Finding dispositions when selected and any concrete missing-decision handoff
+  instructions: references/implement.md
+  implementation_status: implemented
+knowledge_consumption:
+- id: common-implementation
+  package: engineering-common
+  version: 0.5.0
+  operations:
+  - implement
+  resources:
+  - engineering-rule-catalog
+  - member:bdd/automation.md
+  - member:references/GWT-TEST-HANDOFF-CONTRACT.md
+  requirement: optional
+  on_missing: unavailable
+- id: common-local-change
+  package: engineering-common
+  version: 0.5.0
+  operations:
+  - implement
+  resources:
+  - engineering-rule-catalog
+  requirement: optional
+  on_missing: unavailable
+- id: dotnet-implementation
+  package: dotnet
+  version: 0.3.16
+  operations:
+  - implement
+  resources:
+  - engineering-rule-catalog
+  - member:application-types/web-api/controller-standards.md
+  - member:architecture/ddd-cqrs/aggregate-standards.md
+  - member:architecture/ddd-cqrs/usecase-standards.md
+  - member:core/design-by-contract.md
+  - member:integration/messaging/transactional-messaging-standards.md
+  - member:integration/persistence/repository-standards.md
+  - member:references/policy-rationale.md
+  - member:testing/mutation-testing.md
+  - member:testing/test-standards.md
+  - member:tooling/development-tools.md
+  - member:tooling/generation/README.md
+  - member:tooling/implementation-guidance.md
+  requirement: optional
+  on_missing: unavailable
+- id: dotnet-local-change
+  package: dotnet
+  version: 0.3.16
+  operations:
+  - implement
+  resources:
+  - engineering-rule-catalog
+  - member:application-types/web-api/controller-standards.md
+  - member:architecture/ddd-cqrs/aggregate-standards.md
+  - member:architecture/ddd-cqrs/usecase-standards.md
+  - member:integration/persistence/repository-standards.md
+  - member:references/policy-rationale.md
+  - member:testing/mutation-testing.md
+  - member:testing/test-standards.md
+  - member:tooling/development-tools.md
+  - member:tooling/generation/README.md
+  - member:tooling/implementation-guidance.md
+  requirement: optional
+  on_missing: unavailable
+- id: rust-implementation
+  package: rust
+  version: 0.1.0
+  operations:
+  - implement
+  resources:
+  - member:cargo.md
+  - member:examples/behavior.md
+  - member:examples/features.md
+  - member:guidance.md
+  - member:language.md
+  - member:lifetimes.md
+  requirement: optional
+  on_missing: unavailable
+- id: testing-implementation
+  package: testing
+  version: 0.1.0
+  operations:
+  - implement
+  resources:
+  - member:cross-implementation.md
+  - member:e2e.md
+  - member:examples/account-lock.md
+  - member:guidance.md
+  - member:performance.md
+  - member:references/TEST-DESIGN-HANDOFF-CONTRACT.md
+  - member:references/mutation-testing.md
+  - member:test-data.md
+  requirement: optional
+  on_missing: unavailable
+- id: testing-local-change
+  package: testing
+  version: 0.1.0
+  operations:
+  - implement
+  resources:
+  - member:cross-implementation.md
+  - member:e2e.md
+  - member:examples/account-lock.md
+  - member:guidance.md
+  - member:performance.md
+  - member:references/mutation-testing.md
+  - member:test-data.md
+  requirement: optional
+  on_missing: unavailable

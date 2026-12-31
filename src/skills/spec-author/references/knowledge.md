@@ -2,9 +2,11 @@
 
 For spec-author, use capability `specification` and the actual public operation
 (`draft`, `normalize`). The caller operation must be present in the matching metadata
-consumption row. Selected BDD formulation and DDD discovery/tactical guidance help express
-accepted contracts and models. They do not authorize new aggregate, transaction
-or business-policy choices. No BDD index or undeclared source resource is needed.
+consumption row. Use SbE to distinguish possible readings of a contract and
+BDD formulation to express an agreed example. DDD discovery and tactical
+guidance can help describe an accepted model. These common resources require
+matching bindings. Only Problem Frames has a navigation exception here.
+None of these methods authorizes a new business or model decision.
 
 For requested knowledge coverage, take the caller's explicit canonical
 `project_root`, externally observed raw `expected_lock_sha256` for
@@ -49,9 +51,13 @@ saved binding. Those named resources must have empty `rule_ids` and must not be
 `normative-rule` or `rule-catalog`; the consumption allowlist still applies.
 Respect saved binding execution-mode, path-prefix, technology-profile, file-type
 and authority constraints. Other coverage requires matching saved bindings. Read
-only needed installed `.ai/core/knowledge/<id>/<member>` bytes with bounded
-direct reads matching the returned raw SHA-256. Re-observe the exact lock,
-markers and authority hashes around those reads; discard the result on drift.
+only the needed resources at the exact package version in this operation's
+allowlist. For ordinary resources use the returned `member` verbatim relative
+to `project_root`. It already includes `.ai/core/knowledge/<package>/`.
+Never reconstruct a path from a resource ID. A link grants no access to its
+target. Verify each resource separately, matching its raw SHA-256 on a
+bounded read. Recheck the lock, markers and authority hashes around the read
+and discard the result on drift.
 
 Knowledge explains and examples illustrate. Normative rules require adopted
 binding and the existing target-owned resolver/gate; an index or source catalog

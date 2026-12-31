@@ -140,6 +140,11 @@ implement code, execute tests or assert approval as a consequence of authoring.
 
 When selected knowledge is relevant to this draft or normalization, follow
 [the installed-resource protocol](knowledge.md) and the current operation allowlist.
+For a rule clarified by contrasting examples, `engineering-common` offers
+`member:discovery/specification-by-example.md`. Preserve which interpretation
+was accepted and which questions remain open. Use BDD discovery for unresolved
+behavior, or formulation to express an agreed example in the selected format.
+Neither requires writing a test design.
 Reuse accepted inputs and decisions; do not require exploration or re-ask resolved
 questions unless new conflicting evidence affects the requested output.
 
