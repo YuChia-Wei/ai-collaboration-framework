@@ -247,6 +247,28 @@ components:
     destination: .ai/core/knowledge/problem-frames/guidance.md
   - source: method.md
     destination: .ai/core/knowledge/problem-frames/method.md
+- kind: knowledge
+  id: rust
+  version: 0.1.0
+  source: src/knowledge/rust
+  metadata: content-package.yaml
+  members:
+  - source: README.md
+    destination: .ai/core/knowledge/rust/README.md
+  - source: cargo.md
+    destination: .ai/core/knowledge/rust/cargo.md
+  - source: content-package.yaml
+    destination: .ai/core/knowledge/rust/content-package.yaml
+  - source: examples/behavior.md
+    destination: .ai/core/knowledge/rust/examples/behavior.md
+  - source: examples/features.md
+    destination: .ai/core/knowledge/rust/examples/features.md
+  - source: guidance.md
+    destination: .ai/core/knowledge/rust/guidance.md
+  - source: language.md
+    destination: .ai/core/knowledge/rust/language.md
+  - source: lifetimes.md
+    destination: .ai/core/knowledge/rust/lifetimes.md
 - id: adr-author
   source: src/skills/adr-author
   metadata: skill-package.yaml

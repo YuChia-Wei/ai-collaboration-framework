@@ -1,0 +1,208 @@
+content_package_version: 1
+id: rust
+version: 0.1.0
+entrypoint: README.md
+members:
+- path: README.md
+  kind: index
+- path: cargo.md
+  kind: knowledge
+- path: content-package.yaml
+  kind: metadata
+- path: examples/behavior.md
+  kind: example
+- path: examples/features.md
+  kind: example
+- path: guidance.md
+  kind: skill-guidance
+- path: language.md
+  kind: knowledge
+- path: lifetimes.md
+  kind: knowledge
+resources:
+- id: member:README.md
+  path: README.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: rust
+- id: member:cargo.md
+  path: cargo.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: rust
+- id: member:examples/behavior.md
+  path: examples/behavior.md
+  kind: example
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: rust
+- id: member:examples/features.md
+  path: examples/features.md
+  kind: example
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: rust
+- id: member:guidance.md
+  path: guidance.md
+  kind: skill-guidance
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  operations:
+  - implement
+  technology_profile: null
+- id: member:language.md
+  path: language.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: rust
+- id: member:lifetimes.md
+  path: lifetimes.md
+  kind: knowledge
+  rule_ids: []
+  capabilities:
+  - implementation
+  - local-change
+  - review
+  - test-design
+  operations:
+  - design
+  - implement
+  - review
+  technology_profile: rust
+dependencies:
+  required: []
+  optional: []
+references:
+- from: README.md
+  resource_id: member:cargo.md
+  target:
+    package: rust
+    path: cargo.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:examples/behavior.md
+  target:
+    package: rust
+    path: examples/behavior.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:examples/features.md
+  target:
+    package: rust
+    path: examples/features.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:guidance.md
+  target:
+    package: rust
+    path: guidance.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:language.md
+  target:
+    package: rust
+    path: language.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: README.md
+  resource_id: member:lifetimes.md
+  target:
+    package: rust
+    path: lifetimes.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:cargo.md
+  target:
+    package: rust
+    path: cargo.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:examples/behavior.md
+  target:
+    package: rust
+    path: examples/behavior.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:examples/features.md
+  target:
+    package: rust
+    path: examples/features.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:language.md
+  target:
+    package: rust
+    path: language.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
+- from: guidance.md
+  resource_id: member:lifetimes.md
+  target:
+    package: rust
+    path: lifetimes.md
+    anchor: null
+  requirement: required
+  on_missing: unavailable
