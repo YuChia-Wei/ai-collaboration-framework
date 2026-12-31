@@ -833,7 +833,8 @@ engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入
    binding authority 也會進入下一份 pin 集合；不要把 managed payload 列為
    project-owned protected input。省略持續生效的舊 pin 不會刪檔，但會撤銷該檔後續的 drift
    保護；`managed-bytes-consistent` 本身不能證明專案 pins 已保留。
-5. 更新 saved selection 時，以下節方式同步更新 catalog 的三個欄位及明選 IDs。
+5. 更新 saved selection 時，先檢查是否有 `expanded_from`。有就先按
+   [從舊 preset 升級](#從舊-preset-升級)選擇來源，再核對 catalog 的三個欄位及明選 IDs。
    只把舊 saved selection 列為 protected input，不會讓它符合新的 candidate：
    不一致仍以 `saved-selection-binding` 拒絕，應提交已審閱的 project edit。
 6. 用新的 request 重做 plan，審閱 `delta`／衝突／`preserved_unknown`、
@@ -848,13 +849,34 @@ engine、pin 與已安裝版本。未選配的 skill 不會因升級自動加入
    逐一核對預期 path 集合、每個 hash 與磁碟 raw bytes；如發生 layout migration，
    依 plan 中的 relocation 核對 `.ai/custom/` → `.ai/project/`，不能把搬移誤判成撤銷。
 
+#### 從舊 preset 升級
+
+檢查專案保存的 selection，或從舊 lock 複製 `selection.desired` 到工作目錄。
+若有 `expanded_from`，引擎會核對 preset 的 ID、版本、`catalog_identity` 和
+`preset_sha256`。即使 preset 同名同版，換了 catalog 仍可能因舊的來源紀錄出現
+`preset provenance mismatch`。請依專案要保留的選擇走下列其中一條路。
+
+- **採用新版 preset**。依[第 5 節 B](#5-僅組裝候選子集)指定新 catalog 實際提供的
+  `--preset`、`--preset-version` 和原有的 `--skill-naming`。從候選子集的
+  `metadata/selection.json` 取出 `desired`，保留新產生的 `expanded_from`。
+  逐項比對原選擇。重新展開不會帶入專案自訂的 bindings 或其他調整。
+  若需保留這些差異，請改走下一條路。
+- **保留專案自訂選擇**。只在工作副本移除選填的 `expanded_from`，更新下節的三個
+  catalog 欄位，依[入口遷移表](#改用-code-implementer)調整 `skills`，去重後按
+  ordinal 順序排列。核對命名、adapters、知識包、綁定與權威來源，以及原有的
+  `sub_agents`、`model_resolution`（如有）。依第 5 節 A 以 `--selection`
+  重新組裝，不要手填新版 preset 的來源紀錄。
+
+兩條路都要核對最終選擇與候選子集的 `desired`。若要更新專案保存的檔案，依下節
+準備 `project_edits`。原始檔案與 lock 留待已審閱的計畫套用時更新。
+
 #### 精確更新 saved selection 的 catalog pins
 
 新版本的 `catalog.identity`、`catalog.catalog_sha256`、`catalog.files_sha256`
 都須取自同一份已驗證 archive。保留原選擇中的其他欄位，明確處理本頁下方的
 退役 IDs、bindings 與新選擇；升級不會替使用者自動加裝替代 skill。
-以下 Python 範例只替換這三個 JSON 字串值，保留其他 bytes，包括 CRLF、空白、
-UTF-8 編碼；它不經文字檔換行轉換或 JSON 重新序列化。
+以下 Python 範例限未帶 `expanded_from` 的明選檔。它只替換這三個 JSON 字串值，
+保留其他 bytes，包括 CRLF、空白與 UTF-8 編碼，避免換行轉換或 JSON 重新序列化。
 配對 engine 的 JSON reader 只接受 UTF-8、無 BOM；範例對 BOM／其他編碼、
 重複欄位或非預期原始 hash 停止處理，不會悄悄轉碼。
 
@@ -884,6 +906,8 @@ def unique(pairs):
         result[key] = value
     return result
 before = json.loads(text, object_pairs_hook=unique)
+if "expanded_from" in before:
+    raise ValueError("expanded_from present: expand the new preset or prepare a reviewed custom selection")
 root = Path(catalog_root)
 pins = {
     "identity": json.loads((root / "metadata/build.json").read_bytes())["identity"],
@@ -929,8 +953,11 @@ print(json.dumps({"before_sha256": expected, "after_sha256": after_hash,
 欄位加上 `path` 放入 `project_edits`。先從該 staging object 衍生 candidate
 （使用 `--selection <staging>/objects/<after_sha256>`），再以相同 staging root
 plan／apply；engine 會檢查 saved selection 的 after-state 與 candidate 是否相同。
-若還需變更退役 IDs，先在工作副本完成明確、保留格式的字串替換與差異審閱，再以
-最終 bytes 重算 after hash／object；不要在產生 plan 後修改 object。
+若另有 preset、退役 IDs 或綁定變更，請先審閱工作副本的完整差異。
+`project_edits` 的 `before_sha256` 始終取自專案磁碟上的原始檔，不能沿用範例
+讀取工作副本時印出的原始 hash。用最終 bytes 計算 `after_sha256`，把相同內容存到
+`objects/<after_sha256>` 並以此相對路徑填入 `after_content_ref`。從該物件重新
+組裝候選子集，產生 plan 後不要修改物件。
 保留其他舊 pins 的操作範例如下（`$OldLock` 是 apply **前**的 raw lock 解析結果）：
 
 ```powershell
@@ -1449,7 +1476,9 @@ installer allowlist。兩者不構成跨文件原子交易，也不證明 runtim
 目前來源的 [code-implementer](skills/code-implementer.md) 保留 `implement` 操作。
 `collaboration`、`complete`、`engineering`、`source-repository` 四個來源 preset 已改用新入口。
 舊成品和已安裝入口依各自版本運作。新 catalog 沒有舊 ID 的別名。
-先比對既有專案的選擇，再為新 catalog 準備新的 selection。
+若沿用 preset，請先看[從舊 preset 升級](#從舊-preset-升級)。這次 `collaboration`、
+`complete` 從 `0.4.0` 更新至 `0.5.0`，`engineering`、`source-repository` 從
+`0.3.0` 更新至 `0.4.0`。實際版本以目標 catalog 為準。
 
 | 既有 skills | 新選擇 | 需核對的限制 |
 | --- | --- | --- |

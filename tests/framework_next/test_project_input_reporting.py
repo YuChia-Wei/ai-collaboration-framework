@@ -648,19 +648,49 @@ class UpgradeGuideExampleTests(unittest.TestCase):
 
 
 class SavedSelectionExampleTests(unittest.TestCase):
-    def test_catalog_example_preserves_utf8_crlf_and_rejects_unsupported_encoding(self):
+    @staticmethod
+    def catalog_editor(root):
         handbook = (ROOT / 'docs/installation.md').read_text(encoding='utf-8')
         section = handbook.split('#### 精確更新 saved selection 的 catalog pins', 1)[1]
         script = section.split('```python\n', 1)[1].split('```', 1)[0]
+        script_path = root / 'edit.py'
+        script_path.write_text(script, encoding='utf-8')
+        catalog_root = root / 'catalog'
+        metadata = catalog_root / 'metadata'
+        metadata.mkdir(parents=True)
+        (metadata / 'build.json').write_bytes(b'{"identity":"catalog:new"}')
+        (metadata / 'catalog.json').write_bytes(b'catalog bytes')
+        (metadata / 'catalog-files.json').write_bytes(b'files bytes')
+        return script_path, catalog_root
+
+    def test_pin_only_example_refuses_to_stage_a_stale_preset_origin(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            catalog_root = root / 'catalog'; (catalog_root / 'metadata').mkdir(parents=True)
-            (catalog_root / 'metadata/build.json').write_bytes(b'{"identity":"catalog:new"}')
-            (catalog_root / 'metadata/catalog.json').write_bytes(b'catalog bytes')
-            (catalog_root / 'metadata/catalog-files.json').write_bytes(b'files bytes')
+            script, catalog_root = self.catalog_editor(root)
+            selection = root / 'selection.json'
+            staging = root / 'staging'
+            staging.mkdir()
+            raw = json_bytes({
+                'selection_version': 2, 'skill_naming': 'prefixed',
+                'catalog': {'identity': 'catalog:old', 'catalog_sha256': '1' * 64, 'files_sha256': '2' * 64},
+                'skills': ['code-implementer'], 'knowledge': [], 'adapters': ['codex'], 'bindings': [],
+                'expanded_from': {'id': 'engineering', 'version': '0.3.0',
+                                  'catalog_identity': 'catalog:old', 'preset_sha256': '3' * 64},
+            })
+            selection.write_bytes(raw)
+            run = subprocess.run([sys.executable, '-I', '-B', str(script), str(selection),
+                                  str(catalog_root), sha256(raw).hexdigest(), str(staging)], capture_output=True)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(b'expanded_from', run.stderr)
+            self.assertEqual(selection.read_bytes(), raw)
+            self.assertEqual(list(staging.iterdir()), [])
+
+    def test_catalog_example_preserves_utf8_crlf_and_rejects_unsupported_encoding(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            script_path, catalog_root = self.catalog_editor(root)
             replacements = {'old-identity': 'catalog:new', '1' * 64: sha256(b'catalog bytes').hexdigest(),
                             '2' * 64: sha256(b'files bytes').hexdigest()}
-            script_path = root / 'edit.py'; script_path.write_text(script, encoding='utf-8')
             text = ('{\r\n  "catalog": { "identity": "old-identity", "catalog_sha256": "' + '1' * 64 +
                     '", "files_sha256": "' + '2' * 64 + '" },\r\n  "skills": ["test-designer"]\r\n}\r\n')
             for index, (bom, codec) in enumerate(((b'', 'utf-8'), (codecs.BOM_UTF8, 'utf-8'),
