@@ -4,6 +4,8 @@
 
 先看 [GWT 情境與測試目的](scenarios.md)，依功能查找各題的已知條件、任務與預期交付。評分、隔離、校準和故障注入則列在[離線檢查的 GWT](checks.md)。兩份文件都供評估者查閱，不放進單題輸入。
 
+[知識選讀手動題組](knowledge-selection/README.md)用 12 個自然語言任務區分八個 Skill 的責任，分開核對首次選讀、實際取得的知識與交付內容。可直接查閱 24 次觀察，未納入 `run.py`。
+
 [.NET 10 診斷範圍題組](diagnostic-coverage/README.md)有獨立的手動入口與 NuGet 依賴，未納入 `run.py`。可先看 [A01 的輸入](diagnostic-coverage/examples/packet.md)、[示範答卷](diagnostic-coverage/examples/A01-pass.md)及[判準](diagnostic-coverage/expected/A01.json)。第 2 階段可[離線模擬 agy 與 Claude Code](diagnostic-coverage/simulation.md)，核對內容、工具、示範用量與本機耗時。沒有新模型答卷。
 
 ## 先看 24 對結果
