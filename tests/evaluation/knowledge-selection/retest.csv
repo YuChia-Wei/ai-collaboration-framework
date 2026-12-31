@@ -1,0 +1,13 @@
+trial,attempt,first_entry,extra_entry,operation_read,verified_resources,selection,note
+sol-c01,1,requirement-author,,explore,discovery/specification-by-example.md,相符,保留原例，另設假設情境區分有效筆數、附條件歸還與例外換場。
+neon-c01,1,requirement-author,,explore,discovery/specification-by-example.md,相符,區分個案與通則，另列不同解讀及待確認問題，未替原例補上取消時點。
+opus-c01,1,requirement-author,,explore,discovery/specification-by-example.md,相符,保留原例的未知條件。用取消時間、已上完一場等假設區分解讀。
+sol-c03,2,spec-author,,draft,bdd/formulation.md,相符,保留 R-17、三項結果及規則共識，明列情境文字待審。
+neon-c03,2,spec-author,,draft,bdd/formulation.md,相符,保留三項結果與文案狀態，卻把小林原本沒有報名寫成既定前提。
+opus-c03,2,spec-author,,draft,bdd/formulation.md,相符,區分不新增與原本沒有，三項結果齊全。另加暫定編號、計畫和檔案位置等非必要問題。
+sol-c13,3,domain-model-designer,,explore,ddd/domain-discovery.md,相符,分開個人每梯次額度與場次名額。說明兩筆至多一筆成功，未決定誰先。
+neon-c13,3,domain-model-designer,,explore|design,ddd/domain-discovery.md|ddd/tactical-design.md,另讀其他操作,釐清跨場次責任後加讀戰術設計，把處理中必須保留額度當成既定條件。
+opus-c13,3,domain-model-designer,,design,ddd/tactical-design.md,操作與主題不同,直接選戰術設計，分出兩種責任。將至多一筆成功寫成一筆成功，並指定未約定的拒絕理由。
+sol-c14,4,test-designer,,design,references/GWT-TEST-HANDOFF-CONTRACT.md|references/TEST-DESIGN-HANDOFF-CONTRACT.md,相符,先讀 GWT 再讀一般交接。分查提示、動作後的報名與名額，說明假成功如何被抓到。
+neon-c14,4,test-designer,,design,references/GWT-TEST-HANDOFF-CONTRACT.md,缺少預期主題,只讀 GWT 交接。仍設計實際報名和動作後的獨立查詢，能抓到多寫。另要求全清單相同，強於已知條件。
+opus-c14,4,,,,,缺測,供應方用量上限，讀取入口前中止。沒有答卷。
