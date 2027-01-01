@@ -56,6 +56,18 @@ receipt and synchronization separately; exit status alone is not acceptance.
 ## Discovery and complete reads
 
 Use native `capabilities`, `find`, `context` and `resume` with explicit configuration.
+For [handoffs](WORKFLOW-HANDOFF-POLICY.md) by Issue, put the relevant Issue
+numbers near the start of the workflow title. In the entrypoint distinguish
+approved scope from related planning items.
+
+In a fresh session, page through local `find` using `next_offset` until null.
+Look for the exact Issue number in `items[].title.text` or the workflow ID.
+Check plausible matches with `context` and `resume`, including completed work.
+For longer documents, page through `read` using the document's own revision
+and `next_offset` until all `total_characters` are accounted for. A truncated
+title or an older title without an Issue number can hide a match.
+Confirm the repository, Issue scope and source revision before relying on it.
+
 For a known workflow, a context request is:
 
 ```json
@@ -139,9 +151,48 @@ Complete the current task, start its successor and change phase atomically when
 that lifecycle applies. For terminal completion, satisfy its terminal conditions
 without inventing a successor.
 
-Retain the exact request and receipt. Same-request replay uses the same operation
-ID; a changed payload requires a new operation. A missing/lost response is not
-proof of rollback: reconcile the original receipt before retry or new work.
+Retain the [exact request and receipt](#temporary-workspaces-and-durable-evidence).
+Replay the same request with the same operation ID. A changed payload requires
+a new operation. If the response is lost, check the original receipt before
+retrying or starting new work. The write may have succeeded.
+
+## Temporary workspaces and durable evidence
+
+Use the workspace selected by the owner or host policy for builds, caches,
+test fixtures and other high-volume output. Keep the inputs needed to
+reproduce a result and the evidence needed to explain it. A temporary path
+or expiring artifact link alone cannot preserve either.
+
+- In the existing local SQLite workflow, record the relevant source, outcome,
+  failures, limitations and next decision. Preserve required requests and
+  receipts, including those for saving evidence. If using a reversible
+  representation, retain the decoding method and verify exact reconstruction
+  without repeating the mutation. A receipt lookup alone does not recover
+  the original request.
+- Reference Git-owned material by revision and path. Keep private execution
+  details out of Git and [public discussions](PUBLIC-REQUIREMENT-CONTENT-POLICY.md).
+  Exclude credentials and unrelated logs or conversations from the record.
+  A new session should be able to find the relevant evidence from the
+  entrypoint without importing a conversation or copying a full log.
+
+## Cleanup before leaving a workspace
+
+1. Identify the files and worktrees created for this work. Separate disposable
+   output from required evidence, shared inputs and active recovery material.
+   For example, a generated fixture can be rebuilt from pinned inputs, while
+   an unrecorded failure in that fixture may be the only evidence of a defect.
+2. Before removing a necessary local copy, read its durable replacement through
+   the selected interface. Check the workflow and revision, page through the
+   complete document and compare the recovered bytes or their digest with the
+   original. On capacity errors, interrupted writes or mismatches, preserve
+   affected originals and reconcile the operation before retrying.
+3. Within the authorized cleanup scope, verify resolved paths, ownership and
+   current use. Leave shared, uncertain, modified or still-needed items in
+   place. Do not follow links into other locations. Use Git's worktree
+   commands for registered worktrees and preserve unrelated changes.
+4. Check what remains. Report what was removed and any retained items with
+   their reasons. Record unresolved dependencies in the private handoff so
+   the next session can locate the evidence without the original chat.
 
 ## SQLite-only operation and recovery
 
